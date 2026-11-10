@@ -435,9 +435,11 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes de widget: deck vazio mostra "Este deck não tem cartões."; 3 cartões com 1 erro termina com o placar de acertos 3 e erros 1; cada toque grava uma revisão
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: 50 tests pass
+- [x] Testes de widget: deck vazio mostra "Este deck não tem cartões."; 3 cartões com 1 erro termina com o placar de acertos 3 e erros 1; cada toque grava uma revisão; extra: sair no meio mantém as revisões (REV-07)
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 47 tests pass (43 + 4). Ligação: botão "Revisar" na barra de `lib/ui/cards_page.dart`
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

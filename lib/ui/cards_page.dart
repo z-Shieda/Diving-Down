@@ -2,9 +2,11 @@ import 'package:flutter/material.dart' hide Card;
 
 import '../data/database.dart';
 import '../domain/card_service.dart';
+import '../domain/review_session.dart';
 import '../domain/rule_error.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
+import 'review_page.dart';
 
 /// Estado da lista de cartões de um deck. As regras ficam na [CardService].
 class CardsController extends ChangeNotifier {
@@ -75,6 +77,23 @@ class _CardsPageState extends State<CardsPage> {
         ),
       );
 
+  /// REV-01: sem cartões a [ReviewSession] recusa e a tela mostra o motivo.
+  Future<void> _startReview() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final ReviewSession session;
+    try {
+      session = ReviewSession(await CardService(widget.db).listByDeck(widget.deck.id));
+    } on RuleError catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(ruleMessage(l, e))));
+      return;
+    }
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => ReviewPage(db: widget.db, session: session)),
+    );
+  }
+
   /// EDIT-02: só apaga depois da confirmação.
   Future<void> _deleteCard(Card card) async {
     final l = AppLocalizations.of(context);
@@ -95,7 +114,16 @@ class _CardsPageState extends State<CardsPage> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(widget.deck.name)),
+      appBar: AppBar(
+        title: Text(widget.deck.name),
+        actions: [
+          TextButton.icon(
+            onPressed: _startReview,
+            icon: const Icon(Icons.school),
+            label: Text(l.review),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _addCard,
         icon: const Icon(Icons.add),
