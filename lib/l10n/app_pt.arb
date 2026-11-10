@@ -124,5 +124,39 @@
     "placeholders": {
       "detail": {"type": "String"}
     }
-  }
+  },
+  "importReviewAnswerUnknown": "revisão {detail} com resposta desconhecida",
+  "@importReviewAnswerUnknown": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
+  },
+  "importReviewPracticeInvalid": "revisão {detail} com marca de treino inválida",
+  "@importReviewPracticeInvalid": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
+  },
+  "importInvalidNewCardsLimit": "limite de novos inválido: {detail}",
+  "@importInvalidNewCardsLimit": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
+  },
+  "gradeAgain": "Errei",
+  "gradeHard": "Difícil",
+  "gradeGood": "Bom",
+  "gradeEasy": "Fácil",
+  "nothingToReviewToday": "Nada para revisar hoje",
+  "reviewEverything": "Revisar tudo mesmo assim",
+  "dueToday": "{count} para hoje",
+  "@dueToday": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "errorNewCardsLimitInvalid": "O limite precisa ser um número de 0 a 999.",
+  "interfaceTheme": "Tema",
+  "themeDark": "Escuro",
+  "themeLight": "Claro"
 }

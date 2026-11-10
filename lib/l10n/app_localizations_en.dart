@@ -211,4 +211,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String importReviewDateInvalid(String detail) {
     return 'review $detail has an invalid date';
   }
+
+  @override
+  String importReviewAnswerUnknown(String detail) {
+    return 'review $detail has an unknown answer';
+  }
+
+  @override
+  String importReviewPracticeInvalid(String detail) {
+    return 'review $detail has an invalid practice mark';
+  }
+
+  @override
+  String importInvalidNewCardsLimit(String detail) {
+    return 'invalid new card limit: $detail';
+  }
+
+  @override
+  String get gradeAgain => 'Wrong';
+
+  @override
+  String get gradeHard => 'Hard';
+
+  @override
+  String get gradeGood => 'Good';
+
+  @override
+  String get gradeEasy => 'Easy';
+
+  @override
+  String get nothingToReviewToday => 'Nothing to review today';
+
+  @override
+  String get reviewEverything => 'Review everything anyway';
+
+  @override
+  String dueToday(int count) {
+    return '$count for today';
+  }
+
+  @override
+  String get errorNewCardsLimitInvalid =>
+      'The limit must be a number from 0 to 999.';
+
+  @override
+  String get interfaceTheme => 'Theme';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeLight => 'Light';
 }

@@ -58,5 +58,19 @@
   "importInvalidReview": "review {detail} is invalid",
   "importReviewCardMissing": "review {detail} points to a card that does not exist",
   "importReviewResultMissing": "review {detail} has no result",
-  "importReviewDateInvalid": "review {detail} has an invalid date"
+  "importReviewDateInvalid": "review {detail} has an invalid date",
+  "importReviewAnswerUnknown": "review {detail} has an unknown answer",
+  "importReviewPracticeInvalid": "review {detail} has an invalid practice mark",
+  "importInvalidNewCardsLimit": "invalid new card limit: {detail}",
+  "gradeAgain": "Wrong",
+  "gradeHard": "Hard",
+  "gradeGood": "Good",
+  "gradeEasy": "Easy",
+  "nothingToReviewToday": "Nothing to review today",
+  "reviewEverything": "Review everything anyway",
+  "dueToday": "{count} for today",
+  "errorNewCardsLimitInvalid": "The limit must be a number from 0 to 999.",
+  "interfaceTheme": "Theme",
+  "themeDark": "Dark",
+  "themeLight": "Light"
 }

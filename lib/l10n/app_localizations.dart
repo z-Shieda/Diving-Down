@@ -451,6 +451,90 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'revisão {detail} com data inválida'**
   String importReviewDateInvalid(String detail);
+
+  /// No description provided for @importReviewAnswerUnknown.
+  ///
+  /// In pt, this message translates to:
+  /// **'revisão {detail} com resposta desconhecida'**
+  String importReviewAnswerUnknown(String detail);
+
+  /// No description provided for @importReviewPracticeInvalid.
+  ///
+  /// In pt, this message translates to:
+  /// **'revisão {detail} com marca de treino inválida'**
+  String importReviewPracticeInvalid(String detail);
+
+  /// No description provided for @importInvalidNewCardsLimit.
+  ///
+  /// In pt, this message translates to:
+  /// **'limite de novos inválido: {detail}'**
+  String importInvalidNewCardsLimit(String detail);
+
+  /// No description provided for @gradeAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Errei'**
+  String get gradeAgain;
+
+  /// No description provided for @gradeHard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Difícil'**
+  String get gradeHard;
+
+  /// No description provided for @gradeGood.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bom'**
+  String get gradeGood;
+
+  /// No description provided for @gradeEasy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fácil'**
+  String get gradeEasy;
+
+  /// No description provided for @nothingToReviewToday.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nada para revisar hoje'**
+  String get nothingToReviewToday;
+
+  /// No description provided for @reviewEverything.
+  ///
+  /// In pt, this message translates to:
+  /// **'Revisar tudo mesmo assim'**
+  String get reviewEverything;
+
+  /// No description provided for @dueToday.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count} para hoje'**
+  String dueToday(int count);
+
+  /// No description provided for @errorNewCardsLimitInvalid.
+  ///
+  /// In pt, this message translates to:
+  /// **'O limite precisa ser um número de 0 a 999.'**
+  String get errorNewCardsLimitInvalid;
+
+  /// No description provided for @interfaceTheme.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tema'**
+  String get interfaceTheme;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escuro'**
+  String get themeDark;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In pt, this message translates to:
+  /// **'Claro'**
+  String get themeLight;
 }
 
 class _AppLocalizationsDelegate

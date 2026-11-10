@@ -326,10 +326,12 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `app_pt.arb` e `app_en.arb` têm "Errei", "Difícil", "Bom", "Fácil", "Nada para revisar hoje", "Revisar tudo mesmo assim", "N para hoje", "O limite precisa ser um número de 0 a 999.", "Escuro", "Claro" e o título das opções
-- [ ] Testes de l10n continuam verdes, sem exceção nova
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 87 tests pass
+- [x] `app_pt.arb` e `app_en.arb` têm "Errei", "Difícil", "Bom", "Fácil", "Nada para revisar hoje", "Revisar tudo mesmo assim", "N para hoje", "O limite precisa ser um número de 0 a 999.", "Escuro", "Claro" e o título das opções
+- [x] Testes de l10n continuam verdes, sem exceção nova
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 87 tests pass (real: 94)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

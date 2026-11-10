@@ -9,7 +9,7 @@ String ruleMessage(AppLocalizations l, RuleError e) => switch (e.code) {
       RuleCode.cardFieldsEmpty => l.errorCardFieldsEmpty,
       RuleCode.deckEmpty => l.errorDeckEmpty,
       RuleCode.invalidImport => l.errorInvalidFile(_importReason(l, e)),
-      RuleCode.newCardsLimitInvalid => e.reason ?? '',
+      RuleCode.newCardsLimitInvalid => l.errorNewCardsLimitInvalid,
     };
 
 /// EXP-03: o motivo da recusa na língua da interface.
@@ -31,10 +31,9 @@ String _importReason(AppLocalizations l, RuleError e) {
     ImportReason.reviewCardMissing => l.importReviewCardMissing(d),
     ImportReason.reviewResultMissing => l.importReviewResultMissing(d),
     ImportReason.reviewDateInvalid => l.importReviewDateInvalid(d),
-    ImportReason.reviewAnswerUnknown ||
-    ImportReason.reviewPracticeInvalid ||
-    ImportReason.invalidNewCardsLimit =>
-      e.reason ?? '',
+    ImportReason.reviewAnswerUnknown => l.importReviewAnswerUnknown(d),
+    ImportReason.reviewPracticeInvalid => l.importReviewPracticeInvalid(d),
+    ImportReason.invalidNewCardsLimit => l.importInvalidNewCardsLimit(d),
     null => e.reason ?? '',
   };
 }

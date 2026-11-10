@@ -211,4 +211,55 @@ class AppLocalizationsPt extends AppLocalizations {
   String importReviewDateInvalid(String detail) {
     return 'revisão $detail com data inválida';
   }
+
+  @override
+  String importReviewAnswerUnknown(String detail) {
+    return 'revisão $detail com resposta desconhecida';
+  }
+
+  @override
+  String importReviewPracticeInvalid(String detail) {
+    return 'revisão $detail com marca de treino inválida';
+  }
+
+  @override
+  String importInvalidNewCardsLimit(String detail) {
+    return 'limite de novos inválido: $detail';
+  }
+
+  @override
+  String get gradeAgain => 'Errei';
+
+  @override
+  String get gradeHard => 'Difícil';
+
+  @override
+  String get gradeGood => 'Bom';
+
+  @override
+  String get gradeEasy => 'Fácil';
+
+  @override
+  String get nothingToReviewToday => 'Nada para revisar hoje';
+
+  @override
+  String get reviewEverything => 'Revisar tudo mesmo assim';
+
+  @override
+  String dueToday(int count) {
+    return '$count para hoje';
+  }
+
+  @override
+  String get errorNewCardsLimitInvalid =>
+      'O limite precisa ser um número de 0 a 999.';
+
+  @override
+  String get interfaceTheme => 'Tema';
+
+  @override
+  String get themeDark => 'Escuro';
+
+  @override
+  String get themeLight => 'Claro';
 }
