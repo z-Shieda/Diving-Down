@@ -65,64 +65,66 @@ class ImportService {
     try {
       root = jsonDecode(file);
     } on FormatException {
-      throw _invalid('o arquivo não é JSON');
+      throw _invalid(ImportReason.notJson, 'o arquivo não é JSON');
     }
-    if (root is! Map<String, Object?>) throw _invalid('o arquivo não é um objeto JSON');
+    if (root is! Map<String, Object?>) throw _invalid(ImportReason.notObject, 'o arquivo não é um objeto JSON');
 
     final version = root['versao_formato'];
     if (version != exportFormatVersion) {
-      throw _invalid('versão de formato desconhecida: $version');
+      throw _invalid(ImportReason.unknownVersion, 'versão de formato desconhecida: $version', '$version');
     }
 
     final deck = root['deck'];
-    if (deck is! Map<String, Object?>) throw _invalid('falta o deck');
+    if (deck is! Map<String, Object?>) throw _invalid(ImportReason.missingDeck, 'falta o deck');
     final name = deck['nome'];
-    if (name is! String || name.trim().isEmpty) throw _invalid('o deck não tem nome');
+    if (name is! String || name.trim().isEmpty) throw _invalid(ImportReason.missingName, 'o deck não tem nome');
     final languageName = deck['idioma'];
     final language = DeckLanguage.values.where((l) => l.name == languageName).firstOrNull;
-    if (language == null) throw _invalid('idioma desconhecido: $languageName');
+    if (language == null) throw _invalid(ImportReason.unknownLanguage, 'idioma desconhecido: $languageName', '$languageName');
 
     final rawCards = root['cartoes'];
-    if (rawCards is! List) throw _invalid('falta a lista de cartões');
+    if (rawCards is! List) throw _invalid(ImportReason.missingCards, 'falta a lista de cartões');
     final cards = <_ParsedCard>[];
     for (var i = 0; i < rawCards.length; i++) {
       final c = rawCards[i];
-      if (c is! Map<String, Object?>) throw _invalid('cartão ${i + 1} inválido');
+      if (c is! Map<String, Object?>) throw _invalid(ImportReason.invalidCard, 'cartão ${i + 1} inválido', '${i + 1}');
       final front = c['frente'];
       final back = c['verso'];
       final reading = c['leitura'];
       // Mesma regra da CARD-02.
       if (front is! String || back is! String || front.trim().isEmpty || back.trim().isEmpty) {
-        throw _invalid('cartão ${i + 1} sem frente ou verso');
+        throw _invalid(ImportReason.cardFieldsEmpty, 'cartão ${i + 1} sem frente ou verso', '${i + 1}');
       }
       if (reading != null && reading is! String) {
-        throw _invalid('cartão ${i + 1} com leitura inválida');
+        throw _invalid(ImportReason.invalidReading, 'cartão ${i + 1} com leitura inválida', '${i + 1}');
       }
       cards.add(_ParsedCard(front, back, reading as String?));
     }
 
     final rawReviews = root['revisoes'];
-    if (rawReviews is! List) throw _invalid('falta a lista de revisões');
+    if (rawReviews is! List) throw _invalid(ImportReason.missingReviews, 'falta a lista de revisões');
     final reviews = <_ParsedReview>[];
     for (var i = 0; i < rawReviews.length; i++) {
       final r = rawReviews[i];
-      if (r is! Map<String, Object?>) throw _invalid('revisão ${i + 1} inválida');
+      if (r is! Map<String, Object?>) throw _invalid(ImportReason.invalidReview, 'revisão ${i + 1} inválida', '${i + 1}');
       final card = r['cartao'];
       if (card is! int || card < 0 || card >= cards.length) {
-        throw _invalid('revisão ${i + 1} aponta para um cartão que não existe');
+        throw _invalid(ImportReason.reviewCardMissing, 'revisão ${i + 1} aponta para um cartão que não existe', '${i + 1}');
       }
       final correct = r['acertou'];
-      if (correct is! bool) throw _invalid('revisão ${i + 1} sem resultado');
+      if (correct is! bool) throw _invalid(ImportReason.reviewResultMissing, 'revisão ${i + 1} sem resultado', '${i + 1}');
       final date = r['data'];
       final at = date is String ? DateTime.tryParse(date) : null;
-      if (at == null) throw _invalid('revisão ${i + 1} com data inválida');
+      if (at == null) throw _invalid(ImportReason.reviewDateInvalid, 'revisão ${i + 1} com data inválida', '${i + 1}');
       reviews.add(_ParsedReview(card, correct, at));
     }
 
     return _ParsedDeck(name.trim(), language, cards, reviews);
   }
 
-  static RuleError _invalid(String reason) => RuleError(RuleCode.invalidImport, reason);
+  /// O motivo vai em português ([RuleError.reason]) e como [ImportReason] para a tela traduzir.
+  static RuleError _invalid(ImportReason why, String reason, [String? detail]) =>
+      RuleError.invalidImport(why, reason, detail: detail);
 }
 
 class _ParsedDeck {

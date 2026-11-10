@@ -1,7 +1,12 @@
+import 'dart:convert';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../data/database.dart';
 import '../domain/deck_service.dart';
+import '../domain/export_service.dart';
+import '../domain/import_service.dart';
 import '../domain/rule_error.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
@@ -15,11 +20,44 @@ String languageLabel(AppLocalizations l, DeckLanguage language) => switch (langu
       DeckLanguage.pt => l.languagePt,
     };
 
+/// Escolher e salvar arquivos de deck. A tela recebe esta interface para os
+/// testes simularem o seletor do sistema.
+abstract interface class DeckFiles {
+  /// Conteúdo do arquivo escolhido, ou `null` quando o usuário cancela.
+  Future<String?> open();
+
+  /// Salva [contents]; devolve `false` quando o usuário cancela.
+  Future<bool> save(String fileName, String contents);
+}
+
+/// [DeckFiles] com o seletor do sistema (`file_picker`), no Android e no Windows.
+class FilePickerDeckFiles implements DeckFiles {
+  const FilePickerDeckFiles();
+
+  @override
+  Future<String?> open() async {
+    final file = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: ['json']);
+    if (file == null) return null;
+    return utf8.decode(await file.readAsBytes(), allowMalformed: true);
+  }
+
+  @override
+  Future<bool> save(String fileName, String contents) async {
+    final saved = await FilePicker.saveFile(
+      fileName: fileName,
+      bytes: utf8.encode(contents),
+      mimeType: 'application/json',
+    );
+    return saved != null;
+  }
+}
+
 /// Estado da lista de decks. As regras ficam na [DeckService].
 class DecksController extends ChangeNotifier {
-  DecksController(this._decks);
+  DecksController(this._decks, this._import);
 
   final DeckService _decks;
+  final ImportService _import;
   List<Deck>? decks;
 
   Future<void> load() async {
@@ -33,6 +71,13 @@ class DecksController extends ChangeNotifier {
 
   /// EDIT-04: devolve o erro de regra, ou `null` quando renomeou.
   Future<RuleError?> rename(int id, String name) => _run(() => _decks.rename(id, name));
+
+  /// EXP-02 a EXP-05: cria o deck do arquivo; lança [RuleError] se o arquivo é inválido.
+  Future<Deck> importFile(String contents) async {
+    final deck = await _import.importDeck(contents);
+    await load();
+    return deck;
+  }
 
   /// EDIT-05: apaga o deck com os cartões e as revisões.
   Future<void> delete(int id) async {
@@ -51,21 +96,28 @@ class DecksController extends ChangeNotifier {
   }
 }
 
-enum _DeckAction { rename, delete }
+enum _DeckAction { rename, export, delete }
 
 /// Lista de decks (DECK-01 a DECK-05).
 class DecksPage extends StatefulWidget {
-  const DecksPage({super.key, required this.db, required this.locale});
+  const DecksPage({
+    super.key,
+    required this.db,
+    required this.locale,
+    this.files = const FilePickerDeckFiles(),
+  });
 
   final AppDatabase db;
   final LocaleController locale;
+  final DeckFiles files;
 
   @override
   State<DecksPage> createState() => _DecksPageState();
 }
 
 class _DecksPageState extends State<DecksPage> {
-  late final _controller = DecksController(DeckService(widget.db))..load();
+  late final _controller =
+      DecksController(DeckService(widget.db), ImportService(widget.db))..load();
 
   @override
   void dispose() {
@@ -88,6 +140,32 @@ class _DecksPageState extends State<DecksPage> {
         onSave: (name) => _controller.rename(deck.id, name),
       ),
     );
+  }
+
+  /// EXP-01: grava o arquivo do deck onde o usuário escolher.
+  Future<void> _exportDeck(Deck deck) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final contents = await ExportService(widget.db).exportDeck(deck.id);
+    final fileName = '${deck.name.replaceAll(RegExp(r'[\\/:*?"<>|]'), '_')}.json';
+    if (await widget.files.save(fileName, contents)) {
+      messenger.showSnackBar(SnackBar(content: Text(l.deckExported)));
+    }
+  }
+
+  /// EXP-02/EXP-03: lê o arquivo escolhido; cancelar não muda nada.
+  Future<void> _importDeck() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final contents = await widget.files.open();
+    if (contents == null) return;
+    String message;
+    try {
+      message = l.deckImported((await _controller.importFile(contents)).name);
+    } on RuleError catch (e) {
+      message = ruleMessage(l, e);
+    }
+    messenger.showSnackBar(SnackBar(content: Text(message)));
   }
 
   /// EDIT-05: só apaga depois da confirmação.
@@ -113,6 +191,11 @@ class _DecksPageState extends State<DecksPage> {
       appBar: AppBar(
         title: Text(l.decksTitle),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.file_open),
+            tooltip: l.importDeck,
+            onPressed: _importDeck,
+          ),
           IconButton(
             icon: const Icon(Icons.settings),
             tooltip: l.settings,
@@ -145,10 +228,12 @@ class _DecksPageState extends State<DecksPage> {
                   trailing: PopupMenuButton<_DeckAction>(
                     onSelected: (action) => switch (action) {
                       _DeckAction.rename => _renameDeck(deck),
+                      _DeckAction.export => _exportDeck(deck),
                       _DeckAction.delete => _deleteDeck(deck),
                     },
                     itemBuilder: (_) => [
                       PopupMenuItem(value: _DeckAction.rename, child: Text(l.rename)),
+                      PopupMenuItem(value: _DeckAction.export, child: Text(l.exportDeck)),
                       PopupMenuItem(value: _DeckAction.delete, child: Text(l.delete)),
                     ],
                   ),

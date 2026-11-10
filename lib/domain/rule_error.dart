@@ -19,12 +19,41 @@ enum RuleCode {
   invalidImport,
 }
 
+/// Por que o arquivo de importação foi recusado (EXP-03). A tela traduz o
+/// motivo pelos arquivos de tradução (AD-005); [RuleError.detail] completa o
+/// texto (versão, idioma ou número do cartão ou da revisão).
+enum ImportReason {
+  notJson,
+  notObject,
+  unknownVersion,
+  missingDeck,
+  missingName,
+  unknownLanguage,
+  missingCards,
+  invalidCard,
+  cardFieldsEmpty,
+  invalidReading,
+  missingReviews,
+  invalidReview,
+  reviewCardMissing,
+  reviewResultMissing,
+  reviewDateInvalid,
+}
+
 /// Erro de regra de negócio, com o código da regra e, na importação, o motivo.
 class RuleError implements Exception {
-  const RuleError(this.code, [this.reason]);
+  const RuleError(this.code, [this.reason])
+      : importReason = null,
+        detail = null;
+
+  /// EXP-03: arquivo recusado; [reason] é o motivo em português.
+  const RuleError.invalidImport(ImportReason this.importReason, this.reason, {this.detail})
+      : code = RuleCode.invalidImport;
 
   final RuleCode code;
   final String? reason;
+  final ImportReason? importReason;
+  final String? detail;
 
   @override
   String toString() =>

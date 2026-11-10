@@ -43,5 +43,20 @@
   "exportDeck": "Export",
   "importDeck": "Import",
   "deckExported": "Deck exported.",
-  "deckImported": "Deck imported: {name}"
+  "deckImported": "Deck imported: {name}",
+  "importNotJson": "the file is not JSON",
+  "importNotObject": "the file is not a JSON object",
+  "importUnknownVersion": "unknown format version: {detail}",
+  "importMissingDeck": "the deck is missing",
+  "importMissingName": "the deck has no name",
+  "importUnknownLanguage": "unknown language: {detail}",
+  "importMissingCards": "the card list is missing",
+  "importInvalidCard": "card {detail} is invalid",
+  "importCardFieldsEmpty": "card {detail} has no front or back",
+  "importInvalidReading": "card {detail} has an invalid reading",
+  "importMissingReviews": "the review list is missing",
+  "importInvalidReview": "review {detail} is invalid",
+  "importReviewCardMissing": "review {detail} points to a card that does not exist",
+  "importReviewResultMissing": "review {detail} has no result",
+  "importReviewDateInvalid": "review {detail} has an invalid date"
 }

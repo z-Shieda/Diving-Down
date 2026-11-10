@@ -1,5 +1,6 @@
 import 'package:diving_down/data/database.dart';
 import 'package:diving_down/ui/app.dart';
+import 'package:diving_down/ui/decks_page.dart';
 import 'package:diving_down/ui/settings_page.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
@@ -18,9 +19,10 @@ Future<void> pumpApp(
   WidgetTester tester,
   AppDatabase db, {
   Locale system = const Locale('pt', 'BR'),
+  DeckFiles files = const FilePickerDeckFiles(),
 }) async {
   final prefs = await SharedPreferences.getInstance();
-  await tester.pumpWidget(DivingDownApp(db: db, locale: LocaleController(prefs, system)));
+  await tester.pumpWidget(DivingDownApp(db: db, locale: LocaleController(prefs, system), files: files));
   await tester.pumpAndSettle();
 }
 

@@ -8,5 +8,28 @@ String ruleMessage(AppLocalizations l, RuleError e) => switch (e.code) {
       RuleCode.deckNameTaken => l.errorDeckNameTaken,
       RuleCode.cardFieldsEmpty => l.errorCardFieldsEmpty,
       RuleCode.deckEmpty => l.errorDeckEmpty,
-      RuleCode.invalidImport => l.errorInvalidFile(e.reason ?? ''),
+      RuleCode.invalidImport => l.errorInvalidFile(_importReason(l, e)),
     };
+
+/// EXP-03: o motivo da recusa na língua da interface.
+String _importReason(AppLocalizations l, RuleError e) {
+  final d = e.detail ?? '';
+  return switch (e.importReason) {
+    ImportReason.notJson => l.importNotJson,
+    ImportReason.notObject => l.importNotObject,
+    ImportReason.unknownVersion => l.importUnknownVersion(d),
+    ImportReason.missingDeck => l.importMissingDeck,
+    ImportReason.missingName => l.importMissingName,
+    ImportReason.unknownLanguage => l.importUnknownLanguage(d),
+    ImportReason.missingCards => l.importMissingCards,
+    ImportReason.invalidCard => l.importInvalidCard(d),
+    ImportReason.cardFieldsEmpty => l.importCardFieldsEmpty(d),
+    ImportReason.invalidReading => l.importInvalidReading(d),
+    ImportReason.missingReviews => l.importMissingReviews,
+    ImportReason.invalidReview => l.importInvalidReview(d),
+    ImportReason.reviewCardMissing => l.importReviewCardMissing(d),
+    ImportReason.reviewResultMissing => l.importReviewResultMissing(d),
+    ImportReason.reviewDateInvalid => l.importReviewDateInvalid(d),
+    null => e.reason ?? '',
+  };
+}

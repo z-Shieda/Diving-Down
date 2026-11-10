@@ -148,4 +148,67 @@ class AppLocalizationsEn extends AppLocalizations {
   String deckImported(String name) {
     return 'Deck imported: $name';
   }
+
+  @override
+  String get importNotJson => 'the file is not JSON';
+
+  @override
+  String get importNotObject => 'the file is not a JSON object';
+
+  @override
+  String importUnknownVersion(String detail) {
+    return 'unknown format version: $detail';
+  }
+
+  @override
+  String get importMissingDeck => 'the deck is missing';
+
+  @override
+  String get importMissingName => 'the deck has no name';
+
+  @override
+  String importUnknownLanguage(String detail) {
+    return 'unknown language: $detail';
+  }
+
+  @override
+  String get importMissingCards => 'the card list is missing';
+
+  @override
+  String importInvalidCard(String detail) {
+    return 'card $detail is invalid';
+  }
+
+  @override
+  String importCardFieldsEmpty(String detail) {
+    return 'card $detail has no front or back';
+  }
+
+  @override
+  String importInvalidReading(String detail) {
+    return 'card $detail has an invalid reading';
+  }
+
+  @override
+  String get importMissingReviews => 'the review list is missing';
+
+  @override
+  String importInvalidReview(String detail) {
+    return 'review $detail is invalid';
+  }
+
+  @override
+  String importReviewCardMissing(String detail) {
+    return 'review $detail points to a card that does not exist';
+  }
+
+  @override
+  String importReviewResultMissing(String detail) {
+    return 'review $detail has no result';
+  }
+
+  @override
+  String importReviewDateInvalid(String detail) {
+    return 'review $detail has an invalid date';
+  }
 }

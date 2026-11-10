@@ -481,9 +481,11 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes de widget com o seletor de arquivo simulado: importar arquivo inválido mostra "Arquivo inválido: <motivo>"; cancelar o seletor não muda nada
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] Test count: 54 tests pass
+- [x] Testes de widget com o seletor de arquivo simulado: importar arquivo inválido mostra "Arquivo inválido: <motivo>"; cancelar o seletor não muda nada; extras: importar válido mostra o deck "(cópia)", exportar salva o arquivo do deck, cancelar o salvar, motivo em inglês com a interface em inglês
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug` e `flutter build apk --debug`
+- [x] Test count: 56 tests pass (50 + 6). O motivo da recusa virou `ImportReason` no `RuleError` (traduzido pelos `.arb`, AD-005); `reason` em português continua igual. `android/gradle.properties` ganhou `kotlin.incremental=false`: com o projeto em G: e o pub cache em C:, o Kotlin do `android_file_picker` não compilava
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: build

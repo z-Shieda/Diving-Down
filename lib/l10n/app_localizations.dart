@@ -361,6 +361,96 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Deck importado: {name}'**
   String deckImported(String name);
+
+  /// No description provided for @importNotJson.
+  ///
+  /// In pt, this message translates to:
+  /// **'o arquivo não é JSON'**
+  String get importNotJson;
+
+  /// No description provided for @importNotObject.
+  ///
+  /// In pt, this message translates to:
+  /// **'o arquivo não é um objeto JSON'**
+  String get importNotObject;
+
+  /// No description provided for @importUnknownVersion.
+  ///
+  /// In pt, this message translates to:
+  /// **'versão de formato desconhecida: {detail}'**
+  String importUnknownVersion(String detail);
+
+  /// No description provided for @importMissingDeck.
+  ///
+  /// In pt, this message translates to:
+  /// **'falta o deck'**
+  String get importMissingDeck;
+
+  /// No description provided for @importMissingName.
+  ///
+  /// In pt, this message translates to:
+  /// **'o deck não tem nome'**
+  String get importMissingName;
+
+  /// No description provided for @importUnknownLanguage.
+  ///
+  /// In pt, this message translates to:
+  /// **'idioma desconhecido: {detail}'**
+  String importUnknownLanguage(String detail);
+
+  /// No description provided for @importMissingCards.
+  ///
+  /// In pt, this message translates to:
+  /// **'falta a lista de cartões'**
+  String get importMissingCards;
+
+  /// No description provided for @importInvalidCard.
+  ///
+  /// In pt, this message translates to:
+  /// **'cartão {detail} inválido'**
+  String importInvalidCard(String detail);
+
+  /// No description provided for @importCardFieldsEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'cartão {detail} sem frente ou verso'**
+  String importCardFieldsEmpty(String detail);
+
+  /// No description provided for @importInvalidReading.
+  ///
+  /// In pt, this message translates to:
+  /// **'cartão {detail} com leitura inválida'**
+  String importInvalidReading(String detail);
+
+  /// No description provided for @importMissingReviews.
+  ///
+  /// In pt, this message translates to:
+  /// **'falta a lista de revisões'**
+  String get importMissingReviews;
+
+  /// No description provided for @importInvalidReview.
+  ///
+  /// In pt, this message translates to:
+  /// **'revisão {detail} inválida'**
+  String importInvalidReview(String detail);
+
+  /// No description provided for @importReviewCardMissing.
+  ///
+  /// In pt, this message translates to:
+  /// **'revisão {detail} aponta para um cartão que não existe'**
+  String importReviewCardMissing(String detail);
+
+  /// No description provided for @importReviewResultMissing.
+  ///
+  /// In pt, this message translates to:
+  /// **'revisão {detail} sem resultado'**
+  String importReviewResultMissing(String detail);
+
+  /// No description provided for @importReviewDateInvalid.
+  ///
+  /// In pt, this message translates to:
+  /// **'revisão {detail} com data inválida'**
+  String importReviewDateInvalid(String detail);
 }
 
 class _AppLocalizationsDelegate

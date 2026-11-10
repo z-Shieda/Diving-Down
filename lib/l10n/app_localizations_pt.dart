@@ -148,4 +148,67 @@ class AppLocalizationsPt extends AppLocalizations {
   String deckImported(String name) {
     return 'Deck importado: $name';
   }
+
+  @override
+  String get importNotJson => 'o arquivo não é JSON';
+
+  @override
+  String get importNotObject => 'o arquivo não é um objeto JSON';
+
+  @override
+  String importUnknownVersion(String detail) {
+    return 'versão de formato desconhecida: $detail';
+  }
+
+  @override
+  String get importMissingDeck => 'falta o deck';
+
+  @override
+  String get importMissingName => 'o deck não tem nome';
+
+  @override
+  String importUnknownLanguage(String detail) {
+    return 'idioma desconhecido: $detail';
+  }
+
+  @override
+  String get importMissingCards => 'falta a lista de cartões';
+
+  @override
+  String importInvalidCard(String detail) {
+    return 'cartão $detail inválido';
+  }
+
+  @override
+  String importCardFieldsEmpty(String detail) {
+    return 'cartão $detail sem frente ou verso';
+  }
+
+  @override
+  String importInvalidReading(String detail) {
+    return 'cartão $detail com leitura inválida';
+  }
+
+  @override
+  String get importMissingReviews => 'falta a lista de revisões';
+
+  @override
+  String importInvalidReview(String detail) {
+    return 'revisão $detail inválida';
+  }
+
+  @override
+  String importReviewCardMissing(String detail) {
+    return 'revisão $detail aponta para um cartão que não existe';
+  }
+
+  @override
+  String importReviewResultMissing(String detail) {
+    return 'revisão $detail sem resultado';
+  }
+
+  @override
+  String importReviewDateInvalid(String detail) {
+    return 'revisão $detail com data inválida';
+  }
 }

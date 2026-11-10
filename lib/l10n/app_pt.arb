@@ -64,5 +64,65 @@
     "placeholders": {
       "name": {"type": "String"}
     }
+  },
+  "importNotJson": "o arquivo não é JSON",
+  "importNotObject": "o arquivo não é um objeto JSON",
+  "importUnknownVersion": "versão de formato desconhecida: {detail}",
+  "@importUnknownVersion": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
+  },
+  "importMissingDeck": "falta o deck",
+  "importMissingName": "o deck não tem nome",
+  "importUnknownLanguage": "idioma desconhecido: {detail}",
+  "@importUnknownLanguage": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
+  },
+  "importMissingCards": "falta a lista de cartões",
+  "importInvalidCard": "cartão {detail} inválido",
+  "@importInvalidCard": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
+  },
+  "importCardFieldsEmpty": "cartão {detail} sem frente ou verso",
+  "@importCardFieldsEmpty": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
+  },
+  "importInvalidReading": "cartão {detail} com leitura inválida",
+  "@importInvalidReading": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
+  },
+  "importMissingReviews": "falta a lista de revisões",
+  "importInvalidReview": "revisão {detail} inválida",
+  "@importInvalidReview": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
+  },
+  "importReviewCardMissing": "revisão {detail} aponta para um cartão que não existe",
+  "@importReviewCardMissing": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
+  },
+  "importReviewResultMissing": "revisão {detail} sem resultado",
+  "@importReviewResultMissing": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
+  },
+  "importReviewDateInvalid": "revisão {detail} com data inválida",
+  "@importReviewDateInvalid": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
   }
 }
