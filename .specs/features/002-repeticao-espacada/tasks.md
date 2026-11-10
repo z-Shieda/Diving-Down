@@ -137,9 +137,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes `SRS-01` (sem revisões é novo; só com revisões de treino continua novo), `SRS-02` (a primeira resposta do dia define a próxima data), `SRS-03` (segunda resposta no mesmo dia não muda a data), `SRS-08` (o mesmo histórico dá a mesma agenda), `DAY-07` (treino não muda a data)
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] Test count: pelo menos 68 tests pass
+- [x] Testes `SRS-01` (sem revisões é novo; só com revisões de treino continua novo), `SRS-02` (a primeira resposta do dia define a próxima data), `SRS-03` (segunda resposta no mesmo dia não muda a data), `SRS-08` (o mesmo histórico dá a mesma agenda), `DAY-07` (treino não muda a data)
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Test count: pelo menos 68 tests pass (real: 70)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: build

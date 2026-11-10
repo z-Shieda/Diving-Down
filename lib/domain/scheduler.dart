@@ -10,6 +10,21 @@ class CardState {
   final double ease;
 }
 
+/// Agenda de um cartão, calculada do histórico. Sem [nextDate], o cartão é novo.
+class CardSchedule {
+  const CardSchedule({required this.state, this.firstDay, this.nextDate});
+
+  final CardState state;
+
+  /// Dia local da primeira resposta que contou.
+  final DateTime? firstDay;
+
+  /// Dia local em que o cartão vence.
+  final DateTime? nextDate;
+
+  bool get isNew => nextDate == null;
+}
+
 /// SM-2 adaptado (AD-008): tabela de intervalos do design.md.
 abstract final class Scheduler {
   /// Cada `max` garante SRS-05, SRS-06 e SRS-07 mesmo com arredondamento.
@@ -26,5 +41,36 @@ abstract final class Scheduler {
           ease: ease + 0.15,
         ),
     };
+  }
+
+  /// Agenda de um cartão a partir das revisões dele (SRS-08). Ignora as de
+  /// treino (DAY-07) e as de um dia que já teve resposta contada (SRS-03).
+  static CardSchedule fromHistory(Iterable<Review> reviews) {
+    final counted = reviews.where((r) => !r.isPractice).toList()
+      ..sort((a, b) {
+        final byDate = a.reviewedAt.compareTo(b.reviewedAt);
+        return byDate != 0 ? byDate : a.id.compareTo(b.id);
+      });
+
+    var state = const CardState();
+    final days = <DateTime>{};
+    DateTime? firstDay;
+    DateTime? lastDay;
+    for (final review in counted) {
+      final at = review.reviewedAt.toLocal();
+      final day = DateTime(at.year, at.month, at.day);
+      if (!days.add(day)) continue;
+      state = next(state, review.grade);
+      firstDay ??= day;
+      lastDay = day;
+    }
+
+    return CardSchedule(
+      state: state,
+      firstDay: firstDay,
+      nextDate: lastDay == null
+          ? null
+          : DateTime(lastDay.year, lastDay.month, lastDay.day + state.interval),
+    );
   }
 }

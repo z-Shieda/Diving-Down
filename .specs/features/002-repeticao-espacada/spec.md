@@ -215,14 +215,14 @@ Regras da 001 que continuam valendo: REV-01, REV-07 (sair no meio mantém as res
 | ANS-03 | P1: Responder | - | Pending |
 | ANS-04 | P1: Responder | - | Pending |
 | ANS-05 | P1: Responder | - | Pending |
-| SRS-01 | P1: Agenda | - | Pending |
-| SRS-02 | P1: Agenda | - | Pending |
-| SRS-03 | P1: Agenda | - | Pending |
+| SRS-01 | P1: Agenda | Phase 1 (T03) | Implemented |
+| SRS-02 | P1: Agenda | Phase 1 (T03) | Implemented |
+| SRS-03 | P1: Agenda | Phase 1 (T03) | Implemented |
 | SRS-04 | P1: Agenda | Phase 1 (T02) | Implemented |
 | SRS-05 | P1: Agenda | Phase 1 (T02) | Implemented |
 | SRS-06 | P1: Agenda | Phase 1 (T02) | Implemented |
 | SRS-07 | P1: Agenda | Phase 1 (T02) | Implemented |
-| SRS-08 | P1: Agenda | - | Pending |
+| SRS-08 | P1: Agenda | Phase 1 (T03) | Implemented |
 | SRS-09 | P1: Agenda | Phase 1 (T01) | Implemented |
 | DAY-01 | P1: Revisão do dia | - | Pending |
 | DAY-02 | P1: Revisão do dia | - | Pending |
@@ -230,7 +230,7 @@ Regras da 001 que continuam valendo: REV-01, REV-07 (sair no meio mantém as res
 | DAY-04 | P1: Revisão do dia | - | Pending |
 | DAY-05 | P1: Revisão do dia | - | Pending |
 | DAY-06 | P1: Revisão do dia | - | Pending |
-| DAY-07 | P1: Revisão do dia | - | Pending |
+| DAY-07 | P1: Revisão do dia | Phase 1 (T03) | Implemented |
 | DAY-08 | P1: Revisão do dia | - | Pending |
 | DAY-09 | P1: Revisão do dia | - | Pending |
 | NEW-01 | P1: Limite de novos | - | Pending |

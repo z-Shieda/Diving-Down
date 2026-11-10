@@ -6,6 +6,14 @@ import 'package:flutter_test/flutter_test.dart';
 int after(int interval, double ease, Grade grade) =>
     Scheduler.next(CardState(interval: interval, ease: ease), grade).interval;
 
+Review review(int id, DateTime at, Grade grade, {bool practice = false}) => Review(
+      id: id,
+      cardId: 1,
+      grade: grade,
+      isPractice: practice,
+      reviewedAt: at,
+    );
+
 void main() {
   test('SRS-05 cartão novo dá 1, 1, 2 e 3 dias', () {
     const fresh = CardState();
@@ -78,5 +86,124 @@ void main() {
     expect(goodSequence(1.3, 6), [2, 3, 5, 7, 9, 12]);
     // Intervalo 1 com ease 1.3: 1.3 arredondado empataria em 1.
     expect(after(1, 1.3, Grade.good), 2);
+  });
+
+  test('SRS-01 sem resposta que conte é novo', () {
+    final none = Scheduler.fromHistory(const []);
+    expect(none.isNew, isTrue);
+    expect(none.nextDate, isNull);
+    expect(none.state.interval, 0);
+    expect(none.state.ease, 2.5);
+
+    final practiceOnly = Scheduler.fromHistory([
+      review(1, DateTime(2026, 11, 10, 9), Grade.good, practice: true),
+      review(2, DateTime(2026, 11, 11, 9), Grade.again, practice: true),
+    ]);
+    expect(practiceOnly.isNew, isTrue);
+    expect(practiceOnly.nextDate, isNull);
+    expect(practiceOnly.state.interval, 0);
+  });
+
+  test('SRS-02 primeira resposta do dia define a data', () {
+    DateTime? next(DateTime at, Grade grade) =>
+        Scheduler.fromHistory([review(1, at, grade)]).nextDate;
+
+    // A hora da resposta não entra na conta: só o dia de calendário.
+    expect(next(DateTime(2026, 11, 10, 8), Grade.again), DateTime(2026, 11, 11));
+    expect(next(DateTime(2026, 11, 10, 23, 59, 59), Grade.hard), DateTime(2026, 11, 11));
+    expect(next(DateTime(2026, 11, 10, 0, 0, 1), Grade.good), DateTime(2026, 11, 12));
+    expect(next(DateTime(2026, 11, 10, 12), Grade.easy), DateTime(2026, 11, 13));
+    // Vira mês e ano.
+    expect(next(DateTime(2026, 11, 30, 12), Grade.good), DateTime(2026, 12, 2));
+    expect(next(DateTime(2026, 12, 31, 12), Grade.easy), DateTime(2027, 1, 3));
+
+    final answered = Scheduler.fromHistory([review(1, DateTime(2026, 11, 10, 12), Grade.good)]);
+    expect(answered.isNew, isFalse);
+    expect(answered.firstDay, DateTime(2026, 11, 10));
+
+    // Atraso não muda o cálculo: Bom com intervalo 2 dá 5, contados do dia da resposta.
+    final late = Scheduler.fromHistory([
+      review(1, DateTime(2026, 11, 10, 12), Grade.good),
+      review(2, DateTime(2026, 11, 20, 12), Grade.good),
+    ]);
+    expect(late.state.interval, 5);
+    expect(late.nextDate, DateTime(2026, 11, 25));
+    expect(late.firstDay, DateTime(2026, 11, 10));
+  });
+
+  test('SRS-03 segunda resposta do dia não muda a data', () {
+    final goodThenAgain = Scheduler.fromHistory([
+      review(1, DateTime(2026, 11, 10, 10), Grade.good),
+      review(2, DateTime(2026, 11, 10, 18), Grade.again),
+    ]);
+    expect(goodThenAgain.nextDate, DateTime(2026, 11, 12));
+    expect(goodThenAgain.state.interval, 2);
+    expect(goodThenAgain.state.ease, closeTo(2.5, 1e-9));
+
+    final againThenEasy = Scheduler.fromHistory([
+      review(1, DateTime(2026, 11, 10, 10), Grade.again),
+      review(2, DateTime(2026, 11, 10, 18), Grade.easy),
+    ]);
+    expect(againThenEasy.nextDate, DateTime(2026, 11, 11));
+
+    // A ordem é por data e depois por id, não a da lista recebida.
+    final sameSecond = DateTime(2026, 11, 10, 10);
+    expect(
+      Scheduler.fromHistory([
+        review(9, DateTime(2026, 11, 10, 18), Grade.again),
+        review(5, sameSecond, Grade.easy),
+        review(4, sameSecond, Grade.good),
+      ]).nextDate,
+      DateTime(2026, 11, 12),
+    );
+
+    // Um segundo depois da meia-noite já é outro dia, e conta.
+    // Errei dá intervalo 1 e ease 2.3; Bom dá max(2, round(2.3)) = 2.
+    final acrossMidnight = Scheduler.fromHistory([
+      review(1, DateTime(2026, 11, 10, 23, 59, 59), Grade.again),
+      review(2, DateTime(2026, 11, 11, 0, 0, 0), Grade.good),
+    ]);
+    expect(acrossMidnight.state.interval, 2);
+    expect(acrossMidnight.nextDate, DateTime(2026, 11, 13));
+  });
+
+  test('SRS-08 agenda sai do histórico', () {
+    final history = [
+      review(1, DateTime(2026, 11, 1, 9), Grade.good), // intervalo 2, ease 2.5
+      review(2, DateTime(2026, 11, 3, 9), Grade.hard), // round(2.4) = 2, ease 2.35
+      review(3, DateTime(2026, 11, 5, 9), Grade.easy), // max(6, round(6.11)) = 6, ease 2.5
+      review(4, DateTime(2026, 11, 11, 9), Grade.again), // 1, ease 2.3
+      review(5, DateTime(2026, 11, 12, 9), Grade.good), // max(2, round(2.3)) = 2
+    ];
+
+    final schedule = Scheduler.fromHistory(history);
+    expect(schedule.state.interval, 2);
+    expect(schedule.state.ease, closeTo(2.3, 1e-9));
+    expect(schedule.nextDate, DateTime(2026, 11, 14));
+    expect(schedule.firstDay, DateTime(2026, 11, 1));
+
+    // O mesmo histórico, em qualquer ordem, dá a mesma agenda.
+    final reversed = Scheduler.fromHistory(history.reversed.toList());
+    expect(reversed.state.interval, 2);
+    expect(reversed.state.ease, closeTo(2.3, 1e-9));
+    expect(reversed.nextDate, DateTime(2026, 11, 14));
+  });
+
+  test('DAY-07 treino não muda a agenda', () {
+    final withoutPractice = [review(1, DateTime(2026, 11, 10, 9), Grade.good)];
+    final practiceLater = Scheduler.fromHistory([
+      ...withoutPractice,
+      review(2, DateTime(2026, 11, 11, 9), Grade.again, practice: true),
+    ]);
+    expect(practiceLater.state.interval, 2);
+    expect(practiceLater.nextDate, DateTime(2026, 11, 12));
+
+    // Treino antes, no mesmo dia, não gasta a resposta que conta.
+    final practiceFirst = Scheduler.fromHistory([
+      review(1, DateTime(2026, 11, 10, 8), Grade.again, practice: true),
+      review(2, DateTime(2026, 11, 10, 9), Grade.easy),
+    ]);
+    expect(practiceFirst.state.interval, 3);
+    expect(practiceFirst.nextDate, DateTime(2026, 11, 13));
   });
 }
