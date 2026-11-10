@@ -27,6 +27,29 @@ Nas três abordagens:
 - **O arquivo de exportação/importação usa o `file_picker` (`saveFile`/`pickFiles`).** Ele funciona no Android e no Windows.
 - **A tradução usa o `flutter_localizations` + arquivos `.arb` (pt, en)**, conforme AD-005.
 
+## Data Model
+
+Escrito na T03 (2026-11-09): o design aprovado citava "as tabelas do design" sem defini-las. Os campos saem direto da spec.
+
+| Tabela | Coluna | Tipo | Regra |
+|---|---|---|---|
+| `Decks` | `id` | int, auto | chave |
+| | `name` | text | DECK-01/02/04 (validação na `DeckService`) |
+| | `language` | text (enum `DeckLanguage`: `ja`, `en`, `pt`) | DECK-03 (Q3) |
+| | `createdAt` | datetime | |
+| `Cards` | `id` | int, auto | chave |
+| | `deckId` | int → `Decks.id` | |
+| | `front` | text | CARD-02 |
+| | `back` | text | CARD-02 |
+| | `reading` | text, nulo permitido | CARD-03 (Q1) |
+| | `createdAt` | datetime | |
+| `Reviews` | `id` | int, auto | chave |
+| | `cardId` | int → `Cards.id` | REV-05 |
+| | `correct` | bool (`true` = acertei) | REV-05 |
+| | `reviewedAt` | datetime | REV-05 |
+
+Chaves estrangeiras ligadas (`PRAGMA foreign_keys = ON`). Apagar em cascata é feito pelos serviços, em transação (EDIT-03, EDIT-05). Schema versão 1. No app, o banco abre com `driftDatabase(name: 'diving_down')`; nos testes, com `NativeDatabase` em memória ou em arquivo temporário.
+
 ## Risks & Concerns
 
 | Concern | Location | Impact | Mitigation |

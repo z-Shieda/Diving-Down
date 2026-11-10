@@ -131,11 +131,13 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Tabelas `Decks`, `Cards`, `Reviews` iguais às do design
-- [ ] Teste `DATA-02 dados continuam após fechar e reabrir` grava em arquivo temporário, fecha, reabre e lê o mesmo deck, cartão e revisão
-- [ ] O teste de fumaça da T02 é substituído por este
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: 1 test passes
+- [x] Tabelas `Decks`, `Cards`, `Reviews` iguais às do design (seção Data Model, escrita nesta tarefa)
+- [x] Teste `DATA-02 dados continuam após fechar e reabrir` grava em arquivo temporário, fecha, reabre e lê o mesmo deck, cartão e revisão
+- [x] O teste de fumaça da T02 é substituído por este
+- [x] Gate check passes: `flutter test -r github` (e o gate de fim de fase: build_runner, analyze, test, build windows)
+- [x] Test count: 1 test passes
+
+**Status**: ✅ Complete
 
 **Tests**: integration
 **Gate**: full
