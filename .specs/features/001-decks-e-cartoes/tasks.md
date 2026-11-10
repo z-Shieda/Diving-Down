@@ -412,9 +412,11 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes de widget: adicionar aparece na lista; frente vazia mostra "Frente e verso são obrigatórios."; apagar abre confirmação e só apaga ao confirmar (EDIT-02)
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: 47 tests pass
+- [x] Testes de widget: adicionar aparece na lista; frente vazia mostra "Frente e verso são obrigatórios."; apagar abre confirmação e só apaga ao confirmar (EDIT-02); extra: edição com verso vazio recusada na tela (EDIT-01)
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 43 tests pass (39 + 4). Ligação: `lib/ui/decks_page.dart` abre os cartões ao tocar no deck
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

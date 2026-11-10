@@ -5,6 +5,7 @@ import '../domain/deck_service.dart';
 import '../domain/rule_error.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
+import 'cards_page.dart';
 import 'settings_page.dart';
 
 /// Nome do idioma do deck na língua da interface.
@@ -98,6 +99,9 @@ class _DecksPageState extends State<DecksPage> {
                 ListTile(
                   title: Text(deck.name),
                   subtitle: Text(languageLabel(l, deck.language)),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => CardsPage(db: widget.db, deck: deck)),
+                  ),
                 ),
             ],
           );
