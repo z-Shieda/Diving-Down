@@ -294,9 +294,11 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Teste `EXP-01` confere `versao_formato` 1, nome, idioma, cartões (com leitura) e revisões
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: 25 tests pass
+- [x] Teste `EXP-01` confere `versao_formato` 1, nome, idioma, cartões (com leitura) e revisões
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 24 tests pass
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

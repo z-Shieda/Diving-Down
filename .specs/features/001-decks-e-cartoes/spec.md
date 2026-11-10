@@ -201,7 +201,7 @@ Já cobertos acima: nome vazio (DECK-02), deck vazio (REV-01), arquivo inválido
 | REV-07 | P1: Revisar cartões | Phase 2 (T07) | Implemented |
 | DATA-01 | P1: Offline | - | Pending |
 | DATA-02 | P1: Offline | Phase 1 (T03) | Implemented |
-| EXP-01 | P2: Exportar e importar | - | Pending |
+| EXP-01 | P2: Exportar e importar | Phase 3 (T10) | Implemented |
 | EXP-02 | P2: Exportar e importar | - | Pending |
 | EXP-03 | P2: Exportar e importar | - | Pending |
 | EXP-04 | P2: Exportar e importar | - | Pending |
