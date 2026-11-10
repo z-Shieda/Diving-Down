@@ -373,9 +373,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Teste de widget `THEME-05` abre cada tela, um formulário e um menu e confere fundo escuro
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 92 tests pass
+- [x] Teste de widget `THEME-05` abre cada tela, um formulário e um menu e confere fundo escuro
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 92 tests pass (real: 99)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

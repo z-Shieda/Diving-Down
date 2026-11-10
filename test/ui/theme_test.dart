@@ -1,4 +1,9 @@
-import 'package:flutter/material.dart';
+import 'dart:io';
+
+import 'package:diving_down/data/database.dart';
+import 'package:diving_down/domain/card_service.dart';
+import 'package:diving_down/domain/deck_service.dart';
+import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'app_harness.dart';
@@ -21,6 +26,25 @@ Future<void> goBack(WidgetTester tester) async {
   await tester.tap(find.byType(BackButton));
   await tester.pumpAndSettle();
 }
+
+/// A cor que pinta o fundo de [target]: a do Material opaco mais próximo.
+Color backgroundOf(WidgetTester tester, Finder target) {
+  final materials = find.ancestor(of: target, matching: find.byType(Material)).evaluate();
+  return materials
+      .map((e) => e.widget as Material)
+      .where((m) => m.type != MaterialType.transparency && m.color != null && m.color!.a > 0)
+      .first
+      .color!;
+}
+
+void expectDarkBackground(WidgetTester tester, Finder target, String where) {
+  final color = backgroundOf(tester, target);
+  expect(color.a, 1.0, reason: where);
+  expect(color.computeLuminance(), lessThan(0.2), reason: '$where: $color');
+}
+
+Finder inDialog(String text) =>
+    find.descendant(of: find.byType(AlertDialog), matching: find.text(text));
 
 void main() {
   setUp(resetPrefs);
@@ -80,5 +104,59 @@ void main() {
     await reopened.close();
     await pumpApp(tester, openDb());
     expect(brightnessOn(tester, 'Meus decks'), Brightness.dark);
+  });
+
+  testWidgets('THEME-05 telas usam fundo escuro', (tester) async {
+    final db = openDb();
+    final deck = await DeckService(db).create('Japonês N5', DeckLanguage.ja);
+    await CardService(db).add(deck.id, '漢字', 'kanji', null);
+    await pumpApp(tester, db);
+
+    // Lista de decks.
+    expectDarkBackground(tester, find.text('Japonês N5'), 'lista de decks');
+    expectDarkBackground(tester, find.text('Meus decks'), 'barra da lista de decks');
+
+    // Menu ⋮ e o formulário que ele abre.
+    await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuButton));
+    await tester.pumpAndSettle();
+    expectDarkBackground(tester, find.text('Renomear'), 'menu do deck');
+    await tester.tap(find.text('Renomear'));
+    await tester.pumpAndSettle();
+    expectDarkBackground(tester, inDialog('Renomear deck'), 'formulário de renomear');
+    await tester.tap(inDialog('Cancelar'));
+    await tester.pumpAndSettle();
+
+    // Formulário de criar deck.
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+    expectDarkBackground(tester, inDialog('Nome'), 'formulário de deck');
+    await tester.tap(inDialog('Cancelar'));
+    await tester.pumpAndSettle();
+
+    // Configurações.
+    await openSettings(tester);
+    expectDarkBackground(tester, find.text('Idioma da interface'), 'configurações');
+    await goBack(tester);
+
+    // Cartões e o formulário de cartão.
+    await tester.tap(find.text('Japonês N5'));
+    await tester.pumpAndSettle();
+    expectDarkBackground(tester, find.text('漢字'), 'lista de cartões');
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+    expectDarkBackground(tester, inDialog('Frente'), 'formulário de cartão');
+    await tester.tap(inDialog('Cancelar'));
+    await tester.pumpAndSettle();
+
+    // Revisão.
+    await tester.tap(find.text('Revisar'));
+    await tester.pumpAndSettle();
+    expectDarkBackground(tester, find.text('漢字'), 'revisão');
+    expectDarkBackground(tester, find.text('Revisar'), 'barra da revisão');
+
+    // Nenhuma tela fixa um fundo branco no código.
+    for (final file in Directory('lib/ui').listSync().whereType<File>()) {
+      expect(file.readAsStringSync(), isNot(contains('Colors.white')), reason: file.path);
+    }
   });
 }
