@@ -156,9 +156,11 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes `DECK-01`, `DECK-02` (vazio e só espaços), `DECK-03`, `DECK-04` (inclusive "japonês " = "Japonês")
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: 6 tests pass
+- [x] Testes `DECK-01`, `DECK-02` (vazio e só espaços), `DECK-03`, `DECK-04` (inclusive "japonês " = "Japonês")
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 6 tests pass (DATA-02 + 5 de deck; `RuleError` em `lib/domain/rule_error.dart`)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

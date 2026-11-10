@@ -182,10 +182,10 @@ Já cobertos acima: nome vazio (DECK-02), deck vazio (REV-01), arquivo inválido
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| DECK-01 | P1: Criar deck | - | Pending |
-| DECK-02 | P1: Criar deck | - | Pending |
-| DECK-03 | P1: Criar deck | - | Pending |
-| DECK-04 | P1: Criar deck | - | Pending |
+| DECK-01 | P1: Criar deck | Phase 2 (T04) | Implemented |
+| DECK-02 | P1: Criar deck | Phase 2 (T04) | Implemented |
+| DECK-03 | P1: Criar deck | Phase 2 (T04) | Implemented |
+| DECK-04 | P1: Criar deck | Phase 2 (T04) | Implemented |
 | DECK-05 | P1: Criar deck | - | Pending |
 | CARD-01 | P1: Adicionar cartões | - | Pending |
 | CARD-02 | P1: Adicionar cartões | - | Pending |
