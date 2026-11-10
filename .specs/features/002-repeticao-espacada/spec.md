@@ -240,10 +240,10 @@ Regras da 001 que continuam valendo: REV-01, REV-07 (sair no meio mantém as res
 | NEW-05 | P1: Limite de novos | Phase 2 (T07) | Implemented |
 | MIG-01 | P1: Manter os dados | Phase 1 (T01) | Implemented |
 | EXP-06 | P2: Exportar e importar | Phase 3 (T09) | Implemented |
-| EXP-07 | P2: Exportar e importar | - | Pending |
-| EXP-08 | P2: Exportar e importar | - | Pending |
-| EXP-09 | P2: Exportar e importar | - | Pending |
-| EXP-10 | P2: Exportar e importar | - | Pending |
+| EXP-07 | P2: Exportar e importar | Phase 3 (T10) | Implemented |
+| EXP-08 | P2: Exportar e importar | Phase 3 (T10) | Implemented |
+| EXP-09 | P2: Exportar e importar | Phase 3 (T10) | Implemented |
+| EXP-10 | P2: Exportar e importar | Phase 3 (T10) | Implemented |
 
 **Coverage:** 40 total, 0 mapped to tasks (tasks vêm depois da aprovação e do design).
 

@@ -7,6 +7,7 @@ import 'package:diving_down/domain/export_service.dart';
 import 'package:diving_down/domain/import_service.dart';
 import 'package:diving_down/domain/review_service.dart';
 import 'package:diving_down/domain/rule_error.dart';
+import 'package:diving_down/domain/scheduler.dart';
 import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,6 +30,38 @@ Map<String, Object?> validFile({String name = 'Japonês N5'}) => {
         {'cartao': 0, 'acertou': true, 'data': '2026-11-09T17:30:05.000Z'},
       ],
     };
+
+/// Arquivo no formato versão 2 do design.md.
+Map<String, Object?> validFile2({
+  Object? limit = 20,
+  Map<String, Object?> review = const {'resposta': 'bom', 'treino': false},
+}) =>
+    {
+      'versao_formato': 2,
+      'deck': {'nome': 'Coreano', 'idioma': 'ja', 'limite_novos': limit},
+      'cartoes': [
+        {'frente': '水', 'verso': 'água', 'leitura': null},
+      ],
+      'revisoes': [
+        {'cartao': 0, 'data': '2026-11-09T17:30:05.000Z', ...review},
+      ],
+    };
+
+/// Revisões de um deck em ordem de gravação, por cartão.
+Future<List<List<Review>>> reviewsByCard(AppDatabase db, int deckId) async {
+  final cards = await CardService(db).listByDeck(deckId);
+  return [
+    for (final card in cards)
+      await (db.select(db.reviews)
+            ..where((r) => r.cardId.equals(card.id))
+            ..orderBy([(r) => OrderingTerm(expression: r.id)]))
+          .get(),
+  ];
+}
+
+Matcher throwsImportReason(ImportReason reason) => throwsA(isA<RuleError>()
+    .having((e) => e.code, 'code', RuleCode.invalidImport)
+    .having((e) => e.importReason, 'importReason', reason));
 
 Future<(int, int, int)> rowCounts(AppDatabase db) async => (
       (await db.select(db.decks).get()).length,
@@ -202,5 +235,133 @@ void main() {
       'Japonês N5 (cópia 2)',
       'Japonês N5 (cópia 3)',
     ]);
+  });
+
+  test('EXP-07 importa versão 2', () async {
+    final source = openDb();
+    final decks = DeckService(source);
+    final deck = await decks.create('Japonês N5', DeckLanguage.ja);
+    await decks.setNewCardsPerDay(deck.id, '7');
+    final cards = CardService(source);
+    final a = await cards.add(deck.id, '水', 'água', 'mizu');
+    final b = await cards.add(deck.id, '火', 'fogo', 'hi');
+    await cards.add(deck.id, '木', 'árvore', 'ki'); // sem revisões: continua novo
+    var clock = DateTime(2026, 11, 1, 10);
+    final reviews = ReviewService(source, now: () => clock);
+    await reviews.record(a.id, Grade.good); // intervalo 2: vence em 3/11
+    clock = DateTime(2026, 11, 2, 10);
+    await reviews.record(b.id, Grade.again); // vence em 3/11
+    clock = DateTime(2026, 11, 3, 10);
+    await reviews.record(a.id, Grade.easy); // intervalo 7: vence em 10/11
+    clock = DateTime(2026, 11, 5, 10);
+    await reviews.record(a.id, Grade.hard, practice: true); // treino: não muda a data
+    final file = await ExportService(source).exportDeck(deck.id);
+
+    final target = openDb();
+    final imported = await ImportService(target).importDeck(file);
+
+    expect(imported.newCardsPerDay, 7);
+    final original = await reviewsByCard(source, deck.id);
+    final copied = await reviewsByCard(target, imported.id);
+    expect(copied.map((c) => c.map((r) => (r.grade, r.isPractice, r.reviewedAt))),
+        original.map((c) => c.map((r) => (r.grade, r.isPractice, r.reviewedAt))));
+    expect(copied.map((c) => c.length), [3, 1, 0]);
+
+    final dates = copied.map((c) => Scheduler.fromHistory(c).nextDate).toList();
+    expect(dates, [DateTime(2026, 11, 10), DateTime(2026, 11, 3), null]);
+    expect(dates, original.map((c) => Scheduler.fromHistory(c).nextDate));
+  });
+
+  test('EXP-08 importa versão 1', () async {
+    const file = r'''
+{
+  "versao_formato": 1,
+  "deck": { "nome": "Japonês N5", "idioma": "ja" },
+  "cartoes": [
+    { "frente": "ありがとう", "verso": "obrigado", "leitura": "arigatou" },
+    { "frente": "漢字", "verso": "kanji", "leitura": null }
+  ],
+  "revisoes": [
+    { "cartao": 1, "acertou": false, "data": "2026-11-09T17:30:05.000Z" },
+    { "cartao": 0, "acertou": true, "data": "2026-11-09T17:31:10.000Z" }
+  ]
+}
+''';
+    final db = openDb();
+
+    final imported = await ImportService(db).importDeck(file);
+
+    expect(imported.name, 'Japonês N5');
+    expect(imported.newCardsPerDay, 20);
+    final byCard = await reviewsByCard(db, imported.id);
+    expect(byCard[0].map((r) => (r.grade, r.isPractice)), [(Grade.good, false)]);
+    expect(byCard[1].map((r) => (r.grade, r.isPractice)), [(Grade.again, false)]);
+    expect(byCard[0].single.reviewedAt.isAtSameMomentAs(DateTime.utc(2026, 11, 9, 17, 31, 10)), isTrue);
+    expect(byCard[1].single.reviewedAt.isAtSameMomentAs(DateTime.utc(2026, 11, 9, 17, 30, 5)), isTrue);
+  });
+
+  test('EXP-09 recusa versão desconhecida', () async {
+    final db = openDb();
+    await seedOriginal(db);
+    final before = await rowCounts(db);
+
+    for (final version in <Object?>[3, 0, '2', null]) {
+      final file = jsonEncode(validFile2()..['versao_formato'] = version);
+      await expectLater(ImportService(db).importDeck(file),
+          throwsImportReason(ImportReason.unknownVersion),
+          reason: '$version');
+      expect(await rowCounts(db), before, reason: '$version');
+    }
+  });
+
+  test('EXP-10 recusa resposta desconhecida', () async {
+    final db = openDb();
+    await seedOriginal(db);
+    final before = await rowCounts(db);
+
+    final cases = <Map<String, Object?>>[
+      {'resposta': 'talvez', 'treino': false},
+      {'resposta': 'again', 'treino': false},
+      {'resposta': 1, 'treino': false},
+      {'treino': false},
+      {'acertou': true, 'treino': false},
+    ];
+    for (final review in cases) {
+      final file = jsonEncode(validFile2(review: review));
+      await expectLater(ImportService(db).importDeck(file),
+          throwsImportReason(ImportReason.reviewAnswerUnknown),
+          reason: '$review');
+      expect(await rowCounts(db), before, reason: '$review');
+    }
+  });
+
+  test('EXP-10 recusa treino não booleano e limite fora de 0 a 999', () async {
+    final db = openDb();
+    await seedOriginal(db);
+    final before = await rowCounts(db);
+
+    for (final practice in <Object?>['sim', 1, null]) {
+      final file = jsonEncode(validFile2(review: {'resposta': 'bom', 'treino': practice}));
+      await expectLater(ImportService(db).importDeck(file),
+          throwsImportReason(ImportReason.reviewPracticeInvalid),
+          reason: 'treino $practice');
+      expect(await rowCounts(db), before, reason: 'treino $practice');
+    }
+    final noPractice = jsonEncode(validFile2(review: {'resposta': 'bom'}));
+    await expectLater(ImportService(db).importDeck(noPractice),
+        throwsImportReason(ImportReason.reviewPracticeInvalid));
+
+    for (final limit in <Object?>[-1, 1000, '20', 2.5, null]) {
+      final file = jsonEncode(validFile2(limit: limit));
+      await expectLater(ImportService(db).importDeck(file),
+          throwsImportReason(ImportReason.invalidNewCardsLimit),
+          reason: 'limite $limit');
+      expect(await rowCounts(db), before, reason: 'limite $limit');
+    }
+
+    for (final limit in [0, 999]) {
+      final deck = await ImportService(db).importDeck(jsonEncode(validFile2(limit: limit)));
+      expect(deck.newCardsPerDay, limit);
+    }
   });
 }

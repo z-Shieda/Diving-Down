@@ -31,6 +31,10 @@ String _importReason(AppLocalizations l, RuleError e) {
     ImportReason.reviewCardMissing => l.importReviewCardMissing(d),
     ImportReason.reviewResultMissing => l.importReviewResultMissing(d),
     ImportReason.reviewDateInvalid => l.importReviewDateInvalid(d),
+    ImportReason.reviewAnswerUnknown ||
+    ImportReason.reviewPracticeInvalid ||
+    ImportReason.invalidNewCardsLimit =>
+      e.reason ?? '',
     null => e.reason ?? '',
   };
 }

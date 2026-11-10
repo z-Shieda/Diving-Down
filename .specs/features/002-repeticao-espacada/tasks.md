@@ -301,11 +301,13 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes `EXP-07` (mesmo limite, revisões e próximas datas), `EXP-08` (arquivo versão 1 literal), `EXP-09` (versão 3 recusada, contagens iguais), `EXP-10` (resposta desconhecida recusada, contagens iguais)
-- [ ] Recusas do design cobertas: `treino` não booleano e `limite_novos` fora de 0 a 999
-- [ ] O caso "versão 2" de `EXP-03` passa a usar versão 3
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] Test count: pelo menos 87 tests pass
+- [x] Testes `EXP-07` (mesmo limite, revisões e próximas datas), `EXP-08` (arquivo versão 1 literal), `EXP-09` (versão 3 recusada, contagens iguais), `EXP-10` (resposta desconhecida recusada, contagens iguais)
+- [x] Recusas do design cobertas: `treino` não booleano e `limite_novos` fora de 0 a 999
+- [x] O caso "versão 2" de `EXP-03` passa a usar versão 3
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Test count: pelo menos 87 tests pass (real: 92)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: build

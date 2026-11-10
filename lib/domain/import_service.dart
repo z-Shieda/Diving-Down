@@ -7,7 +7,7 @@ import 'deck_service.dart';
 import 'export_service.dart';
 import 'rule_error.dart';
 
-/// Lê o arquivo JSON versão 1 e cria um deck novo (EXP-02 a EXP-05).
+/// Lê o arquivo JSON versão 1 ou 2 e cria um deck novo (EXP-02 a EXP-05, EXP-07 a EXP-10).
 ///
 /// O arquivo inteiro é validado antes de gravar; a gravação roda em transação.
 /// Qualquer problema lança [RuleCode.invalidImport] com o motivo e não muda nada.
@@ -28,6 +28,7 @@ class ImportService {
             name: name,
             language: parsed.language,
             createdAt: createdAt,
+            newCardsPerDay: Value(parsed.newCardsPerDay),
           ));
       final cardIds = <int>[];
       for (final c in parsed.cards) {
@@ -43,6 +44,7 @@ class ImportService {
         await _db.into(_db.reviews).insert(ReviewsCompanion.insert(
               cardId: cardIds[r.card],
               grade: r.grade,
+              isPractice: Value(r.practice),
               reviewedAt: r.at,
             ));
       }
@@ -81,6 +83,11 @@ class ImportService {
     final languageName = deck['idioma'];
     final language = DeckLanguage.values.where((l) => l.name == languageName).firstOrNull;
     if (language == null) throw _invalid(ImportReason.unknownLanguage, 'idioma desconhecido: $languageName', '$languageName');
+    // A versão 1 não tem limite: vale o padrão (EXP-08).
+    final limit = version == 1 ? 20 : deck['limite_novos'];
+    if (limit is! int || limit < 0 || limit > 999) {
+      throw _invalid(ImportReason.invalidNewCardsLimit, 'limite de novos inválido: $limit', '$limit');
+    }
 
     final rawCards = root['cartoes'];
     if (rawCards is! List) throw _invalid(ImportReason.missingCards, 'falta a lista de cartões');
@@ -111,21 +118,27 @@ class ImportService {
       if (card is! int || card < 0 || card >= cards.length) {
         throw _invalid(ImportReason.reviewCardMissing, 'revisão ${i + 1} aponta para um cartão que não existe', '${i + 1}');
       }
-      final Grade? grade;
+      final Grade grade;
+      final Object? practice;
       if (version == 1) {
         final correct = r['acertou'];
-        grade = correct is bool ? (correct ? Grade.good : Grade.again) : null;
+        if (correct is! bool) throw _invalid(ImportReason.reviewResultMissing, 'revisão ${i + 1} sem resultado', '${i + 1}');
+        grade = correct ? Grade.good : Grade.again;
+        practice = false;
       } else {
-        grade = gradeFileNames.entries.where((e) => e.value == r['resposta']).firstOrNull?.key;
+        final known = gradeFileNames.entries.where((e) => e.value == r['resposta']).firstOrNull;
+        if (known == null) throw _invalid(ImportReason.reviewAnswerUnknown, 'revisão ${i + 1} com resposta desconhecida', '${i + 1}');
+        grade = known.key;
+        practice = r['treino'];
       }
-      if (grade == null) throw _invalid(ImportReason.reviewResultMissing, 'revisão ${i + 1} sem resultado', '${i + 1}');
+      if (practice is! bool) throw _invalid(ImportReason.reviewPracticeInvalid, 'revisão ${i + 1} com marca de treino inválida', '${i + 1}');
       final date = r['data'];
       final at = date is String ? DateTime.tryParse(date) : null;
       if (at == null) throw _invalid(ImportReason.reviewDateInvalid, 'revisão ${i + 1} com data inválida', '${i + 1}');
-      reviews.add(_ParsedReview(card, grade, at));
+      reviews.add(_ParsedReview(card, grade, practice, at));
     }
 
-    return _ParsedDeck(name.trim(), language, cards, reviews);
+    return _ParsedDeck(name.trim(), language, limit, cards, reviews);
   }
 
   /// O motivo vai em português ([RuleError.reason]) e como [ImportReason] para a tela traduzir.
@@ -134,9 +147,10 @@ class ImportService {
 }
 
 class _ParsedDeck {
-  _ParsedDeck(this.name, this.language, this.cards, this.reviews);
+  _ParsedDeck(this.name, this.language, this.newCardsPerDay, this.cards, this.reviews);
   final String name;
   final DeckLanguage language;
+  final int newCardsPerDay;
   final List<_ParsedCard> cards;
   final List<_ParsedReview> reviews;
 }
@@ -149,8 +163,9 @@ class _ParsedCard {
 }
 
 class _ParsedReview {
-  _ParsedReview(this.card, this.grade, this.at);
+  _ParsedReview(this.card, this.grade, this.practice, this.at);
   final int card;
   final Grade grade;
+  final bool practice;
   final DateTime at;
 }

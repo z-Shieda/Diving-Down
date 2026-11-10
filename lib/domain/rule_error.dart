@@ -41,6 +41,9 @@ enum ImportReason {
   reviewCardMissing,
   reviewResultMissing,
   reviewDateInvalid,
+  reviewAnswerUnknown,
+  reviewPracticeInvalid,
+  invalidNewCardsLimit,
 }
 
 /// Erro de regra de negócio, com o código da regra e, na importação, o motivo.
