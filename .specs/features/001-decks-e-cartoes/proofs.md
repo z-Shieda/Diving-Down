@@ -1,6 +1,6 @@
 # 001-decks-e-cartoes proofs
 
-**HEAD**: 97e8d6c
+**HEAD**: 6de9957
 **Tree**: clean
 **Shell**: C:/Program Files/Git\bin\bash.exe
 **Result**: 36 pass, 0 fail
@@ -49,18 +49,18 @@
 `Run unit` - exit 0
 
 ```
+✅ G:/Claude/Diving Down languages/test/ui/cards_page_test.dart: EDIT-01 tela recusa edição com verso vazio
+✅ G:/Claude/Diving Down languages/test/ui/import_export_test.dart: EXP-01 cancelar o salvar não mostra exportado
+✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: REV-06 tela termina com "Acertos: 3, Erros: 1"
 ✅ G:/Claude/Diving Down languages/test/ui/settings_page_test.dart: UI-01 escolha de idioma fica guardada ao reabrir
 ✅ G:/Claude/Diving Down languages/test/ui/settings_page_test.dart: UI-02 primeira abertura em sistema inglês mostra inglês
 ✅ G:/Claude/Diving Down languages/test/ui/import_export_test.dart: UI-01 motivo de arquivo inválido aparece em inglês
-✅ G:/Claude/Diving Down languages/test/ui/decks_page_test.dart: DECK-02 tela mostra "O deck precisa de um nome."
-✅ G:/Claude/Diving Down languages/test/ui/cards_page_test.dart: CARD-02 tela mostra "Frente e verso são obrigatórios."
-✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: REV-05 cada toque na tela grava uma revisão
 ✅ G:/Claude/Diving Down languages/test/ui/decks_page_test.dart: DECK-03 tela mostra "Escolha o idioma do deck."
+✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: REV-05 cada toque na tela grava uma revisão
 ✅ G:/Claude/Diving Down languages/test/ui/deck_edit_test.dart: EDIT-05 tela pede confirmação e apaga o deck
-✅ G:/Claude/Diving Down languages/test/ui/cards_page_test.dart: EDIT-01 tela recusa edição com verso vazio
+✅ G:/Claude/Diving Down languages/test/ui/cards_page_test.dart: EDIT-02 apagar pede confirmação
 ✅ G:/Claude/Diving Down languages/test/ui/decks_page_test.dart: DECK-04 tela mostra "Já existe um deck com esse nome."
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: REV-07 sair da tela no meio mantém as revisões
-✅ G:/Claude/Diving Down languages/test/ui/cards_page_test.dart: EDIT-02 apagar pede confirmação
 ::endgroup::
 
 🎉 57 tests passed.
