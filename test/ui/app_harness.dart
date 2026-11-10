@@ -22,7 +22,12 @@ Future<void> pumpApp(
   DeckFiles files = const FilePickerDeckFiles(),
 }) async {
   final prefs = await SharedPreferences.getInstance();
-  await tester.pumpWidget(DivingDownApp(db: db, locale: LocaleController(prefs, system), files: files));
+  await tester.pumpWidget(DivingDownApp(
+    db: db,
+    locale: LocaleController(prefs, system),
+    theme: ThemeController(prefs),
+    files: files,
+  ));
   await tester.pumpAndSettle();
 }
 

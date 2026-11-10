@@ -350,9 +350,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes de widget `THEME-01`, `THEME-02`, `THEME-03`, `THEME-04` tocam nas opções e conferem o brilho do tema aplicado
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 91 tests pass
+- [x] Testes de widget `THEME-01`, `THEME-02`, `THEME-03`, `THEME-04` tocam nas opções e conferem o brilho do tema aplicado
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 91 tests pass (real: 98)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

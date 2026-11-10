@@ -11,24 +11,28 @@ class DivingDownApp extends StatelessWidget {
     super.key,
     required this.db,
     required this.locale,
+    required this.theme,
     this.files = const FilePickerDeckFiles(),
   });
 
   final AppDatabase db;
   final LocaleController locale;
+  final ThemeController theme;
   final DeckFiles files;
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: locale,
+      listenable: Listenable.merge([locale, theme]),
       builder: (context, _) => MaterialApp(
         onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
         theme: ThemeData(colorSchemeSeed: Colors.indigo),
+        darkTheme: ThemeData(colorSchemeSeed: Colors.indigo, brightness: Brightness.dark),
+        themeMode: theme.mode,
         locale: locale.locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: DecksPage(db: db, locale: locale, files: files),
+        home: DecksPage(db: db, locale: locale, theme: theme, files: files),
       ),
     );
   }

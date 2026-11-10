@@ -104,11 +104,13 @@ class DecksPage extends StatefulWidget {
     super.key,
     required this.db,
     required this.locale,
+    required this.theme,
     this.files = const FilePickerDeckFiles(),
   });
 
   final AppDatabase db;
   final LocaleController locale;
+  final ThemeController theme;
   final DeckFiles files;
 
   @override
@@ -200,7 +202,9 @@ class _DecksPageState extends State<DecksPage> {
             icon: const Icon(Icons.settings),
             tooltip: l.settings,
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => SettingsPage(locale: widget.locale)),
+              MaterialPageRoute<void>(
+                builder: (_) => SettingsPage(locale: widget.locale, theme: widget.theme),
+              ),
             ),
           ),
         ],

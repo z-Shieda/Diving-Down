@@ -204,10 +204,10 @@ Regras da 001 que continuam valendo: REV-01, REV-07 (sair no meio mantém as res
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| THEME-01 | P1: Tema escuro | - | Pending |
-| THEME-02 | P1: Tema escuro | - | Pending |
-| THEME-03 | P1: Tema escuro | - | Pending |
-| THEME-04 | P1: Tema escuro | - | Pending |
+| THEME-01 | P1: Tema escuro | Phase 4 (T12) | Implemented |
+| THEME-02 | P1: Tema escuro | Phase 4 (T12) | Implemented |
+| THEME-03 | P1: Tema escuro | Phase 4 (T12) | Implemented |
+| THEME-04 | P1: Tema escuro | Phase 4 (T12) | Implemented |
 | THEME-05 | P1: Tema escuro | - | Pending |
 | THEME-06 | P1: Tema escuro | - | Pending |
 | ANS-01 | P1: Responder | - | Pending |
