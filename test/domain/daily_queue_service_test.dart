@@ -184,4 +184,27 @@ void main() {
     // Limite 3, 1 gasto: entram 2 novos, e o treinado continua novo.
     expect(await queueIds(deck, today), {practiced, waiting});
   });
+
+  test('DAY-08 contagem é igual ao tamanho da fila', () async {
+    final deck = await addDeck(limit: 3);
+    final overdue = await addCard(deck);
+    final dueToday = await addCard(deck);
+    final future = await addCard(deck);
+    for (var i = 0; i < 5; i++) {
+      await addCard(deck); // 5 novos, acima do limite 3
+    }
+    await answer(overdue, DateTime(2026, 11, 1, 9), Grade.good);
+    await answer(dueToday, DateTime(2026, 11, 8, 9), Grade.good);
+    await answer(future, DateTime(2026, 11, 9, 9), Grade.easy);
+
+    final service = serviceAt(today);
+    expect(await service.countFor(deck), 5); // 2 vencidos + 3 novos
+    expect(await service.countFor(deck), (await service.queueFor(deck)).length);
+
+    // Responder um vencido tira ele da contagem.
+    await answer(overdue, today, Grade.good);
+    expect(await service.countFor(deck), 4);
+
+    expect(await service.countFor(await addDeck()), 0);
+  });
 }

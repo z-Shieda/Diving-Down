@@ -45,6 +45,9 @@ class DailyQueueService {
     return [...due, ...fresh.take(newSlots)]..shuffle(_random);
   }
 
+  /// DAY-08: o tamanho da fila que a revisão montaria agora.
+  Future<int> countFor(int deckId) async => (await queueFor(deckId)).length;
+
   /// Todas as revisões do deck em uma consulta, não uma por cartão.
   Future<Map<int, List<Review>>> _reviewsByCard(int deckId) async {
     final cardIds = _db.selectOnly(_db.cards)

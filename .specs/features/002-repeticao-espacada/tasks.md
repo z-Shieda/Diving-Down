@@ -254,9 +254,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Teste: a contagem é igual ao tamanho de `queueFor` num deck com vencidos, futuros e novos acima do limite
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] Test count: pelo menos 81 tests pass
+- [x] Teste: a contagem é igual ao tamanho de `queueFor` num deck com vencidos, futuros e novos acima do limite
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Test count: pelo menos 81 tests pass (real: 86)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: build
