@@ -248,9 +248,11 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes `EDIT-04` (nome vazio e repetido recusados) e `EDIT-05` (deck, cartões e revisões somem; outro deck fica intacto)
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: 22 tests pass
+- [x] Testes `EDIT-04` (nome vazio e repetido recusados) e `EDIT-05` (deck, cartões e revisões somem; outro deck fica intacto)
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 20 tests pass (o próprio deck não conta como nome repetido ao renomear)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

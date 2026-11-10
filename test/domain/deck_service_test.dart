@@ -1,6 +1,9 @@
 import 'package:diving_down/data/database.dart';
+import 'package:diving_down/domain/card_service.dart';
 import 'package:diving_down/domain/deck_service.dart';
+import 'package:diving_down/domain/review_service.dart';
 import 'package:diving_down/domain/rule_error.dart';
+import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -60,4 +63,61 @@ void main() {
     final rows = await db.select(db.decks).get();
     expect(rows.single.name, 'Inglês básico');
   });
+
+  test('EDIT-04 renomear segue regras do nome', () async {
+    final ja = await decks.create('Japonês', DeckLanguage.ja);
+    final en = await decks.create('Inglês', DeckLanguage.en);
+
+    for (final name in ['', '   ']) {
+      await expectLater(
+          decks.rename(en.id, name), throwsRule(RuleCode.deckNameEmpty));
+    }
+    for (final name in ['Japonês', 'japonês ', ' JAPONÊS']) {
+      await expectLater(
+          decks.rename(en.id, name), throwsRule(RuleCode.deckNameTaken));
+    }
+
+    final rows = await (db.select(db.decks)
+          ..orderBy([(d) => OrderingTerm(expression: d.id)]))
+        .get();
+    expect(rows.map((d) => (d.id, d.name)), [(ja.id, 'Japonês'), (en.id, 'Inglês')]);
+  });
+
+  test('EDIT-04 renomeia sem os espaços das pontas e aceita o próprio nome', () async {
+    final en = await decks.create('Inglês', DeckLanguage.en);
+    await decks.create('Japonês', DeckLanguage.ja);
+
+    await decks.rename(en.id, '  Inglês básico  ');
+    expect((await _deck(db, en.id)).name, 'Inglês básico');
+
+    await decks.rename(en.id, 'INGLÊS BÁSICO');
+    final renamed = await _deck(db, en.id);
+    expect(renamed.name, 'INGLÊS BÁSICO');
+    expect(renamed.language, DeckLanguage.en);
+  });
+
+  test('EDIT-05 apagar deck remove tudo dele', () async {
+    final cards = CardService(db);
+    final reviews = ReviewService(db, now: () => DateTime(2026, 11, 9, 12));
+    final gone = await decks.create('Japonês', DeckLanguage.ja);
+    final kept = await decks.create('Inglês', DeckLanguage.en);
+    final g1 = await cards.add(gone.id, 'ありがとう', 'obrigado', 'arigatou');
+    final g2 = await cards.add(gone.id, '漢字', 'kanji', null);
+    final k1 = await cards.add(kept.id, 'dog', 'cachorro', null);
+    await reviews.record(g1.id, correct: true);
+    await reviews.record(g2.id, correct: false);
+    await reviews.record(k1.id, correct: true);
+
+    await decks.delete(gone.id);
+
+    final deckRows = await db.select(db.decks).get();
+    expect(deckRows.map((d) => (d.id, d.name)), [(kept.id, 'Inglês')]);
+    final cardRows = await db.select(db.cards).get();
+    expect(cardRows.map((c) => (c.id, c.deckId, c.front)), [(k1.id, kept.id, 'dog')]);
+    final reviewRows = await db.select(db.reviews).get();
+    expect(reviewRows.map((r) => (r.cardId, r.correct)), [(k1.id, true)]);
+  });
 }
+
+Future<Deck> _deck(AppDatabase db, int id) =>
+    (db.select(db.decks)..where((d) => d.id.equals(id))).getSingle();

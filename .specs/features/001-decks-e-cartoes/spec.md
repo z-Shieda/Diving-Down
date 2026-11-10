@@ -211,8 +211,8 @@ Já cobertos acima: nome vazio (DECK-02), deck vazio (REV-01), arquivo inválido
 | EDIT-01 | P3: Editar e apagar | - | Pending |
 | EDIT-02 | P3: Editar e apagar | - | Pending |
 | EDIT-03 | P3: Editar e apagar | - | Pending |
-| EDIT-04 | P3: Editar e apagar | - | Pending |
-| EDIT-05 | P3: Editar e apagar | - | Pending |
+| EDIT-04 | P3: Editar e apagar | Phase 2 (T08) | Implemented |
+| EDIT-05 | P3: Editar e apagar | Phase 2 (T08) | Implemented |
 
 **Coverage:** 31 total, 0 mapped to tasks (tasks vêm depois da aprovação e do design).
 

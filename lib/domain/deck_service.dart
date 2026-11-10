@@ -29,12 +29,36 @@ class DeckService {
         ));
   }
 
+  /// EDIT-04: renomeia com as regras de DECK-02 e DECK-04. O próprio deck não conta
+  /// como repetido, então mudar só maiúsculas ou espaços é aceito.
+  Future<void> rename(int id, String name) async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) throw const RuleError(RuleCode.deckNameEmpty);
+    if (await nameTaken(trimmed, exceptId: id)) {
+      throw const RuleError(RuleCode.deckNameTaken);
+    }
+    await (_db.update(_db.decks)..where((d) => d.id.equals(id)))
+        .write(DecksCompanion(name: Value(trimmed)));
+  }
+
+  /// EDIT-05: apaga o deck, os cartões e as revisões dele, tudo ou nada.
+  Future<void> delete(int id) {
+    return _db.transaction(() async {
+      final cardIds = _db.selectOnly(_db.cards)
+        ..addColumns([_db.cards.id])
+        ..where(_db.cards.deckId.equals(id));
+      await (_db.delete(_db.reviews)..where((r) => r.cardId.isInQuery(cardIds))).go();
+      await (_db.delete(_db.cards)..where((c) => c.deckId.equals(id))).go();
+      await (_db.delete(_db.decks)..where((d) => d.id.equals(id))).go();
+    });
+  }
+
   /// DECK-04: compara sem diferenciar maiúsculas e ignorando espaços das pontas.
   /// A comparação é feita em Dart porque o `lower()` do SQLite só trata ASCII.
-  Future<bool> nameTaken(String name) async {
+  Future<bool> nameTaken(String name, {int? exceptId}) async {
     final key = normalizeName(name);
     final rows = await _db.select(_db.decks).get();
-    return rows.any((d) => normalizeName(d.name) == key);
+    return rows.any((d) => d.id != exceptId && normalizeName(d.name) == key);
   }
 
   static String normalizeName(String name) => name.trim().toLowerCase();
