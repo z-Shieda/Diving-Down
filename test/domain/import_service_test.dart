@@ -103,7 +103,7 @@ void main() {
 
     final cases = <String, String>{
       'não-JSON': 'isto não é json {',
-      'versão 2': jsonEncode(validFile()..['versao_formato'] = 2),
+      'versão 3': jsonEncode(validFile()..['versao_formato'] = 3),
       'sem nome': jsonEncode(validFile()..['deck'] = {'idioma': 'ja'}),
       'idioma "fr"': jsonEncode(validFile()..['deck'] = {'nome': 'Francês', 'idioma': 'fr'}),
       'cartão sem verso': jsonEncode(validFile()

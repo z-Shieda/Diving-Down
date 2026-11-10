@@ -277,10 +277,12 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Teste `EXP-06` confere `versao_formato` 2, `limite_novos`, `resposta` nas quatro formas e `treino`
-- [ ] Teste `EXP-01` da 001 continua com o mesmo nome e passa a esperar a versão 2
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 82 tests pass
+- [x] Teste `EXP-06` confere `versao_formato` 2, `limite_novos`, `resposta` nas quatro formas e `treino`
+- [x] Teste `EXP-01` da 001 continua com o mesmo nome e passa a esperar a versão 2
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 82 tests pass (real: 87)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

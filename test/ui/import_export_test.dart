@@ -80,13 +80,13 @@ void main() {
     ScaffoldMessenger.of(tester.element(find.byType(Scaffold).first)).removeCurrentSnackBar();
     await tester.pumpAndSettle();
     files.toOpen = jsonEncode({
-      'versao_formato': 2,
+      'versao_formato': 3,
       'deck': {'nome': 'Francês', 'idioma': 'ja'},
       'cartoes': <Object>[],
       'revisoes': <Object>[],
     });
     await tapImport(tester);
-    expect(find.text('Arquivo inválido: versão de formato desconhecida: 2'), findsOneWidget);
+    expect(find.text('Arquivo inválido: versão de formato desconhecida: 3'), findsOneWidget);
     expect(await rowCounts(db), before);
     expect(find.byType(ListTile), findsOneWidget);
     expect(find.widgetWithText(ListTile, 'Japonês N5'), findsOneWidget);

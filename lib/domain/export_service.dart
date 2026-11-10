@@ -5,7 +5,15 @@ import 'package:drift/drift.dart';
 import '../data/database.dart';
 
 /// Versão do formato do arquivo de exportação (design.md, Export Format).
-const exportFormatVersion = 1;
+const exportFormatVersion = 2;
+
+/// Como cada resposta aparece no arquivo.
+const gradeFileNames = {
+  Grade.again: 'errei',
+  Grade.hard: 'dificil',
+  Grade.good: 'bom',
+  Grade.easy: 'facil',
+};
 
 /// Gera o arquivo JSON de um deck com cartões e revisões (EXP-01).
 class ExportService {
@@ -27,7 +35,7 @@ class ExportService {
 
     return jsonEncode({
       'versao_formato': exportFormatVersion,
-      'deck': {'nome': deck.name, 'idioma': deck.language.name},
+      'deck': {'nome': deck.name, 'idioma': deck.language.name, 'limite_novos': deck.newCardsPerDay},
       'cartoes': [
         for (final c in cards) {'frente': c.front, 'verso': c.back, 'leitura': c.reading},
       ],
@@ -35,7 +43,8 @@ class ExportService {
         for (final r in reviews)
           {
             'cartao': position[r.cardId],
-            'acertou': r.grade != Grade.again,
+            'resposta': gradeFileNames[r.grade],
+            'treino': r.isPractice,
             'data': r.reviewedAt.toUtc().toIso8601String(),
           },
       ],

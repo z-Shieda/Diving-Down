@@ -42,7 +42,7 @@ class ImportService {
       for (final r in parsed.reviews) {
         await _db.into(_db.reviews).insert(ReviewsCompanion.insert(
               cardId: cardIds[r.card],
-              grade: r.correct ? Grade.good : Grade.again,
+              grade: r.grade,
               reviewedAt: r.at,
             ));
       }
@@ -70,7 +70,7 @@ class ImportService {
     if (root is! Map<String, Object?>) throw _invalid(ImportReason.notObject, 'o arquivo não é um objeto JSON');
 
     final version = root['versao_formato'];
-    if (version != exportFormatVersion) {
+    if (version != 1 && version != exportFormatVersion) {
       throw _invalid(ImportReason.unknownVersion, 'versão de formato desconhecida: $version', '$version');
     }
 
@@ -111,12 +111,18 @@ class ImportService {
       if (card is! int || card < 0 || card >= cards.length) {
         throw _invalid(ImportReason.reviewCardMissing, 'revisão ${i + 1} aponta para um cartão que não existe', '${i + 1}');
       }
-      final correct = r['acertou'];
-      if (correct is! bool) throw _invalid(ImportReason.reviewResultMissing, 'revisão ${i + 1} sem resultado', '${i + 1}');
+      final Grade? grade;
+      if (version == 1) {
+        final correct = r['acertou'];
+        grade = correct is bool ? (correct ? Grade.good : Grade.again) : null;
+      } else {
+        grade = gradeFileNames.entries.where((e) => e.value == r['resposta']).firstOrNull?.key;
+      }
+      if (grade == null) throw _invalid(ImportReason.reviewResultMissing, 'revisão ${i + 1} sem resultado', '${i + 1}');
       final date = r['data'];
       final at = date is String ? DateTime.tryParse(date) : null;
       if (at == null) throw _invalid(ImportReason.reviewDateInvalid, 'revisão ${i + 1} com data inválida', '${i + 1}');
-      reviews.add(_ParsedReview(card, correct, at));
+      reviews.add(_ParsedReview(card, grade, at));
     }
 
     return _ParsedDeck(name.trim(), language, cards, reviews);
@@ -143,8 +149,8 @@ class _ParsedCard {
 }
 
 class _ParsedReview {
-  _ParsedReview(this.card, this.correct, this.at);
+  _ParsedReview(this.card, this.grade, this.at);
   final int card;
-  final bool correct;
+  final Grade grade;
   final DateTime at;
 }
