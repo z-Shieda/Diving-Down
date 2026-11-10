@@ -51,10 +51,10 @@ void main() {
     final session = ReviewSession(cards, random: Random(5));
 
     final first = session.current!;
-    session.answer(correct: false);
+    session.answer(Grade.again);
     await service.record(first.id, correct: false);
     final second = session.current!;
-    session.answer(correct: true);
+    session.answer(Grade.good);
     await service.record(second.id, correct: true);
     // O usuário sai: a sessão é abandonada com cartões ainda na fila.
     expect(session.finished, isFalse);

@@ -160,10 +160,12 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes da 001 (`REV-03`, `REV-04`, `REV-06`) passam com `Grade`
-- [ ] Teste novo cobre Difícil, Bom e Fácil saindo da fila e contando como acertos
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 69 tests pass
+- [x] Testes da 001 (`REV-03`, `REV-04`, `REV-06`) passam com `Grade`
+- [x] Teste novo cobre Difícil, Bom e Fácil saindo da fila e contando como acertos
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 69 tests pass (real: 72)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

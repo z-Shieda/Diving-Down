@@ -44,7 +44,7 @@ void main() {
     final [a, b, c] = session.queue.toList();
 
     expect(session.current, a);
-    session.answer(correct: false);
+    session.answer(Grade.again);
 
     expect(session.queue, [b, c, a]);
     expect(session.current, b);
@@ -55,7 +55,7 @@ void main() {
     final session = ReviewSession(threeCards, random: Random(1));
     final [a, b, c] = session.queue.toList();
 
-    session.answer(correct: true);
+    session.answer(Grade.good);
 
     expect(session.queue, [b, c]);
     expect(session.queue, isNot(contains(a)));
@@ -66,17 +66,46 @@ void main() {
     final session = ReviewSession(threeCards, random: Random(3));
     final wrong = session.current;
 
-    session.answer(correct: false); // errei o primeiro
-    session.answer(correct: true);
-    session.answer(correct: true);
+    session.answer(Grade.again); // errei o primeiro
+    session.answer(Grade.good);
+    session.answer(Grade.good);
     expect(session.finished, isFalse);
     expect(session.current, wrong); // o errado volta antes do fim
 
-    session.answer(correct: true);
+    session.answer(Grade.good);
 
     expect(session.finished, isTrue);
     expect(session.queue, isEmpty);
     expect(session.current, isNull);
+    expect(session.correctCount, 3);
+    expect(session.wrongCount, 1);
+  });
+
+  test('ANS-03 sessão: Difícil, Bom e Fácil saem da fila e contam como acertos', () {
+    for (final grade in [Grade.hard, Grade.good, Grade.easy]) {
+      final session = ReviewSession(threeCards, random: Random(1));
+      final [a, b, c] = session.queue.toList();
+
+      session.answer(grade);
+
+      expect(session.queue, [b, c], reason: grade.name);
+      expect(session.queue, isNot(contains(a)), reason: grade.name);
+      expect(session.correctCount, 1, reason: grade.name);
+      expect(session.wrongCount, 0, reason: grade.name);
+    }
+  });
+
+  test('ANS-05 sessão: placar soma Difícil, Bom e Fácil como acertos e Errei como erros', () {
+    final session = ReviewSession(threeCards, random: Random(3));
+    final missed = session.current;
+
+    session.answer(Grade.again);
+    session.answer(Grade.good);
+    session.answer(Grade.easy);
+    expect(session.current, missed);
+    session.answer(Grade.hard);
+
+    expect(session.finished, isTrue);
     expect(session.correctCount, 3);
     expect(session.wrongCount, 1);
   });

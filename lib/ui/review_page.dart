@@ -29,7 +29,7 @@ class _ReviewPageState extends State<ReviewPage> {
     await _reviews.record(card.id, correct: correct);
     if (!mounted) return;
     setState(() {
-      widget.session.answer(correct: correct);
+      widget.session.answer(correct ? Grade.good : Grade.again);
       _revealed = false;
       _saving = false;
     });

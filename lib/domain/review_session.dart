@@ -22,14 +22,14 @@ class ReviewSession {
   int get correctCount => _correct;
   int get wrongCount => _wrong;
 
-  /// Acertei tira o cartão da fila (REV-04); errei o manda para o fim (REV-03).
-  void answer({required bool correct}) {
+  /// Errei manda o cartão para o fim (ANS-02); as outras respostas o tiram da fila (ANS-03).
+  void answer(Grade grade) {
     final card = _queue.removeFirst();
-    if (correct) {
-      _correct++;
-    } else {
+    if (grade == Grade.again) {
       _wrong++;
       _queue.addLast(card);
+    } else {
+      _correct++;
     }
   }
 }
