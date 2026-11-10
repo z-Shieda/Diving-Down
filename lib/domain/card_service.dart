@@ -32,6 +32,24 @@ class CardService {
         ));
   }
 
+  /// EDIT-01: a edição segue as mesmas regras de [add].
+  Future<void> update(int id, String front, String back, String? reading) async {
+    _validate(front, back);
+    await (_db.update(_db.cards)..where((c) => c.id.equals(id))).write(CardsCompanion(
+      front: Value(front),
+      back: Value(back),
+      reading: Value(_reading(reading)),
+    ));
+  }
+
+  /// EDIT-03: apaga o cartão e as revisões dele, tudo ou nada.
+  Future<void> delete(int id) {
+    return _db.transaction(() async {
+      await (_db.delete(_db.reviews)..where((r) => r.cardId.equals(id))).go();
+      await (_db.delete(_db.cards)..where((c) => c.id.equals(id))).go();
+    });
+  }
+
   static void _validate(String front, String back) {
     if (front.trim().isEmpty || back.trim().isEmpty) {
       throw const RuleError(RuleCode.cardFieldsEmpty);

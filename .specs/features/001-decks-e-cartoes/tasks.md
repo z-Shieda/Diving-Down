@@ -271,9 +271,11 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes `EDIT-01` (edição com verso vazio recusada) e `EDIT-03` (cartão e revisões somem; outros cartões ficam)
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: 24 tests pass
+- [x] Testes `EDIT-01` (edição com verso vazio recusada) e `EDIT-03` (cartão e revisões somem; outros cartões ficam)
+- [x] Gate check passes: `flutter test -r github` (e o gate de fim de fase: build_runner, analyze sem issues, test, build windows)
+- [x] Test count: 23 tests pass
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

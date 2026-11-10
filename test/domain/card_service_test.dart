@@ -1,6 +1,7 @@
 import 'package:diving_down/data/database.dart';
 import 'package:diving_down/domain/card_service.dart';
 import 'package:diving_down/domain/deck_service.dart';
+import 'package:diving_down/domain/review_service.dart';
 import 'package:diving_down/domain/rule_error.dart';
 import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
@@ -68,5 +69,52 @@ void main() {
     expect(rows[1].front, '漢字');
     expect(rows[1].back, ' coração ');
     expect(rows[1].reading, 'かんじ');
+  });
+
+  test('EDIT-01 edição segue regras do cartão', () async {
+    final c = await cards.add(deck.id, 'ありがとう', 'obrigado', 'arigatou');
+
+    final invalid = [
+      ('ありがとう', ''),
+      ('ありがとう', '   '),
+      ('', 'obrigado'),
+      (' ', 'obrigado'),
+    ];
+    for (final (front, back) in invalid) {
+      await expectLater(cards.update(c.id, front, back, 'arigatou'),
+          throwsRule(RuleCode.cardFieldsEmpty),
+          reason: 'frente "$front", verso "$back"');
+    }
+
+    final row = (await db.select(db.cards).get()).single;
+    expect((row.front, row.back, row.reading), ('ありがとう', 'obrigado', 'arigatou'));
+  });
+
+  test('EDIT-01 edição válida grava o texto como digitado', () async {
+    final c = await cards.add(deck.id, 'ありがとう', 'obrigado', 'arigatou');
+
+    await cards.update(c.id, 'ありがとう ', 'obrigada', 'arigatō');
+
+    final row = (await db.select(db.cards).get()).single;
+    expect((row.id, row.front, row.back, row.reading),
+        (c.id, 'ありがとう ', 'obrigada', 'arigatō'));
+  });
+
+  test('EDIT-03 apagar cartão remove revisões', () async {
+    final reviews = ReviewService(db, now: () => DateTime(2026, 11, 9, 12));
+    final gone = await cards.add(deck.id, 'ありがとう', 'obrigado', 'arigatou');
+    final kept = await cards.add(deck.id, '漢字', 'kanji', null);
+    await reviews.record(gone.id, correct: true);
+    await reviews.record(gone.id, correct: false);
+    await reviews.record(kept.id, correct: false);
+
+    await cards.delete(gone.id);
+
+    final cardRows = await db.select(db.cards).get();
+    expect(cardRows.map((c) => (c.id, c.front)), [(kept.id, '漢字')]);
+    final reviewRows = await db.select(db.reviews).get();
+    expect(reviewRows.map((r) => (r.cardId, r.correct)), [(kept.id, false)]);
+    final deckRows = await db.select(db.decks).get();
+    expect(deckRows.map((d) => d.id), [deck.id]);
   });
 }

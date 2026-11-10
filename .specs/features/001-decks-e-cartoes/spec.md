@@ -208,9 +208,9 @@ Já cobertos acima: nome vazio (DECK-02), deck vazio (REV-01), arquivo inválido
 | EXP-05 | P2: Exportar e importar | - | Pending |
 | UI-01 | P2: Idioma da interface | - | Pending |
 | UI-02 | P2: Idioma da interface | - | Pending |
-| EDIT-01 | P3: Editar e apagar | - | Pending |
+| EDIT-01 | P3: Editar e apagar | Phase 2 (T09) | Implemented |
 | EDIT-02 | P3: Editar e apagar | - | Pending |
-| EDIT-03 | P3: Editar e apagar | - | Pending |
+| EDIT-03 | P3: Editar e apagar | Phase 2 (T09) | Implemented |
 | EDIT-04 | P3: Editar e apagar | Phase 2 (T08) | Implemented |
 | EDIT-05 | P3: Editar e apagar | Phase 2 (T08) | Implemented |
 
