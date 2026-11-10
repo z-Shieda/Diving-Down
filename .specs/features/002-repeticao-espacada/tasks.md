@@ -230,10 +230,12 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes `DAY-01`, `DAY-02`, `DAY-03` (com `Random(seed)`), `DAY-09` (às 23:59 e às 00:00 do dia seguinte, com relógio injetado), `NEW-01` (25 novos dão 20), `NEW-04` (os criados há mais tempo), `NEW-05` (20 respondidos hoje; os outros só no dia seguinte)
-- [ ] Limite 0 não traz cartão novo
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 80 tests pass
+- [x] Testes `DAY-01`, `DAY-02`, `DAY-03` (com `Random(seed)`), `DAY-09` (às 23:59 e às 00:00 do dia seguinte, com relógio injetado), `NEW-01` (25 novos dão 20), `NEW-04` (os criados há mais tempo), `NEW-05` (20 respondidos hoje; os outros só no dia seguinte)
+- [x] Limite 0 não traz cartão novo
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 80 tests pass (real: 85)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
