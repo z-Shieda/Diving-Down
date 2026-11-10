@@ -117,6 +117,31 @@ void main() {
     final reviewRows = await db.select(db.reviews).get();
     expect(reviewRows.map((r) => (r.cardId, r.grade)), [(k1.id, Grade.good)]);
   });
+
+  Future<int> limitOf(int id) async =>
+      (await (db.select(db.decks)..where((d) => d.id.equals(id))).getSingle()).newCardsPerDay;
+
+  test('NEW-02 serviço grava limite de 0 a 999', () async {
+    final deck = await decks.create('Japonês N5', DeckLanguage.ja);
+    final other = await decks.create('Inglês', DeckLanguage.en);
+
+    for (final (text, expected) in [('0', 0), ('999', 999), ('35', 35), (' 7 ', 7)]) {
+      await decks.setNewCardsPerDay(deck.id, text);
+      expect(await limitOf(deck.id), expected, reason: text);
+    }
+    expect(await limitOf(other.id), 20);
+  });
+
+  test('NEW-03 serviço recusa limite fora de 0 a 999', () async {
+    final deck = await decks.create('Japonês N5', DeckLanguage.ja);
+    await decks.setNewCardsPerDay(deck.id, '12');
+
+    for (final text in ['-1', '1000', 'abc', '', '   ', '1.5', '0x10', '+5', '99999999999999999999']) {
+      await expectLater(decks.setNewCardsPerDay(deck.id, text),
+          throwsRule(RuleCode.newCardsLimitInvalid), reason: text);
+      expect(await limitOf(deck.id), 12, reason: text);
+    }
+  });
 }
 
 Future<Deck> _deck(AppDatabase db, int id) =>

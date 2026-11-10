@@ -41,6 +41,18 @@ class DeckService {
         .write(DecksCompanion(name: Value(trimmed)));
   }
 
+  /// NEW-02/NEW-03: [text] é o que foi digitado; só aceita inteiro de 0 a 999.
+  Future<void> setNewCardsPerDay(int id, String text) async {
+    final digits = text.trim();
+    final limit = RegExp(r'^[0-9]+$').hasMatch(digits) ? int.tryParse(digits) : null;
+    if (limit == null || limit > 999) {
+      throw const RuleError(
+          RuleCode.newCardsLimitInvalid, 'O limite precisa ser um número de 0 a 999.');
+    }
+    await (_db.update(_db.decks)..where((d) => d.id.equals(id)))
+        .write(DecksCompanion(newCardsPerDay: Value(limit)));
+  }
+
   /// EDIT-05: apaga o deck, os cartões e as revisões dele, tudo ou nada.
   Future<void> delete(int id) {
     return _db.transaction(() async {

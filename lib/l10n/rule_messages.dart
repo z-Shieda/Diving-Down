@@ -9,6 +9,7 @@ String ruleMessage(AppLocalizations l, RuleError e) => switch (e.code) {
       RuleCode.cardFieldsEmpty => l.errorCardFieldsEmpty,
       RuleCode.deckEmpty => l.errorDeckEmpty,
       RuleCode.invalidImport => l.errorInvalidFile(_importReason(l, e)),
+      RuleCode.newCardsLimitInvalid => e.reason ?? '',
     };
 
 /// EXP-03: o motivo da recusa na língua da interface.

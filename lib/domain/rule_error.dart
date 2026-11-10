@@ -17,6 +17,9 @@ enum RuleCode {
 
   /// EXP-03: arquivo de importação inválido; [RuleError.reason] diz o motivo.
   invalidImport,
+
+  /// NEW-03: limite de cartões novos fora de 0 a 999.
+  newCardsLimitInvalid,
 }
 
 /// Por que o arquivo de importação foi recusado (EXP-03). A tela traduz o

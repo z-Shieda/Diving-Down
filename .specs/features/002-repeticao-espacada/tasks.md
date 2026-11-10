@@ -207,9 +207,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes: 0 e 999 aceitos; -1, 1000 e texto não numérico recusados com o código novo
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 72 tests pass
+- [x] Testes: 0 e 999 aceitos; -1, 1000 e texto não numérico recusados com o código novo
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 72 tests pass (real: 75)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
