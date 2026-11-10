@@ -1,0 +1,68 @@
+{
+  "@@locale": "pt",
+  "appTitle": "Diving Down",
+  "decksTitle": "Meus decks",
+  "noDecksYet": "Nenhum deck ainda",
+  "createDeck": "Criar deck",
+  "deckName": "Nome",
+  "deckLanguage": "Idioma",
+  "languageJa": "Japonês",
+  "languageEn": "Inglês",
+  "languagePt": "Português",
+  "save": "Salvar",
+  "cancel": "Cancelar",
+  "delete": "Apagar",
+  "edit": "Editar",
+  "rename": "Renomear",
+  "renameDeck": "Renomear deck",
+  "deleteDeckQuestion": "Apagar o deck \"{name}\" com os cartões e revisões?",
+  "@deleteDeckQuestion": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "errorDeckNameEmpty": "O deck precisa de um nome.",
+  "errorDeckLanguageMissing": "Escolha o idioma do deck.",
+  "errorDeckNameTaken": "Já existe um deck com esse nome.",
+  "errorCardFieldsEmpty": "Frente e verso são obrigatórios.",
+  "errorDeckEmpty": "Este deck não tem cartões.",
+  "errorInvalidFile": "Arquivo inválido: {reason}",
+  "@errorInvalidFile": {
+    "placeholders": {
+      "reason": {"type": "String"}
+    }
+  },
+  "settings": "Configurações",
+  "interfaceLanguage": "Idioma da interface",
+  "settingsPortuguese": "Português",
+  "settingsEnglish": "English",
+  "noCardsYet": "Nenhum cartão ainda",
+  "addCard": "Adicionar cartão",
+  "editCard": "Editar cartão",
+  "cardFront": "Frente",
+  "cardBack": "Verso",
+  "cardReading": "Leitura",
+  "deleteCardQuestion": "Apagar este cartão e as revisões dele?",
+  "review": "Revisar",
+  "showBack": "Mostrar verso",
+  "answerCorrect": "Acertei",
+  "answerWrong": "Errei",
+  "sessionFinished": "Sessão encerrada",
+  "score": "Acertos: {correct}, Erros: {wrong}",
+  "@score": {
+    "placeholders": {
+      "correct": {"type": "int"},
+      "wrong": {"type": "int"}
+    }
+  },
+  "done": "Concluir",
+  "exportDeck": "Exportar",
+  "importDeck": "Importar",
+  "deckExported": "Deck exportado.",
+  "deckImported": "Deck importado: {name}",
+  "@deckImported": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  }
+}

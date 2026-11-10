@@ -1,0 +1,151 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Portuguese (`pt`).
+class AppLocalizationsPt extends AppLocalizations {
+  AppLocalizationsPt([String locale = 'pt']) : super(locale);
+
+  @override
+  String get appTitle => 'Diving Down';
+
+  @override
+  String get decksTitle => 'Meus decks';
+
+  @override
+  String get noDecksYet => 'Nenhum deck ainda';
+
+  @override
+  String get createDeck => 'Criar deck';
+
+  @override
+  String get deckName => 'Nome';
+
+  @override
+  String get deckLanguage => 'Idioma';
+
+  @override
+  String get languageJa => 'Japonês';
+
+  @override
+  String get languageEn => 'Inglês';
+
+  @override
+  String get languagePt => 'Português';
+
+  @override
+  String get save => 'Salvar';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get delete => 'Apagar';
+
+  @override
+  String get edit => 'Editar';
+
+  @override
+  String get rename => 'Renomear';
+
+  @override
+  String get renameDeck => 'Renomear deck';
+
+  @override
+  String deleteDeckQuestion(String name) {
+    return 'Apagar o deck \"$name\" com os cartões e revisões?';
+  }
+
+  @override
+  String get errorDeckNameEmpty => 'O deck precisa de um nome.';
+
+  @override
+  String get errorDeckLanguageMissing => 'Escolha o idioma do deck.';
+
+  @override
+  String get errorDeckNameTaken => 'Já existe um deck com esse nome.';
+
+  @override
+  String get errorCardFieldsEmpty => 'Frente e verso são obrigatórios.';
+
+  @override
+  String get errorDeckEmpty => 'Este deck não tem cartões.';
+
+  @override
+  String errorInvalidFile(String reason) {
+    return 'Arquivo inválido: $reason';
+  }
+
+  @override
+  String get settings => 'Configurações';
+
+  @override
+  String get interfaceLanguage => 'Idioma da interface';
+
+  @override
+  String get settingsPortuguese => 'Português';
+
+  @override
+  String get settingsEnglish => 'English';
+
+  @override
+  String get noCardsYet => 'Nenhum cartão ainda';
+
+  @override
+  String get addCard => 'Adicionar cartão';
+
+  @override
+  String get editCard => 'Editar cartão';
+
+  @override
+  String get cardFront => 'Frente';
+
+  @override
+  String get cardBack => 'Verso';
+
+  @override
+  String get cardReading => 'Leitura';
+
+  @override
+  String get deleteCardQuestion => 'Apagar este cartão e as revisões dele?';
+
+  @override
+  String get review => 'Revisar';
+
+  @override
+  String get showBack => 'Mostrar verso';
+
+  @override
+  String get answerCorrect => 'Acertei';
+
+  @override
+  String get answerWrong => 'Errei';
+
+  @override
+  String get sessionFinished => 'Sessão encerrada';
+
+  @override
+  String score(int correct, int wrong) {
+    return 'Acertos: $correct, Erros: $wrong';
+  }
+
+  @override
+  String get done => 'Concluir';
+
+  @override
+  String get exportDeck => 'Exportar';
+
+  @override
+  String get importDeck => 'Importar';
+
+  @override
+  String get deckExported => 'Deck exportado.';
+
+  @override
+  String deckImported(String name) {
+    return 'Deck importado: $name';
+  }
+}
