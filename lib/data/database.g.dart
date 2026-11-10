@@ -50,8 +50,26 @@ class $DecksTable extends Decks with TableInfo<$DecksTable, Deck> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _newCardsPerDayMeta = const VerificationMeta(
+    'newCardsPerDay',
+  );
   @override
-  List<GeneratedColumn> get $columns => [id, name, language, createdAt];
+  late final GeneratedColumn<int> newCardsPerDay = GeneratedColumn<int>(
+    'new_cards_per_day',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(20),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    language,
+    createdAt,
+    newCardsPerDay,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -83,6 +101,15 @@ class $DecksTable extends Decks with TableInfo<$DecksTable, Deck> {
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
+    if (data.containsKey('new_cards_per_day')) {
+      context.handle(
+        _newCardsPerDayMeta,
+        newCardsPerDay.isAcceptableOrUnknown(
+          data['new_cards_per_day']!,
+          _newCardsPerDayMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -110,6 +137,10 @@ class $DecksTable extends Decks with TableInfo<$DecksTable, Deck> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
       )!,
+      newCardsPerDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}new_cards_per_day'],
+      )!,
     );
   }
 
@@ -127,11 +158,13 @@ class Deck extends DataClass implements Insertable<Deck> {
   final String name;
   final DeckLanguage language;
   final DateTime createdAt;
+  final int newCardsPerDay;
   const Deck({
     required this.id,
     required this.name,
     required this.language,
     required this.createdAt,
+    required this.newCardsPerDay,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -144,6 +177,7 @@ class Deck extends DataClass implements Insertable<Deck> {
       );
     }
     map['created_at'] = Variable<DateTime>(createdAt);
+    map['new_cards_per_day'] = Variable<int>(newCardsPerDay);
     return map;
   }
 
@@ -153,6 +187,7 @@ class Deck extends DataClass implements Insertable<Deck> {
       name: Value(name),
       language: Value(language),
       createdAt: Value(createdAt),
+      newCardsPerDay: Value(newCardsPerDay),
     );
   }
 
@@ -168,6 +203,7 @@ class Deck extends DataClass implements Insertable<Deck> {
         serializer.fromJson<String>(json['language']),
       ),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      newCardsPerDay: serializer.fromJson<int>(json['newCardsPerDay']),
     );
   }
   @override
@@ -180,6 +216,7 @@ class Deck extends DataClass implements Insertable<Deck> {
         $DecksTable.$converterlanguage.toJson(language),
       ),
       'createdAt': serializer.toJson<DateTime>(createdAt),
+      'newCardsPerDay': serializer.toJson<int>(newCardsPerDay),
     };
   }
 
@@ -188,11 +225,13 @@ class Deck extends DataClass implements Insertable<Deck> {
     String? name,
     DeckLanguage? language,
     DateTime? createdAt,
+    int? newCardsPerDay,
   }) => Deck(
     id: id ?? this.id,
     name: name ?? this.name,
     language: language ?? this.language,
     createdAt: createdAt ?? this.createdAt,
+    newCardsPerDay: newCardsPerDay ?? this.newCardsPerDay,
   );
   Deck copyWithCompanion(DecksCompanion data) {
     return Deck(
@@ -200,6 +239,9 @@ class Deck extends DataClass implements Insertable<Deck> {
       name: data.name.present ? data.name.value : this.name,
       language: data.language.present ? data.language.value : this.language,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      newCardsPerDay: data.newCardsPerDay.present
+          ? data.newCardsPerDay.value
+          : this.newCardsPerDay,
     );
   }
 
@@ -209,13 +251,15 @@ class Deck extends DataClass implements Insertable<Deck> {
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('language: $language, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('newCardsPerDay: $newCardsPerDay')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, name, language, createdAt);
+  int get hashCode =>
+      Object.hash(id, name, language, createdAt, newCardsPerDay);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -223,7 +267,8 @@ class Deck extends DataClass implements Insertable<Deck> {
           other.id == this.id &&
           other.name == this.name &&
           other.language == this.language &&
-          other.createdAt == this.createdAt);
+          other.createdAt == this.createdAt &&
+          other.newCardsPerDay == this.newCardsPerDay);
 }
 
 class DecksCompanion extends UpdateCompanion<Deck> {
@@ -231,17 +276,20 @@ class DecksCompanion extends UpdateCompanion<Deck> {
   final Value<String> name;
   final Value<DeckLanguage> language;
   final Value<DateTime> createdAt;
+  final Value<int> newCardsPerDay;
   const DecksCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.language = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.newCardsPerDay = const Value.absent(),
   });
   DecksCompanion.insert({
     this.id = const Value.absent(),
     required String name,
     required DeckLanguage language,
     required DateTime createdAt,
+    this.newCardsPerDay = const Value.absent(),
   }) : name = Value(name),
        language = Value(language),
        createdAt = Value(createdAt);
@@ -250,12 +298,14 @@ class DecksCompanion extends UpdateCompanion<Deck> {
     Expression<String>? name,
     Expression<String>? language,
     Expression<DateTime>? createdAt,
+    Expression<int>? newCardsPerDay,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (name != null) 'name': name,
       if (language != null) 'language': language,
       if (createdAt != null) 'created_at': createdAt,
+      if (newCardsPerDay != null) 'new_cards_per_day': newCardsPerDay,
     });
   }
 
@@ -264,12 +314,14 @@ class DecksCompanion extends UpdateCompanion<Deck> {
     Value<String>? name,
     Value<DeckLanguage>? language,
     Value<DateTime>? createdAt,
+    Value<int>? newCardsPerDay,
   }) {
     return DecksCompanion(
       id: id ?? this.id,
       name: name ?? this.name,
       language: language ?? this.language,
       createdAt: createdAt ?? this.createdAt,
+      newCardsPerDay: newCardsPerDay ?? this.newCardsPerDay,
     );
   }
 
@@ -290,6 +342,9 @@ class DecksCompanion extends UpdateCompanion<Deck> {
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
+    if (newCardsPerDay.present) {
+      map['new_cards_per_day'] = Variable<int>(newCardsPerDay.value);
+    }
     return map;
   }
 
@@ -299,7 +354,8 @@ class DecksCompanion extends UpdateCompanion<Deck> {
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('language: $language, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('newCardsPerDay: $newCardsPerDay')
           ..write(')'))
         .toString();
   }
@@ -731,19 +787,29 @@ class $ReviewsTable extends Reviews with TableInfo<$ReviewsTable, Review> {
       'REFERENCES cards (id)',
     ),
   );
-  static const VerificationMeta _correctMeta = const VerificationMeta(
-    'correct',
+  @override
+  late final GeneratedColumnWithTypeConverter<Grade, String> grade =
+      GeneratedColumn<String>(
+        'grade',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<Grade>($ReviewsTable.$convertergrade);
+  static const VerificationMeta _isPracticeMeta = const VerificationMeta(
+    'isPractice',
   );
   @override
-  late final GeneratedColumn<bool> correct = GeneratedColumn<bool>(
-    'correct',
+  late final GeneratedColumn<bool> isPractice = GeneratedColumn<bool>(
+    'is_practice',
     aliasedName,
     false,
     type: DriftSqlType.bool,
-    requiredDuringInsert: true,
+    requiredDuringInsert: false,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("correct" IN (0, 1))',
+      'CHECK ("is_practice" IN (0, 1))',
     ),
+    defaultValue: const Constant(false),
   );
   static const VerificationMeta _reviewedAtMeta = const VerificationMeta(
     'reviewedAt',
@@ -757,7 +823,13 @@ class $ReviewsTable extends Reviews with TableInfo<$ReviewsTable, Review> {
     requiredDuringInsert: true,
   );
   @override
-  List<GeneratedColumn> get $columns => [id, cardId, correct, reviewedAt];
+  List<GeneratedColumn> get $columns => [
+    id,
+    cardId,
+    grade,
+    isPractice,
+    reviewedAt,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -781,13 +853,11 @@ class $ReviewsTable extends Reviews with TableInfo<$ReviewsTable, Review> {
     } else if (isInserting) {
       context.missing(_cardIdMeta);
     }
-    if (data.containsKey('correct')) {
+    if (data.containsKey('is_practice')) {
       context.handle(
-        _correctMeta,
-        correct.isAcceptableOrUnknown(data['correct']!, _correctMeta),
+        _isPracticeMeta,
+        isPractice.isAcceptableOrUnknown(data['is_practice']!, _isPracticeMeta),
       );
-    } else if (isInserting) {
-      context.missing(_correctMeta);
     }
     if (data.containsKey('reviewed_at')) {
       context.handle(
@@ -814,9 +884,15 @@ class $ReviewsTable extends Reviews with TableInfo<$ReviewsTable, Review> {
         DriftSqlType.int,
         data['${effectivePrefix}card_id'],
       )!,
-      correct: attachedDatabase.typeMapping.read(
+      grade: $ReviewsTable.$convertergrade.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}grade'],
+        )!,
+      ),
+      isPractice: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
-        data['${effectivePrefix}correct'],
+        data['${effectivePrefix}is_practice'],
       )!,
       reviewedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
@@ -829,17 +905,22 @@ class $ReviewsTable extends Reviews with TableInfo<$ReviewsTable, Review> {
   $ReviewsTable createAlias(String alias) {
     return $ReviewsTable(attachedDatabase, alias);
   }
+
+  static JsonTypeConverter2<Grade, String, String> $convertergrade =
+      const EnumNameConverter<Grade>(Grade.values);
 }
 
 class Review extends DataClass implements Insertable<Review> {
   final int id;
   final int cardId;
-  final bool correct;
+  final Grade grade;
+  final bool isPractice;
   final DateTime reviewedAt;
   const Review({
     required this.id,
     required this.cardId,
-    required this.correct,
+    required this.grade,
+    required this.isPractice,
     required this.reviewedAt,
   });
   @override
@@ -847,7 +928,12 @@ class Review extends DataClass implements Insertable<Review> {
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
     map['card_id'] = Variable<int>(cardId);
-    map['correct'] = Variable<bool>(correct);
+    {
+      map['grade'] = Variable<String>(
+        $ReviewsTable.$convertergrade.toSql(grade),
+      );
+    }
+    map['is_practice'] = Variable<bool>(isPractice);
     map['reviewed_at'] = Variable<DateTime>(reviewedAt);
     return map;
   }
@@ -856,7 +942,8 @@ class Review extends DataClass implements Insertable<Review> {
     return ReviewsCompanion(
       id: Value(id),
       cardId: Value(cardId),
-      correct: Value(correct),
+      grade: Value(grade),
+      isPractice: Value(isPractice),
       reviewedAt: Value(reviewedAt),
     );
   }
@@ -869,7 +956,10 @@ class Review extends DataClass implements Insertable<Review> {
     return Review(
       id: serializer.fromJson<int>(json['id']),
       cardId: serializer.fromJson<int>(json['cardId']),
-      correct: serializer.fromJson<bool>(json['correct']),
+      grade: $ReviewsTable.$convertergrade.fromJson(
+        serializer.fromJson<String>(json['grade']),
+      ),
+      isPractice: serializer.fromJson<bool>(json['isPractice']),
       reviewedAt: serializer.fromJson<DateTime>(json['reviewedAt']),
     );
   }
@@ -879,7 +969,10 @@ class Review extends DataClass implements Insertable<Review> {
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
       'cardId': serializer.toJson<int>(cardId),
-      'correct': serializer.toJson<bool>(correct),
+      'grade': serializer.toJson<String>(
+        $ReviewsTable.$convertergrade.toJson(grade),
+      ),
+      'isPractice': serializer.toJson<bool>(isPractice),
       'reviewedAt': serializer.toJson<DateTime>(reviewedAt),
     };
   }
@@ -887,19 +980,24 @@ class Review extends DataClass implements Insertable<Review> {
   Review copyWith({
     int? id,
     int? cardId,
-    bool? correct,
+    Grade? grade,
+    bool? isPractice,
     DateTime? reviewedAt,
   }) => Review(
     id: id ?? this.id,
     cardId: cardId ?? this.cardId,
-    correct: correct ?? this.correct,
+    grade: grade ?? this.grade,
+    isPractice: isPractice ?? this.isPractice,
     reviewedAt: reviewedAt ?? this.reviewedAt,
   );
   Review copyWithCompanion(ReviewsCompanion data) {
     return Review(
       id: data.id.present ? data.id.value : this.id,
       cardId: data.cardId.present ? data.cardId.value : this.cardId,
-      correct: data.correct.present ? data.correct.value : this.correct,
+      grade: data.grade.present ? data.grade.value : this.grade,
+      isPractice: data.isPractice.present
+          ? data.isPractice.value
+          : this.isPractice,
       reviewedAt: data.reviewedAt.present
           ? data.reviewedAt.value
           : this.reviewedAt,
@@ -911,53 +1009,60 @@ class Review extends DataClass implements Insertable<Review> {
     return (StringBuffer('Review(')
           ..write('id: $id, ')
           ..write('cardId: $cardId, ')
-          ..write('correct: $correct, ')
+          ..write('grade: $grade, ')
+          ..write('isPractice: $isPractice, ')
           ..write('reviewedAt: $reviewedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, cardId, correct, reviewedAt);
+  int get hashCode => Object.hash(id, cardId, grade, isPractice, reviewedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is Review &&
           other.id == this.id &&
           other.cardId == this.cardId &&
-          other.correct == this.correct &&
+          other.grade == this.grade &&
+          other.isPractice == this.isPractice &&
           other.reviewedAt == this.reviewedAt);
 }
 
 class ReviewsCompanion extends UpdateCompanion<Review> {
   final Value<int> id;
   final Value<int> cardId;
-  final Value<bool> correct;
+  final Value<Grade> grade;
+  final Value<bool> isPractice;
   final Value<DateTime> reviewedAt;
   const ReviewsCompanion({
     this.id = const Value.absent(),
     this.cardId = const Value.absent(),
-    this.correct = const Value.absent(),
+    this.grade = const Value.absent(),
+    this.isPractice = const Value.absent(),
     this.reviewedAt = const Value.absent(),
   });
   ReviewsCompanion.insert({
     this.id = const Value.absent(),
     required int cardId,
-    required bool correct,
+    required Grade grade,
+    this.isPractice = const Value.absent(),
     required DateTime reviewedAt,
   }) : cardId = Value(cardId),
-       correct = Value(correct),
+       grade = Value(grade),
        reviewedAt = Value(reviewedAt);
   static Insertable<Review> custom({
     Expression<int>? id,
     Expression<int>? cardId,
-    Expression<bool>? correct,
+    Expression<String>? grade,
+    Expression<bool>? isPractice,
     Expression<DateTime>? reviewedAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (cardId != null) 'card_id': cardId,
-      if (correct != null) 'correct': correct,
+      if (grade != null) 'grade': grade,
+      if (isPractice != null) 'is_practice': isPractice,
       if (reviewedAt != null) 'reviewed_at': reviewedAt,
     });
   }
@@ -965,13 +1070,15 @@ class ReviewsCompanion extends UpdateCompanion<Review> {
   ReviewsCompanion copyWith({
     Value<int>? id,
     Value<int>? cardId,
-    Value<bool>? correct,
+    Value<Grade>? grade,
+    Value<bool>? isPractice,
     Value<DateTime>? reviewedAt,
   }) {
     return ReviewsCompanion(
       id: id ?? this.id,
       cardId: cardId ?? this.cardId,
-      correct: correct ?? this.correct,
+      grade: grade ?? this.grade,
+      isPractice: isPractice ?? this.isPractice,
       reviewedAt: reviewedAt ?? this.reviewedAt,
     );
   }
@@ -985,8 +1092,13 @@ class ReviewsCompanion extends UpdateCompanion<Review> {
     if (cardId.present) {
       map['card_id'] = Variable<int>(cardId.value);
     }
-    if (correct.present) {
-      map['correct'] = Variable<bool>(correct.value);
+    if (grade.present) {
+      map['grade'] = Variable<String>(
+        $ReviewsTable.$convertergrade.toSql(grade.value),
+      );
+    }
+    if (isPractice.present) {
+      map['is_practice'] = Variable<bool>(isPractice.value);
     }
     if (reviewedAt.present) {
       map['reviewed_at'] = Variable<DateTime>(reviewedAt.value);
@@ -999,7 +1111,8 @@ class ReviewsCompanion extends UpdateCompanion<Review> {
     return (StringBuffer('ReviewsCompanion(')
           ..write('id: $id, ')
           ..write('cardId: $cardId, ')
-          ..write('correct: $correct, ')
+          ..write('grade: $grade, ')
+          ..write('isPractice: $isPractice, ')
           ..write('reviewedAt: $reviewedAt')
           ..write(')'))
         .toString();
@@ -1012,11 +1125,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $DecksTable decks = $DecksTable(this);
   late final $CardsTable cards = $CardsTable(this);
   late final $ReviewsTable reviews = $ReviewsTable(this);
+  late final Index reviewsCardId = Index(
+    'reviews_card_id',
+    'CREATE INDEX reviews_card_id ON reviews (card_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [decks, cards, reviews];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    decks,
+    cards,
+    reviews,
+    reviewsCardId,
+  ];
 }
 
 typedef $$DecksTableCreateCompanionBuilder = DecksCompanion Function({
@@ -1024,12 +1146,14 @@ typedef $$DecksTableCreateCompanionBuilder = DecksCompanion Function({
   required String name,
   required DeckLanguage language,
   required DateTime createdAt,
+  Value<int> newCardsPerDay,
 });
 typedef $$DecksTableUpdateCompanionBuilder = DecksCompanion Function({
   Value<int> id,
   Value<String> name,
   Value<DeckLanguage> language,
   Value<DateTime> createdAt,
+  Value<int> newCardsPerDay,
 });
 
 final class $$DecksTableReferences
@@ -1082,6 +1206,11 @@ class $$DecksTableFilterComposer extends Composer<_$AppDatabase, $DecksTable> {
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get newCardsPerDay => $composableBuilder(
+    column: $table.newCardsPerDay,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1139,6 +1268,11 @@ class $$DecksTableOrderingComposer
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get newCardsPerDay => $composableBuilder(
+    column: $table.newCardsPerDay,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$DecksTableAnnotationComposer
@@ -1161,6 +1295,11 @@ class $$DecksTableAnnotationComposer
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get newCardsPerDay => $composableBuilder(
+    column: $table.newCardsPerDay,
+    builder: (column) => column,
+  );
 
   Expression<T> cardsRefs<T extends Object>(
     Expression<T> Function($$CardsTableAnnotationComposer a) f,
@@ -1220,11 +1359,13 @@ class $$DecksTableTableManager
                 Value<String> name = const Value.absent(),
                 Value<DeckLanguage> language = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
+                Value<int> newCardsPerDay = const Value.absent(),
               }) => DecksCompanion(
                 id: id,
                 name: name,
                 language: language,
                 createdAt: createdAt,
+                newCardsPerDay: newCardsPerDay,
               ),
           createCompanionCallback:
               ({
@@ -1232,11 +1373,13 @@ class $$DecksTableTableManager
                 required String name,
                 required DeckLanguage language,
                 required DateTime createdAt,
+                Value<int> newCardsPerDay = const Value.absent(),
               }) => DecksCompanion.insert(
                 id: id,
                 name: name,
                 language: language,
                 createdAt: createdAt,
+                newCardsPerDay: newCardsPerDay,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -1708,13 +1851,15 @@ typedef $$CardsTableProcessedTableManager =
 typedef $$ReviewsTableCreateCompanionBuilder = ReviewsCompanion Function({
   Value<int> id,
   required int cardId,
-  required bool correct,
+  required Grade grade,
+  Value<bool> isPractice,
   required DateTime reviewedAt,
 });
 typedef $$ReviewsTableUpdateCompanionBuilder = ReviewsCompanion Function({
   Value<int> id,
   Value<int> cardId,
-  Value<bool> correct,
+  Value<Grade> grade,
+  Value<bool> isPractice,
   Value<DateTime> reviewedAt,
 });
 
@@ -1754,8 +1899,14 @@ class $$ReviewsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<bool> get correct => $composableBuilder(
-    column: $table.correct,
+  ColumnWithTypeConverterFilters<Grade, Grade, String> get grade =>
+      $composableBuilder(
+        column: $table.grade,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<bool> get isPractice => $composableBuilder(
+    column: $table.isPractice,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1802,8 +1953,13 @@ class $$ReviewsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<bool> get correct => $composableBuilder(
-    column: $table.correct,
+  ColumnOrderings<String> get grade => $composableBuilder(
+    column: $table.grade,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isPractice => $composableBuilder(
+    column: $table.isPractice,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -1848,8 +2004,13 @@ class $$ReviewsTableAnnotationComposer
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<bool> get correct =>
-      $composableBuilder(column: $table.correct, builder: (column) => column);
+  GeneratedColumnWithTypeConverter<Grade, String> get grade =>
+      $composableBuilder(column: $table.grade, builder: (column) => column);
+
+  GeneratedColumn<bool> get isPractice => $composableBuilder(
+    column: $table.isPractice,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get reviewedAt => $composableBuilder(
     column: $table.reviewedAt,
@@ -1910,24 +2071,28 @@ class $$ReviewsTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 Value<int> cardId = const Value.absent(),
-                Value<bool> correct = const Value.absent(),
+                Value<Grade> grade = const Value.absent(),
+                Value<bool> isPractice = const Value.absent(),
                 Value<DateTime> reviewedAt = const Value.absent(),
               }) => ReviewsCompanion(
                 id: id,
                 cardId: cardId,
-                correct: correct,
+                grade: grade,
+                isPractice: isPractice,
                 reviewedAt: reviewedAt,
               ),
           createCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
                 required int cardId,
-                required bool correct,
+                required Grade grade,
+                Value<bool> isPractice = const Value.absent(),
                 required DateTime reviewedAt,
               }) => ReviewsCompanion.insert(
                 id: id,
                 cardId: cardId,
-                correct: correct,
+                grade: grade,
+                isPractice: isPractice,
                 reviewedAt: reviewedAt,
               ),
           withReferenceMapper: (p0) => p0

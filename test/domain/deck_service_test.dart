@@ -115,7 +115,7 @@ void main() {
     final cardRows = await db.select(db.cards).get();
     expect(cardRows.map((c) => (c.id, c.deckId, c.front)), [(k1.id, kept.id, 'dog')]);
     final reviewRows = await db.select(db.reviews).get();
-    expect(reviewRows.map((r) => (r.cardId, r.correct)), [(k1.id, true)]);
+    expect(reviewRows.map((r) => (r.cardId, r.grade)), [(k1.id, Grade.good)]);
   });
 }
 

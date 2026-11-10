@@ -42,7 +42,7 @@ class ImportService {
       for (final r in parsed.reviews) {
         await _db.into(_db.reviews).insert(ReviewsCompanion.insert(
               cardId: cardIds[r.card],
-              correct: r.correct,
+              grade: r.correct ? Grade.good : Grade.again,
               reviewedAt: r.at,
             ));
       }

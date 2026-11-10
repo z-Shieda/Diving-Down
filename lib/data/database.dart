@@ -6,11 +6,15 @@ part 'database.g.dart';
 /// Idiomas de deck aceitos (spec Q3: lista fechada).
 enum DeckLanguage { ja, en, pt }
 
+/// As quatro respostas da revisão (ANS-01).
+enum Grade { again, hard, good, easy }
+
 class Decks extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text()();
   TextColumn get language => textEnum<DeckLanguage>()();
   DateTimeColumn get createdAt => dateTime()();
+  IntColumn get newCardsPerDay => integer().withDefault(const Constant(20))();
 }
 
 class Cards extends Table {
@@ -22,10 +26,12 @@ class Cards extends Table {
   DateTimeColumn get createdAt => dateTime()();
 }
 
+@TableIndex(name: 'reviews_card_id', columns: {#cardId})
 class Reviews extends Table {
   IntColumn get id => integer().autoIncrement()();
   IntColumn get cardId => integer().references(Cards, #id)();
-  BoolColumn get correct => boolean()();
+  TextColumn get grade => textEnum<Grade>()();
+  BoolColumn get isPractice => boolean().withDefault(const Constant(false))();
   DateTimeColumn get reviewedAt => dateTime()();
 }
 
@@ -36,12 +42,29 @@ class AppDatabase extends _$AppDatabase {
       : super(executor ?? driftDatabase(name: 'diving_down'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+        onUpgrade: (m, from, to) async {
+          if (from < 2) await transaction(() => _migrateTo2(m));
+        },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
         },
       );
+
+  /// Banco da 001: acerto vira `good`, erro vira `again` (SRS-09).
+  Future<void> _migrateTo2(Migrator m) async {
+    await m.addColumn(decks, decks.newCardsPerDay);
+    await m.alterTable(TableMigration(
+      reviews,
+      columnTransformer: {
+        reviews.grade: const CustomExpression<String>(
+            "CASE WHEN correct = 1 THEN 'good' ELSE 'again' END"),
+      },
+      newColumns: [reviews.grade, reviews.isPractice],
+    ));
+    await m.createIndex(reviewsCardId);
+  }
 }

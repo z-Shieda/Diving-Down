@@ -28,7 +28,7 @@ void main() {
     ));
     await first.into(first.reviews).insert(ReviewsCompanion.insert(
       cardId: cardId,
-      correct: true,
+      grade: Grade.good,
       reviewedAt: when,
     ));
     await first.close();
@@ -55,7 +55,7 @@ void main() {
     final reviews = await second.select(second.reviews).get();
     expect(reviews, hasLength(1));
     expect(reviews.single.cardId, cardId);
-    expect(reviews.single.correct, isTrue);
+    expect(reviews.single.grade, Grade.good);
     expect(reviews.single.reviewedAt, when);
   });
 }

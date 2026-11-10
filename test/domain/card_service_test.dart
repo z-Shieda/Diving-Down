@@ -113,7 +113,7 @@ void main() {
     final cardRows = await db.select(db.cards).get();
     expect(cardRows.map((c) => (c.id, c.front)), [(kept.id, '漢字')]);
     final reviewRows = await db.select(db.reviews).get();
-    expect(reviewRows.map((r) => (r.cardId, r.correct)), [(kept.id, false)]);
+    expect(reviewRows.map((r) => (r.cardId, r.grade)), [(kept.id, Grade.again)]);
     final deckRows = await db.select(db.decks).get();
     expect(deckRows.map((d) => d.id), [deck.id]);
   });

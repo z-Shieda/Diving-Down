@@ -35,7 +35,7 @@ class ExportService {
         for (final r in reviews)
           {
             'cartao': position[r.cardId],
-            'acertou': r.correct,
+            'acertou': r.grade != Grade.again,
             'data': r.reviewedAt.toUtc().toIso8601String(),
           },
       ],

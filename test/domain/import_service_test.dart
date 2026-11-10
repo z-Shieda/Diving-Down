@@ -87,8 +87,8 @@ void main() {
           ..orderBy([(r) => OrderingTerm(expression: r.id)]))
         .get();
     final frontById = {for (final c in importedCards) c.id: c.front};
-    expect(importedReviews.map((r) => (frontById[r.cardId], r.correct)),
-        [('漢字', false), ('ありがとう', true)]);
+    expect(importedReviews.map((r) => (frontById[r.cardId], r.grade)),
+        [('漢字', Grade.again), ('ありがとう', Grade.good)]);
     expect(importedReviews[0].reviewedAt.isAtSameMomentAs(t1), isTrue);
     expect(importedReviews[1].reviewedAt.isAtSameMomentAs(t2), isTrue);
     // Exportar de novo dá o mesmo arquivo.
@@ -181,7 +181,7 @@ void main() {
     final originalReviews = await (db.select(db.reviews)
           ..where((r) => r.cardId.isIn(originalCards.map((c) => c.id))))
         .get();
-    expect(originalReviews.map((r) => (r.cardId, r.correct)), [(originalCards[0].id, false)]);
+    expect(originalReviews.map((r) => (r.cardId, r.grade)), [(originalCards[0].id, Grade.again)]);
     // A cópia tem o conteúdo do arquivo.
     expect((await cards.listByDeck(copy.id)).map((c) => (c.front, c.back, c.reading)),
         [('ありがとう', 'obrigado', 'arigatou'), ('漢字', 'kanji', null)]);

@@ -39,10 +39,10 @@ void main() {
     final rows = await reviews();
     expect(rows, hasLength(2));
     expect(rows[0].cardId, cards[1].id);
-    expect(rows[0].correct, isTrue);
+    expect(rows[0].grade, Grade.good);
     expect(rows[0].reviewedAt, DateTime(2026, 11, 9, 17, 30, 5));
     expect(rows[1].cardId, cards[2].id);
-    expect(rows[1].correct, isFalse);
+    expect(rows[1].grade, Grade.again);
     expect(rows[1].reviewedAt, DateTime(2026, 11, 9, 17, 30, 42));
   });
 
@@ -60,6 +60,6 @@ void main() {
     expect(session.finished, isFalse);
 
     final rows = await reviews();
-    expect(rows.map((r) => (r.cardId, r.correct)), [(first.id, false), (second.id, true)]);
+    expect(rows.map((r) => (r.cardId, r.grade)), [(first.id, Grade.again), (second.id, Grade.good)]);
   });
 }

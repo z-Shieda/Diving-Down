@@ -223,7 +223,7 @@ Regras da 001 que continuam valendo: REV-01, REV-07 (sair no meio mantém as res
 | SRS-06 | P1: Agenda | - | Pending |
 | SRS-07 | P1: Agenda | - | Pending |
 | SRS-08 | P1: Agenda | - | Pending |
-| SRS-09 | P1: Agenda | - | Pending |
+| SRS-09 | P1: Agenda | Phase 1 (T01) | Implemented |
 | DAY-01 | P1: Revisão do dia | - | Pending |
 | DAY-02 | P1: Revisão do dia | - | Pending |
 | DAY-03 | P1: Revisão do dia | - | Pending |
@@ -238,7 +238,7 @@ Regras da 001 que continuam valendo: REV-01, REV-07 (sair no meio mantém as res
 | NEW-03 | P1: Limite de novos | - | Pending |
 | NEW-04 | P1: Limite de novos | - | Pending |
 | NEW-05 | P1: Limite de novos | - | Pending |
-| MIG-01 | P1: Manter os dados | - | Pending |
+| MIG-01 | P1: Manter os dados | Phase 1 (T01) | Implemented |
 | EXP-06 | P2: Exportar e importar | - | Pending |
 | EXP-07 | P2: Exportar e importar | - | Pending |
 | EXP-08 | P2: Exportar e importar | - | Pending |

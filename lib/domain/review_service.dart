@@ -10,7 +10,7 @@ class ReviewService {
   Future<void> record(int cardId, {required bool correct}) async {
     await _db.into(_db.reviews).insert(ReviewsCompanion.insert(
           cardId: cardId,
-          correct: correct,
+          grade: correct ? Grade.good : Grade.again,
           reviewedAt: _now(),
         ));
   }

@@ -93,7 +93,7 @@ void main() {
     var saved = await reviews(db);
     expect(saved, hasLength(1));
     expect(await frontOf(db, saved[0].cardId), first);
-    expect(saved[0].correct, isFalse);
+    expect(saved[0].grade, Grade.again);
     expect(saved[0].reviewedAt.isBefore(before.subtract(const Duration(seconds: 1))), isFalse);
 
     final second = shownFront();
@@ -101,7 +101,7 @@ void main() {
     saved = await reviews(db);
     expect(saved, hasLength(2));
     expect(await frontOf(db, saved[1].cardId), second);
-    expect(saved[1].correct, isTrue);
+    expect(saved[1].grade, Grade.good);
   });
 
   testWidgets('REV-07 sair da tela no meio mantém as revisões', (tester) async {
@@ -114,6 +114,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.widgetWithText(AppBar, 'Japonês N5'), findsOneWidget);
-    expect((await reviews(db)).map((r) => r.correct), [true, false]);
+    expect((await reviews(db)).map((r) => r.grade), [Grade.good, Grade.again]);
   });
 }

@@ -88,11 +88,13 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Teste `MIG-01` cria um arquivo real no schema 1 com SQL, abre na versão 2 e encontra os mesmos decks, cartões e revisões
-- [ ] Teste `SRS-09`: acerto migrado vira `Grade.good`, erro vira `Grade.again`, limite do deck 20, `isPractice` falso
-- [ ] Testes da 001 trocam `correct: true` por `Grade.good` e `correct: false` por `Grade.again`, mantendo os nomes
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter test -r github`
-- [ ] Test count: pelo menos 59 tests pass
+- [x] Teste `MIG-01` cria um arquivo real no schema 1 com SQL, abre na versão 2 e encontra os mesmos decks, cartões e revisões
+- [x] Teste `SRS-09`: acerto migrado vira `Grade.good`, erro vira `Grade.again`, limite do deck 20, `isPractice` falso
+- [x] Testes da 001 trocam `correct: true` por `Grade.good` e `correct: false` por `Grade.again`, mantendo os nomes
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter test -r github`
+- [x] Test count: pelo menos 59 tests pass (real: 59)
+
+**Status**: ✅ Complete
 
 **Tests**: integration
 **Gate**: full
