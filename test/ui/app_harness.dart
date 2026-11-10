@@ -1,0 +1,28 @@
+import 'package:diving_down/data/database.dart';
+import 'package:diving_down/ui/app.dart';
+import 'package:diving_down/ui/settings_page.dart';
+import 'package:drift/native.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Banco em memória, fechado no fim do teste.
+AppDatabase openDb() {
+  final db = AppDatabase(NativeDatabase.memory());
+  addTearDown(db.close);
+  return db;
+}
+
+/// Abre o app como na primeira vez, com o sistema em [system].
+Future<void> pumpApp(
+  WidgetTester tester,
+  AppDatabase db, {
+  Locale system = const Locale('pt', 'BR'),
+}) async {
+  final prefs = await SharedPreferences.getInstance();
+  await tester.pumpWidget(DivingDownApp(db: db, locale: LocaleController(prefs, system)));
+  await tester.pumpAndSettle();
+}
+
+/// Zera as configurações guardadas antes de cada teste.
+void resetPrefs() => SharedPreferences.setMockInitialValues({});

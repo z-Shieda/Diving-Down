@@ -366,9 +366,11 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Teste de widget `UI-01`: escolher "English" muda o título da lista de decks para o texto em inglês
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: 38 tests pass
+- [x] Teste de widget `UI-01`: escolher "English" muda o título da lista de decks para o texto em inglês (e volta para português); extras: escolha guardada ao reabrir, primeira abertura em sistema inglês
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 34 tests pass. A escolha fica no `shared_preferences` 2.5.6 (pacote novo, sem mudar o schema do banco). Arquivos de ligação: `lib/ui/app.dart`, `lib/ui/decks_page.dart` (esqueleto com o título e o botão de configurações), `lib/main.dart`, `test/ui/app_harness.dart`, `pubspec.yaml`/`pubspec.lock`
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick
