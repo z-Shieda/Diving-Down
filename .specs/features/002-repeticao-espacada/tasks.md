@@ -113,10 +113,12 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes `SRS-04` (Errei dá 1 dia, inclusive em cartão com intervalo grande), `SRS-05` (Fácil > Bom > Difícil em cartão novo, com intervalo 1 e com intervalo grande), `SRS-06` (Difícil no mínimo 1), `SRS-07` (Bom seguido sempre aumenta, inclusive com `ease` 1.3)
-- [ ] Valores exatos do design conferidos: cartão novo dá 1, 1, 2, 3
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 63 tests pass
+- [x] Testes `SRS-04` (Errei dá 1 dia, inclusive em cartão com intervalo grande), `SRS-05` (Fácil > Bom > Difícil em cartão novo, com intervalo 1 e com intervalo grande), `SRS-06` (Difícil no mínimo 1), `SRS-07` (Bom seguido sempre aumenta, inclusive com `ease` 1.3)
+- [x] Valores exatos do design conferidos: cartão novo dá 1, 1, 2, 3
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 63 tests pass (real: 65)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
