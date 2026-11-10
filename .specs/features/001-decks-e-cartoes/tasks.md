@@ -107,10 +107,12 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `drift`, `drift_flutter`, `file_picker`, `flutter_localizations`, `intl`, `drift_dev`, `build_runner` no `pubspec.yaml`, com versões fixas
-- [ ] `flutter test -r github` imprime `✅` para o teste de fumaça (confirma o relatório `github`; se não existir, troca para `-r expanded` aqui e nas provas)
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: 1 test passes
+- [x] `drift`, `drift_flutter`, `file_picker`, `flutter_localizations`, `intl`, `drift_dev`, `build_runner` no `pubspec.yaml`, com versões fixas (drift 2.35.4, drift_flutter 0.3.1, file_picker 13.3.2, intl 0.20.3, drift_dev 2.35.3, build_runner 2.17.1)
+- [x] `flutter test -r github` imprime `✅` para o teste de fumaça (relatório `github` confirmado: imprime `✅ <nome do teste>`)
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 1 test passes (o `test/widget_test.dart` padrão do `flutter create` foi removido)
+
+**Status**: ✅ Complete
 
 **Tests**: integration
 **Gate**: full
