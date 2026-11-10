@@ -502,13 +502,13 @@ Os nomes abaixo são os nomes dos testes. Na T02 as linhas são conferidas contr
 Proof: run unit | ✅ DECK-01 deck salvo aparece na lista
 
 **C2** - Nome vazio ou só espaços é recusado com "O deck precisa de um nome." (DECK-02, AC 2)
-Proof: run unit | ✅ DECK-02 recusa nome vazio ou só espaços
+Proof: run unit | ✅ DECK-02 tela mostra "O deck precisa de um nome."
 
 **C3** - Deck sem idioma é recusado com "Escolha o idioma do deck." (DECK-03, AC 3)
-Proof: run unit | ✅ DECK-03 recusa deck sem idioma
+Proof: run unit | ✅ DECK-03 tela mostra "Escolha o idioma do deck."
 
 **C4** - Nome repetido, sem diferenciar maiúsculas e espaços, é recusado com "Já existe um deck com esse nome." (DECK-04, AC 4)
-Proof: run unit | ✅ DECK-04 recusa nome repetido
+Proof: run unit | ✅ DECK-04 tela mostra "Já existe um deck com esse nome."
 
 **C5** - Lista vazia mostra "Nenhum deck ainda" e o botão de criar deck (DECK-05, AC 5)
 Proof: run unit | ✅ DECK-05 lista vazia mostra aviso e botão
@@ -517,7 +517,7 @@ Proof: run unit | ✅ DECK-05 lista vazia mostra aviso e botão
 Proof: run unit | ✅ CARD-01 cartão salvo aparece na lista
 
 **C7** - Frente ou verso vazio ou só espaços é recusado com "Frente e verso são obrigatórios." (CARD-02, AC 2)
-Proof: run unit | ✅ CARD-02 recusa frente ou verso vazio
+Proof: run unit | ✅ CARD-02 tela mostra "Frente e verso são obrigatórios."
 
 **C8** - Cartão com leitura vazia é aceito (CARD-03, AC 3)
 Proof: run unit | ✅ CARD-03 aceita leitura vazia
@@ -529,7 +529,7 @@ Proof: run unit | ✅ CARD-04 preserva texto Unicode
 Proof: walk - no Windows, com o teclado de escrita à mão do sistema, escrever "あ" no campo Frente e salvar; o cartão aparece com "あ"
 
 **C11** - Revisão de deck sem cartões não inicia e mostra "Este deck não tem cartões." (REV-01, AC 1)
-Proof: run unit | ✅ REV-01 deck vazio não inicia revisão
+Proof: run unit | ✅ REV-01 tela mostra "Este deck não tem cartões."
 
 **C12** - A fila contém todos os cartões, em ordem dada pelo embaralhamento (REV-02, AC 2)
 Proof: run unit | ✅ REV-02 fila tem todos os cartões embaralhados
@@ -541,13 +541,13 @@ Proof: run unit | ✅ REV-03 errei manda o cartão para o fim
 Proof: run unit | ✅ REV-04 acertei tira o cartão da fila
 
 **C15** - Cada resposta grava cartão, resultado e data e hora (REV-05, AC 5)
-Proof: run unit | ✅ REV-05 resposta grava revisão
+Proof: run unit | ✅ REV-05 cada toque na tela grava uma revisão
 
 **C16** - Fila vazia encerra e mostra acertos 3 e erros 1 no exemplo da spec (REV-06, AC 6)
-Proof: run unit | ✅ REV-06 fim da sessão mostra placar
+Proof: run unit | ✅ REV-06 tela termina com "Acertos: 3, Erros: 1"
 
 **C17** - Sair no meio mantém as revisões já respondidas (REV-07, AC 7)
-Proof: run unit | ✅ REV-07 sair no meio mantém revisões
+Proof: run unit | ✅ REV-07 sair da tela no meio mantém as revisões
 
 **C18** - Criar, editar, revisar, exportar e importar funcionam sem rede (DATA-01, AC 1)
 Proof: walk - Android em modo avião e Windows com a rede desligada: criar deck, 3 cartões, revisar, exportar e importar sem erro
@@ -590,6 +590,9 @@ Proof: run unit | ✅ EDIT-04 renomear segue regras do nome
 
 **C31** - Apagar deck remove deck, cartões e revisões, e outro deck fica intacto (EDIT-05, AC 5)
 Proof: run unit | ✅ EDIT-05 apagar deck remove tudo dele
+
+**C32** - Todo texto da interface tem tradução em inglês diferente do português, exceto o nome do app e os nomes das línguas (UI-01, AC 1 - "todos os textos"; finding F5 do Verifier)
+Proof: run unit | ✅ UI-01 inglês traduz todos os textos
 
 ---
 

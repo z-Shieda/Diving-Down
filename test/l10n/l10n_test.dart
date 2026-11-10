@@ -24,6 +24,23 @@ void main() {
     }
   });
 
+  test('UI-01 inglês traduz todos os textos', () {
+    // Nomes próprios que são iguais nas duas línguas por definição.
+    const sameInBoth = {'appTitle', 'settingsPortuguese', 'settingsEnglish'};
+    final pt = readArb('app_pt.arb');
+    final en = readArb('app_en.arb');
+
+    final untranslated = [
+      for (final key in messageKeys(pt))
+        if (!sameInBoth.contains(key) && en[key] == pt[key]) key,
+    ];
+
+    expect(untranslated, isEmpty);
+    for (final key in sameInBoth) {
+      expect(en[key], pt[key], reason: key);
+    }
+  });
+
   test('UI-02 idioma inicial segue o sistema', () {
     expect(initialLocale(const Locale('pt', 'BR')), const Locale('pt'));
     expect(initialLocale(const Locale('en', 'US')), const Locale('en'));
