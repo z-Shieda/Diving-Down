@@ -58,3 +58,11 @@
 - **Date**: 2026-11-09
 - **Status**: active
 
+### AD-008
+- **Decision**: A agenda de revisão usa SM-2 adaptado, escrito no projeto, e é calculada a partir do histórico de revisões.
+- **Reason**: As regras aprovadas saem diretas e testáveis com valores exatos, sem dependência.
+- **Trade-off**: Menos preciso que FSRS. Como a agenda sai do histórico, dá para trocar depois sem migrar dados.
+- **Scope**: 002 e features que usem a agenda.
+- **Date**: 2026-11-10
+- **Status**: active
+
