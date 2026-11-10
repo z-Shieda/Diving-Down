@@ -191,7 +191,7 @@ Já cobertos acima: nome vazio (DECK-02), deck vazio (REV-01), arquivo inválido
 | CARD-02 | P1: Adicionar cartões | Phase 2 (T05) | Implemented |
 | CARD-03 | P1: Adicionar cartões | Phase 2 (T05) | Implemented |
 | CARD-04 | P1: Adicionar cartões | Phase 2 (T05) | Implemented |
-| CARD-05 | P1: Adicionar cartões | - | Pending |
+| CARD-05 | P1: Adicionar cartões | Walk Windows (C10) | Implemented |
 | REV-01 | P1: Revisar cartões | Phase 2 (T06) | Implemented |
 | REV-02 | P1: Revisar cartões | Phase 2 (T06) | Implemented |
 | REV-03 | P1: Revisar cartões | Phase 2 (T06) | Implemented |
@@ -199,7 +199,7 @@ Já cobertos acima: nome vazio (DECK-02), deck vazio (REV-01), arquivo inválido
 | REV-05 | P1: Revisar cartões | Phase 2 (T07) | Implemented |
 | REV-06 | P1: Revisar cartões | Phase 2 (T06) | Implemented |
 | REV-07 | P1: Revisar cartões | Phase 2 (T07) | Implemented |
-| DATA-01 | P1: Offline | - | Pending |
+| DATA-01 | P1: Offline | Walk Android + Windows (C18) | Implemented |
 | DATA-02 | P1: Offline | Phase 1 (T03) | Implemented |
 | EXP-01 | P2: Exportar e importar | Phase 3 (T10) | Implemented |
 | EXP-02 | P2: Exportar e importar | Phase 3 (T11) | Implemented |
