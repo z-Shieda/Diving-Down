@@ -192,12 +192,12 @@ Já cobertos acima: nome vazio (DECK-02), deck vazio (REV-01), arquivo inválido
 | CARD-03 | P1: Adicionar cartões | Phase 2 (T05) | Implemented |
 | CARD-04 | P1: Adicionar cartões | Phase 2 (T05) | Implemented |
 | CARD-05 | P1: Adicionar cartões | - | Pending |
-| REV-01 | P1: Revisar cartões | - | Pending |
-| REV-02 | P1: Revisar cartões | - | Pending |
-| REV-03 | P1: Revisar cartões | - | Pending |
-| REV-04 | P1: Revisar cartões | - | Pending |
+| REV-01 | P1: Revisar cartões | Phase 2 (T06) | Implemented |
+| REV-02 | P1: Revisar cartões | Phase 2 (T06) | Implemented |
+| REV-03 | P1: Revisar cartões | Phase 2 (T06) | Implemented |
+| REV-04 | P1: Revisar cartões | Phase 2 (T06) | Implemented |
 | REV-05 | P1: Revisar cartões | - | Pending |
-| REV-06 | P1: Revisar cartões | - | Pending |
+| REV-06 | P1: Revisar cartões | Phase 2 (T06) | Implemented |
 | REV-07 | P1: Revisar cartões | - | Pending |
 | DATA-01 | P1: Offline | - | Pending |
 | DATA-02 | P1: Offline | Phase 1 (T03) | Implemented |

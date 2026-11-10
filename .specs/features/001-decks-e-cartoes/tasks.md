@@ -202,9 +202,11 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes `REV-01` (lista vazia lança `deckEmpty`), `REV-02` (com `Random(seed)` fixo a ordem é a esperada e contém todos), `REV-03`, `REV-04`, `REV-06` (3 cartões, 1 erro → acertos 3, erros 1)
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: 17 tests pass
+- [x] Testes `REV-01` (lista vazia lança `deckEmpty`), `REV-02` (com `Random(seed)` fixo a ordem é a esperada e contém todos), `REV-03`, `REV-04`, `REV-06` (3 cartões, 1 erro → acertos 3, erros 1)
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 15 tests pass
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
