@@ -50,6 +50,34 @@ Escrito na T03 (2026-11-09): o design aprovado citava "as tabelas do design" sem
 
 Chaves estrangeiras ligadas (`PRAGMA foreign_keys = ON`). Apagar em cascata é feito pelos serviços, em transação (EDIT-03, EDIT-05). Schema versão 1. No app, o banco abre com `driftDatabase(name: 'diving_down')`; nos testes, com `NativeDatabase` em memória ou em arquivo temporário.
 
+## Export Format (versão 1)
+
+Escrito antes do Lote 1 (2026-11-09): a T10 citava "o formato do design.md" sem que ele existisse. O conteúdo sai da spec (EXP-01, Q2). Arquivo JSON em UTF-8, extensão `.json`.
+
+```json
+{
+ "versao_formato": 1,
+ "deck": { "nome": "Japonês N5", "idioma": "ja" },
+ "cartoes": [
+ { "frente": "ありがとう", "verso": "obrigado", "leitura": "arigatou" },
+ { "frente": "漢字", "verso": "kanji", "leitura": null }
+ ],
+ "revisoes": [
+ { "cartao": 0, "acertou": true, "data": "2026-11-09T17:30:05.000Z" }
+ ]
+}
+```
+
+- `idioma`: `ja`, `en` ou `pt` (o `name` do enum `DeckLanguage`).
+- `leitura`: texto ou `null`.
+- `revisoes[].cartao`: posição (base 0) do cartão em `cartoes`. Ids do banco não saem no arquivo; a importação cria ids novos.
+- `revisoes[].data`: ISO 8601 em UTC (`DateTime.toUtc.toIso8601String`).
+- Datas de criação não saem no arquivo; a importação grava a hora da importação.
+
+**Recusa na importação (EXP-03):** o arquivo inteiro é recusado, em transação, sem gravar nada, quando: não é JSON válido ou a raiz não é um objeto; `versao_formato` é diferente de `1`; `deck.nome` falta ou fica vazio depois de tirar os espaços; `deck.idioma` não é `ja`, `en` ou `pt`; algum cartão não tem `frente` ou `verso`, ou tem só espaços (mesma regra da CARD-02); `leitura` não é texto nem `null`; alguma revisão aponta para uma posição que não existe, `acertou` não é booleano ou `data` não é ISO 8601. O `RuleError` carrega um código e o motivo, que a T18 mostra como "Arquivo inválido: <motivo>".
+
+**Nome na importação (EXP-04, EXP-05):** se o nome existe (mesma comparação da DECK-04: sem diferenciar maiúsculas e espaços nas pontas), tenta `<nome> (cópia)`, depois `<nome> (cópia 2)`, `(cópia 3)` e assim por diante.
+
 ## Risks & Concerns
 
 | Concern | Location | Impact | Mitigation |
