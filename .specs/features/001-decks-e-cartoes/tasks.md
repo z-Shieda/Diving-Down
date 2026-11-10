@@ -317,11 +317,13 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Teste `EXP-02`: exportar → importar em banco vazio → mesmo nome, idioma, cartões e revisões
-- [ ] Testes `EXP-03`: não-JSON, versão 2, sem nome, idioma "fr", cartão sem verso → recusa; contagem de linhas do banco igual antes e depois
-- [ ] Testes `EXP-04` e `EXP-05`: "(cópia)", depois "(cópia 2)"; o original não muda
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: 33 tests pass
+- [x] Teste `EXP-02`: exportar → importar em banco vazio → mesmo nome, idioma, cartões e revisões
+- [x] Testes `EXP-03`: não-JSON, versão 2, sem nome, idioma "fr", cartão sem verso → recusa; contagem de linhas do banco igual antes e depois
+- [x] Testes `EXP-04` e `EXP-05`: "(cópia)", depois "(cópia 2)"; o original não muda
+- [x] Gate check passes: `flutter test -r github` (e o gate de fim de fase: build_runner, analyze sem issues, test, build windows)
+- [x] Test count: 29 tests pass (os casos de EXP-03 ficam em 2 testes; o segundo cobre as demais recusas do design)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
