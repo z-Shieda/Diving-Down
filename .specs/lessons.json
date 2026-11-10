@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 4,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "weak_test::point a check that claims an exact on screen message at the widget test that asserts that text",
+      "text": "Point a check that claims an exact on-screen message at the widget test that asserts that text",
+      "signal": "weak_test",
+      "scope": "test/ui",
+      "status": "candidate",
+      "features": [
+        "001-decks-e-cartoes"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F3 (test/ui)"
+      ],
+      "created": "2026-11-10T22:36:38Z",
+      "last_seen": "2026-11-10T22:36:38Z"
+    },
+    {
+      "id": "L-002",
+      "key": "weak_test::prove a rule triggered by a user gesture with a widget test that performs the gesture",
+      "text": "Prove a rule triggered by a user gesture with a widget test that performs the gesture",
+      "signal": "weak_test",
+      "scope": "test/ui",
+      "status": "candidate",
+      "features": [
+        "001-decks-e-cartoes"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F4 (test/ui)"
+      ],
+      "created": "2026-11-10T22:36:38Z",
+      "last_seen": "2026-11-10T22:36:38Z"
+    },
+    {
+      "id": "L-003",
+      "key": "weak_test::prove full translation by comparing every value between languages not only key parity",
+      "text": "Prove full translation by comparing every value between languages, not only key parity",
+      "signal": "weak_test",
+      "scope": "test/l10n",
+      "status": "candidate",
+      "features": [
+        "001-decks-e-cartoes"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md F5 (test/l10n)"
+      ],
+      "created": "2026-11-10T22:36:38Z",
+      "last_seen": "2026-11-10T22:36:38Z"
+    }
+  ]
+}
