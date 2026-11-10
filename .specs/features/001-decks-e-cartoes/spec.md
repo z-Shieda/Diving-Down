@@ -186,7 +186,7 @@ Já cobertos acima: nome vazio (DECK-02), deck vazio (REV-01), arquivo inválido
 | DECK-02 | P1: Criar deck | Phase 2 (T04) | Implemented |
 | DECK-03 | P1: Criar deck | Phase 2 (T04) | Implemented |
 | DECK-04 | P1: Criar deck | Phase 2 (T04) | Implemented |
-| DECK-05 | P1: Criar deck | - | Pending |
+| DECK-05 | P1: Criar deck | Phase 4 (T14) | Implemented |
 | CARD-01 | P1: Adicionar cartões | Phase 2 (T05) | Implemented |
 | CARD-02 | P1: Adicionar cartões | Phase 2 (T05) | Implemented |
 | CARD-03 | P1: Adicionar cartões | Phase 2 (T05) | Implemented |
