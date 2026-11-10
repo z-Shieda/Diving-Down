@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../data/database.dart';
+import '../domain/daily_queue_service.dart';
 import '../domain/deck_service.dart';
 import '../domain/export_service.dart';
 import '../domain/import_service.dart';
@@ -54,14 +55,20 @@ class FilePickerDeckFiles implements DeckFiles {
 
 /// Estado da lista de decks. As regras ficam na [DeckService].
 class DecksController extends ChangeNotifier {
-  DecksController(this._decks, this._import);
+  DecksController(this._decks, this._import, this._queue);
 
   final DeckService _decks;
   final ImportService _import;
+  final DailyQueueService _queue;
   List<Deck>? decks;
 
+  /// DAY-08: cartões para hoje de cada deck, por id.
+  Map<int, int> dueToday = const {};
+
   Future<void> load() async {
-    decks = await _decks.list();
+    final list = await _decks.list();
+    dueToday = {for (final deck in list) deck.id: await _queue.countFor(deck.id)};
+    decks = list;
     notifyListeners();
   }
 
@@ -120,8 +127,11 @@ class DecksPage extends StatefulWidget {
 }
 
 class _DecksPageState extends State<DecksPage> {
-  late final _controller =
-      DecksController(DeckService(widget.db), ImportService(widget.db))..load();
+  late final _controller = DecksController(
+    DeckService(widget.db),
+    ImportService(widget.db),
+    DailyQueueService(widget.db, now: widget.now),
+  )..load();
 
   @override
   void dispose() {
@@ -144,6 +154,16 @@ class _DecksPageState extends State<DecksPage> {
         onSave: (name) => _controller.rename(deck.id, name),
       ),
     );
+  }
+
+  /// DAY-08: a contagem do dia muda com a revisão e com os cartões editados.
+  Future<void> _openDeck(Deck deck) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => CardsPage(db: widget.db, deck: deck, now: widget.now),
+      ),
+    );
+    if (mounted) await _controller.load();
   }
 
   /// EXP-01: grava o arquivo do deck onde o usuário escolher.
@@ -227,12 +247,14 @@ class _DecksPageState extends State<DecksPage> {
               for (final deck in decks)
                 ListTile(
                   title: Text(deck.name),
-                  subtitle: Text(languageLabel(l, deck.language)),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => CardsPage(db: widget.db, deck: deck, now: widget.now),
-                    ),
+                  subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(languageLabel(l, deck.language)),
+                      Text(l.dueToday(_controller.dueToday[deck.id]!)),
+                    ],
                   ),
+                  onTap: () => _openDeck(deck),
                   trailing: PopupMenuButton<_DeckAction>(
                     onSelected: (action) => switch (action) {
                       _DeckAction.rename => _renameDeck(deck),

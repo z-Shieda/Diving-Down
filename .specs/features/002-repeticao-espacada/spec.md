@@ -231,7 +231,7 @@ Regras da 001 que continuam valendo: REV-01, REV-07 (sair no meio mantém as res
 | DAY-05 | P1: Revisão do dia | Phase 5 (T16) | Implemented |
 | DAY-06 | P1: Revisão do dia | Phase 5 (T16) | Implemented |
 | DAY-07 | P1: Revisão do dia | Phase 1 (T03) | Implemented |
-| DAY-08 | P1: Revisão do dia | - | Pending |
+| DAY-08 | P1: Revisão do dia | Phase 5 (T17) | Implemented |
 | DAY-09 | P1: Revisão do dia | Phase 2 (T07) | Implemented |
 | NEW-01 | P1: Limite de novos | Phase 2 (T07) | Implemented |
 | NEW-02 | P1: Limite de novos | - | Pending |

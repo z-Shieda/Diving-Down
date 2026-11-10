@@ -468,9 +468,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Teste de widget `DAY-08` confere "2 para hoje" e o número novo depois de responder
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 101 tests pass
+- [x] Teste de widget `DAY-08` confere "2 para hoje" e o número novo depois de responder
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 101 tests pass (real: 111)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

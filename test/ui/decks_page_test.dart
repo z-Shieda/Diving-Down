@@ -1,6 +1,8 @@
 import 'package:diving_down/data/database.dart';
+import 'package:diving_down/domain/card_service.dart';
 import 'package:diving_down/domain/deck_service.dart';
-import 'package:flutter/material.dart';
+import 'package:diving_down/domain/review_service.dart';
+import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'app_harness.dart';
@@ -79,5 +81,66 @@ void main() {
     expect(find.text('Já existe um deck com esse nome.'), findsOneWidget);
     expect(find.byType(AlertDialog), findsOneWidget);
     expect((await DeckService(db).list()).map((d) => d.name), ['Japonês N5']);
+  });
+
+  testWidgets('DAY-08 lista mostra N para hoje', (tester) async {
+    final today = DateTime(2026, 11, 10, 12);
+    DateTime daysAgo(int days) => DateTime(today.year, today.month, today.day - days, 12);
+    final db = openDb();
+    final deck = await DeckService(db).create('Japonês N5', DeckLanguage.ja);
+    await DeckService(db).create('Vazio', DeckLanguage.en);
+    final cards = CardService(db);
+    final due = await cards.add(deck.id, '水', 'água', null);
+    final future = await cards.add(deck.id, '火', 'fogo', null);
+    await cards.add(deck.id, '木', 'árvore', null);
+    // "Bom" em cartão novo dá 2 dias: há 3 dias já venceu, ontem ainda não.
+    await ReviewService(db, now: () => daysAgo(3)).record(due.id, Grade.good);
+    await ReviewService(db, now: () => daysAgo(1)).record(future.id, Grade.good);
+
+    await pumpApp(tester, db, now: () => today);
+
+    Finder inDeck(String name, String text) => find.descendant(
+          of: find.widgetWithText(ListTile, name),
+          matching: find.text(text),
+        );
+    expect(inDeck('Japonês N5', '2 para hoje'), findsOneWidget);
+    expect(inDeck('Vazio', '0 para hoje'), findsOneWidget);
+
+    // Responder um cartão e voltar da revisão e dos cartões.
+    await tester.tap(find.widgetWithText(ListTile, 'Japonês N5'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Revisar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mostrar verso'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bom'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+
+    expect(inDeck('Japonês N5', '1 para hoje'), findsOneWidget);
+    expect(inDeck('Japonês N5', '2 para hoje'), findsNothing);
+  });
+
+  testWidgets('DAY-08 lista atualiza ao voltar da tela de cartões', (tester) async {
+    final db = openDb();
+    await DeckService(db).create('Japonês N5', DeckLanguage.ja);
+    await pumpApp(tester, db);
+    expect(find.text('0 para hoje'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(ListTile, 'Japonês N5'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextField, 'Frente'), '水');
+    await tester.enterText(find.widgetWithText(TextField, 'Verso'), 'água');
+    await tester.tap(find.widgetWithText(FilledButton, 'Salvar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 para hoje'), findsOneWidget);
   });
 }
