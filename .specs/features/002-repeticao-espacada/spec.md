@@ -224,12 +224,12 @@ Regras da 001 que continuam valendo: REV-01, REV-07 (sair no meio mantém as res
 | SRS-07 | P1: Agenda | Phase 1 (T02) | Implemented |
 | SRS-08 | P1: Agenda | Phase 1 (T03) | Implemented |
 | SRS-09 | P1: Agenda | Phase 1 (T01) | Implemented |
-| DAY-01 | P1: Revisão do dia | - | Pending |
+| DAY-01 | P1: Revisão do dia | Phase 5 (T16) | Implemented |
 | DAY-02 | P1: Revisão do dia | Phase 2 (T07) | Implemented |
 | DAY-03 | P1: Revisão do dia | Phase 2 (T07) | Implemented |
-| DAY-04 | P1: Revisão do dia | - | Pending |
-| DAY-05 | P1: Revisão do dia | - | Pending |
-| DAY-06 | P1: Revisão do dia | - | Pending |
+| DAY-04 | P1: Revisão do dia | Phase 5 (T16) | Implemented |
+| DAY-05 | P1: Revisão do dia | Phase 5 (T16) | Implemented |
+| DAY-06 | P1: Revisão do dia | Phase 5 (T16) | Implemented |
 | DAY-07 | P1: Revisão do dia | Phase 1 (T03) | Implemented |
 | DAY-08 | P1: Revisão do dia | - | Pending |
 | DAY-09 | P1: Revisão do dia | Phase 2 (T07) | Implemented |

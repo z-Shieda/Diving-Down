@@ -13,11 +13,15 @@ class ReviewPage extends StatefulWidget {
     super.key,
     required this.db,
     required this.session,
+    this.practice = false,
     this.now = DateTime.now,
   });
 
   final AppDatabase db;
   final ReviewSession session;
+
+  /// Treino livre: as respostas são gravadas com a marca de treino (DAY-06).
+  final bool practice;
   final DateTime Function() now;
 
   @override
@@ -32,7 +36,7 @@ class _ReviewPageState extends State<ReviewPage> {
   Future<void> _answer(Grade grade) async {
     final card = widget.session.current!;
     setState(() => _saving = true);
-    await _reviews.record(card.id, grade);
+    await _reviews.record(card.id, grade, practice: widget.practice);
     if (!mounted) return;
     setState(() {
       widget.session.answer(grade);

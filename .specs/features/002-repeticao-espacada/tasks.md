@@ -444,10 +444,12 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes de widget `DAY-04` (mensagem e botão), `DAY-05` (o botão abre todos os cartões), `DAY-06` (a resposta no treino grava com a marca)
-- [ ] Deck sem cartões continua com "Este deck não tem cartões."
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 100 tests pass
+- [x] Testes de widget `DAY-04` (mensagem e botão), `DAY-05` (o botão abre todos os cartões), `DAY-06` (a resposta no treino grava com a marca)
+- [x] Deck sem cartões continua com "Este deck não tem cartões."
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 100 tests pass (real: 109)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick
