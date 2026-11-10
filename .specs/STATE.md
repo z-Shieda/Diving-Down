@@ -1,0 +1,60 @@
+# STATE
+
+## Decisions
+
+### AD-001
+- **Decision**: O app é feito em Flutter (Dart), com um código-base e uma UI para Android e Windows.
+- **Reason**: Cobre os dois sistemas com menos peças; sem linguagem prévia, Dart não é desvantagem.
+- **Trade-off**: Dart só serve para Flutter. Kotlin/Compose (desktop em JVM), Tauri 2 (Rust + web, mobile menos maduro), .NET MAUI e React Native rejeitados.
+- **Scope**: Todas as features.
+- **Date**: 2026-11-09
+- **Status**: active
+
+### AD-002
+- **Decision**: Offline primeiro: todos os dados ficam no dispositivo e estudar nunca depende de internet.
+- **Reason**: Uso pessoal em celular e PC, sem servidor próprio.
+- **Trade-off**: Sincronização vira feature à parte (004), com conflitos a resolver lá.
+- **Scope**: Todas as features.
+- **Date**: 2026-11-09
+- **Status**: active
+
+### AD-003
+- **Decision**: Os dados saem do app em arquivo aberto e versionado (exportar/importar) desde a feature 001.
+- **Reason**: Os dados são do usuário; o mesmo arquivo serve de ponte celular↔PC até a 004 e de base para a sincronização.
+- **Trade-off**: Toda mudança no modelo de dados precisa manter a importação de versões anteriores ou recusá-las explicitamente.
+- **Scope**: 001, 004, 006.
+- **Date**: 2026-11-09
+- **Status**: active
+
+### AD-004
+- **Decision**: Sincronização via Google Drive ou OneDrive do usuário, sem servidor próprio.
+- **Reason**: Custo zero de infraestrutura e nada para manter no ar.
+- **Trade-off**: Exige login OAuth com Google/Microsoft e uma regra de conflito.
+- **Scope**: 004.
+- **Date**: 2026-11-09
+- **Status**: active
+
+### AD-005
+- **Decision**: Todo texto de interface fica em arquivos de tradução (português e inglês) desde a feature 001.
+- **Reason**: Separar textos depois obriga a revisar todas as telas.
+- **Trade-off**: Toda tela nova precisa das duas traduções.
+- **Scope**: Todas as features com tela.
+- **Date**: 2026-11-09
+- **Status**: active
+
+### AD-006
+- **Decision**: Recursos específicos de caneta (pressão, mesa digitalizadora) só no Windows; no Android a escrita é com o dedo.
+- **Reason**: É onde a mesa digitalizadora é usada.
+- **Trade-off**: A experiência de escrita difere entre as plataformas.
+- **Scope**: 007.
+- **Date**: 2026-11-09
+- **Status**: active
+
+### AD-007
+- **Decision**: Os dados ficam em SQLite via drift (`drift` + `drift_flutter`), com o mesmo código no Android e no Windows.
+- **Reason**: Um código só para os dois sistemas, erros de consulta na compilação e transação para a importação "tudo ou nada".
+- **Trade-off**: Passo extra de geração de código (`dart run build_runner build`). sqflite + sqflite_common_ffi e arquivo JSON único rejeitados.
+- **Scope**: Todas as features.
+- **Date**: 2026-11-09
+- **Status**: active
+
