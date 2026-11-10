@@ -210,11 +210,11 @@ Regras da 001 que continuam valendo: REV-01, REV-07 (sair no meio mantém as res
 | THEME-04 | P1: Tema escuro | Phase 4 (T12) | Implemented |
 | THEME-05 | P1: Tema escuro | Phase 4 (T13) | Implemented |
 | THEME-06 | P1: Tema escuro | Phase 4 (T14) | Implemented |
-| ANS-01 | P1: Responder | - | Pending |
-| ANS-02 | P1: Responder | - | Pending |
-| ANS-03 | P1: Responder | - | Pending |
-| ANS-04 | P1: Responder | - | Pending |
-| ANS-05 | P1: Responder | - | Pending |
+| ANS-01 | P1: Responder | Phase 5 (T15) | Implemented |
+| ANS-02 | P1: Responder | Phase 5 (T15) | Implemented |
+| ANS-03 | P1: Responder | Phase 5 (T15) | Implemented |
+| ANS-04 | P1: Responder | Phase 5 (T15) | Implemented |
+| ANS-05 | P1: Responder | Phase 5 (T15) | Implemented |
 | SRS-01 | P1: Agenda | Phase 1 (T03) | Implemented |
 | SRS-02 | P1: Agenda | Phase 1 (T03) | Implemented |
 | SRS-03 | P1: Agenda | Phase 1 (T03) | Implemented |

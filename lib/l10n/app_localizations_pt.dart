@@ -119,12 +119,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get showBack => 'Mostrar verso';
 
   @override
-  String get answerCorrect => 'Acertei';
-
-  @override
-  String get answerWrong => 'Errei';
-
-  @override
   String get sessionFinished => 'Sessão encerrada';
 
   @override

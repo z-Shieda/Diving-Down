@@ -35,8 +35,6 @@
   "deleteCardQuestion": "Delete this card and its reviews?",
   "review": "Review",
   "showBack": "Show back",
-  "answerCorrect": "Got it",
-  "answerWrong": "Missed it",
   "sessionFinished": "Session finished",
   "score": "Correct: {correct}, Wrong: {wrong}",
   "done": "Done",

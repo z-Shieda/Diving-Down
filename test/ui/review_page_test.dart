@@ -10,13 +10,17 @@ import 'app_harness.dart';
 const fronts = ['水', '火', '木'];
 
 /// Deck "Japonês N5" com [cardCount] cartões, app aberto nos cartões dele.
-Future<AppDatabase> openDeck(WidgetTester tester, {int cardCount = 3}) async {
+Future<AppDatabase> openDeck(
+  WidgetTester tester, {
+  int cardCount = 3,
+  DateTime Function() now = DateTime.now,
+}) async {
   final db = openDb();
   final deck = await DeckService(db).create('Japonês N5', DeckLanguage.ja);
   for (final front in fronts.take(cardCount)) {
     await CardService(db).add(deck.id, front, 'verso de $front', null);
   }
-  await pumpApp(tester, db);
+  await pumpApp(tester, db, now: now);
   await tester.tap(find.widgetWithText(ListTile, 'Japonês N5'));
   await tester.pumpAndSettle();
   return db;
@@ -31,12 +35,24 @@ Future<void> startReview(WidgetTester tester) async {
 String shownFront() => fronts.singleWhere((f) => find.text(f).evaluate().isNotEmpty);
 
 /// Revela o verso e responde.
-Future<void> answer(WidgetTester tester, {required bool correct}) async {
+Future<void> answer(WidgetTester tester, {required bool correct}) =>
+    respond(tester, correct ? 'Bom' : 'Errei');
+
+/// Revela o verso e toca no botão de resposta [label].
+Future<void> respond(WidgetTester tester, String label) async {
   await tester.tap(find.text('Mostrar verso'));
   await tester.pumpAndSettle();
-  await tester.tap(find.text(correct ? 'Acertei' : 'Errei'));
+  await tester.tap(find.text(label));
   await tester.pumpAndSettle();
 }
+
+const gradeLabels = ['Errei', 'Difícil', 'Bom', 'Fácil'];
+
+/// O botão que tem o texto [label], de qualquer estilo.
+Finder gradeButton(String label) => find.ancestor(
+      of: find.text(label),
+      matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
+    );
 
 Future<List<Review>> reviews(AppDatabase db) =>
     (db.select(db.reviews)..orderBy([(r) => OrderingTerm(expression: r.id)])).get();
@@ -115,5 +131,123 @@ void main() {
 
     expect(find.widgetWithText(AppBar, 'Japonês N5'), findsOneWidget);
     expect((await reviews(db)).map((r) => r.grade), [Grade.good, Grade.again]);
+  });
+
+  testWidgets('ANS-01 mostrar verso traz os quatro botões', (tester) async {
+    await openDeck(tester);
+    await startReview(tester);
+    for (final label in gradeLabels) {
+      expect(find.text(label), findsNothing, reason: label);
+    }
+
+    await tester.tap(find.text('Mostrar verso'));
+    await tester.pumpAndSettle();
+
+    for (final label in gradeLabels) {
+      expect(gradeButton(label), findsOneWidget, reason: label);
+      expect(tester.widget<ButtonStyleButton>(gradeButton(label)).enabled, isTrue, reason: label);
+    }
+    expect(find.text('Acertei'), findsNothing);
+    expect(find.text('Mostrar verso'), findsNothing);
+  });
+
+  testWidgets('ANS-01 os quatro botões cabem em 360 px de largura', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final db = await openDeck(tester);
+    await startReview(tester);
+
+    await tester.tap(find.text('Mostrar verso'));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    for (final label in gradeLabels) {
+      final rect = tester.getRect(gradeButton(label));
+      expect(rect.left, greaterThanOrEqualTo(0), reason: label);
+      expect(rect.right, lessThanOrEqualTo(360), reason: label);
+      expect(rect.bottom, lessThanOrEqualTo(640), reason: label);
+    }
+
+    // O último botão continua alcançável pelo toque.
+    await tester.tap(find.text('Fácil'));
+    await tester.pumpAndSettle();
+    expect((await reviews(db)).map((r) => r.grade), [Grade.easy]);
+  });
+
+  testWidgets('ANS-02 tocar Errei manda o cartão para o fim', (tester) async {
+    await openDeck(tester);
+    await startReview(tester);
+
+    final missed = shownFront();
+    await respond(tester, 'Errei');
+
+    expect(shownFront(), isNot(missed));
+    await respond(tester, 'Bom');
+    expect(shownFront(), isNot(missed));
+    await respond(tester, 'Bom');
+    expect(shownFront(), missed);
+    expect(find.text('Sessão encerrada'), findsNothing);
+  });
+
+  testWidgets('ANS-03 tocar Difícil, Bom ou Fácil tira da fila', (tester) async {
+    await openDeck(tester);
+    await startReview(tester);
+
+    final seen = <String>[];
+    for (final label in ['Difícil', 'Bom', 'Fácil']) {
+      expect(find.text('Sessão encerrada'), findsNothing, reason: label);
+      seen.add(shownFront());
+      await respond(tester, label);
+    }
+
+    expect(seen.toSet(), fronts.toSet());
+    expect(find.text('Mostrar verso'), findsNothing);
+    expect(find.text('Sessão encerrada'), findsOneWidget);
+  });
+
+  testWidgets('ANS-04 cada toque grava a resposta', (tester) async {
+    var now = DateTime(2026, 11, 10, 9, 30, 5);
+    final db = await openDeck(tester, now: () => now);
+    await startReview(tester);
+
+    const answers = {
+      'Errei': Grade.again,
+      'Difícil': Grade.hard,
+      'Bom': Grade.good,
+      'Fácil': Grade.easy,
+    };
+    var count = 0;
+    for (final MapEntry(key: label, value: grade) in answers.entries) {
+      final front = shownFront();
+      await respond(tester, label);
+
+      final saved = await reviews(db);
+      expect(saved, hasLength(++count), reason: label);
+      expect(await frontOf(db, saved.last.cardId), front, reason: label);
+      expect(saved.last.grade, grade, reason: label);
+      expect(saved.last.reviewedAt, now, reason: label);
+      expect(saved.last.isPractice, isFalse, reason: label);
+      now = now.add(const Duration(minutes: 1));
+    }
+  });
+
+  testWidgets('ANS-05 placar conta as quatro respostas', (tester) async {
+    final db = await openDeck(tester);
+    await startReview(tester);
+
+    final missed = shownFront();
+    await respond(tester, 'Errei');
+    await respond(tester, 'Bom');
+    await respond(tester, 'Fácil');
+    expect(shownFront(), missed);
+    await respond(tester, 'Difícil');
+
+    expect(find.text('Sessão encerrada'), findsOneWidget);
+    expect(find.text('Acertos: 3, Erros: 1'), findsOneWidget);
+    expect(
+      (await reviews(db)).map((r) => r.grade),
+      [Grade.again, Grade.good, Grade.easy, Grade.hard],
+    );
   });
 }

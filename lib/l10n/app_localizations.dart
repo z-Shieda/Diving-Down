@@ -308,18 +308,6 @@ abstract class AppLocalizations {
   /// **'Mostrar verso'**
   String get showBack;
 
-  /// No description provided for @answerCorrect.
-  ///
-  /// In pt, this message translates to:
-  /// **'Acertei'**
-  String get answerCorrect;
-
-  /// No description provided for @answerWrong.
-  ///
-  /// In pt, this message translates to:
-  /// **'Errei'**
-  String get answerWrong;
-
   /// No description provided for @sessionFinished.
   ///
   /// In pt, this message translates to:

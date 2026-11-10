@@ -46,10 +46,11 @@ class CardsController extends ChangeNotifier {
 
 /// Cartões do deck: adicionar, editar e apagar (CARD-01 a CARD-03, EDIT-01 a EDIT-03).
 class CardsPage extends StatefulWidget {
-  const CardsPage({super.key, required this.db, required this.deck});
+  const CardsPage({super.key, required this.db, required this.deck, this.now = DateTime.now});
 
   final AppDatabase db;
   final Deck deck;
+  final DateTime Function() now;
 
   @override
   State<CardsPage> createState() => _CardsPageState();
@@ -90,7 +91,9 @@ class _CardsPageState extends State<CardsPage> {
     }
     if (!mounted) return;
     await Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => ReviewPage(db: widget.db, session: session)),
+      MaterialPageRoute<void>(
+        builder: (_) => ReviewPage(db: widget.db, session: session, now: widget.now),
+      ),
     );
   }
 

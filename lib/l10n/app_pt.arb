@@ -45,8 +45,6 @@
   "deleteCardQuestion": "Apagar este cartão e as revisões dele?",
   "review": "Revisar",
   "showBack": "Mostrar verso",
-  "answerCorrect": "Acertei",
-  "answerWrong": "Errei",
   "sessionFinished": "Sessão encerrada",
   "score": "Acertos: {correct}, Erros: {wrong}",
   "@score": {

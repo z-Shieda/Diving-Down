@@ -5,27 +5,32 @@ import '../domain/review_service.dart';
 import '../domain/review_session.dart';
 import '../l10n/app_localizations.dart';
 
-/// Sessão de revisão: frente, verso, "acertei"/"errei" e o placar no fim
-/// (REV-03 a REV-07). A fila é da [ReviewSession]; cada resposta é gravada
+/// Sessão de revisão: frente, verso, as quatro respostas e o placar no fim
+/// (ANS-01 a ANS-05, REV-07). A fila é da [ReviewSession]; cada resposta é gravada
 /// pela [ReviewService] no momento do toque.
 class ReviewPage extends StatefulWidget {
-  const ReviewPage({super.key, required this.db, required this.session});
+  const ReviewPage({
+    super.key,
+    required this.db,
+    required this.session,
+    this.now = DateTime.now,
+  });
 
   final AppDatabase db;
   final ReviewSession session;
+  final DateTime Function() now;
 
   @override
   State<ReviewPage> createState() => _ReviewPageState();
 }
 
 class _ReviewPageState extends State<ReviewPage> {
-  late final _reviews = ReviewService(widget.db);
+  late final _reviews = ReviewService(widget.db, now: widget.now);
   bool _revealed = false;
   bool _saving = false;
 
-  Future<void> _answer({required bool correct}) async {
+  Future<void> _answer(Grade grade) async {
     final card = widget.session.current!;
-    final grade = correct ? Grade.good : Grade.again;
     setState(() => _saving = true);
     await _reviews.record(card.id, grade);
     if (!mounted) return;
@@ -78,18 +83,24 @@ class _ReviewPageState extends State<ReviewPage> {
             if (card.reading != null) Text(card.reading!, style: text.titleMedium),
             Text(card.back, style: text.headlineSmall, textAlign: TextAlign.center),
             const SizedBox(height: 24),
-            Row(
-              mainAxisSize: MainAxisSize.min,
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
               children: [
                 OutlinedButton(
-                  onPressed: _saving ? null : () => _answer(correct: false),
-                  child: Text(l.answerWrong),
+                  onPressed: _saving ? null : () => _answer(Grade.again),
+                  child: Text(l.gradeAgain),
                 ),
-                const SizedBox(width: 16),
-                FilledButton(
-                  onPressed: _saving ? null : () => _answer(correct: true),
-                  child: Text(l.answerCorrect),
-                ),
+                for (final (grade, label) in [
+                  (Grade.hard, l.gradeHard),
+                  (Grade.good, l.gradeGood),
+                  (Grade.easy, l.gradeEasy),
+                ])
+                  FilledButton(
+                    onPressed: _saving ? null : () => _answer(grade),
+                    child: Text(label),
+                  ),
               ],
             ),
           ],

@@ -119,12 +119,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showBack => 'Show back';
 
   @override
-  String get answerCorrect => 'Got it';
-
-  @override
-  String get answerWrong => 'Missed it';
-
-  @override
   String get sessionFinished => 'Session finished';
 
   @override

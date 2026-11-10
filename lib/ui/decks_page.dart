@@ -106,12 +106,14 @@ class DecksPage extends StatefulWidget {
     required this.locale,
     required this.theme,
     this.files = const FilePickerDeckFiles(),
+    this.now = DateTime.now,
   });
 
   final AppDatabase db;
   final LocaleController locale;
   final ThemeController theme;
   final DeckFiles files;
+  final DateTime Function() now;
 
   @override
   State<DecksPage> createState() => _DecksPageState();
@@ -227,7 +229,9 @@ class _DecksPageState extends State<DecksPage> {
                   title: Text(deck.name),
                   subtitle: Text(languageLabel(l, deck.language)),
                   onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(builder: (_) => CardsPage(db: widget.db, deck: deck)),
+                    MaterialPageRoute<void>(
+                      builder: (_) => CardsPage(db: widget.db, deck: deck, now: widget.now),
+                    ),
                   ),
                   trailing: PopupMenuButton<_DeckAction>(
                     onSelected: (action) => switch (action) {

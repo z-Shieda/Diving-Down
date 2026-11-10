@@ -13,12 +13,14 @@ class DivingDownApp extends StatelessWidget {
     required this.locale,
     required this.theme,
     this.files = const FilePickerDeckFiles(),
+    this.now = DateTime.now,
   });
 
   final AppDatabase db;
   final LocaleController locale;
   final ThemeController theme;
   final DeckFiles files;
+  final DateTime Function() now;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +34,7 @@ class DivingDownApp extends StatelessWidget {
         locale: locale.locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: DecksPage(db: db, locale: locale, theme: theme, files: files),
+        home: DecksPage(db: db, locale: locale, theme: theme, files: files, now: now),
       ),
     );
   }

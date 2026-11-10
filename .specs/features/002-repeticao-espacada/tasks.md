@@ -419,11 +419,13 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes de widget `ANS-01` a `ANS-05` tocam nos botões e conferem tela e banco
-- [ ] Os botões cabem sem cortar a 360 px de largura
-- [ ] Testes da 001 tocam em "Bom" no lugar de "Acertei", com os mesmos nomes
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 97 tests pass
+- [x] Testes de widget `ANS-01` a `ANS-05` tocam nos botões e conferem tela e banco
+- [x] Os botões cabem sem cortar a 360 px de largura
+- [x] Testes da 001 tocam em "Bom" no lugar de "Acertei", com os mesmos nomes
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 97 tests pass (real: 105)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

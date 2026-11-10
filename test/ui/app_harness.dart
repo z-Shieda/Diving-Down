@@ -20,6 +20,7 @@ Future<void> pumpApp(
   AppDatabase db, {
   Locale system = const Locale('pt', 'BR'),
   DeckFiles files = const FilePickerDeckFiles(),
+  DateTime Function() now = DateTime.now,
 }) async {
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(DivingDownApp(
@@ -27,6 +28,7 @@ Future<void> pumpApp(
     locale: LocaleController(prefs, system),
     theme: ThemeController(prefs),
     files: files,
+    now: now,
   ));
   await tester.pumpAndSettle();
 }
