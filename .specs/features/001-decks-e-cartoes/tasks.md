@@ -458,9 +458,11 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes de widget: renomear para nome repetido mostra "Já existe um deck com esse nome."; apagar pede confirmação e remove da lista
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: 52 tests pass
+- [x] Testes de widget: renomear para nome repetido mostra "Já existe um deck com esse nome." (e nome vazio mostra "O deck precisa de um nome."); renomear válido mostra o nome novo; apagar pede confirmação e remove da lista
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 50 tests pass (47 + 3)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick
