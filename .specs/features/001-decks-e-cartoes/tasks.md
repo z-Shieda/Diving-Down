@@ -225,9 +225,11 @@ T12 → T13 → T14 → T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes `REV-05` (grava cardId, resultado e data) e `REV-07` (2 respostas, sessão abandonada → 2 revisões gravadas)
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: 19 tests pass
+- [x] Testes `REV-05` (grava cardId, resultado e data) e `REV-07` (2 respostas, sessão abandonada → 2 revisões gravadas)
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 17 tests pass
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

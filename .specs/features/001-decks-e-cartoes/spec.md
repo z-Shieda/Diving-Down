@@ -196,9 +196,9 @@ Já cobertos acima: nome vazio (DECK-02), deck vazio (REV-01), arquivo inválido
 | REV-02 | P1: Revisar cartões | Phase 2 (T06) | Implemented |
 | REV-03 | P1: Revisar cartões | Phase 2 (T06) | Implemented |
 | REV-04 | P1: Revisar cartões | Phase 2 (T06) | Implemented |
-| REV-05 | P1: Revisar cartões | - | Pending |
+| REV-05 | P1: Revisar cartões | Phase 2 (T07) | Implemented |
 | REV-06 | P1: Revisar cartões | Phase 2 (T06) | Implemented |
-| REV-07 | P1: Revisar cartões | - | Pending |
+| REV-07 | P1: Revisar cartões | Phase 2 (T07) | Implemented |
 | DATA-01 | P1: Offline | - | Pending |
 | DATA-02 | P1: Offline | Phase 1 (T03) | Implemented |
 | EXP-01 | P2: Exportar e importar | - | Pending |
