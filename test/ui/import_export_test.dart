@@ -37,7 +37,7 @@ class FakeDeckFiles implements DeckFiles {
 Future<Deck> seed(AppDatabase db) async {
   final deck = await DeckService(db).create('Japonês N5', DeckLanguage.ja);
   final card = await CardService(db).add(deck.id, 'ありがとう', 'obrigado', 'arigatou');
-  await ReviewService(db).record(card.id, correct: true);
+  await ReviewService(db).record(card.id, Grade.good);
   return deck;
 }
 

@@ -32,9 +32,9 @@ void main() {
     var clock = DateTime(2026, 11, 9, 17, 30, 5);
     final service = ReviewService(db, now: () => clock);
 
-    await service.record(cards[1].id, correct: true);
+    await service.record(cards[1].id, Grade.good);
     clock = DateTime(2026, 11, 9, 17, 30, 42);
-    await service.record(cards[2].id, correct: false);
+    await service.record(cards[2].id, Grade.again);
 
     final rows = await reviews();
     expect(rows, hasLength(2));
@@ -52,14 +52,35 @@ void main() {
 
     final first = session.current!;
     session.answer(Grade.again);
-    await service.record(first.id, correct: false);
+    await service.record(first.id, Grade.again);
     final second = session.current!;
     session.answer(Grade.good);
-    await service.record(second.id, correct: true);
+    await service.record(second.id, Grade.good);
     // O usuário sai: a sessão é abandonada com cartões ainda na fila.
     expect(session.finished, isFalse);
 
     final rows = await reviews();
     expect(rows.map((r) => (r.cardId, r.grade)), [(first.id, Grade.again), (second.id, Grade.good)]);
+  });
+
+  test('ANS-04 serviço grava as quatro respostas e a marca de treino', () async {
+    var clock = DateTime(2026, 11, 10, 8, 0, 1);
+    final service = ReviewService(db, now: () => clock);
+
+    await service.record(cards[0].id, Grade.again);
+    clock = DateTime(2026, 11, 10, 8, 0, 2);
+    await service.record(cards[1].id, Grade.hard);
+    clock = DateTime(2026, 11, 10, 8, 0, 3);
+    await service.record(cards[2].id, Grade.good, practice: false);
+    clock = DateTime(2026, 11, 10, 8, 0, 4);
+    await service.record(cards[0].id, Grade.easy, practice: true);
+
+    final rows = await reviews();
+    expect(rows.map((r) => (r.cardId, r.grade, r.isPractice, r.reviewedAt)), [
+      (cards[0].id, Grade.again, false, DateTime(2026, 11, 10, 8, 0, 1)),
+      (cards[1].id, Grade.hard, false, DateTime(2026, 11, 10, 8, 0, 2)),
+      (cards[2].id, Grade.good, false, DateTime(2026, 11, 10, 8, 0, 3)),
+      (cards[0].id, Grade.easy, true, DateTime(2026, 11, 10, 8, 0, 4)),
+    ]);
   });
 }

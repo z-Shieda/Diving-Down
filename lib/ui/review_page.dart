@@ -25,11 +25,12 @@ class _ReviewPageState extends State<ReviewPage> {
 
   Future<void> _answer({required bool correct}) async {
     final card = widget.session.current!;
+    final grade = correct ? Grade.good : Grade.again;
     setState(() => _saving = true);
-    await _reviews.record(card.id, correct: correct);
+    await _reviews.record(card.id, grade);
     if (!mounted) return;
     setState(() {
-      widget.session.answer(correct ? Grade.good : Grade.again);
+      widget.session.answer(grade);
       _revealed = false;
       _saving = false;
     });

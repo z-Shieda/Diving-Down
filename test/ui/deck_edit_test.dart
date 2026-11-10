@@ -66,7 +66,7 @@ void main() {
     final english = await DeckService(db).create('Inglês B1', DeckLanguage.en);
     final card = await CardService(db).add(japanese.id, '水', 'água', null);
     await CardService(db).add(english.id, 'water', 'água', null);
-    await ReviewService(db).record(card.id, correct: true);
+    await ReviewService(db).record(card.id, Grade.good);
     await pumpApp(tester, db);
 
     // Cancelar não apaga nada.

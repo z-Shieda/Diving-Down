@@ -104,9 +104,9 @@ void main() {
     final reviews = ReviewService(db, now: () => DateTime(2026, 11, 9, 12));
     final gone = await cards.add(deck.id, 'ありがとう', 'obrigado', 'arigatou');
     final kept = await cards.add(deck.id, '漢字', 'kanji', null);
-    await reviews.record(gone.id, correct: true);
-    await reviews.record(gone.id, correct: false);
-    await reviews.record(kept.id, correct: false);
+    await reviews.record(gone.id, Grade.good);
+    await reviews.record(gone.id, Grade.again);
+    await reviews.record(kept.id, Grade.again);
 
     await cards.delete(gone.id);
 

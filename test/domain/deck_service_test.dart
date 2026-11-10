@@ -104,9 +104,9 @@ void main() {
     final g1 = await cards.add(gone.id, 'ありがとう', 'obrigado', 'arigatou');
     final g2 = await cards.add(gone.id, '漢字', 'kanji', null);
     final k1 = await cards.add(kept.id, 'dog', 'cachorro', null);
-    await reviews.record(g1.id, correct: true);
-    await reviews.record(g2.id, correct: false);
-    await reviews.record(k1.id, correct: true);
+    await reviews.record(g1.id, Grade.good);
+    await reviews.record(g2.id, Grade.again);
+    await reviews.record(k1.id, Grade.good);
 
     await decks.delete(gone.id);
 

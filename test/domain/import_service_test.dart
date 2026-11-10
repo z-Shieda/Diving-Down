@@ -45,7 +45,7 @@ Future<Deck> seedOriginal(AppDatabase db) async {
   final cards = CardService(db);
   final c = await cards.add(deck.id, '水', 'água', 'mizu');
   await cards.add(deck.id, '火', 'fogo', 'hi');
-  await ReviewService(db, now: () => DateTime(2026, 11, 8, 10)).record(c.id, correct: false);
+  await ReviewService(db, now: () => DateTime(2026, 11, 8, 10)).record(c.id, Grade.again);
   return deck;
 }
 
@@ -67,9 +67,9 @@ void main() {
     final t2 = DateTime(2026, 11, 9, 17, 31, 10);
     var clock = t1;
     final reviews = ReviewService(source, now: () => clock);
-    await reviews.record(kanji.id, correct: false);
+    await reviews.record(kanji.id, Grade.again);
     clock = t2;
-    await reviews.record(arigatou.id, correct: true);
+    await reviews.record(arigatou.id, Grade.good);
     final file = await ExportService(source).exportDeck(deck.id);
 
     final target = openDb();

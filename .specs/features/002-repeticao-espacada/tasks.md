@@ -184,9 +184,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Teste grava cardId, cada uma das quatro respostas, data e `isPractice`
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 70 tests pass
+- [x] Teste grava cardId, cada uma das quatro respostas, data e `isPractice`
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 70 tests pass (real: 73)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

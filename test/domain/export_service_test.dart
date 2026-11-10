@@ -30,11 +30,11 @@ void main() {
     final t3 = DateTime(2026, 11, 9, 17, 32);
     var clock = t1;
     final reviews = ReviewService(db, now: () => clock);
-    await reviews.record(kanji.id, correct: false);
+    await reviews.record(kanji.id, Grade.again);
     clock = t2;
-    await reviews.record(arigatou.id, correct: true);
+    await reviews.record(arigatou.id, Grade.good);
     clock = t3;
-    await reviews.record(dog.id, correct: true); // outro deck: não sai no arquivo
+    await reviews.record(dog.id, Grade.good); // outro deck: não sai no arquivo
 
     final file = await ExportService(db).exportDeck(deck.id);
 
