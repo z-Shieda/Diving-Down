@@ -209,7 +209,7 @@ Regras da 001 que continuam valendo: REV-01, REV-07 (sair no meio mantém as res
 | THEME-03 | P1: Tema escuro | Phase 4 (T12) | Implemented |
 | THEME-04 | P1: Tema escuro | Phase 4 (T12) | Implemented |
 | THEME-05 | P1: Tema escuro | Phase 4 (T13) | Implemented |
-| THEME-06 | P1: Tema escuro | - | Pending |
+| THEME-06 | P1: Tema escuro | Phase 4 (T14) | Implemented |
 | ANS-01 | P1: Responder | - | Pending |
 | ANS-02 | P1: Responder | - | Pending |
 | ANS-03 | P1: Responder | - | Pending |

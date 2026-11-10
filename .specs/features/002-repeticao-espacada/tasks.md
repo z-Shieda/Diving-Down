@@ -396,9 +396,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `LaunchTheme` e `NormalTheme` usam fundo escuro, com o sistema em modo claro ou escuro
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] `flutter build apk --debug` passa
+- [x] `LaunchTheme` e `NormalTheme` usam fundo escuro, com o sistema em modo claro ou escuro
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] `flutter build apk --debug` passa
+
+**Status**: ✅ Complete
 
 **Tests**: none
 **Gate**: build
