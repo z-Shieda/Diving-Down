@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:diving_down/data/database.dart';
 import 'package:diving_down/domain/anki/anki_collection.dart';
+import 'package:diving_down/domain/anki/anki_import_service.dart';
 import 'package:diving_down/domain/anki/apkg_reader.dart';
 import 'package:diving_down/ui/app.dart';
 import 'package:diving_down/ui/decks_page.dart';
@@ -29,6 +30,7 @@ Future<void> pumpApp(
   Locale system = const Locale('pt', 'BR'),
   DeckFiles files = const FilePickerDeckFiles(),
   ApkgRead readApkg = readApkgHere,
+  AnkiImportService? ankiImport,
   DateTime Function() now = DateTime.now,
   Random? random,
 }) async {
@@ -39,6 +41,7 @@ Future<void> pumpApp(
     theme: ThemeController(prefs),
     files: files,
     readApkg: readApkg,
+    ankiImport: ankiImport,
     now: now,
     random: random,
   ));

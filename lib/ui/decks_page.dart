@@ -141,6 +141,7 @@ class DecksPage extends StatefulWidget {
     required this.theme,
     this.files = const FilePickerDeckFiles(),
     this.readApkg = ApkgReader.readInIsolate,
+    this.ankiImport,
     this.now = DateTime.now,
     this.random,
   });
@@ -150,6 +151,9 @@ class DecksPage extends StatefulWidget {
   final ThemeController theme;
   final DeckFiles files;
   final ApkgRead readApkg;
+
+  /// Os testes trocam o serviço para segurar a gravação.
+  final AnkiImportService? ankiImport;
   final DateTime Function() now;
   final Random? random;
 
@@ -165,6 +169,7 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
   )..load();
 
   Timer? _midnight;
+  bool _readingApkg = false;
 
   @override
   void initState() {
@@ -267,24 +272,37 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
   }
 
   /// ANKI-01, ANKI-05, ANKI-06: a tela de importação só abre com o que importar.
+  /// IMP-02: durante a leitura, "Importar" fica desativado.
+  /// IMP-03: no fim, mostra o resultado e os decks novos.
   Future<void> _importApkg(Uint8List bytes) async {
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
-    final service = AnkiImportService(widget.db, now: widget.now);
+    final service = widget.ankiImport ?? AnkiImportService(widget.db, now: widget.now);
     final AnkiCollection collection;
     final List<AnkiNoteTypePreview> previews;
+    setState(() => _readingApkg = true);
     try {
       collection = await widget.readApkg(bytes);
       previews = service.preview(collection);
     } on RuleError catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(ruleMessage(l, e))));
       return;
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(l.ankiImportFailed)));
+      return;
+    } finally {
+      if (mounted) setState(() => _readingApkg = false);
     }
-    await navigator.push(
-      MaterialPageRoute<void>(
+    final result = await navigator.push<AnkiImportResult>(
+      MaterialPageRoute(
         builder: (_) => AnkiImportPage(collection: collection, previews: previews, service: service),
       ),
+    );
+    if (result == null || !mounted) return;
+    await _controller.load();
+    messenger.showSnackBar(
+      SnackBar(content: Text(l.ankiImportResult(result.cards, result.decks, result.ignored))),
     );
   }
 
@@ -310,11 +328,14 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
     return Scaffold(
       appBar: AppBar(
         title: Text(l.decksTitle),
+        bottom: _readingApkg
+            ? const PreferredSize(preferredSize: Size.fromHeight(4), child: LinearProgressIndicator())
+            : null,
         actions: [
           IconButton(
             icon: const Icon(Icons.file_open),
             tooltip: l.importDeck,
-            onPressed: _importDeck,
+            onPressed: _readingApkg ? null : _importDeck,
           ),
           IconButton(
             icon: const Icon(Icons.settings),

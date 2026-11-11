@@ -217,8 +217,8 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | HIS-05 | P1: Histórico | Phase 2 (T07) | Implemented |
 | HIS-06 | P1: Histórico | Phase 2 (T07) | Implemented |
 | IMP-01 | P1: Concluir | Phase 2 (T08) | Implemented |
-| IMP-02 | P1: Concluir | - | Pending |
-| IMP-03 | P1: Concluir | - | Pending |
+| IMP-02 | P1: Concluir | Phase 3 (T12) | Implemented |
+| IMP-03 | P1: Concluir | Phase 3 (T12) | Implemented |
 | IMP-04 | P1: Concluir | - | Pending |
 
 **Coverage:** 36 total, 0 mapped to tasks (tasks vêm depois da aprovação e do design).

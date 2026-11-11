@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../data/database.dart';
+import '../domain/anki/anki_import_service.dart';
 import '../domain/anki/apkg_reader.dart';
 import '../l10n/app_localizations.dart';
 import 'decks_page.dart';
@@ -17,6 +18,7 @@ class DivingDownApp extends StatelessWidget {
     required this.theme,
     this.files = const FilePickerDeckFiles(),
     this.readApkg = ApkgReader.readInIsolate,
+    this.ankiImport,
     this.now = DateTime.now,
     this.random,
   });
@@ -26,6 +28,7 @@ class DivingDownApp extends StatelessWidget {
   final ThemeController theme;
   final DeckFiles files;
   final ApkgRead readApkg;
+  final AnkiImportService? ankiImport;
   final DateTime Function() now;
   final Random? random;
 
@@ -59,6 +62,7 @@ class DivingDownApp extends StatelessWidget {
           theme: theme,
           files: files,
           readApkg: readApkg,
+          ankiImport: ankiImport,
           now: now,
           random: random,
         ),

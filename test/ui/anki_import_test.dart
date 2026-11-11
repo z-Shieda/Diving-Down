@@ -1,13 +1,18 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:diving_down/data/database.dart';
+import 'package:diving_down/domain/anki/anki_collection.dart';
+import 'package:diving_down/domain/anki/anki_import_service.dart';
+import 'package:diving_down/domain/anki/apkg_reader.dart';
 import 'package:diving_down/domain/deck_service.dart';
 import 'package:diving_down/domain/export_service.dart';
 import 'package:diving_down/ui/anki_import_page.dart';
 import 'package:diving_down/ui/decks_page.dart';
 import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/apkg_fixture.dart';
 import 'app_harness.dart';
@@ -325,7 +330,161 @@ void main() {
     // O menu pinta o fundo com a `canvasColor` do tema, sem um Material próprio.
     expect(Theme.of(tester.element(find.text('Romaji').last)).canvasColor.computeLuminance(), lessThan(0.2));
   });
+
+  testWidgets('IMP-02 mostra progresso e bloqueia', (tester) async {
+    final db = openDb();
+    final reading = Completer<void>();
+    final service = HeldAnkiImportService(db);
+    final files = pick(kana);
+    await pumpApp(
+      tester,
+      db,
+      files: files,
+      ankiImport: service,
+      readApkg: (bytes) async {
+        await reading.future;
+        return ApkgReader.read(bytes);
+      },
+    );
+
+    // Lendo o arquivo: há indicador, e um segundo toque em Importar não abre outro.
+    await tester.tap(find.byTooltip('Importar'));
+    await tester.pump();
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    await tester.tap(find.byTooltip('Importar'), warnIfMissed: false);
+    await tester.pump();
+    expect(files.opened, 1);
+    reading.complete();
+    await tester.pumpAndSettle();
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+    expect(find.byType(AnkiImportPage), findsOneWidget);
+
+    // Gravando: indicador, confirmar e cancelar desativados, e voltar não sai.
+    await tapText(tester, 'Japonês');
+    await tester.tap(find.text('Importar cartões'));
+    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.text('Importando…'), findsOneWidget);
+    expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Importar cartões')).onPressed, isNull);
+    expect(tester.widget<TextButton>(find.widgetWithText(TextButton, 'Cancelar')).onPressed, isNull);
+    await tester.tap(find.text('Importar cartões'), warnIfMissed: false);
+    await tester.pump();
+    await tester.tap(find.byType(BackButton));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byType(AnkiImportPage), findsOneWidget);
+    expect(await rowCounts(db), (0, 0, 0));
+
+    service.hold.complete();
+    await tester.pumpAndSettle();
+
+    // Um deck só: o segundo toque não virou uma "(cópia)".
+    expect(find.byType(AnkiImportPage), findsNothing);
+    expect(await rowCounts(db), (1, 2, 0));
+    expect(find.byType(ListTile), findsOneWidget);
+  });
+
+  testWidgets('IMP-02 erro inesperado na leitura libera Importar', (tester) async {
+    final db = openDb();
+    await pumpApp(tester, db, files: pick(kana), readApkg: (_) async => throw StateError('disco cheio'));
+
+    await tapImport(tester);
+
+    expect(find.text('Não foi possível importar. Nenhum dado foi alterado.'), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+    expect(tester.widget<IconButton>(find.widgetWithIcon(IconButton, Icons.file_open)).onPressed, isNotNull);
+    expect(await rowCounts(db), (0, 0, 0));
+  });
+
+  testWidgets('IMP-01 tela mostra erro de gravação e libera confirmar', (tester) async {
+    final db = openDb();
+    await pumpApp(tester, db, files: pick(kana), ankiImport: FailingAnkiImportService(db));
+    await tapImport(tester);
+
+    await tapText(tester, 'Japonês');
+    await tapText(tester, 'Importar cartões');
+
+    expect(find.text('Não foi possível importar. Nenhum dado foi alterado.'), findsOneWidget);
+    expect(find.byType(AnkiImportPage), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Importar cartões')).onPressed, isNotNull);
+    expect(await rowCounts(db), (0, 0, 0));
+  });
+
+  testWidgets('IMP-03 tela mostra resultado', (tester) async {
+    final db = openDb();
+    await openImport(tester, db, mixed);
+
+    await tapText(tester, 'Japonês');
+    await tapText(tester, 'Importar cartões');
+
+    expect(find.byType(AnkiImportPage), findsNothing);
+    expect(find.text('Importados: 2 cartões em 2 decks. Ignorados: 1.'), findsOneWidget);
+    expect(find.widgetWithText(ListTile, 'Tofugu - Hiragana'), findsOneWidget);
+    expect(find.widgetWithText(ListTile, 'Tofugu - Dakuten'), findsOneWidget);
+    expect(await rowCounts(db), (2, 2, 0));
+  });
+
+  testWidgets('IMP-03 resultado aparece em inglês', (tester) async {
+    SharedPreferences.setMockInitialValues({'interface_language': 'en'});
+    final db = openDb();
+    await pumpApp(tester, db, files: pick(mixed));
+    await tapImport(tester, tooltip: 'Import');
+
+    await tapText(tester, 'Japanese');
+    await tapText(tester, 'Import cards');
+
+    expect(find.text('Imported: 2 cards in 2 decks. Ignored: 1.'), findsOneWidget);
+  });
 }
+
+/// A gravação só começa quando o teste completa [hold].
+class HeldAnkiImportService extends AnkiImportService {
+  HeldAnkiImportService(super.db);
+
+  final hold = Completer<void>();
+
+  @override
+  Future<AnkiImportResult> importWith(
+    AnkiCollection collection,
+    Map<int, AnkiFieldMapping> mapping,
+    DeckLanguage? language,
+  ) async {
+    await hold.future;
+    return super.importWith(collection, mapping, language);
+  }
+}
+
+/// A gravação falha com um erro que não é de regra.
+class FailingAnkiImportService extends AnkiImportService {
+  FailingAnkiImportService(super.db);
+
+  @override
+  Future<AnkiImportResult> importWith(
+    AnkiCollection collection,
+    Map<int, AnkiFieldMapping> mapping,
+    DeckLanguage? language,
+  ) async =>
+      throw StateError('disco cheio');
+}
+
+/// Dois decks com cartões e uma nota de lacuna, que fica de fora.
+const mixed = ApkgData(
+  noteTypes: [
+    ApkgNoteType(10, 'Básico+', ['Kana', 'Romaji', 'Dica']),
+    ApkgNoteType(30, 'Lacunas', ['Text', 'Extra'], cloze: true),
+  ],
+  decks: [
+    ApkgDeck(1, ['Tofugu', 'Hiragana']),
+    ApkgDeck(2, ['Tofugu', 'Dakuten']),
+    ApkgDeck(3, ['Vazio']),
+  ],
+  notes: [
+    ApkgNote(1000, 10, ['あ', 'a', 'ah']),
+    ApkgNote(2000, 10, ['が', 'ga', 'gah']),
+    ApkgNote(3000, 30, ['{{c1::x}}', '']),
+  ],
+  cards: [ApkgCard(1, 1000, 1), ApkgCard(2, 2000, 2), ApkgCard(3, 3000, 1)],
+);
 
 /// Dois tipos de nota importáveis e um só de lacunas.
 const twoTypes = ApkgData(

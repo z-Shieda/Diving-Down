@@ -31,15 +31,31 @@ class _AnkiImportPageState extends State<AnkiImportPage> {
   DeckLanguage? _language;
   String? _error;
 
+  /// IMP-02: enquanto for `true`, a tela não aceita outra importação nem sair.
+  bool _importing = false;
+
   Future<void> _confirm() async {
     final l = AppLocalizations.of(context);
     final navigator = Navigator.of(context);
+    setState(() {
+      _importing = true;
+      _error = null;
+    });
+    String error;
     try {
-      await widget.service.importWith(widget.collection, _mapping, _language);
-      navigator.pop();
+      navigator.pop(await widget.service.importWith(widget.collection, _mapping, _language));
+      return;
     } on RuleError catch (e) {
-      if (mounted) setState(() => _error = ruleMessage(l, e));
+      error = ruleMessage(l, e);
+    } catch (_) {
+      // IMP-01: a transação já desfez tudo.
+      error = l.ankiImportFailed;
     }
+    if (!mounted) return;
+    setState(() {
+      _importing = false;
+      _error = error;
+    });
   }
 
   Widget _selector({
@@ -111,58 +127,78 @@ class _AnkiImportPageState extends State<AnkiImportPage> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(l.ankiImportTitle)),
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(l.deckLanguage),
-                  Wrap(
-                    spacing: 8,
+    return PopScope(
+      canPop: !_importing,
+      child: Scaffold(
+        appBar: AppBar(title: Text(l.ankiImportTitle)),
+        body: Column(
+          children: [
+            Expanded(
+              // Os campos escolhidos não mudam com a gravação em andamento.
+              child: IgnorePointer(
+                ignoring: _importing,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      for (final language in DeckLanguage.values)
-                        ChoiceChip(
-                          label: Text(languageLabel(l, language)),
-                          selected: _language == language,
-                          onSelected: (_) => setState(() => _language = language),
+                      Text(l.deckLanguage),
+                      Wrap(
+                        spacing: 8,
+                        children: [
+                          for (final language in DeckLanguage.values)
+                            ChoiceChip(
+                              label: Text(languageLabel(l, language)),
+                              selected: _language == language,
+                              onSelected: (_) => setState(() => _language = language),
+                            ),
+                        ],
+                      ),
+                      for (final type in widget.previews) _block(type),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (_error != null) ...[
+                      Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                      const SizedBox(height: 8),
+                    ],
+                    if (_importing) ...[
+                      Row(
+                        children: [
+                          const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2)),
+                          const SizedBox(width: 12),
+                          Expanded(child: Text(l.ankiImporting)),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                    Wrap(
+                      alignment: WrapAlignment.end,
+                      spacing: 8,
+                      children: [
+                        TextButton(
+                          onPressed: _importing ? null : () => Navigator.of(context).pop(),
+                          child: Text(l.cancel),
                         ),
-                    ],
-                  ),
-                  for (final type in widget.previews) _block(type),
-                ],
-              ),
-            ),
-          ),
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (_error != null) ...[
-                    Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
-                    const SizedBox(height: 8),
+                        FilledButton(onPressed: _importing ? null : _confirm, child: Text(l.ankiImportConfirm)),
+                      ],
+                    ),
                   ],
-                  Wrap(
-                    alignment: WrapAlignment.end,
-                    spacing: 8,
-                    children: [
-                      TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(l.cancel)),
-                      FilledButton(onPressed: _confirm, child: Text(l.ankiImportConfirm)),
-                    ],
-                  ),
-                ],
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

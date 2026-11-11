@@ -332,10 +332,12 @@ T09 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Testes de widget `IMP-02` e `IMP-03` (texto exato e decks novos na lista)
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] `flutter build apk --debug` passa
-- [ ] Test count: pelo menos 164 tests pass
+- [x] Testes de widget `IMP-02` e `IMP-03` (texto exato e decks novos na lista)
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] `flutter build apk --debug` passa
+- [x] Test count: 194 tests pass (piso: 164)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: build
