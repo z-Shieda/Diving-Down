@@ -26,6 +26,18 @@ class DivingDownApp extends StatelessWidget {
   final DateTime Function() now;
   final Random? random;
 
+  /// THEME-05: o Material inverte a cor do aviso de rodapé; aqui ele fica escuro.
+  static ThemeData _darkTheme() {
+    final scheme = ColorScheme.fromSeed(seedColor: Colors.indigo, brightness: Brightness.dark);
+    return ThemeData(
+      colorScheme: scheme,
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: scheme.surfaceContainerHigh,
+        contentTextStyle: TextStyle(color: scheme.onSurface),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -33,7 +45,7 @@ class DivingDownApp extends StatelessWidget {
       builder: (context, _) => MaterialApp(
         onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
         theme: ThemeData(colorSchemeSeed: Colors.indigo),
-        darkTheme: ThemeData(colorSchemeSeed: Colors.indigo, brightness: Brightness.dark),
+        darkTheme: _darkTheme(),
         themeMode: theme.mode,
         locale: locale.locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,

@@ -635,6 +635,9 @@ Proof: run unit | ✅ SRS-10 intervalo não passa de 36500 dias
 **C42** - A lista recalcula "N para hoje" ao voltar ao app em outro dia (DAY-08, DAY-09; finding F2 do Verifier)
 Proof: run unit | ✅ DAY-09 lista recalcula ao voltar em outro dia
 
+**C43** - O aviso de rodapé tem fundo escuro e texto claro no tema escuro (THEME-05, AC 5)
+Proof: run unit | ✅ THEME-05 aviso de rodapé usa fundo escuro
+
 ---
 
 ## Phase Execution Map

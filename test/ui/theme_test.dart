@@ -106,6 +106,24 @@ void main() {
     expect(brightnessOn(tester, 'Meus decks'), Brightness.dark);
   });
 
+  testWidgets('THEME-05 aviso de rodapé usa fundo escuro', (tester) async {
+    final db = openDb();
+    await DeckService(db).create('Japonês N5', DeckLanguage.ja);
+    await pumpApp(tester, db);
+    await tester.tap(find.text('Japonês N5'));
+    await tester.pumpAndSettle();
+
+    // Deck sem cartões: "Revisar" mostra o aviso de rodapé.
+    await tester.tap(find.text('Revisar'));
+    await tester.pumpAndSettle();
+
+    const message = 'Este deck não tem cartões.';
+    expect(find.byType(SnackBar), findsOneWidget);
+    expectDarkBackground(tester, find.text(message), 'aviso de rodapé');
+    final text = DefaultTextStyle.of(tester.element(find.text(message))).style.color!;
+    expect(text.computeLuminance(), greaterThan(0.5), reason: 'texto do aviso: $text');
+  });
+
   testWidgets('THEME-05 telas usam fundo escuro', (tester) async {
     final db = openDb();
     final deck = await DeckService(db).create('Japonês N5', DeckLanguage.ja);

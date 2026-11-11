@@ -50,7 +50,7 @@ Respostas de 2026-11-10 —. Detalhes em `context.md`.
 | Tela nativa de abertura | Sempre escura, antes de o app saber a escolha | O pedido fala em escuro "por completo"; o sistema mostra essa tela antes do app carregar | y |
 | Algoritmo (SM-2 ou FSRS) | Decidido no Design, com recomendação | Decisão técnica; os critérios abaixo valem para os dois | y |
 | Sessão aberta na virada do dia | A fila é montada ao iniciar e não muda até o fim | Uma fila que muda no meio confunde o placar | y |
-| Teto do intervalo | 36500 dias (100 anos) | Sem teto a data estoura com histórico longo (finding F3 do Verifier); não afeta o uso normal | n - a confirmar com o usuário |
+| Teto do intervalo | 36500 dias (100 anos) | Sem teto a data estoura com histórico longo (finding F3 do Verifier); não afeta o uso normal | y |
 | Concorrência | N/A because um único usuário em um aparelho por vez; sincronização é a 004 | — | y |
 | Login, permissões, limites de uso | N/A because app pessoal sem conta | — | y |
 | Dependência externa | N/A because nada usa rede (AD-002) | — | y |
@@ -74,7 +74,7 @@ Respostas de 2026-11-10 —. Detalhes em `context.md`.
 2. WHEN o usuário escolhe "Claro" nas configurações THEN o sistema SHALL mostrar o tema claro sem precisar reabrir o app <!-- THEME-02 -->
 3. WHEN o usuário escolhe "Escuro" nas configurações THEN o sistema SHALL mostrar o tema escuro sem precisar reabrir o app <!-- THEME-03 -->
 4. WHEN o usuário fecha e reabre o app THEN o sistema SHALL manter o tema escolhido <!-- THEME-04 -->
-5. WHILE o tema escuro está ativo o sistema SHALL mostrar lista de decks, cartões, revisão, configurações, formulários e menus com fundo escuro <!-- THEME-05 -->
+5. WHILE o tema escuro está ativo o sistema SHALL mostrar lista de decks, cartões, revisão, configurações, formulários, menus e avisos de rodapé com fundo escuro <!-- THEME-05; avisos incluídos em 2026-11-10 - -->
 6. WHEN o app inicia no Android ou no Windows THEN o sistema SHALL mostrar fundo escuro antes da primeira tela <!-- THEME-06 -->
 
 **Independent Test**: Abrir o app sem dados: a abertura e todas as telas estão escuras; trocar para Claro muda na hora; reabrir mantém Claro.
