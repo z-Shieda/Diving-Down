@@ -1,9 +1,15 @@
 import 'package:diving_down/data/database.dart';
 import 'package:diving_down/domain/anki/anki_collection.dart';
 import 'package:diving_down/domain/anki/anki_import_service.dart';
+import 'package:diving_down/domain/anki/apkg_reader.dart';
+import 'package:diving_down/domain/daily_queue_service.dart';
+import 'package:diving_down/domain/deck_service.dart';
 import 'package:diving_down/domain/rule_error.dart';
+import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/apkg_fixture.dart';
 
 const kana = AnkiNoteType(id: 1, name: 'Kana', fields: ['Kana', 'Romaji', 'Mnemonic', 'Audio'], isCloze: false);
 const basic = AnkiNoteType(id: 2, name: 'Basic', fields: ['Front', 'Back'], isCloze: false);
@@ -105,5 +111,217 @@ void main() {
             .having((e) => e.reason, 'reason', 'nenhum cartão para importar')),
       );
     }
+  });
+
+  const kanaMapping = {1: AnkiFieldMapping(front: 0, back: 1, reading: 2)};
+  const basicMapping = {2: AnkiFieldMapping(front: 0, back: 1)};
+
+  /// Cartões em ordem de estudo, como a fila os ordena.
+  Future<List<Card>> cardsInOrder() => (db.select(db.cards)
+        ..orderBy([
+          (c) => OrderingTerm(expression: c.createdAt),
+          (c) => OrderingTerm(expression: c.id),
+        ]))
+      .get();
+
+  Future<List<Deck>> decksById() =>
+      (db.select(db.decks)..orderBy([(d) => OrderingTerm(expression: d.id)])).get();
+
+  test('MAP-03 serviço usa os campos escolhidos', () async {
+    await service.importWith(
+      AnkiCollection(noteTypes: const [kana], notes: [
+        note(100, kana, ['<b>あ</b>', 'a', 'mnemônico', 'áudio']),
+      ]),
+      {1: const AnkiFieldMapping(front: 1, back: 2, reading: 0)},
+      DeckLanguage.ja,
+    );
+
+    final card = (await cardsInOrder()).single;
+    expect(card.front, 'a');
+    expect(card.back, 'mnemônico');
+    expect(card.reading, 'あ');
+  });
+
+  test('MAP-04 serviço importa sem leitura', () async {
+    await service.importWith(
+      AnkiCollection(noteTypes: const [kana], notes: [
+        note(100, kana, ['あ', 'a', 'não entra', '']),
+      ]),
+      {1: const AnkiFieldMapping(front: 0, back: 1)},
+      DeckLanguage.ja,
+    );
+
+    final card = (await cardsInOrder()).single;
+    expect(card.front, 'あ');
+    expect(card.back, 'a');
+    expect(card.reading, isNull);
+  });
+
+  test('MAP-04 leitura vazia depois da limpeza fica sem leitura', () async {
+    await service.importWith(
+      AnkiCollection(noteTypes: const [kana], notes: [
+        note(100, kana, ['あ', 'a', '[sound:a.mp3]', '']),
+      ]),
+      kanaMapping,
+      DeckLanguage.ja,
+    );
+
+    expect((await cardsInOrder()).single.reading, isNull);
+  });
+
+  test('CONT-05 ignora nota vazia', () async {
+    final result = await service.importWith(
+      AnkiCollection(noteTypes: const [basic], notes: [
+        note(100, basic, ['Entra', 'Sim']),
+        note(101, basic, ['[sound:a.mp3]', 'Sem frente']),
+        note(102, basic, ['Sem verso', '<img src="a.png">&nbsp;']),
+        note(103, basic, ['Só um campo']),
+      ]),
+      basicMapping,
+      DeckLanguage.en,
+    );
+
+    expect((await cardsInOrder()).map((c) => c.front), ['Entra']);
+    expect(result.cards, 1);
+    expect(result.ignored, 3);
+  });
+
+  test('CONT-06 ignora cloze', () async {
+    final result = await service.importWith(
+      AnkiCollection(noteTypes: const [basic, cloze], notes: [
+        note(100, basic, ['Entra', 'Sim']),
+        note(101, cloze, ['Tipo cloze', 'x']),
+        note(102, basic, ['Um {{c1::buraco}}', 'x'], isCloze: true),
+        note(103, cloze, ['Deck só de cloze', 'x'], deckId: 11, deckName: 'Só cloze'),
+      ]),
+      basicMapping,
+      DeckLanguage.en,
+    );
+
+    expect((await cardsInOrder()).map((c) => c.front), ['Entra']);
+    expect((await decksById()).map((d) => d.name), ['Deck']);
+    expect(result.cards, 1);
+    expect(result.decks, 1);
+    expect(result.ignored, 3);
+  });
+
+  test('CONT-07 um cartão por nota', () async {
+    const data = ApkgData(
+      noteTypes: [ApkgNoteType(2, 'Basic', ['Front', 'Back'])],
+      decks: [ApkgDeck(1, ['Reverso']), ApkgDeck(2, ['Normal'])],
+      notes: [ApkgNote(100, 2, ['F', 'V'])],
+      cards: [ApkgCard(200, 100, 1, ord: 1), ApkgCard(201, 100, 2, ord: 0)],
+    );
+
+    final result = await service.importWith(
+      ApkgReader.read(buildApkg(data, ApkgFormat.latest)),
+      basicMapping,
+      DeckLanguage.en,
+    );
+
+    expect((await cardsInOrder()).map((c) => (c.front, c.back)), [('F', 'V')]);
+    expect((await decksById()).map((d) => d.name), ['Normal']);
+    expect(result.cards, 1);
+    expect(result.ignored, 0);
+  });
+
+  const tofugu = ApkgData(
+    noteTypes: [ApkgNoteType(2, 'Basic', ['Front', 'Back'])],
+    decks: [
+      ApkgDeck(1, ['Default']),
+      ApkgDeck(10, ['Tofugu Hiragana Anki Deck']),
+      ApkgDeck(11, ['Tofugu Hiragana Anki Deck', '1: Hiragana']),
+      ApkgDeck(12, ['Tofugu Hiragana Anki Deck', '2: Dakuten']),
+    ],
+    notes: [
+      ApkgNote(100, 2, ['あ', 'a']),
+      ApkgNote(101, 2, ['い', 'i']),
+      ApkgNote(102, 2, ['が', 'ga']),
+    ],
+    cards: [ApkgCard(200, 100, 11), ApkgCard(201, 101, 11), ApkgCard(202, 102, 12)],
+  );
+  const tofuguNames = ['Tofugu Hiragana Anki Deck - 1: Hiragana', 'Tofugu Hiragana Anki Deck - 2: Dakuten'];
+
+  test('SUB-01 um deck por subdeck', () async {
+    final result = await service.importWith(
+      ApkgReader.read(buildApkg(tofugu, ApkgFormat.latest)),
+      basicMapping,
+      DeckLanguage.ja,
+    );
+
+    final decks = await decksById();
+    expect(decks, hasLength(2));
+    expect(decks.map((d) => d.language), [DeckLanguage.ja, DeckLanguage.ja]);
+    expect(decks.map((d) => d.newCardsPerDay), [20, 20]);
+    Future<List<String>> frontsOf(Deck deck) async =>
+        (await (db.select(db.cards)..where((c) => c.deckId.equals(deck.id))).get()).map((c) => c.front).toList();
+    expect(await frontsOf(decks[0]), ['あ', 'い']);
+    expect(await frontsOf(decks[1]), ['が']);
+    expect(result.decks, 2);
+  });
+
+  test('SUB-02 nome com caminho completo', () async {
+    for (final format in ApkgFormat.values) {
+      final other = AppDatabase(NativeDatabase.memory());
+      addTearDown(other.close);
+
+      await AnkiImportService(other).importWith(
+        ApkgReader.read(buildApkg(tofugu, format)),
+        basicMapping,
+        DeckLanguage.ja,
+      );
+
+      final decks = await (other.select(other.decks)..orderBy([(d) => OrderingTerm(expression: d.id)])).get();
+      expect(decks.map((d) => d.name), tofuguNames, reason: format.name);
+    }
+  });
+
+  test('SUB-03 deck vazio não é criado', () async {
+    await service.importWith(
+      ApkgReader.read(buildApkg(tofugu, ApkgFormat.latest)),
+      basicMapping,
+      DeckLanguage.ja,
+    );
+
+    final names = (await decksById()).map((d) => d.name);
+    expect(names, isNot(contains('Default')));
+    expect(names, isNot(contains('Tofugu Hiragana Anki Deck')));
+    expect(names, tofuguNames);
+  });
+
+  test('SUB-04 nome repetido vira cópia', () async {
+    final collection = AnkiCollection(noteTypes: const [basic], notes: [
+      note(100, basic, ['F', 'V'], deckName: 'Japonês'),
+    ]);
+    await DeckService(db).create('japonês', DeckLanguage.ja);
+
+    await service.importWith(collection, basicMapping, DeckLanguage.ja);
+    await service.importWith(collection, basicMapping, DeckLanguage.ja);
+
+    expect((await decksById()).map((d) => d.name), ['japonês', 'Japonês (cópia)', 'Japonês (cópia 2)']);
+  });
+
+  test('SUB-05 mantém a ordem das notas', () async {
+    // 22 notas no mesmo segundo, fora de ordem, e uma de um segundo antes.
+    const second = 1600000000000;
+    final sameSecond = [for (var i = 21; i >= 0; i--) note(second + i * 10, basic, ['n$i', 'v'])];
+    final earlier = note(second - 1, basic, ['antes', 'v']);
+
+    await service.importWith(
+      AnkiCollection(noteTypes: const [basic], notes: [...sameSecond, earlier]),
+      basicMapping,
+      DeckLanguage.en,
+    );
+
+    final expected = ['antes', for (var i = 0; i < 22; i++) 'n$i'];
+    final cards = await cardsInOrder();
+    expect(cards.map((c) => c.front), expected);
+    expect(cards.first.createdAt, DateTime.fromMillisecondsSinceEpoch(second - 1000));
+    expect(cards.last.createdAt, DateTime.fromMillisecondsSinceEpoch(second));
+
+    // NEW-04: o limite de 20 novos pega os primeiros na ordem das notas.
+    final deck = (await decksById()).single;
+    final queue = await DailyQueueService(db).queueFor(deck.id);
+    expect(queue.map((c) => c.front).toSet(), expected.take(20).toSet());
   });
 }

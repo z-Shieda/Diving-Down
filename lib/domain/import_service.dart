@@ -22,7 +22,7 @@ class ImportService {
     final decks = DeckService(_db);
 
     return _db.transaction(() async {
-      final name = await _freeName(decks, parsed.name);
+      final name = await freeName(decks, parsed.name);
       final createdAt = _now();
       final deck = await _db.into(_db.decks).insertReturning(DecksCompanion.insert(
             name: name,
@@ -53,7 +53,7 @@ class ImportService {
   }
 
   /// EXP-04/EXP-05: `nome`, depois `nome (cópia)`, `nome (cópia 2)`, `nome (cópia 3)`...
-  static Future<String> _freeName(DeckService decks, String name) async {
+  static Future<String> freeName(DeckService decks, String name) async {
     if (!await decks.nameTaken(name)) return name;
     var candidate = '$name (cópia)';
     for (var n = 2; await decks.nameTaken(candidate); n++) {

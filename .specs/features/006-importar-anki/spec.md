@@ -202,14 +202,14 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | CONT-02 | P1: Conteúdo | Phase 1 (T01) | Implemented |
 | CONT-03 | P1: Conteúdo | Phase 1 (T01) | Implemented |
 | CONT-04 | P1: Conteúdo | Phase 1 (T01) | Implemented |
-| CONT-05 | P1: Conteúdo | - | Pending |
-| CONT-06 | P1: Conteúdo | - | Pending |
-| CONT-07 | P1: Conteúdo | - | Pending |
-| SUB-01 | P1: Decks | - | Pending |
-| SUB-02 | P1: Decks | - | Pending |
-| SUB-03 | P1: Decks | - | Pending |
-| SUB-04 | P1: Decks | - | Pending |
-| SUB-05 | P1: Decks | - | Pending |
+| CONT-05 | P1: Conteúdo | Phase 2 (T06) | Implemented |
+| CONT-06 | P1: Conteúdo | Phase 2 (T06) | Implemented |
+| CONT-07 | P1: Conteúdo | Phase 2 (T06) | Implemented |
+| SUB-01 | P1: Decks | Phase 2 (T06) | Implemented |
+| SUB-02 | P1: Decks | Phase 2 (T06) | Implemented |
+| SUB-03 | P1: Decks | Phase 2 (T06) | Implemented |
+| SUB-04 | P1: Decks | Phase 2 (T06) | Implemented |
+| SUB-05 | P1: Decks | Phase 2 (T06) | Implemented |
 | HIS-01 | P1: Histórico | - | Pending |
 | HIS-02 | P1: Histórico | - | Pending |
 | HIS-03 | P1: Histórico | - | Pending |

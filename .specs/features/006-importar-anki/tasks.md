@@ -191,9 +191,11 @@ T09 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Testes `MAP-03`, `MAP-04`, `CONT-05`, `CONT-06`, `CONT-07`, `SUB-01`, `SUB-02`, `SUB-03`, `SUB-04` (cópia), `SUB-05` (ordem por `notes.id`)
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 142 tests pass
+- [x] Testes `MAP-03`, `MAP-04`, `CONT-05`, `CONT-06`, `CONT-07`, `SUB-01`, `SUB-02`, `SUB-03`, `SUB-04` (cópia), `SUB-05` (ordem por `notes.id`)
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 155 tests pass (piso: 142)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

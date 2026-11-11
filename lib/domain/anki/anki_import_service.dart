@@ -1,4 +1,8 @@
+import 'package:drift/drift.dart';
+
 import '../../data/database.dart';
+import '../deck_service.dart';
+import '../import_service.dart';
 import '../rule_error.dart';
 import 'anki_collection.dart';
 import 'anki_text.dart';
@@ -35,12 +39,66 @@ class AnkiNoteTypePreview {
   final AnkiFieldMapping suggested;
 }
 
+/// O que entrou e o que ficou de fora.
+class AnkiImportResult {
+  const AnkiImportResult({required this.cards, required this.decks, required this.ignored});
+
+  final int cards;
+  final int decks;
+  final int ignored;
+}
+
 /// Regras da importação do Anki. Toda a leitura já aconteceu em `ApkgReader`.
 class AnkiImportService {
-  AnkiImportService(this._db);
+  AnkiImportService(this._db, {DateTime Function()? now}) : _now = now ?? DateTime.now;
 
-  // ignore: unused_field
   final AppDatabase _db;
+  final DateTime Function() _now;
+
+  /// Cria os decks e os cartões com os campos de [mapping], por tipo de nota.
+  Future<AnkiImportResult> importWith(
+    AnkiCollection collection,
+    Map<int, AnkiFieldMapping> mapping,
+    DeckLanguage? language,
+  ) async {
+    final deckService = DeckService(_db);
+    final deckIds = <int, int>{};
+    var cards = 0;
+    var ignored = 0;
+
+    // SUB-05: a fila ordena por `createdAt` e `id`, e o `id` desempata notas do mesmo segundo.
+    final notes = [...collection.notes]..sort((a, b) => a.id.compareTo(b.id));
+    for (final note in notes) {
+      if (!_importable(note)) {
+        ignored++;
+        continue;
+      }
+      final fields = mapping[note.noteTypeId]!;
+      final front = _text(note, fields.front!);
+      final back = _text(note, fields.back!);
+      if (front.isEmpty || back.isEmpty) {
+        ignored++;
+        continue;
+      }
+      final reading = fields.reading == null ? '' : _text(note, fields.reading!);
+
+      // O deck só existe se ao menos um cartão entrar (SUB-01, SUB-03).
+      final deckId = deckIds[note.deckId] ??= await _db.into(_db.decks).insert(DecksCompanion.insert(
+            name: await ImportService.freeName(deckService, note.deckName),
+            language: language!,
+            createdAt: _now(),
+          ));
+      await _db.into(_db.cards).insert(CardsCompanion.insert(
+            deckId: deckId,
+            front: front,
+            back: back,
+            reading: Value(reading.isEmpty ? null : reading),
+            createdAt: DateTime.fromMillisecondsSinceEpoch(note.id),
+          ));
+      cards++;
+    }
+    return AnkiImportResult(cards: cards, decks: deckIds.length, ignored: ignored);
+  }
 
   /// Tipos de nota com cartões importáveis, com exemplo e sugestão (MAP-01, MAP-02).
   /// Sem nenhum, recusa o arquivo (ANKI-06).
