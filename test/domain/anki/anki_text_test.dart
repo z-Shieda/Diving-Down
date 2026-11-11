@@ -39,6 +39,30 @@ void main() {
     expect(AnkiText.clean('[sound:x.mp3]<img src="y.png">texto'), 'texto');
   });
 
+  test('CONT-01 remove comentários, style e script', () {
+    expect(AnkiText.clean('<!--StartFragment-->texto<!--EndFragment-->'), 'texto');
+    expect(AnkiText.clean('a<!-- várias\nlinhas -->b'), 'ab');
+    expect(AnkiText.clean('<style>.x{color:red}</style>texto'), 'texto');
+    expect(AnkiText.clean('<STYLE type="text/css">p{}</STYLE>texto'), 'texto');
+    expect(AnkiText.clean('<script>var a=1;</script>texto'), 'texto');
+    expect(AnkiText.clean('<script>if (a < b) x();</script>um<br>dois'), 'um\ndois');
+  });
+
+  test('CONT-02 decodifica entidades nomeadas do HTML', () {
+    expect(AnkiText.clean('a &rarr; b'), 'a → b');
+    expect(AnkiText.clean('&alpha;&Omega;&sigmaf;'), 'αΩς');
+    expect(AnkiText.clean('&oelig; &Scaron; &hearts;'), 'œ Š ♥');
+    expect(AnkiText.clean('a&ensp;b'), 'a b');
+    expect(AnkiText.clean('&infin; &ne; &le; &euro;'), '∞ ≠ ≤ €');
+  });
+
+  test('CONT-03 remove imagem com aspas soltas no atributo', () {
+    expect(AnkiText.clean("<img src=it's.png>texto"), 'texto');
+    expect(AnkiText.clean('<img src=a"b.png>texto'), 'texto');
+    // Aspas fechadas continuam protegendo o ">" de dentro do atributo.
+    expect(AnkiText.clean('<img src="a>b.png">texto'), 'texto');
+  });
+
   test('CONT-04 preserva Unicode', () {
     expect(AnkiText.clean('あ'), 'あ');
     expect(AnkiText.clean('漢字'), '漢字');

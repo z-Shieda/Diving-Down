@@ -149,10 +149,12 @@ void main() {
   });
 
   testWidgets('MAP-01 tela mostra campos e exemplo', (tester) async {
-    await openImport(tester, openDb(), twoTypes);
+    await openImport(tester, openDb(), twoTypesTwoNotes);
 
     expect(find.text('Básico+'), findsOneWidget);
     expect(find.text('Kana: あ'), findsOneWidget);
+    // O exemplo é a primeira nota do tipo, não a última.
+    expect(find.text('Kana: い'), findsNothing);
     expect(find.text('Romaji: a'), findsOneWidget);
     expect(find.text('Dica: ah'), findsOneWidget);
     await tester.ensureVisible(find.text('Vocab'));
@@ -502,6 +504,25 @@ const twoTypes = ApkgData(
     ApkgNote(3000, 30, ['{{c1::x}}', '']),
   ],
   cards: [ApkgCard(1, 1000, 1), ApkgCard(2, 2000, 1), ApkgCard(3, 3000, 1)],
+);
+
+/// [twoTypes] com uma segunda nota de "Básico+", criada depois da primeira.
+const twoTypesTwoNotes = ApkgData(
+  noteTypes: [
+    ApkgNoteType(10, 'Básico+', ['Kana', 'Romaji', 'Dica']),
+    ApkgNoteType(20, 'Vocab', ['Word', 'Meaning']),
+    ApkgNoteType(30, 'Lacunas', ['Text', 'Extra'], cloze: true),
+  ],
+  decks: [
+    ApkgDeck(1, ['Tofugu']),
+  ],
+  notes: [
+    ApkgNote(1000, 10, ['あ', 'a', 'ah']),
+    ApkgNote(1001, 10, ['い', 'i', 'ih']),
+    ApkgNote(2000, 20, ['犬', 'dog <b>bold</b>']),
+    ApkgNote(3000, 30, ['{{c1::x}}', '']),
+  ],
+  cards: [ApkgCard(1, 1000, 1), ApkgCard(4, 1001, 1), ApkgCard(2, 2000, 1), ApkgCard(3, 3000, 1)],
 );
 
 Future<void> openImport(WidgetTester tester, AppDatabase db, ApkgData data) async {
