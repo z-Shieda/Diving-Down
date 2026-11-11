@@ -191,13 +191,13 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | ANKI-05 | P1: Abrir | Phase 3 (T10) | Implemented |
 | ANKI-06 | P1: Abrir | Phase 3 (T10) | Implemented |
 | ANKI-07 | P1: Abrir | Phase 3 (T10) | Implemented |
-| MAP-01 | P1: Campos | - | Pending |
-| MAP-02 | P1: Campos | - | Pending |
-| MAP-03 | P1: Campos | - | Pending |
-| MAP-04 | P1: Campos | - | Pending |
-| MAP-05 | P1: Campos | - | Pending |
-| MAP-06 | P1: Campos | - | Pending |
-| MAP-07 | P1: Campos | - | Pending |
+| MAP-01 | P1: Campos | Phase 3 (T11) | Implemented |
+| MAP-02 | P1: Campos | Phase 3 (T11) | Implemented |
+| MAP-03 | P1: Campos | Phase 3 (T11) | Implemented |
+| MAP-04 | P1: Campos | Phase 3 (T11) | Implemented |
+| MAP-05 | P1: Campos | Phase 3 (T11) | Implemented |
+| MAP-06 | P1: Campos | Phase 3 (T11) | Implemented |
+| MAP-07 | P1: Campos | Phase 3 (T11) | Implemented |
 | CONT-01 | P1: Conteúdo | Phase 1 (T01) | Implemented |
 | CONT-02 | P1: Conteúdo | Phase 1 (T01) | Implemented |
 | CONT-03 | P1: Conteúdo | Phase 1 (T01) | Implemented |

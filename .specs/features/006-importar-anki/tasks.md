@@ -308,10 +308,12 @@ T09 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Testes de widget `MAP-01` a `MAP-07`, com gestos e textos exatos
-- [ ] A tela funciona a 360 px de largura e no tema escuro
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 162 tests pass
+- [x] Testes de widget `MAP-01` a `MAP-07`, com gestos e textos exatos
+- [x] A tela funciona a 360 px de largura e no tema escuro
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 189 tests pass (piso: 162)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick
