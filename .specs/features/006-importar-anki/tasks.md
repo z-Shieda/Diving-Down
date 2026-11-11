@@ -461,6 +461,9 @@ Proof: walk - em modo avião no emulador Android, importar `All Decks.apkg` e ve
 **C37** - Cartão em deck filtrado entra no deck de origem (SUB-06, AC 6)
 Proof: run unit | ✅ SUB-06 cartão em deck filtrado entra no deck de origem
 
+**C38** - A mensagem final usa "1 cartão" e "1 deck" no singular (IMP-03, AC 3; pedido em 2026-11-11)
+Proof: run unit | ✅ IMP-03 resultado usa singular para um cartão e um deck
+
 ---
 
 ## Phase Execution Map

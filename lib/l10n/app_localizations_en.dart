@@ -304,6 +304,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String ankiImportResult(int cards, int decks, int ignored) {
-    return 'Imported: $cards cards in $decks decks. Ignored: $ignored.';
+    String _temp0 = intl.Intl.pluralLogic(
+      cards,
+      locale: localeName,
+      other: '$cards cards',
+      one: '1 card',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      decks,
+      locale: localeName,
+      other: '$decks decks',
+      one: '1 deck',
+    );
+    return 'Imported: $_temp0 in $_temp1. Ignored: $ignored.';
   }
 }

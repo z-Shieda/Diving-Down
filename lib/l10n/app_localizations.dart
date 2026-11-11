@@ -611,7 +611,7 @@ abstract class AppLocalizations {
   /// No description provided for @ankiImportResult.
   ///
   /// In pt, this message translates to:
-  /// **'Importados: {cards} cartões em {decks} decks. Ignorados: {ignored}.'**
+  /// **'Importados: {cards, plural, =1{1 cartão} other{{cards} cartões}} em {decks, plural, =1{1 deck} other{{decks} decks}}. Ignorados: {ignored}.'**
   String ankiImportResult(int cards, int decks, int ignored);
 }
 

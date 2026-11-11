@@ -140,4 +140,14 @@ void main() {
     expect(lookupAppLocalizations(const Locale('en')).ankiImportResult(101, 3, 2),
         'Imported: 101 cards in 3 decks. Ignored: 2.');
   });
+
+  test('IMP-03 resultado usa singular para um cartão e um deck', () {
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    final en = lookupAppLocalizations(const Locale('en'));
+
+    expect(pt.ankiImportResult(1, 1, 0), 'Importados: 1 cartão em 1 deck. Ignorados: 0.');
+    expect(en.ankiImportResult(1, 1, 0), 'Imported: 1 card in 1 deck. Ignored: 0.');
+    expect(pt.ankiImportResult(2, 1, 1), 'Importados: 2 cartões em 1 deck. Ignorados: 1.');
+    expect(en.ankiImportResult(1, 2, 3), 'Imported: 1 card in 2 decks. Ignored: 3.');
+  });
 }

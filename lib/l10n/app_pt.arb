@@ -176,7 +176,7 @@
   "ankiImportConfirm": "Importar cartões",
   "ankiImporting": "Importando…",
   "ankiImportFailed": "Não foi possível importar. Nenhum dado foi alterado.",
-  "ankiImportResult": "Importados: {cards} cartões em {decks} decks. Ignorados: {ignored}.",
+  "ankiImportResult": "Importados: {cards, plural, =1{1 cartão} other{{cards} cartões}} em {decks, plural, =1{1 deck} other{{decks} decks}}. Ignorados: {ignored}.",
   "@ankiImportResult": {
     "placeholders": {
       "cards": {"type": "int"},

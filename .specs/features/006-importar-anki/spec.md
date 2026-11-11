@@ -46,6 +46,7 @@ Respostas de 2026-11-10 — e. Detalhes em `context.md`.
 | Cartões suspensos | Entram normalmente | O app não tem suspensão | y |
 | Importar o mesmo deck de novo | Regra atual: "(cópia)" | EXP-04 e EXP-05 | y |
 | Campos sugeridos | 1º campo Frente, 2º Verso, 3º Leitura, se existir | Corresponde à sugestão aceita para o arquivo do usuário | y |
+| "Nenhum" nos três seletores e seletor do Android sem filtro de tipo | Mantidos como implementados | user delegated: "2 e 3 tanto faz, pode fazer o que voce achar melhor, nao tem problema." | y |
 | Tamanho máximo do arquivo | Sem limite no MVP | Uso pessoal | y |
 | Concorrência | N/A because um único usuário em um aparelho por vez | — | y |
 | Login, permissões, limites de uso | N/A because app pessoal sem conta | — | y |
@@ -166,7 +167,7 @@ Respostas de 2026-11-10 — e. Detalhes em `context.md`.
 
 1. IF ocorre um erro durante a gravação THEN o sistema SHALL desfazer a importação inteira e não alterar nenhum dado <!-- IMP-01 -->
 2. WHILE a importação está em andamento o sistema SHALL mostrar um indicador de progresso e impedir uma segunda importação <!-- IMP-02 -->
-3. WHEN a importação termina THEN o sistema SHALL mostrar "Importados: N cartões em M decks. Ignorados: K." e os decks novos na lista <!-- IMP-03 -->
+3. WHEN a importação termina THEN o sistema SHALL mostrar "Importados: N cartões em M decks. Ignorados: K." e os decks novos na lista, no singular quando N ou M é 1 ("1 cartão", "1 deck") <!-- IMP-03; singular pedido em 2026-11-11 - -->
 4. The system SHALL importar sem nenhuma conexão de rede <!-- IMP-04 -->
 
 **Independent Test**: Em modo avião, importar `All Decks.apkg` e ver "Importados: 101 cartões em 3 decks. Ignorados: 0."

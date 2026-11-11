@@ -85,5 +85,5 @@
   "ankiImportConfirm": "Import cards",
   "ankiImporting": "Importing…",
   "ankiImportFailed": "Could not import. No data was changed.",
-  "ankiImportResult": "Imported: {cards} cards in {decks} decks. Ignored: {ignored}."
+  "ankiImportResult": "Imported: {cards, plural, =1{1 card} other{{cards} cards}} in {decks, plural, =1{1 deck} other{{decks} decks}}. Ignored: {ignored}."
 }
