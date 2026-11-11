@@ -21,9 +21,10 @@ class FakeDeckFiles implements DeckFiles {
   final saved = <String, String>{};
 
   @override
-  Future<String?> open() async {
+  Future<DeckFile?> open() async {
     opened++;
-    return toOpen;
+    final contents = toOpen;
+    return contents == null ? null : DeckFile('deck.json', utf8.encode(contents));
   }
 
   @override

@@ -284,10 +284,12 @@ T09 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Testes de widget `ANKI-01`, `ANKI-05` (texto exato), `ANKI-07`, com o seletor simulado
-- [ ] Testes da 001 mudam só o simulador, com os mesmos nomes e asserções
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 155 tests pass
+- [x] Testes de widget `ANKI-01`, `ANKI-05` (texto exato), `ANKI-07`, com o seletor simulado
+- [x] Testes da 001 mudam só o simulador, com os mesmos nomes e asserções
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 179 tests pass (piso: 155)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

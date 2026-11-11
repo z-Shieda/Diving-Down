@@ -1,11 +1,16 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../data/database.dart';
+import '../domain/anki/anki_collection.dart';
+import '../domain/anki/anki_import_service.dart';
+import '../domain/anki/apkg_reader.dart';
 import '../domain/daily_queue_service.dart';
 import '../domain/deck_service.dart';
 import '../domain/export_service.dart';
@@ -13,6 +18,7 @@ import '../domain/import_service.dart';
 import '../domain/rule_error.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
+import 'anki_import_page.dart';
 import 'cards_page.dart';
 import 'settings_page.dart';
 
@@ -23,11 +29,22 @@ String languageLabel(AppLocalizations l, DeckLanguage language) => switch (langu
       DeckLanguage.pt => l.languagePt,
     };
 
+/// Arquivo escolhido no seletor.
+class DeckFile {
+  const DeckFile(this.name, this.bytes);
+
+  final String name;
+  final Uint8List bytes;
+}
+
+/// Lê um `.apkg`. Os testes trocam a leitura em isolate por uma que controlam.
+typedef ApkgRead = Future<AnkiCollection> Function(Uint8List bytes);
+
 /// Escolher e salvar arquivos de deck. A tela recebe esta interface para os
 /// testes simularem o seletor do sistema.
 abstract interface class DeckFiles {
-  /// Conteúdo do arquivo escolhido, ou `null` quando o usuário cancela.
-  Future<String?> open();
+  /// Arquivo escolhido, ou `null` quando o usuário cancela.
+  Future<DeckFile?> open();
 
   /// Salva [contents]; devolve `false` quando o usuário cancela.
   Future<bool> save(String fileName, String contents);
@@ -38,10 +55,14 @@ class FilePickerDeckFiles implements DeckFiles {
   const FilePickerDeckFiles();
 
   @override
-  Future<String?> open() async {
-    final file = await FilePicker.pickFile(type: FileType.custom, allowedExtensions: ['json']);
+  Future<DeckFile?> open() async {
+    // O Android filtra por tipo MIME e não conhece `.apkg`: com o filtro, só o
+    // `.json` ficaria selecionável.
+    final file = Platform.isAndroid
+        ? await FilePicker.pickFile()
+        : await FilePicker.pickFile(type: FileType.custom, allowedExtensions: ['json', 'apkg']);
     if (file == null) return null;
-    return utf8.decode(await file.readAsBytes(), allowMalformed: true);
+    return DeckFile(file.name, await file.readAsBytes());
   }
 
   @override
@@ -119,6 +140,7 @@ class DecksPage extends StatefulWidget {
     required this.locale,
     required this.theme,
     this.files = const FilePickerDeckFiles(),
+    this.readApkg = ApkgReader.readInIsolate,
     this.now = DateTime.now,
     this.random,
   });
@@ -127,6 +149,7 @@ class DecksPage extends StatefulWidget {
   final LocaleController locale;
   final ThemeController theme;
   final DeckFiles files;
+  final ApkgRead readApkg;
   final DateTime Function() now;
   final Random? random;
 
@@ -230,15 +253,39 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
   Future<void> _importDeck() async {
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final contents = await widget.files.open();
-    if (contents == null) return;
+    final file = await widget.files.open();
+    if (file == null || !mounted) return;
+    if (ApkgReader.isApkg(file.name)) return _importApkg(file.bytes);
     String message;
     try {
+      final contents = utf8.decode(file.bytes, allowMalformed: true);
       message = l.deckImported((await _controller.importFile(contents)).name);
     } on RuleError catch (e) {
       message = ruleMessage(l, e);
     }
     messenger.showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  /// ANKI-01, ANKI-05, ANKI-06: a tela de importação só abre com o que importar.
+  Future<void> _importApkg(Uint8List bytes) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    final service = AnkiImportService(widget.db, now: widget.now);
+    final AnkiCollection collection;
+    final List<AnkiNoteTypePreview> previews;
+    try {
+      collection = await widget.readApkg(bytes);
+      previews = service.preview(collection);
+    } on RuleError catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(ruleMessage(l, e))));
+      return;
+    }
+    await navigator.push(
+      MaterialPageRoute<void>(
+        builder: (_) => AnkiImportPage(collection: collection, previews: previews, service: service),
+      ),
+    );
   }
 
   /// EDIT-05: só apaga depois da confirmação.

@@ -1,6 +1,9 @@
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:diving_down/data/database.dart';
+import 'package:diving_down/domain/anki/anki_collection.dart';
+import 'package:diving_down/domain/anki/apkg_reader.dart';
 import 'package:diving_down/ui/app.dart';
 import 'package:diving_down/ui/decks_page.dart';
 import 'package:diving_down/ui/settings_page.dart';
@@ -16,12 +19,16 @@ AppDatabase openDb() {
   return db;
 }
 
+/// Lê sem isolate: o relógio falso do teste de tela não espera por `Isolate.run`.
+Future<AnkiCollection> readApkgHere(Uint8List bytes) async => ApkgReader.read(bytes);
+
 /// Abre o app como na primeira vez, com o sistema em [system].
 Future<void> pumpApp(
   WidgetTester tester,
   AppDatabase db, {
   Locale system = const Locale('pt', 'BR'),
   DeckFiles files = const FilePickerDeckFiles(),
+  ApkgRead readApkg = readApkgHere,
   DateTime Function() now = DateTime.now,
   Random? random,
 }) async {
@@ -31,6 +38,7 @@ Future<void> pumpApp(
     locale: LocaleController(prefs, system),
     theme: ThemeController(prefs),
     files: files,
+    readApkg: readApkg,
     now: now,
     random: random,
   ));

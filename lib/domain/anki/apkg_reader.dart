@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
@@ -15,6 +16,12 @@ abstract final class ApkgReader {
   static const _latestSchema = 18;
   static const _legacySchema = 11;
   static final _clozeMark = RegExp(r'\{\{c\d+::');
+
+  /// O arquivo escolhido em "Importar" é um pacote do Anki (ANKI-01).
+  static bool isApkg(String fileName) => fileName.toLowerCase().endsWith('.apkg');
+
+  /// [read] fora da thread da tela, para ela não travar (IMP-02).
+  static Future<AnkiCollection> readInIsolate(Uint8List bytes) => Isolate.run(() => read(bytes));
 
   static AnkiCollection read(Uint8List bytes) {
     final archive = _openZip(bytes);

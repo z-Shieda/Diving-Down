@@ -53,6 +53,25 @@ void main() {
     expectSample(ApkgReader.read(buildApkg(sample, ApkgFormat.latest)));
   });
 
+  test('ANKI-01 só nome terminado em .apkg é pacote do Anki', () {
+    expect(ApkgReader.isApkg('All Decks.apkg'), isTrue);
+    expect(ApkgReader.isApkg('DECK.APKG'), isTrue);
+    expect(ApkgReader.isApkg('deck.json'), isFalse);
+    expect(ApkgReader.isApkg('apkg.json'), isFalse);
+    expect(ApkgReader.isApkg('apkg'), isFalse);
+  });
+
+  test('ANKI-02 leitura em isolate devolve a coleção', () async {
+    expectSample(await ApkgReader.readInIsolate(buildApkg(sample, ApkgFormat.latest)));
+  });
+
+  test('ANKI-05 leitura em isolate mantém o motivo da recusa', () async {
+    await expectLater(
+      ApkgReader.readInIsolate(Uint8List.fromList('não é zip'.codeUnits)),
+      throwsImportReason(ImportReason.apkgNotZip),
+    );
+  });
+
   test('ANKI-02 frame zstd do fixture não traz o tamanho', () {
     final apkg = buildApkg(sample, ApkgFormat.latest);
     final entry = ZipDecoder().decodeBytes(apkg, throwOnError: true).find('collection.anki21b')!;
