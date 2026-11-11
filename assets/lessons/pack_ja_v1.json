@@ -1,0 +1,2358 @@
+{
+ "pacote": "ja-v1",
+ "licenca": "CC BY-SA 4.0",
+ "fontes": [
+  {
+   "nome": "JMdict (EDRDG)",
+   "licenca": "CC BY-SA 4.0",
+   "site": "https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project"
+  },
+  {
+   "nome": "Tatoeba",
+   "licenca": "CC BY 2.0 FR",
+   "site": "https://tatoeba.org"
+  }
+ ],
+ "licoes": [
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 1 - Cumprimentos",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "こんにちは",
+     "kana": "こんにちは",
+     "traducao": "olá; boa tarde",
+     "exemplo": "こんにちは、トム。",
+     "exemplo_traducao": "Olá, Tom."
+    },
+    {
+     "escrita": "さよなら",
+     "kana": "さよなら",
+     "traducao": "tchau",
+     "exemplo": "彼女は手を振ってさよならした。",
+     "exemplo_traducao": "Ela acenou e deu tchau."
+    },
+    {
+     "escrita": "ただいま",
+     "kana": "ただいま",
+     "traducao": "cheguei (em casa)",
+     "exemplo": "ただいま、お母さん。",
+     "exemplo_traducao": "Cheguei, mãe!"
+    },
+    {
+     "escrita": "いらっしゃい",
+     "kana": "いらっしゃい",
+     "traducao": "seja bem-vindo",
+     "exemplo": "明日またいらっしゃい。",
+     "exemplo_traducao": "Venha de novo amanhã."
+    },
+    {
+     "escrita": "よろしく",
+     "kana": "よろしく",
+     "traducao": "lembranças; conto com você",
+     "exemplo": "皆さんによろしく。",
+     "exemplo_traducao": "Mande lembranças a todos."
+    },
+    {
+     "escrita": "おめでとう",
+     "kana": "おめでとう",
+     "traducao": "parabéns",
+     "exemplo": "結婚おめでとう。",
+     "exemplo_traducao": "Parabéns pelo casamento!"
+    },
+    {
+     "escrita": "ありがとう",
+     "kana": "ありがとう",
+     "traducao": "obrigado",
+     "exemplo": "色々ありがとう。",
+     "exemplo_traducao": "Obrigado por tudo."
+    },
+    {
+     "escrita": "ありがとうございます",
+     "kana": "ありがとうございます",
+     "traducao": "muito obrigado",
+     "exemplo": "情報をありがとうございます。",
+     "exemplo_traducao": "Obrigado pela informação."
+    },
+    {
+     "escrita": "どうぞ",
+     "kana": "どうぞ",
+     "traducao": "por favor; fique à vontade",
+     "exemplo": "どうぞテレビをつけてください。",
+     "exemplo_traducao": "Ligue a televisão, por favor."
+    },
+    {
+     "escrita": "気をつける",
+     "kana": "きをつける",
+     "traducao": "tomar cuidado",
+     "exemplo": "電車に乗るときは足元に気をつけなさい。",
+     "exemplo_traducao": "Ao embarcar no trem, tenha cuidado onde pisa."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 2 - Desculpas e respostas",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "すみません",
+     "kana": "すみません",
+     "traducao": "com licença; desculpe",
+     "exemplo": "すみません、この席あいていますか。",
+     "exemplo_traducao": "Com licença, este lugar está livre?"
+    },
+    {
+     "escrita": "ごめん",
+     "kana": "ごめん",
+     "traducao": "foi mal",
+     "exemplo": "待たせてごめん。",
+     "exemplo_traducao": "Desculpe a demora."
+    },
+    {
+     "escrita": "申し訳ありません",
+     "kana": "もうしわけありません",
+     "traducao": "sinto muito",
+     "exemplo": "遅刻して申し訳ありません。",
+     "exemplo_traducao": "Desculpe-me pelo atraso."
+    },
+    {
+     "escrita": "構いません",
+     "kana": "かまいません",
+     "traducao": "não tem problema",
+     "exemplo": "私は構いませんよ。",
+     "exemplo_traducao": "Por mim, tudo bem."
+    },
+    {
+     "escrita": "お願いします",
+     "kana": "おねがいします",
+     "traducao": "por favor (pedindo)",
+     "exemplo": "魚をお願いします。",
+     "exemplo_traducao": "Peixe, por favor."
+    },
+    {
+     "escrita": "ください",
+     "kana": "ください",
+     "traducao": "me dê; por favor, faça",
+     "exemplo": "目を開けてください。",
+     "exemplo_traducao": "Abra seus olhos, por favor."
+    },
+    {
+     "escrita": "はい",
+     "kana": "はい",
+     "traducao": "sim",
+     "exemplo": "「ケンは忙しいですか」「はい」",
+     "exemplo_traducao": "“O Ken está ocupado?” “Sim.”"
+    },
+    {
+     "escrita": "いいえ",
+     "kana": "いいえ",
+     "traducao": "não",
+     "exemplo": "いいえ、知りません。",
+     "exemplo_traducao": "Não, não sei."
+    },
+    {
+     "escrita": "うん",
+     "kana": "うん",
+     "traducao": "aham",
+     "exemplo": "うん、時々はね。",
+     "exemplo_traducao": "Aham, às vezes."
+    },
+    {
+     "escrita": "なるほど",
+     "kana": "なるほど",
+     "traducao": "entendi; faz sentido",
+     "exemplo": "ああ、なるほど！",
+     "exemplo_traducao": "Ah, entendi!"
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 3 - Eu, você e os outros",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "私",
+     "kana": "わたし",
+     "traducao": "eu",
+     "exemplo": "私もそう思う。",
+     "exemplo_traducao": "Eu também acho."
+    },
+    {
+     "escrita": "あなた",
+     "kana": "あなた",
+     "traducao": "você",
+     "exemplo": "あなたは学生ですか。",
+     "exemplo_traducao": "Você é estudante?"
+    },
+    {
+     "escrita": "彼",
+     "kana": "かれ",
+     "traducao": "ele; namorado",
+     "exemplo": "彼は詩人だ。",
+     "exemplo_traducao": "Ele é poeta."
+    },
+    {
+     "escrita": "彼女",
+     "kana": "かのじょ",
+     "traducao": "ela; namorada",
+     "exemplo": "彼女は早起きだ。",
+     "exemplo_traducao": "Ela acorda cedo."
+    },
+    {
+     "escrita": "私たち",
+     "kana": "わたしたち",
+     "traducao": "nós",
+     "exemplo": "私たちは今日家にいます。",
+     "exemplo_traducao": "Nós vamos ficar em casa hoje."
+    },
+    {
+     "escrita": "彼ら",
+     "kana": "かれら",
+     "traducao": "eles",
+     "exemplo": "今夜彼らに会います。",
+     "exemplo_traducao": "Vou encontrá-los hoje à noite."
+    },
+    {
+     "escrita": "君",
+     "kana": "きみ",
+     "traducao": "você (informal)",
+     "exemplo": "これは君の自転車？",
+     "exemplo_traducao": "Essa é a sua bicicleta?"
+    },
+    {
+     "escrita": "僕",
+     "kana": "ぼく",
+     "traducao": "eu (masculino)",
+     "exemplo": "僕は若い。",
+     "exemplo_traducao": "Eu sou jovem."
+    },
+    {
+     "escrita": "自分",
+     "kana": "じぶん",
+     "traducao": "si mesmo",
+     "exemplo": "自分でその問題を解きなさい。",
+     "exemplo_traducao": "Resolva você mesmo o problema."
+    },
+    {
+     "escrita": "みな",
+     "kana": "みな",
+     "traducao": "todos",
+     "exemplo": "君以外みな行くだろう。",
+     "exemplo_traducao": "Parece que vão todos, exceto você."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 4 - Família",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "父",
+     "kana": "ちち",
+     "traducao": "pai",
+     "exemplo": "私の父はいつも忙しい。",
+     "exemplo_traducao": "Meu pai está sempre ocupado."
+    },
+    {
+     "escrita": "母",
+     "kana": "はは",
+     "traducao": "mãe",
+     "exemplo": "母は私より早く起きる。",
+     "exemplo_traducao": "Minha mãe se levanta mais cedo do que eu."
+    },
+    {
+     "escrita": "両親",
+     "kana": "りょうしん",
+     "traducao": "pais",
+     "exemplo": "両親を紹介させて下さい。",
+     "exemplo_traducao": "Deixe que eu lhe apresente meus pais."
+    },
+    {
+     "escrita": "家族",
+     "kana": "かぞく",
+     "traducao": "família",
+     "exemplo": "私の家族は全員、早起きだ。",
+     "exemplo_traducao": "Minha família toda acorda cedo."
+    },
+    {
+     "escrita": "子供",
+     "kana": "こども",
+     "traducao": "criança; filhos",
+     "exemplo": "私は子供がいません。",
+     "exemplo_traducao": "Não tenho filhos."
+    },
+    {
+     "escrita": "息子",
+     "kana": "むすこ",
+     "traducao": "filho",
+     "exemplo": "彼の息子は８歳だ。",
+     "exemplo_traducao": "O filho dele tem oito anos."
+    },
+    {
+     "escrita": "娘",
+     "kana": "むすめ",
+     "traducao": "filha",
+     "exemplo": "彼らには娘が二人いる。",
+     "exemplo_traducao": "Eles têm duas filhas."
+    },
+    {
+     "escrita": "兄",
+     "kana": "あに",
+     "traducao": "irmão mais velho",
+     "exemplo": "私の兄は音楽が好きだ。",
+     "exemplo_traducao": "Meu irmão mais velho gosta de música."
+    },
+    {
+     "escrita": "妹",
+     "kana": "いもうと",
+     "traducao": "irmã mais nova",
+     "exemplo": "私の妹は有名だ。",
+     "exemplo_traducao": "Minha irmã mais nova é famosa."
+    },
+    {
+     "escrita": "結婚",
+     "kana": "けっこん",
+     "traducao": "casamento",
+     "exemplo": "彼は先月アンと結婚した。",
+     "exemplo_traducao": "Ele se casou com Ann no mês passado."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 5 - Pessoas",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "人",
+     "kana": "ひと",
+     "traducao": "pessoa",
+     "exemplo": "人は経験から学ぶ。",
+     "exemplo_traducao": "As pessoas aprendem com a experiência."
+    },
+    {
+     "escrita": "男",
+     "kana": "おとこ",
+     "traducao": "homem",
+     "exemplo": "彼は小柄な男です。",
+     "exemplo_traducao": "Ele é um homem baixinho."
+    },
+    {
+     "escrita": "女性",
+     "kana": "じょせい",
+     "traducao": "mulher",
+     "exemplo": "トムが金持ちの女性と結婚したと聞いた。",
+     "exemplo_traducao": "Ouvi dizer que o Tom se casou com uma mulher rica."
+    },
+    {
+     "escrita": "少年",
+     "kana": "しょうねん",
+     "traducao": "menino",
+     "exemplo": "向こうにいる少年は彼の弟です。",
+     "exemplo_traducao": "O menino ali é irmão dele."
+    },
+    {
+     "escrita": "少女",
+     "kana": "しょうじょ",
+     "traducao": "menina",
+     "exemplo": "少女は眠りについた。",
+     "exemplo_traducao": "A menina adormeceu."
+    },
+    {
+     "escrita": "友達",
+     "kana": "ともだち",
+     "traducao": "amigo",
+     "exemplo": "彼は私の友達です。",
+     "exemplo_traducao": "Ele é meu amigo."
+    },
+    {
+     "escrita": "人間",
+     "kana": "にんげん",
+     "traducao": "ser humano",
+     "exemplo": "人間は死をのがれられない。",
+     "exemplo_traducao": "O ser humano não escapa da morte."
+    },
+    {
+     "escrita": "名前",
+     "kana": "なまえ",
+     "traducao": "nome",
+     "exemplo": "名前と住所を言ってください。",
+     "exemplo_traducao": "Seu nome e endereço, por favor."
+    },
+    {
+     "escrita": "医者",
+     "kana": "いしゃ",
+     "traducao": "médico",
+     "exemplo": "私は医者です。",
+     "exemplo_traducao": "Eu sou médico."
+    },
+    {
+     "escrita": "先生",
+     "kana": "せんせい",
+     "traducao": "professor",
+     "exemplo": "私は先生です。",
+     "exemplo_traducao": "Sou professor."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 6 - Escola",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "学校",
+     "kana": "がっこう",
+     "traducao": "escola",
+     "exemplo": "私は、バスで学校に行く。",
+     "exemplo_traducao": "Vou de ônibus à escola."
+    },
+    {
+     "escrita": "学生",
+     "kana": "がくせい",
+     "traducao": "estudante",
+     "exemplo": "私は学生です。",
+     "exemplo_traducao": "Eu sou estudante."
+    },
+    {
+     "escrita": "生徒",
+     "kana": "せいと",
+     "traducao": "aluno",
+     "exemplo": "トムは生徒です。",
+     "exemplo_traducao": "Tom é aluno."
+    },
+    {
+     "escrita": "大学",
+     "kana": "だいがく",
+     "traducao": "universidade",
+     "exemplo": "大学は駅から遠いんです。",
+     "exemplo_traducao": "A faculdade fica longe da estação."
+    },
+    {
+     "escrita": "勉強",
+     "kana": "べんきょう",
+     "traducao": "estudo",
+     "exemplo": "彼女は英語の勉強で忙しい。",
+     "exemplo_traducao": "Ela está ocupada estudando inglês."
+    },
+    {
+     "escrita": "試験",
+     "kana": "しけん",
+     "traducao": "prova; exame",
+     "exemplo": "試験に失敗した。",
+     "exemplo_traducao": "Ele foi reprovado na prova."
+    },
+    {
+     "escrita": "英語",
+     "kana": "えいご",
+     "traducao": "inglês (língua)",
+     "exemplo": "英語は学びやすい。",
+     "exemplo_traducao": "O inglês é fácil de aprender."
+    },
+    {
+     "escrita": "言葉",
+     "kana": "ことば",
+     "traducao": "palavra; língua",
+     "exemplo": "彼の言葉には偽りが無い。",
+     "exemplo_traducao": "Não há falsidade nas palavras dele."
+    },
+    {
+     "escrita": "教える",
+     "kana": "おしえる",
+     "traducao": "ensinar",
+     "exemplo": "電話の使い方を教えてください。",
+     "exemplo_traducao": "Me ensine a usar o telefone, por favor."
+    },
+    {
+     "escrita": "本",
+     "kana": "ほん",
+     "traducao": "livro",
+     "exemplo": "この本は間違いだらけだ。",
+     "exemplo_traducao": "Este livro está cheio de erros."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 7 - Perguntas",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "何",
+     "kana": "なに",
+     "traducao": "o quê",
+     "exemplo": "それは何ですか。",
+     "exemplo_traducao": "O que é isso?"
+    },
+    {
+     "escrita": "誰",
+     "kana": "だれ",
+     "traducao": "quem",
+     "exemplo": "彼の心を捕まえているのは誰ですか。",
+     "exemplo_traducao": "Quem conquistou o coração dele?"
+    },
+    {
+     "escrita": "どこ",
+     "kana": "どこ",
+     "traducao": "onde",
+     "exemplo": "お手洗いはどこですか。",
+     "exemplo_traducao": "Onde fica o banheiro?"
+    },
+    {
+     "escrita": "いつ",
+     "kana": "いつ",
+     "traducao": "quando",
+     "exemplo": "いつ家に帰りましたか。",
+     "exemplo_traducao": "Quando você voltou para casa?"
+    },
+    {
+     "escrita": "どう",
+     "kana": "どう",
+     "traducao": "como; que tal",
+     "exemplo": "どう思う？",
+     "exemplo_traducao": "O que você acha?"
+    },
+    {
+     "escrita": "どんな",
+     "kana": "どんな",
+     "traducao": "que tipo de",
+     "exemplo": "どんな所がお好きですか。",
+     "exemplo_traducao": "De que tipo de lugar você gosta?"
+    },
+    {
+     "escrita": "どちら",
+     "kana": "どちら",
+     "traducao": "qual (dos dois)",
+     "exemplo": "りんごとバナナどちらが好きですか。",
+     "exemplo_traducao": "Você prefere maçãs ou bananas?"
+    },
+    {
+     "escrita": "なぜ",
+     "kana": "なぜ",
+     "traducao": "por quê",
+     "exemplo": "なぜ彼がここにいるのですか。",
+     "exemplo_traducao": "Por que ele está aqui?"
+    },
+    {
+     "escrita": "いくら",
+     "kana": "いくら",
+     "traducao": "quanto custa",
+     "exemplo": "このソファーはいくらですか。",
+     "exemplo_traducao": "Quanto custa este sofá?"
+    },
+    {
+     "escrita": "何か",
+     "kana": "なにか",
+     "traducao": "alguma coisa",
+     "exemplo": "何か言うことはありますか。",
+     "exemplo_traducao": "Você tem algo a dizer?"
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 8 - Isto e aquilo",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "これ",
+     "kana": "これ",
+     "traducao": "isto",
+     "exemplo": "これが住所です。",
+     "exemplo_traducao": "Este é o endereço."
+    },
+    {
+     "escrita": "それ",
+     "kana": "それ",
+     "traducao": "isso",
+     "exemplo": "それは偽物です。",
+     "exemplo_traducao": "Isso é falso."
+    },
+    {
+     "escrita": "この",
+     "kana": "この",
+     "traducao": "este; esta",
+     "exemplo": "このりんごは甘い。",
+     "exemplo_traducao": "Esta maçã é doce."
+    },
+    {
+     "escrita": "その",
+     "kana": "その",
+     "traducao": "esse; essa",
+     "exemplo": "先週彼はその賞を得た。",
+     "exemplo_traducao": "Ele ganhou esse prêmio na semana passada."
+    },
+    {
+     "escrita": "あの",
+     "kana": "あの",
+     "traducao": "aquele; aquela",
+     "exemplo": "あのベンチに座ろう。",
+     "exemplo_traducao": "Vamos sentar naquele banco."
+    },
+    {
+     "escrita": "ここ",
+     "kana": "ここ",
+     "traducao": "aqui",
+     "exemplo": "ここで少し休もう。",
+     "exemplo_traducao": "Vamos descansar um pouco aqui."
+    },
+    {
+     "escrita": "そこ",
+     "kana": "そこ",
+     "traducao": "aí; lá",
+     "exemplo": "トムもそこにいました。",
+     "exemplo_traducao": "Tom também estava lá."
+    },
+    {
+     "escrita": "これら",
+     "kana": "これら",
+     "traducao": "estes; estas",
+     "exemplo": "これらの箱はプラスチック製です。",
+     "exemplo_traducao": "Estas caixas são de plástico."
+    },
+    {
+     "escrita": "こんな",
+     "kana": "こんな",
+     "traducao": "deste tipo",
+     "exemplo": "こんなの信じない。",
+     "exemplo_traducao": "Não acredito numa coisa dessas."
+    },
+    {
+     "escrita": "そんな",
+     "kana": "そんな",
+     "traducao": "desse tipo",
+     "exemplo": "そんな馬鹿な。",
+     "exemplo_traducao": "Que absurdo!"
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 9 - Dias e horas",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "今",
+     "kana": "いま",
+     "traducao": "agora",
+     "exemplo": "君は今何をしているの。",
+     "exemplo_traducao": "O que você está fazendo agora?"
+    },
+    {
+     "escrita": "今日",
+     "kana": "きょう",
+     "traducao": "hoje",
+     "exemplo": "今日は日曜日だ。",
+     "exemplo_traducao": "Hoje é domingo."
+    },
+    {
+     "escrita": "昨日",
+     "kana": "きのう",
+     "traducao": "ontem",
+     "exemplo": "昨日は曇っていた。",
+     "exemplo_traducao": "Estava nublado ontem."
+    },
+    {
+     "escrita": "明日",
+     "kana": "あした",
+     "traducao": "amanhã",
+     "exemplo": "明日学校でね。",
+     "exemplo_traducao": "Vejo você amanhã na escola!"
+    },
+    {
+     "escrita": "毎日",
+     "kana": "まいにち",
+     "traducao": "todo dia",
+     "exemplo": "私は毎日英語を話します。",
+     "exemplo_traducao": "Falo inglês todos os dias."
+    },
+    {
+     "escrita": "朝",
+     "kana": "あさ",
+     "traducao": "manhã",
+     "exemplo": "朝から雨が降っている。",
+     "exemplo_traducao": "Está chovendo desde cedo."
+    },
+    {
+     "escrita": "夜",
+     "kana": "よる",
+     "traducao": "noite",
+     "exemplo": "夜は雨になるらしい。",
+     "exemplo_traducao": "Parece que vai chover esta noite."
+    },
+    {
+     "escrita": "時間",
+     "kana": "じかん",
+     "traducao": "tempo; hora",
+     "exemplo": "私は時間がない。",
+     "exemplo_traducao": "Não tenho tempo."
+    },
+    {
+     "escrita": "時",
+     "kana": "とき",
+     "traducao": "momento; quando",
+     "exemplo": "別れる時がやって来た。",
+     "exemplo_traducao": "É chegada a hora de nos separarmos."
+    },
+    {
+     "escrita": "年",
+     "kana": "ねん",
+     "traducao": "ano",
+     "exemplo": "私は二十年前に生まれた。",
+     "exemplo_traducao": "Eu nasci há vinte anos."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 10 - Números e quantidades",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "一つ",
+     "kana": "ひとつ",
+     "traducao": "um (objeto)",
+     "exemplo": "卵を一つ茹でてよ。",
+     "exemplo_traducao": "Cozinhe um ovo para mim."
+    },
+    {
+     "escrita": "二つ",
+     "kana": "ふたつ",
+     "traducao": "dois (objetos)",
+     "exemplo": "人には耳が2つある。",
+     "exemplo_traducao": "As pessoas têm duas orelhas."
+    },
+    {
+     "escrita": "一人",
+     "kana": "ひとり",
+     "traducao": "uma pessoa; sozinho",
+     "exemplo": "私は一人の弟がいます。",
+     "exemplo_traducao": "Eu tenho um irmão mais novo."
+    },
+    {
+     "escrita": "二人",
+     "kana": "ふたり",
+     "traducao": "duas pessoas",
+     "exemplo": "彼らには娘が二人いる。",
+     "exemplo_traducao": "Eles têm duas filhas."
+    },
+    {
+     "escrita": "一番",
+     "kana": "いちばん",
+     "traducao": "o mais; número um",
+     "exemplo": "ナイル川は世界で一番長い川です。",
+     "exemplo_traducao": "O Nilo é o rio mais longo do mundo."
+    },
+    {
+     "escrita": "一日",
+     "kana": "いちにち",
+     "traducao": "um dia; o dia todo",
+     "exemplo": "一日に６時間、授業があります。",
+     "exemplo_traducao": "Por dia há seis horas de aula."
+    },
+    {
+     "escrita": "分",
+     "kana": "ふん",
+     "traducao": "minuto",
+     "exemplo": "５分お待ちください。",
+     "exemplo_traducao": "Espere cinco minutos, por favor."
+    },
+    {
+     "escrita": "円",
+     "kana": "えん",
+     "traducao": "iene",
+     "exemplo": "円はドルより安い。",
+     "exemplo_traducao": "O iene vale menos que o dólar."
+    },
+    {
+     "escrita": "ドル",
+     "kana": "ドル",
+     "traducao": "dólar",
+     "exemplo": "彼はその口紅に２０ドル払った。",
+     "exemplo_traducao": "Ele pagou vinte dólares por esse batom."
+    },
+    {
+     "escrita": "かかる",
+     "kana": "かかる",
+     "traducao": "levar (tempo); custar",
+     "exemplo": "その問題を解くのに私は５分かかった。",
+     "exemplo_traducao": "Levei 5 minutos para resolver esse problema."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 11 - Quanto?",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "たくさん",
+     "kana": "たくさん",
+     "traducao": "muito; bastante",
+     "exemplo": "彼はたくさん食べる。",
+     "exemplo_traducao": "Ele come muito."
+    },
+    {
+     "escrita": "少し",
+     "kana": "すこし",
+     "traducao": "um pouco",
+     "exemplo": "ここで少し休もう。",
+     "exemplo_traducao": "Vamos descansar um pouco aqui."
+    },
+    {
+     "escrita": "ちょっと",
+     "kana": "ちょっと",
+     "traducao": "um pouquinho; um instante",
+     "exemplo": "ちょっと散歩に出かけませんか。",
+     "exemplo_traducao": "Que tal darmos uma voltinha?"
+    },
+    {
+     "escrita": "とても",
+     "kana": "とても",
+     "traducao": "muito (intensidade)",
+     "exemplo": "今とても眠い。",
+     "exemplo_traducao": "Estou com muito sono agora."
+    },
+    {
+     "escrita": "非常に",
+     "kana": "ひじょうに",
+     "traducao": "extremamente",
+     "exemplo": "自分自身を知ることは非常に難しい。",
+     "exemplo_traducao": "Conhecer a si mesmo é extremamente difícil."
+    },
+    {
+     "escrita": "全く",
+     "kana": "まったく",
+     "traducao": "totalmente; nada (com negação)",
+     "exemplo": "私の意見はあなたのとは全く違う。",
+     "exemplo_traducao": "Minha opinião é completamente diferente da sua."
+    },
+    {
+     "escrita": "すべて",
+     "kana": "すべて",
+     "traducao": "tudo",
+     "exemplo": "すべての道はローマに通ず。",
+     "exemplo_traducao": "Todos os caminhos levam a Roma."
+    },
+    {
+     "escrita": "ほとんど",
+     "kana": "ほとんど",
+     "traducao": "quase",
+     "exemplo": "彼は化学はほとんど勉強しない。",
+     "exemplo_traducao": "Ele quase não estuda química."
+    },
+    {
+     "escrita": "もっと",
+     "kana": "もっと",
+     "traducao": "mais",
+     "exemplo": "あなたにはもっとよい案を提案してほしい。",
+     "exemplo_traducao": "Eu gostaria que você sugerisse uma ideia melhor."
+    },
+    {
+     "escrita": "最も",
+     "kana": "もっとも",
+     "traducao": "o mais",
+     "exemplo": "彼はみんなのなかで最も速く走った。",
+     "exemplo_traducao": "Ele correu mais rápido que todos."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 12 - Verbos básicos",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "する",
+     "kana": "する",
+     "traducao": "fazer",
+     "exemplo": "何してるの？",
+     "exemplo_traducao": "O que está fazendo?"
+    },
+    {
+     "escrita": "ある",
+     "kana": "ある",
+     "traducao": "haver; ter (coisas)",
+     "exemplo": "鳥には翼がある。",
+     "exemplo_traducao": "Um pássaro tem asas."
+    },
+    {
+     "escrita": "いる",
+     "kana": "いる",
+     "traducao": "estar; ter (seres vivos)",
+     "exemplo": "姉妹はいますか？",
+     "exemplo_traducao": "Você tem irmãs?"
+    },
+    {
+     "escrita": "なる",
+     "kana": "なる",
+     "traducao": "tornar-se",
+     "exemplo": "良くなりました。",
+     "exemplo_traducao": "Melhorou."
+    },
+    {
+     "escrita": "できる",
+     "kana": "できる",
+     "traducao": "conseguir; poder",
+     "exemplo": "申し訳ないけど長居できないんですよ。",
+     "exemplo_traducao": "Me desculpe, mas eu não posso ficar por muito tempo."
+    },
+    {
+     "escrita": "ない",
+     "kana": "ない",
+     "traducao": "não haver; não ter",
+     "exemplo": "忘れ物ない？",
+     "exemplo_traducao": "Não esqueceu de nada?"
+    },
+    {
+     "escrita": "やる",
+     "kana": "やる",
+     "traducao": "fazer (informal); dar",
+     "exemplo": "それ、ちょっと僕にやらせてみて。",
+     "exemplo_traducao": "Deixe-me tentar."
+    },
+    {
+     "escrita": "持つ",
+     "kana": "もつ",
+     "traducao": "segurar; ter",
+     "exemplo": "手に何を持ってるの？",
+     "exemplo_traducao": "O que você tem na mão?"
+    },
+    {
+     "escrita": "使う",
+     "kana": "つかう",
+     "traducao": "usar",
+     "exemplo": "どっちのベッドを使いたい？",
+     "exemplo_traducao": "Qual cama você quer usar?"
+    },
+    {
+     "escrita": "作る",
+     "kana": "つくる",
+     "traducao": "fazer; fabricar",
+     "exemplo": "彼はクッキーを作っている。",
+     "exemplo_traducao": "Ele está fazendo biscoitos."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 13 - Ir e vir",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "行く",
+     "kana": "いく",
+     "traducao": "ir",
+     "exemplo": "行くよ。",
+     "exemplo_traducao": "Vamos!"
+    },
+    {
+     "escrita": "来る",
+     "kana": "くる",
+     "traducao": "vir",
+     "exemplo": "友達が今晩来ます。",
+     "exemplo_traducao": "Um amigo meu vem hoje à noite."
+    },
+    {
+     "escrita": "帰る",
+     "kana": "かえる",
+     "traducao": "voltar (para casa)",
+     "exemplo": "家に帰りましょうか。",
+     "exemplo_traducao": "Vamos pra casa?"
+    },
+    {
+     "escrita": "出る",
+     "kana": "でる",
+     "traducao": "sair",
+     "exemplo": "彼らはすぐに家をでた。",
+     "exemplo_traducao": "Eles saíram de casa logo."
+    },
+    {
+     "escrita": "入る",
+     "kana": "はいる",
+     "traducao": "entrar",
+     "exemplo": "間違えて人の部屋に入った。",
+     "exemplo_traducao": "Entrei por engano no quarto de outra pessoa."
+    },
+    {
+     "escrita": "歩く",
+     "kana": "あるく",
+     "traducao": "andar",
+     "exemplo": "そんなに速く歩くな。",
+     "exemplo_traducao": "Não ande tão depressa."
+    },
+    {
+     "escrita": "走る",
+     "kana": "はしる",
+     "traducao": "correr",
+     "exemplo": "彼は私より速く走れる。",
+     "exemplo_traducao": "Ele consegue correr mais rápido do que eu."
+    },
+    {
+     "escrita": "乗る",
+     "kana": "のる",
+     "traducao": "embarcar; pegar (condução)",
+     "exemplo": "彼女は銀座で地下鉄に乗った。",
+     "exemplo_traducao": "Ela pegou o metrô em Ginza."
+    },
+    {
+     "escrita": "着く",
+     "kana": "つく",
+     "traducao": "chegar",
+     "exemplo": "さあ劇場に着いたぜ。",
+     "exemplo_traducao": "Chegamos ao teatro."
+    },
+    {
+     "escrita": "出かける",
+     "kana": "でかける",
+     "traducao": "sair (para passear)",
+     "exemplo": "すぐ出かける必要はないよ。",
+     "exemplo_traducao": "Não há necessidade de sair imediatamente."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 14 - Falar e escrever",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "言う",
+     "kana": "いう",
+     "traducao": "dizer",
+     "exemplo": "この花は何と言いますか。",
+     "exemplo_traducao": "Como se chama esta flor?"
+    },
+    {
+     "escrita": "話す",
+     "kana": "はなす",
+     "traducao": "falar",
+     "exemplo": "英語を話しますか。",
+     "exemplo_traducao": "Você fala inglês?"
+    },
+    {
+     "escrita": "話",
+     "kana": "はなし",
+     "traducao": "conversa; história",
+     "exemplo": "彼は話が上手い。",
+     "exemplo_traducao": "Ele é bom de conversa."
+    },
+    {
+     "escrita": "聞く",
+     "kana": "きく",
+     "traducao": "ouvir; perguntar",
+     "exemplo": "君の意見を聞きたい。",
+     "exemplo_traducao": "Quero ouvir a sua opinião."
+    },
+    {
+     "escrita": "書く",
+     "kana": "かく",
+     "traducao": "escrever",
+     "exemplo": "彼は昨日手紙を書いた。",
+     "exemplo_traducao": "Ontem ele escreveu uma carta."
+    },
+    {
+     "escrita": "読む",
+     "kana": "よむ",
+     "traducao": "ler",
+     "exemplo": "これ以上は読む価値がない。",
+     "exemplo_traducao": "Não vale a pena ler mais do que isto."
+    },
+    {
+     "escrita": "電話",
+     "kana": "でんわ",
+     "traducao": "telefone; ligação",
+     "exemplo": "何時くらいまでなら電話してもいいですか。",
+     "exemplo_traducao": "Até que horas eu posso ligar?"
+    },
+    {
+     "escrita": "手紙",
+     "kana": "てがみ",
+     "traducao": "carta",
+     "exemplo": "彼は昨日手紙を書いた。",
+     "exemplo_traducao": "Ontem ele escreveu uma carta."
+    },
+    {
+     "escrita": "説明",
+     "kana": "せつめい",
+     "traducao": "explicação",
+     "exemplo": "私の説明不足でした。",
+     "exemplo_traducao": "Minha explicação foi insuficiente."
+    },
+    {
+     "escrita": "意見",
+     "kana": "いけん",
+     "traducao": "opinião",
+     "exemplo": "君の意見を聞きたい。",
+     "exemplo_traducao": "Quero ouvir a sua opinião."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 15 - Pensar e sentir",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "思う",
+     "kana": "おもう",
+     "traducao": "achar; pensar",
+     "exemplo": "どう思う？",
+     "exemplo_traducao": "O que você acha?"
+    },
+    {
+     "escrita": "考える",
+     "kana": "かんがえる",
+     "traducao": "pensar; refletir",
+     "exemplo": "もう少し考えてみます。",
+     "exemplo_traducao": "Vou pensar um pouco mais."
+    },
+    {
+     "escrita": "知る",
+     "kana": "しる",
+     "traducao": "saber; conhecer",
+     "exemplo": "彼はまだ事実を知らない。",
+     "exemplo_traducao": "Ele ainda não sabe a verdade."
+    },
+    {
+     "escrita": "わかる",
+     "kana": "わかる",
+     "traducao": "entender",
+     "exemplo": "何をしたらいいのかわかりません。",
+     "exemplo_traducao": "Eu não sei o que fazer."
+    },
+    {
+     "escrita": "信じる",
+     "kana": "しんじる",
+     "traducao": "acreditar",
+     "exemplo": "トムが正しいと信じています。",
+     "exemplo_traducao": "Acredito que Tom esteja certo."
+    },
+    {
+     "escrita": "忘れる",
+     "kana": "わすれる",
+     "traducao": "esquecer",
+     "exemplo": "私は封筒に切手をはるのを忘れた。",
+     "exemplo_traducao": "Esqueci de colar o selo no envelope."
+    },
+    {
+     "escrita": "理解",
+     "kana": "りかい",
+     "traducao": "compreensão",
+     "exemplo": "この詩は私には理解できない。",
+     "exemplo_traducao": "Não entendo este poema."
+    },
+    {
+     "escrita": "好き",
+     "kana": "すき",
+     "traducao": "gostar",
+     "exemplo": "言語が好きです。",
+     "exemplo_traducao": "Eu gosto de idiomas."
+    },
+    {
+     "escrita": "欲しい",
+     "kana": "ほしい",
+     "traducao": "querer (ter)",
+     "exemplo": "こういうものが欲しいと思ってました。",
+     "exemplo_traducao": "Era isto o que eu queria."
+    },
+    {
+     "escrita": "嬉しい",
+     "kana": "うれしい",
+     "traducao": "feliz; contente",
+     "exemplo": "彼女は試験に合格してうれしかった。",
+     "exemplo_traducao": "Ela ficou feliz em ser aprovada na prova."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 16 - Dar, pegar e guardar",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "くれる",
+     "kana": "くれる",
+     "traducao": "dar (para mim)",
+     "exemplo": "助けてくれ。",
+     "exemplo_traducao": "Ajude-me, por favor."
+    },
+    {
+     "escrita": "もらう",
+     "kana": "もらう",
+     "traducao": "receber",
+     "exemplo": "彼は一等賞をもらった。",
+     "exemplo_traducao": "Ele ganhou o primeiro prêmio."
+    },
+    {
+     "escrita": "上げる",
+     "kana": "あげる",
+     "traducao": "levantar; dar (para alguém)",
+     "exemplo": "彼らは給料を上げるように要求した。",
+     "exemplo_traducao": "Eles pediram aumento de salário."
+    },
+    {
+     "escrita": "与える",
+     "kana": "あたえる",
+     "traducao": "conceder",
+     "exemplo": "囚人は自由を与えられた。",
+     "exemplo_traducao": "Ao prisioneiro foi dada a liberdade."
+    },
+    {
+     "escrita": "取る",
+     "kana": "とる",
+     "traducao": "pegar",
+     "exemplo": "座席をとっておいてください。",
+     "exemplo_traducao": "Guarde meu lugar, por favor."
+    },
+    {
+     "escrita": "置く",
+     "kana": "おく",
+     "traducao": "pôr; deixar",
+     "exemplo": "窓をあけておくな。",
+     "exemplo_traducao": "Não deixe a janela aberta."
+    },
+    {
+     "escrita": "出す",
+     "kana": "だす",
+     "traducao": "tirar; pôr para fora",
+     "exemplo": "出してくれ。",
+     "exemplo_traducao": "Me deixe sair!"
+    },
+    {
+     "escrita": "入れる",
+     "kana": "いれる",
+     "traducao": "colocar dentro",
+     "exemplo": "私はバケツに水を入れた。",
+     "exemplo_traducao": "Coloquei água no balde."
+    },
+    {
+     "escrita": "見つける",
+     "kana": "みつける",
+     "traducao": "encontrar",
+     "exemplo": "僕は偶然温泉を見つけた。",
+     "exemplo_traducao": "Encontrei uma fonte termal por acaso."
+    },
+    {
+     "escrita": "探す",
+     "kana": "さがす",
+     "traducao": "procurar",
+     "exemplo": "彼は職を探している。",
+     "exemplo_traducao": "Ele está procurando emprego."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 17 - Começar e terminar",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "見る",
+     "kana": "みる",
+     "traducao": "ver; olhar",
+     "exemplo": "あの建物を見て。",
+     "exemplo_traducao": "Olhe aquele prédio."
+    },
+    {
+     "escrita": "見える",
+     "kana": "みえる",
+     "traducao": "ser visível; dar para ver",
+     "exemplo": "遠くに塔が見えた。",
+     "exemplo_traducao": "Via-se a torre à distância."
+    },
+    {
+     "escrita": "会う",
+     "kana": "あう",
+     "traducao": "encontrar (alguém)",
+     "exemplo": "最近あまり会わない。",
+     "exemplo_traducao": "Ultimamente não nos vemos muito."
+    },
+    {
+     "escrita": "待つ",
+     "kana": "まつ",
+     "traducao": "esperar",
+     "exemplo": "５分お待ちください。",
+     "exemplo_traducao": "Espere cinco minutos, por favor."
+    },
+    {
+     "escrita": "手伝う",
+     "kana": "てつだう",
+     "traducao": "ajudar",
+     "exemplo": "彼は親切にも私を手伝ってくれた。",
+     "exemplo_traducao": "Ele me ajudou gentilmente."
+    },
+    {
+     "escrita": "続ける",
+     "kana": "つづける",
+     "traducao": "continuar",
+     "exemplo": "勉強を続けて下さい。",
+     "exemplo_traducao": "Por favor, continue com os seus estudos."
+    },
+    {
+     "escrita": "始める",
+     "kana": "はじめる",
+     "traducao": "começar",
+     "exemplo": "私たちは姉妹３人で喫茶店を始めた。",
+     "exemplo_traducao": "Nós, as três irmãs, abrimos uma cafeteria."
+    },
+    {
+     "escrita": "終わる",
+     "kana": "おわる",
+     "traducao": "acabar",
+     "exemplo": "彼は講義を終わらせた。",
+     "exemplo_traducao": "Ele terminou a palestra."
+    },
+    {
+     "escrita": "終える",
+     "kana": "おえる",
+     "traducao": "terminar (algo)",
+     "exemplo": "利口な学生達は早くテストを終えた。",
+     "exemplo_traducao": "Os estudantes inteligentes terminaram a prova rapidamente."
+    },
+    {
+     "escrita": "やめる",
+     "kana": "やめる",
+     "traducao": "parar; desistir",
+     "exemplo": "いいかげんな話はやめろ。",
+     "exemplo_traducao": "Pare com a conversa fiada."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 18 - Rotina",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "起きる",
+     "kana": "おきる",
+     "traducao": "acordar; levantar-se",
+     "exemplo": "さあ、起きなさい。",
+     "exemplo_traducao": "Ei, acorde!"
+    },
+    {
+     "escrita": "寝る",
+     "kana": "ねる",
+     "traducao": "dormir; deitar",
+     "exemplo": "弟はまだ寝ている。",
+     "exemplo_traducao": "Meu irmão ainda está dormindo."
+    },
+    {
+     "escrita": "食べる",
+     "kana": "たべる",
+     "traducao": "comer",
+     "exemplo": "教室で食べるの？",
+     "exemplo_traducao": "Você come na sala de aula?"
+    },
+    {
+     "escrita": "飲む",
+     "kana": "のむ",
+     "traducao": "beber",
+     "exemplo": "子供は毎日牛乳を飲むべきだ。",
+     "exemplo_traducao": "As crianças deveriam tomar leite todos os dias."
+    },
+    {
+     "escrita": "働く",
+     "kana": "はたらく",
+     "traducao": "trabalhar",
+     "exemplo": "彼は９時から５時まで働きました。",
+     "exemplo_traducao": "Ele trabalhou das 9 às 5."
+    },
+    {
+     "escrita": "住む",
+     "kana": "すむ",
+     "traducao": "morar",
+     "exemplo": "東京に住んでいます。",
+     "exemplo_traducao": "Vivo em Tóquio."
+    },
+    {
+     "escrita": "座る",
+     "kana": "すわる",
+     "traducao": "sentar",
+     "exemplo": "あのベンチに座ろう。",
+     "exemplo_traducao": "Vamos sentar naquele banco."
+    },
+    {
+     "escrita": "立つ",
+     "kana": "たつ",
+     "traducao": "ficar de pé",
+     "exemplo": "彼女は教室の前の方に立っていた。",
+     "exemplo_traducao": "Ela estava em pé na frente da sala."
+    },
+    {
+     "escrita": "買う",
+     "kana": "かう",
+     "traducao": "comprar",
+     "exemplo": "金で幸福は買えない。",
+     "exemplo_traducao": "Dinheiro não compra felicidade."
+    },
+    {
+     "escrita": "泳ぐ",
+     "kana": "およぐ",
+     "traducao": "nadar",
+     "exemplo": "私の弟は泳ぎません。",
+     "exemplo_traducao": "Meu irmão não nada."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 19 - Em casa",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "家",
+     "kana": "いえ",
+     "traducao": "casa",
+     "exemplo": "家に帰りましょうか。",
+     "exemplo_traducao": "Vamos pra casa?"
+    },
+    {
+     "escrita": "部屋",
+     "kana": "へや",
+     "traducao": "quarto; sala",
+     "exemplo": "彼は部屋から飛び出した。",
+     "exemplo_traducao": "Ele saltou para fora do quarto."
+    },
+    {
+     "escrita": "ドア",
+     "kana": "ドア",
+     "traducao": "porta",
+     "exemplo": "このドアには鍵がかかっている。",
+     "exemplo_traducao": "Esta porta está trancada."
+    },
+    {
+     "escrita": "テレビ",
+     "kana": "テレビ",
+     "traducao": "televisão",
+     "exemplo": "テレビを見ている所だ。",
+     "exemplo_traducao": "Estou vendo televisão."
+    },
+    {
+     "escrita": "時計",
+     "kana": "とけい",
+     "traducao": "relógio",
+     "exemplo": "この時計は動かない。",
+     "exemplo_traducao": "Este relógio não funciona."
+    },
+    {
+     "escrita": "水",
+     "kana": "みず",
+     "traducao": "água",
+     "exemplo": "この物質は水と混ざる。",
+     "exemplo_traducao": "Esta substância se mistura com a água."
+    },
+    {
+     "escrita": "服",
+     "kana": "ふく",
+     "traducao": "roupa",
+     "exemplo": "彼女はすばやく服を着た。",
+     "exemplo_traducao": "Ela se vestiu rapidamente."
+    },
+    {
+     "escrita": "靴",
+     "kana": "くつ",
+     "traducao": "sapato",
+     "exemplo": "靴を履いて。",
+     "exemplo_traducao": "Coloque seus sapatos."
+    },
+    {
+     "escrita": "お金",
+     "kana": "おかね",
+     "traducao": "dinheiro",
+     "exemplo": "お金がなくなってしまった。",
+     "exemplo_traducao": "Fiquei sem dinheiro."
+    },
+    {
+     "escrita": "仕事",
+     "kana": "しごと",
+     "traducao": "trabalho; emprego",
+     "exemplo": "彼女は仕事で忙しい。",
+     "exemplo_traducao": "Ela está ocupada com o trabalho."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 20 - Transporte",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "町",
+     "kana": "まち",
+     "traducao": "cidade; bairro",
+     "exemplo": "町は雪で覆われていた。",
+     "exemplo_traducao": "A cidade ficou coberta pela neve."
+    },
+    {
+     "escrita": "駅",
+     "kana": "えき",
+     "traducao": "estação",
+     "exemplo": "次の駅で降ります。",
+     "exemplo_traducao": "Vou descer na próxima estação."
+    },
+    {
+     "escrita": "バス",
+     "kana": "バス",
+     "traducao": "ônibus",
+     "exemplo": "私は、バスで学校に行く。",
+     "exemplo_traducao": "Vou de ônibus à escola."
+    },
+    {
+     "escrita": "電車",
+     "kana": "でんしゃ",
+     "traducao": "trem (elétrico)",
+     "exemplo": "私は電車から降りた。",
+     "exemplo_traducao": "Eu desci do trem."
+    },
+    {
+     "escrita": "列車",
+     "kana": "れっしゃ",
+     "traducao": "trem",
+     "exemplo": "列車は待ってはくれない。",
+     "exemplo_traducao": "O trem não esperou por mim."
+    },
+    {
+     "escrita": "飛行機",
+     "kana": "ひこうき",
+     "traducao": "avião",
+     "exemplo": "６時の飛行機なのです。",
+     "exemplo_traducao": "O avião sai às 6."
+    },
+    {
+     "escrita": "自転車",
+     "kana": "じてんしゃ",
+     "traducao": "bicicleta",
+     "exemplo": "これは君の自転車？",
+     "exemplo_traducao": "Essa é a sua bicicleta?"
+    },
+    {
+     "escrita": "道",
+     "kana": "みち",
+     "traducao": "caminho; estrada",
+     "exemplo": "道は急斜面をジグザグにのぼっていた。",
+     "exemplo_traducao": "O caminho subia a encosta íngreme em ziguezague."
+    },
+    {
+     "escrita": "通り",
+     "kana": "とおり",
+     "traducao": "rua; avenida",
+     "exemplo": "通りの向こう側にホテルがある。",
+     "exemplo_traducao": "Há um hotel do outro lado da rua."
+    },
+    {
+     "escrita": "車",
+     "kana": "くるま",
+     "traducao": "carro",
+     "exemplo": "トムは車を運転した。",
+     "exemplo_traducao": "Tom dirigiu o carro."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 21 - Lugares",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "日本",
+     "kana": "にほん",
+     "traducao": "Japão",
+     "exemplo": "日本へようこそ。",
+     "exemplo_traducao": "Bem-vindo ao Japão."
+    },
+    {
+     "escrita": "東京",
+     "kana": "とうきょう",
+     "traducao": "Tóquio",
+     "exemplo": "東京に住んでいます。",
+     "exemplo_traducao": "Vivo em Tóquio."
+    },
+    {
+     "escrita": "アメリカ",
+     "kana": "アメリカ",
+     "traducao": "Estados Unidos",
+     "exemplo": "当時彼はアメリカにいた。",
+     "exemplo_traducao": "Ele estava nos Estados Unidos naquela época."
+    },
+    {
+     "escrita": "国",
+     "kana": "くに",
+     "traducao": "país",
+     "exemplo": "日本は豊かな国です。",
+     "exemplo_traducao": "O Japão é um país rico."
+    },
+    {
+     "escrita": "会社",
+     "kana": "かいしゃ",
+     "traducao": "empresa",
+     "exemplo": "父は会社へ七時の地下鉄で通っている。",
+     "exemplo_traducao": "Meu pai pega o metrô às 7 da manhã para ir ao trabalho."
+    },
+    {
+     "escrita": "店",
+     "kana": "みせ",
+     "traducao": "loja",
+     "exemplo": "あの店はお客さんが多い。",
+     "exemplo_traducao": "Aquela loja possui muitos clientes."
+    },
+    {
+     "escrita": "所",
+     "kana": "ところ",
+     "traducao": "lugar",
+     "exemplo": "月は住むのによい所ではない。",
+     "exemplo_traducao": "A lua não é um bom lugar para se morar."
+    },
+    {
+     "escrita": "外",
+     "kana": "そと",
+     "traducao": "lá fora; fora",
+     "exemplo": "外が暗くなってきた。",
+     "exemplo_traducao": "Está ficando escuro lá fora."
+    },
+    {
+     "escrita": "上",
+     "kana": "うえ",
+     "traducao": "em cima",
+     "exemplo": "本棚の上に手が届きますか。",
+     "exemplo_traducao": "Você consegue alcançar o topo da estante de livros?"
+    },
+    {
+     "escrita": "中",
+     "kana": "なか",
+     "traducao": "dentro",
+     "exemplo": "私は電車の中で読む本がほしい。",
+     "exemplo_traducao": "Quero um livro para ler no trem."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 22 - Natureza e animais",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "雨",
+     "kana": "あめ",
+     "traducao": "chuva",
+     "exemplo": "雨は雪に変わった。",
+     "exemplo_traducao": "A chuva se transformou em neve."
+    },
+    {
+     "escrita": "降る",
+     "kana": "ふる",
+     "traducao": "cair (chuva, neve)",
+     "exemplo": "昨夜は雨が降っていた。",
+     "exemplo_traducao": "Estava chovendo ontem à noite."
+    },
+    {
+     "escrita": "天気",
+     "kana": "てんき",
+     "traducao": "tempo (clima)",
+     "exemplo": "ロンドンの天気は晴れです。",
+     "exemplo_traducao": "O tempo em Londres está bom."
+    },
+    {
+     "escrita": "寒い",
+     "kana": "さむい",
+     "traducao": "frio",
+     "exemplo": "かなり寒い。",
+     "exemplo_traducao": "Está bem frio."
+    },
+    {
+     "escrita": "山",
+     "kana": "やま",
+     "traducao": "montanha",
+     "exemplo": "私は山にいました。",
+     "exemplo_traducao": "Eu estava na montanha."
+    },
+    {
+     "escrita": "川",
+     "kana": "かわ",
+     "traducao": "rio",
+     "exemplo": "彼は川で泳いでいます。",
+     "exemplo_traducao": "Ele está nadando no rio."
+    },
+    {
+     "escrita": "木",
+     "kana": "き",
+     "traducao": "árvore",
+     "exemplo": "木こりは木を斧で切り倒す。",
+     "exemplo_traducao": "O lenhador derruba uma árvore com o machado."
+    },
+    {
+     "escrita": "花",
+     "kana": "はな",
+     "traducao": "flor",
+     "exemplo": "この花は何と言いますか。",
+     "exemplo_traducao": "Como se chama esta flor?"
+    },
+    {
+     "escrita": "犬",
+     "kana": "いぬ",
+     "traducao": "cachorro",
+     "exemplo": "健は白い犬を飼っている。",
+     "exemplo_traducao": "Ken tem um cachorro branco."
+    },
+    {
+     "escrita": "猫",
+     "kana": "ねこ",
+     "traducao": "gato",
+     "exemplo": "私は猫を飼っていない。",
+     "exemplo_traducao": "Eu não tenho gato."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 23 - Corpo e saúde",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "体",
+     "kana": "からだ",
+     "traducao": "corpo",
+     "exemplo": "熱で病人の体は熱かった。",
+     "exemplo_traducao": "O corpo do doente estava quente de febre."
+    },
+    {
+     "escrita": "頭",
+     "kana": "あたま",
+     "traducao": "cabeça",
+     "exemplo": "彼女は頭のさえた人だ。",
+     "exemplo_traducao": "Ela é uma pessoa de mente afiada."
+    },
+    {
+     "escrita": "目",
+     "kana": "め",
+     "traducao": "olho",
+     "exemplo": "目が痛い。",
+     "exemplo_traducao": "Meu olho dói."
+    },
+    {
+     "escrita": "手",
+     "kana": "て",
+     "traducao": "mão",
+     "exemplo": "彼女は手に花を持っている。",
+     "exemplo_traducao": "Ela tem flores na mão."
+    },
+    {
+     "escrita": "顔",
+     "kana": "かお",
+     "traducao": "rosto",
+     "exemplo": "彼は僕の顔を殴った。",
+     "exemplo_traducao": "Ele bateu no meu rosto."
+    },
+    {
+     "escrita": "病気",
+     "kana": "びょうき",
+     "traducao": "doença",
+     "exemplo": "私は病気だったので家にいた。",
+     "exemplo_traducao": "Fiquei em casa porque estava doente."
+    },
+    {
+     "escrita": "健康",
+     "kana": "けんこう",
+     "traducao": "saúde",
+     "exemplo": "運動は健康にいい。",
+     "exemplo_traducao": "Exercício é bom para a saúde."
+    },
+    {
+     "escrita": "死ぬ",
+     "kana": "しぬ",
+     "traducao": "morrer",
+     "exemplo": "流感で死ぬ人は少ない。",
+     "exemplo_traducao": "Poucas pessoas morrem de gripe."
+    },
+    {
+     "escrita": "生きる",
+     "kana": "いきる",
+     "traducao": "viver",
+     "exemplo": "生きたい。",
+     "exemplo_traducao": "Quero viver."
+    },
+    {
+     "escrita": "疲れる",
+     "kana": "つかれる",
+     "traducao": "cansar-se",
+     "exemplo": "彼はとても疲れていた。",
+     "exemplo_traducao": "Ele estava muito cansado."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 24 - Adjetivos 1",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "いい",
+     "kana": "いい",
+     "traducao": "bom",
+     "exemplo": "運動は健康にいい。",
+     "exemplo_traducao": "Exercício é bom para a saúde."
+    },
+    {
+     "escrita": "悪い",
+     "kana": "わるい",
+     "traducao": "ruim",
+     "exemplo": "更に悪いことには、雨が激しく降り出した。",
+     "exemplo_traducao": "E para piorar, começou a chover muito."
+    },
+    {
+     "escrita": "大きい",
+     "kana": "おおきい",
+     "traducao": "grande",
+     "exemplo": "駅前の本屋はとても大きい。",
+     "exemplo_traducao": "A livraria à frente da estação é muito grande."
+    },
+    {
+     "escrita": "小さな",
+     "kana": "ちいさな",
+     "traducao": "pequeno",
+     "exemplo": "彼女は小さな黒い犬を飼っている。",
+     "exemplo_traducao": "Ela tem um cachorrinho preto."
+    },
+    {
+     "escrita": "新しい",
+     "kana": "あたらしい",
+     "traducao": "novo",
+     "exemplo": "新しい校舎が建設中です。",
+     "exemplo_traducao": "O novo prédio da escola está em construção."
+    },
+    {
+     "escrita": "古い",
+     "kana": "ふるい",
+     "traducao": "velho; antigo",
+     "exemplo": "古いピアノだよ。",
+     "exemplo_traducao": "É um piano velho."
+    },
+    {
+     "escrita": "高い",
+     "kana": "たかい",
+     "traducao": "alto; caro",
+     "exemplo": "高い建物ですね。",
+     "exemplo_traducao": "É um prédio alto, né?"
+    },
+    {
+     "escrita": "長い",
+     "kana": "ながい",
+     "traducao": "longo; comprido",
+     "exemplo": "日本は南北に長い国です。",
+     "exemplo_traducao": "O Japão é um país longo de norte a sul."
+    },
+    {
+     "escrita": "早い",
+     "kana": "はやい",
+     "traducao": "cedo; rápido",
+     "exemplo": "時が経つのは早い。",
+     "exemplo_traducao": "O tempo voa."
+    },
+    {
+     "escrita": "若い",
+     "kana": "わかい",
+     "traducao": "jovem",
+     "exemplo": "僕は若い。",
+     "exemplo_traducao": "Eu sou jovem."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 25 - Adjetivos 2",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "美しい",
+     "kana": "うつくしい",
+     "traducao": "bonito; lindo",
+     "exemplo": "美しいバラもいつかは萎れる。",
+     "exemplo_traducao": "Mesmo a linda rosa um dia fenece."
+    },
+    {
+     "escrita": "楽しい",
+     "kana": "たのしい",
+     "traducao": "divertido",
+     "exemplo": "今日は楽しかったよ。",
+     "exemplo_traducao": "Hoje foi divertido."
+    },
+    {
+     "escrita": "面白い",
+     "kana": "おもしろい",
+     "traducao": "interessante; engraçado",
+     "exemplo": "これは面白い話だ。",
+     "exemplo_traducao": "Esta é uma história interessante."
+    },
+    {
+     "escrita": "難しい",
+     "kana": "むずかしい",
+     "traducao": "difícil",
+     "exemplo": "私は今難しい立場にいます。",
+     "exemplo_traducao": "Agora estou em uma posição delicada."
+    },
+    {
+     "escrita": "忙しい",
+     "kana": "いそがしい",
+     "traducao": "ocupado",
+     "exemplo": "忙しいんですか？",
+     "exemplo_traducao": "Você está ocupado?"
+    },
+    {
+     "escrita": "多い",
+     "kana": "おおい",
+     "traducao": "muitos; numeroso",
+     "exemplo": "６月は雨の多い月です。",
+     "exemplo_traducao": "Junho é um mês de muitas chuvas."
+    },
+    {
+     "escrita": "同じ",
+     "kana": "おなじ",
+     "traducao": "igual; mesmo",
+     "exemplo": "おなじ間違いを繰り返すな。",
+     "exemplo_traducao": "Não repita o mesmo erro!"
+    },
+    {
+     "escrita": "ひどい",
+     "kana": "ひどい",
+     "traducao": "terrível; cruel",
+     "exemplo": "歯がひどく痛むんです。",
+     "exemplo_traducao": "Meu dente está doendo muito."
+    },
+    {
+     "escrita": "うまい",
+     "kana": "うまい",
+     "traducao": "habilidoso; gostoso",
+     "exemplo": "彼は英語をとてもうまく話す。",
+     "exemplo_traducao": "Ele fala muito bem o inglês."
+    },
+    {
+     "escrita": "親切",
+     "kana": "しんせつ",
+     "traducao": "gentil",
+     "exemplo": "彼は親切にも私を手伝ってくれた。",
+     "exemplo_traducao": "Ele me ajudou gentilmente."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 26 - Lazer e comida",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "映画",
+     "kana": "えいが",
+     "traducao": "filme",
+     "exemplo": "私は映画が好きです。",
+     "exemplo_traducao": "Eu gosto de filmes."
+    },
+    {
+     "escrita": "音楽",
+     "kana": "おんがく",
+     "traducao": "música",
+     "exemplo": "私の兄は音楽が好きだ。",
+     "exemplo_traducao": "Meu irmão gosta de música."
+    },
+    {
+     "escrita": "絵",
+     "kana": "え",
+     "traducao": "quadro; desenho",
+     "exemplo": "私はその絵を二万円で売った。",
+     "exemplo_traducao": "Vendi esse quadro por 20 mil ienes."
+    },
+    {
+     "escrita": "テニス",
+     "kana": "テニス",
+     "traducao": "tênis (esporte)",
+     "exemplo": "テニスは好きですか。",
+     "exemplo_traducao": "Você gosta de tênis?"
+    },
+    {
+     "escrita": "パーティー",
+     "kana": "パーティー",
+     "traducao": "festa",
+     "exemplo": "パーティーが大好きなの。",
+     "exemplo_traducao": "Eu adoro festas."
+    },
+    {
+     "escrita": "旅行",
+     "kana": "りょこう",
+     "traducao": "viagem",
+     "exemplo": "彼は日帰り旅行に行った。",
+     "exemplo_traducao": "Ele saiu para uma viagem de um dia."
+    },
+    {
+     "escrita": "料理",
+     "kana": "りょうり",
+     "traducao": "comida; culinária",
+     "exemplo": "料理は得意です。",
+     "exemplo_traducao": "Cozinho bem."
+    },
+    {
+     "escrita": "食事",
+     "kana": "しょくじ",
+     "traducao": "refeição",
+     "exemplo": "彼は食事中だ。",
+     "exemplo_traducao": "Ele está comendo."
+    },
+    {
+     "escrita": "コーヒー",
+     "kana": "コーヒー",
+     "traducao": "café",
+     "exemplo": "彼女は私にコーヒーを出した。",
+     "exemplo_traducao": "Ela me serviu café."
+    },
+    {
+     "escrita": "一杯",
+     "kana": "いっぱい",
+     "traducao": "cheio; um copo",
+     "exemplo": "公園は人でいっぱいだった。",
+     "exemplo_traducao": "O parque estava cheio de gente."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 27 - Antes e depois",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "前",
+     "kana": "まえ",
+     "traducao": "frente; antes",
+     "exemplo": "父は夕食前に入浴する。",
+     "exemplo_traducao": "Meu pai toma banho antes do jantar."
+    },
+    {
+     "escrita": "後",
+     "kana": "あと",
+     "traducao": "depois; atrás",
+     "exemplo": "この後、ミキは病院へ搬送された。",
+     "exemplo_traducao": "Depois disso, Miki foi levada ao hospital."
+    },
+    {
+     "escrita": "次",
+     "kana": "つぎ",
+     "traducao": "próximo",
+     "exemplo": "次は私の番です。",
+     "exemplo_traducao": "Minha vez é a próxima."
+    },
+    {
+     "escrita": "早く",
+     "kana": "はやく",
+     "traducao": "cedo; depressa",
+     "exemplo": "彼は今朝早く起きた。",
+     "exemplo_traducao": "Ele acordou cedo esta manhã."
+    },
+    {
+     "escrita": "すぐに",
+     "kana": "すぐに",
+     "traducao": "logo; imediatamente",
+     "exemplo": "すぐに戻ります。",
+     "exemplo_traducao": "Voltarei em breve."
+    },
+    {
+     "escrita": "まだ",
+     "kana": "まだ",
+     "traducao": "ainda",
+     "exemplo": "弟はまだ寝ている。",
+     "exemplo_traducao": "Meu irmão ainda está dormindo."
+    },
+    {
+     "escrita": "もう",
+     "kana": "もう",
+     "traducao": "já",
+     "exemplo": "もう満腹です。",
+     "exemplo_traducao": "Já estou satisfeito."
+    },
+    {
+     "escrita": "また",
+     "kana": "また",
+     "traducao": "de novo",
+     "exemplo": "明日また来て下さい。",
+     "exemplo_traducao": "Amanhã venha me visitar de novo."
+    },
+    {
+     "escrita": "いつも",
+     "kana": "いつも",
+     "traducao": "sempre",
+     "exemplo": "父はいつも冷静である。",
+     "exemplo_traducao": "Meu pai está sempre calmo."
+    },
+    {
+     "escrita": "ずっと",
+     "kana": "ずっと",
+     "traducao": "o tempo todo; muito mais",
+     "exemplo": "中国は日本よりずっと広い。",
+     "exemplo_traducao": "A China é muito maior que o Japão."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 28 - Ligando as ideias",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "でも",
+     "kana": "でも",
+     "traducao": "mas",
+     "exemplo": "でも高いよ。",
+     "exemplo_traducao": "Mas é caro."
+    },
+    {
+     "escrita": "だから",
+     "kana": "だから",
+     "traducao": "por isso",
+     "exemplo": "これが最後だから。",
+     "exemplo_traducao": "Porque esta é a última vez."
+    },
+    {
+     "escrita": "もし",
+     "kana": "もし",
+     "traducao": "se (caso)",
+     "exemplo": "もし私が君だったらすぐ帰宅するだろう。",
+     "exemplo_traducao": "Se eu fosse você, voltaria para casa agora."
+    },
+    {
+     "escrita": "他",
+     "kana": "ほか",
+     "traducao": "outro",
+     "exemplo": "他のを見せてください。",
+     "exemplo_traducao": "Mostre outro, por favor."
+    },
+    {
+     "escrita": "一緒に",
+     "kana": "いっしょに",
+     "traducao": "juntos",
+     "exemplo": "一緒に食べに行きましょう。",
+     "exemplo_traducao": "Vamos comer juntos."
+    },
+    {
+     "escrita": "本当に",
+     "kana": "ほんとうに",
+     "traducao": "de verdade",
+     "exemplo": "本当に？",
+     "exemplo_traducao": "Sério?"
+    },
+    {
+     "escrita": "決して",
+     "kana": "けっして",
+     "traducao": "nunca (com negação)",
+     "exemplo": "私は決して嘘つきではない。",
+     "exemplo_traducao": "Eu não sou mentiroso de jeito nenhum."
+    },
+    {
+     "escrita": "あまり",
+     "kana": "あまり",
+     "traducao": "não muito (com negação)",
+     "exemplo": "最近あまり会わない。",
+     "exemplo_traducao": "Ultimamente não nos vemos muito."
+    },
+    {
+     "escrita": "よく",
+     "kana": "よく",
+     "traducao": "bem; com frequência",
+     "exemplo": "彼はよく酒を飲む。",
+     "exemplo_traducao": "Ele bebe com frequência."
+    },
+    {
+     "escrita": "十分",
+     "kana": "じゅうぶん",
+     "traducao": "suficiente",
+     "exemplo": "水は十分ある。",
+     "exemplo_traducao": "Temos água suficiente."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 29 - Coisas e fatos",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "物",
+     "kana": "もの",
+     "traducao": "coisa",
+     "exemplo": "町中で、珍しい物を見つけました。",
+     "exemplo_traducao": "Encontrei uma coisa rara na cidade."
+    },
+    {
+     "escrita": "問題",
+     "kana": "もんだい",
+     "traducao": "problema; questão",
+     "exemplo": "自分でその問題を解きなさい。",
+     "exemplo_traducao": "Resolva você mesmo o problema."
+    },
+    {
+     "escrita": "計画",
+     "kana": "けいかく",
+     "traducao": "plano",
+     "exemplo": "土曜日に何か計画がありますか。",
+     "exemplo_traducao": "Você tem algum plano para o sábado?"
+    },
+    {
+     "escrita": "結果",
+     "kana": "けっか",
+     "traducao": "resultado",
+     "exemplo": "結果には満足してますか？",
+     "exemplo_traducao": "Você está satisfeito com o resultado?"
+    },
+    {
+     "escrita": "成功",
+     "kana": "せいこう",
+     "traducao": "sucesso",
+     "exemplo": "成功を祈るわ。",
+     "exemplo_traducao": "Torço pelo seu sucesso."
+    },
+    {
+     "escrita": "失敗",
+     "kana": "しっぱい",
+     "traducao": "fracasso; erro",
+     "exemplo": "彼は失敗の償いをした。",
+     "exemplo_traducao": "Ele compensou seus erros."
+    },
+    {
+     "escrita": "努力",
+     "kana": "どりょく",
+     "traducao": "esforço",
+     "exemplo": "彼の努力に頭が下がる。",
+     "exemplo_traducao": "Admiro o esforço dele."
+    },
+    {
+     "escrita": "事故",
+     "kana": "じこ",
+     "traducao": "acidente",
+     "exemplo": "その事故は金曜日に起きた。",
+     "exemplo_traducao": "O acidente aconteceu na sexta-feira."
+    },
+    {
+     "escrita": "知らせ",
+     "kana": "しらせ",
+     "traducao": "notícia; aviso",
+     "exemplo": "私はその知らせを聞いて大変驚いた。",
+     "exemplo_traducao": "Fiquei surpreso ao ouvir essas notícias."
+    },
+    {
+     "escrita": "生活",
+     "kana": "せいかつ",
+     "traducao": "vida (cotidiana)",
+     "exemplo": "米国では多くの民族が生活している。",
+     "exemplo_traducao": "Muitos grupos étnicos vivem nos Estados Unidos."
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 30 - Planos e imprevistos",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "つもり",
+     "kana": "つもり",
+     "traducao": "intenção",
+     "exemplo": "そこへ行くつもりだ。",
+     "exemplo_traducao": "Tenho intenção de ir lá."
+    },
+    {
+     "escrita": "受ける",
+     "kana": "うける",
+     "traducao": "receber; fazer (prova)",
+     "exemplo": "就職の面接を受けた。",
+     "exemplo_traducao": "Fiz uma entrevista de emprego."
+    },
+    {
+     "escrita": "もう一度",
+     "kana": "もういちど",
+     "traducao": "mais uma vez",
+     "exemplo": "もう一度おやり。",
+     "exemplo_traducao": "Faça de novo!"
+    },
+    {
+     "escrita": "大変",
+     "kana": "たいへん",
+     "traducao": "muito; difícil",
+     "exemplo": "大変お世話になりました。",
+     "exemplo_traducao": "Muito obrigado por tudo que você tem feito."
+    },
+    {
+     "escrita": "必要",
+     "kana": "ひつよう",
+     "traducao": "necessário",
+     "exemplo": "修理が必要だ。",
+     "exemplo_traducao": "Precisa de conserto."
+    },
+    {
+     "escrita": "一生懸命",
+     "kana": "いっしょうけんめい",
+     "traducao": "com todo o empenho",
+     "exemplo": "彼は試験に受かるように一生懸命勉強した。",
+     "exemplo_traducao": "Ele estudou muito para passar na prova."
+    },
+    {
+     "escrita": "日",
+     "kana": "ひ",
+     "traducao": "dia; sol",
+     "exemplo": "土曜日は週の最後の日です。",
+     "exemplo_traducao": "Sábado é o último dia da semana."
+    },
+    {
+     "escrita": "遅れる",
+     "kana": "おくれる",
+     "traducao": "atrasar-se",
+     "exemplo": "列車の出発は遅れるだろう。",
+     "exemplo_traducao": "A partida do trem vai atrasar."
+    },
+    {
+     "escrita": "出発",
+     "kana": "しゅっぱつ",
+     "traducao": "partida",
+     "exemplo": "彼は三日前に出発した。",
+     "exemplo_traducao": "Ele partiu há três dias."
+    },
+    {
+     "escrita": "起こる",
+     "kana": "おこる",
+     "traducao": "acontecer",
+     "exemplo": "突然爆発が起こった。",
+     "exemplo_traducao": "De repente houve uma explosão."
+    }
+   ]
+  }
+ ]
+}

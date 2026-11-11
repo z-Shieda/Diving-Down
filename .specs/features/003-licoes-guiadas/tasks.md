@@ -204,10 +204,12 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Teste que lê o asset real: 30 lições, 10 palavras cada, campos obrigatórios cheios, `kana` só com kana, escrita sem kanji igual ao kana, nenhuma palavra repetida, fontes com nome, licença e site
-- [ ] Asset declarado no `pubspec.yaml`
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] Test count: pelo menos 211 tests pass
+- [x] Teste que lê o asset real: 30 lições, 10 palavras cada, campos obrigatórios cheios, `kana` só com kana, escrita sem kanji igual ao kana, nenhuma palavra repetida, fontes com nome, licença e site
+- [x] Asset declarado no `pubspec.yaml`
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Test count: pelo menos 211 tests pass (227)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: build
