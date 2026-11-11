@@ -126,6 +126,15 @@ void main() {
     await tester.tap(inDialog('Cancelar'));
     await tester.pumpAndSettle();
 
+    // Formulário do limite de novos.
+    await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cartões novos por dia'));
+    await tester.pumpAndSettle();
+    expectDarkBackground(tester, inDialog('Limite de cartões novos'), 'formulário do limite');
+    await tester.tap(inDialog('Cancelar'));
+    await tester.pumpAndSettle();
+
     // Formulário de criar deck.
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();

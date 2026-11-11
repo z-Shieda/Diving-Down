@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -118,6 +120,7 @@ class DecksPage extends StatefulWidget {
     required this.theme,
     this.files = const FilePickerDeckFiles(),
     this.now = DateTime.now,
+    this.random,
   });
 
   final AppDatabase db;
@@ -125,22 +128,54 @@ class DecksPage extends StatefulWidget {
   final ThemeController theme;
   final DeckFiles files;
   final DateTime Function() now;
+  final Random? random;
 
   @override
   State<DecksPage> createState() => _DecksPageState();
 }
 
-class _DecksPageState extends State<DecksPage> {
+class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
   late final _controller = DecksController(
     DeckService(widget.db),
     ImportService(widget.db),
     DailyQueueService(widget.db, now: widget.now),
   )..load();
 
+  Timer? _midnight;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _scheduleMidnightReload();
+  }
+
   @override
   void dispose() {
+    _midnight?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
     _controller.dispose();
     super.dispose();
+  }
+
+  /// DAY-08/DAY-09: o app pode ter ficado em segundo plano na virada do dia.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _controller.load();
+      _scheduleMidnightReload();
+    }
+  }
+
+  /// DAY-09: com o app aberto, a contagem muda à meia-noite.
+  void _scheduleMidnightReload() {
+    _midnight?.cancel();
+    final now = widget.now();
+    final tomorrow = DateTime(now.year, now.month, now.day + 1);
+    _midnight = Timer(tomorrow.difference(now) + const Duration(seconds: 1), () {
+      _controller.load();
+      _scheduleMidnightReload();
+    });
   }
 
   Future<void> _createDeck() async {
@@ -174,7 +209,7 @@ class _DecksPageState extends State<DecksPage> {
   Future<void> _openDeck(Deck deck) async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => CardsPage(db: widget.db, deck: deck, now: widget.now),
+        builder: (_) => CardsPage(db: widget.db, deck: deck, now: widget.now, random: widget.random),
       ),
     );
     if (mounted) await _controller.load();

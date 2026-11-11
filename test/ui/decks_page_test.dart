@@ -124,6 +124,42 @@ void main() {
     expect(inDeck('Japonês N5', '2 para hoje'), findsNothing);
   });
 
+  /// Deck com um cartão marcado "Errei" às 23:50: vence no dia seguinte.
+  Future<AppDatabase> deckDueTomorrow(DateTime lateAtNight) async {
+    final db = openDb();
+    final deck = await DeckService(db).create('Japonês N5', DeckLanguage.ja);
+    final card = await CardService(db).add(deck.id, '水', 'água', null);
+    await ReviewService(db, now: () => lateAtNight).record(card.id, Grade.again);
+    return db;
+  }
+
+  testWidgets('DAY-09 lista recalcula ao voltar em outro dia', (tester) async {
+    var clock = DateTime(2026, 11, 10, 23, 50);
+    final db = await deckDueTomorrow(clock);
+    await pumpApp(tester, db, now: () => clock);
+    expect(find.text('0 para hoje'), findsOneWidget);
+
+    clock = DateTime(2026, 11, 11, 8);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 para hoje'), findsOneWidget);
+  });
+
+  testWidgets('DAY-09 lista recalcula à meia-noite com o app aberto', (tester) async {
+    var clock = DateTime(2026, 11, 10, 23, 50);
+    final db = await deckDueTomorrow(clock);
+    await pumpApp(tester, db, now: () => clock);
+    expect(find.text('0 para hoje'), findsOneWidget);
+
+    clock = DateTime(2026, 11, 11, 0, 0, 2);
+    await tester.pump(const Duration(minutes: 10, seconds: 2));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 para hoje'), findsOneWidget);
+  });
+
   testWidgets('DAY-08 lista atualiza ao voltar da tela de cartões', (tester) async {
     final db = openDb();
     await DeckService(db).create('Japonês N5', DeckLanguage.ja);

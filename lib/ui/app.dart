@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../data/database.dart';
@@ -14,6 +16,7 @@ class DivingDownApp extends StatelessWidget {
     required this.theme,
     this.files = const FilePickerDeckFiles(),
     this.now = DateTime.now,
+    this.random,
   });
 
   final AppDatabase db;
@@ -21,6 +24,7 @@ class DivingDownApp extends StatelessWidget {
   final ThemeController theme;
   final DeckFiles files;
   final DateTime Function() now;
+  final Random? random;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +38,7 @@ class DivingDownApp extends StatelessWidget {
         locale: locale.locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: DecksPage(db: db, locale: locale, theme: theme, files: files, now: now),
+        home: DecksPage(db: db, locale: locale, theme: theme, files: files, now: now, random: random),
       ),
     );
   }

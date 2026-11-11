@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart' hide Card;
 
 import '../data/database.dart';
@@ -47,11 +49,18 @@ class CardsController extends ChangeNotifier {
 
 /// Cartões do deck: adicionar, editar e apagar (CARD-01 a CARD-03, EDIT-01 a EDIT-03).
 class CardsPage extends StatefulWidget {
-  const CardsPage({super.key, required this.db, required this.deck, this.now = DateTime.now});
+  const CardsPage({
+    super.key,
+    required this.db,
+    required this.deck,
+    this.now = DateTime.now,
+    this.random,
+  });
 
   final AppDatabase db;
   final Deck deck;
   final DateTime Function() now;
+  final Random? random;
 
   @override
   State<CardsPage> createState() => _CardsPageState();
@@ -90,7 +99,10 @@ class _CardsPageState extends State<CardsPage> {
     final practice = queue.isEmpty;
     final ReviewSession session;
     try {
-      session = ReviewSession(practice ? await CardService(widget.db).listByDeck(deckId) : queue);
+      session = ReviewSession(
+        practice ? await CardService(widget.db).listByDeck(deckId) : queue,
+        random: widget.random,
+      );
     } on RuleError catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(ruleMessage(l, e))));
       return;

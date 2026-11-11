@@ -1,9 +1,12 @@
+import 'dart:math';
+
 import 'package:diving_down/data/database.dart';
 import 'package:diving_down/domain/card_service.dart';
 import 'package:diving_down/domain/daily_queue_service.dart';
 import 'package:diving_down/domain/deck_service.dart';
 import 'package:diving_down/domain/review_service.dart';
 import 'package:drift/drift.dart' show OrderingTerm;
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
 
@@ -331,6 +334,34 @@ void main() {
     }
     expect(seen, unorderedEquals(fronts));
     expect(find.text('Acertos: 3, Erros: 0'), findsOneWidget);
+  });
+
+  testWidgets('DAY-05 treino livre tem todos os cartões em ordem aleatória', (tester) async {
+    // Uma semente que embaralha os três cartões numa ordem diferente da criação.
+    final seed = List.generate(50, (i) => i).firstWhere(
+          (s) => !listEquals([...fronts]..shuffle(Random(s)), fronts),
+        );
+    final expected = [...fronts]..shuffle(Random(seed));
+    final db = openDb();
+    final deck = await DeckService(db).create('Japonês N5', DeckLanguage.ja);
+    for (final front in fronts) {
+      final card = await CardService(db).add(deck.id, front, 'verso de $front', null);
+      await ReviewService(db, now: () => daysFromToday(-1)).record(card.id, Grade.good);
+    }
+    await pumpApp(tester, db, now: () => today, random: Random(seed));
+    await tester.tap(find.widgetWithText(ListTile, 'Japonês N5'));
+    await tester.pumpAndSettle();
+    await startReview(tester);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Revisar tudo mesmo assim'));
+    await tester.pumpAndSettle();
+
+    final seen = <String>[];
+    while (find.text('Mostrar verso').evaluate().isNotEmpty) {
+      seen.add(shownFront());
+      await respond(tester, 'Bom');
+    }
+    expect(seen, expected);
   });
 
   testWidgets('DAY-06 resposta no treino grava a marca', (tester) async {

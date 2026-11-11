@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:diving_down/data/database.dart';
 import 'package:diving_down/ui/app.dart';
 import 'package:diving_down/ui/decks_page.dart';
@@ -21,6 +23,7 @@ Future<void> pumpApp(
   Locale system = const Locale('pt', 'BR'),
   DeckFiles files = const FilePickerDeckFiles(),
   DateTime Function() now = DateTime.now,
+  Random? random,
 }) async {
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(DivingDownApp(
@@ -29,6 +32,7 @@ Future<void> pumpApp(
     theme: ThemeController(prefs),
     files: files,
     now: now,
+    random: random,
   ));
   await tester.pumpAndSettle();
 }
