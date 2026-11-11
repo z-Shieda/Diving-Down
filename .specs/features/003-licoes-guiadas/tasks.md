@@ -158,9 +158,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes com um pacote de teste de 3 lições e 2 importadas: ordem, contagem de palavras, concluída
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] Test count: pelo menos 210 tests pass
+- [x] Testes com um pacote de teste de 3 lições e 2 importadas: ordem, contagem de palavras, concluída
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Test count: pelo menos 210 tests pass (222)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: build
