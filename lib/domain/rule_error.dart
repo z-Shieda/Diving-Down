@@ -49,6 +49,7 @@ enum ImportReason {
   apkgCorrupted,
   apkgBadCompression,
   apkgUnknownVersion,
+  apkgNoCards,
 }
 
 /// Erro de regra de negócio, com o código da regra e, na importação, o motivo.

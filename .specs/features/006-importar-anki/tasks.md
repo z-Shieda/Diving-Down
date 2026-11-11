@@ -168,9 +168,11 @@ T09 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Testes: exemplo limpo da primeira nota; sugestão 1º, 2º e 3º; tipo com 2 campos sem Leitura sugerida; arquivo sem nota importável recusado
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 132 tests pass
+- [x] Testes: exemplo limpo da primeira nota; sugestão 1º, 2º e 3º; tipo com 2 campos sem Leitura sugerida; arquivo sem nota importável recusado
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 144 tests pass (piso: 132)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

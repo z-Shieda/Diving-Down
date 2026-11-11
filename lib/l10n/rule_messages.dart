@@ -40,6 +40,7 @@ String _importReason(AppLocalizations l, RuleError e) {
     ImportReason.apkgCorrupted ||
     ImportReason.apkgBadCompression ||
     ImportReason.apkgUnknownVersion ||
+    ImportReason.apkgNoCards ||
     null =>
       e.reason ?? '',
   };
