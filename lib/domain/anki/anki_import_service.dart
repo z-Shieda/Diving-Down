@@ -55,11 +55,28 @@ class AnkiImportService {
   final AppDatabase _db;
   final DateTime Function() _now;
 
-  /// Cria os decks e os cartões com os campos de [mapping], por tipo de nota.
+  /// Cria os decks, os cartões e as revisões com os campos de [mapping], por
+  /// tipo de nota, em uma transação: qualquer erro não muda nada (IMP-01).
   Future<AnkiImportResult> importWith(
     AnkiCollection collection,
     Map<int, AnkiFieldMapping> mapping,
     DeckLanguage? language,
+  ) async {
+    for (final type in preview(collection)) {
+      final fields = mapping[type.noteTypeId];
+      if (fields?.front == null || fields?.back == null) {
+        throw const RuleError(RuleCode.ankiFieldsMissing, 'Escolha os campos de Frente e Verso.');
+      }
+    }
+    if (language == null) throw const RuleError(RuleCode.deckLanguageMissing);
+
+    return _db.transaction(() => _write(collection, mapping, language));
+  }
+
+  Future<AnkiImportResult> _write(
+    AnkiCollection collection,
+    Map<int, AnkiFieldMapping> mapping,
+    DeckLanguage language,
   ) async {
     final deckService = DeckService(_db);
     final deckIds = <int, int>{};
@@ -85,7 +102,7 @@ class AnkiImportService {
       // O deck só existe se ao menos um cartão entrar (SUB-01, SUB-03).
       final deckId = deckIds[note.deckId] ??= await _db.into(_db.decks).insert(DecksCompanion.insert(
             name: await ImportService.freeName(deckService, note.deckName),
-            language: language!,
+            language: language,
             createdAt: _now(),
           ));
       final cardId = await _db.into(_db.cards).insert(CardsCompanion.insert(
@@ -109,6 +126,8 @@ class AnkiImportService {
             ));
       }
     }
+    // Os campos escolhidos podem deixar todas as notas vazias (ANKI-06).
+    if (cards == 0) throw _noCards;
     return AnkiImportResult(cards: cards, decks: deckIds.length, ignored: ignored);
   }
 

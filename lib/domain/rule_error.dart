@@ -20,6 +20,9 @@ enum RuleCode {
 
   /// NEW-03: limite de cartões novos fora de 0 a 999.
   newCardsLimitInvalid,
+
+  /// MAP-05: Frente ou Verso sem campo escolhido.
+  ankiFieldsMissing,
 }
 
 /// Por que o arquivo de importação foi recusado (EXP-03). A tela traduz o

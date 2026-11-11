@@ -10,6 +10,7 @@ String ruleMessage(AppLocalizations l, RuleError e) => switch (e.code) {
       RuleCode.deckEmpty => l.errorDeckEmpty,
       RuleCode.invalidImport => l.errorInvalidFile(_importReason(l, e)),
       RuleCode.newCardsLimitInvalid => l.errorNewCardsLimitInvalid,
+      RuleCode.ankiFieldsMissing => e.reason ?? '', // Tradução na T09.
     };
 
 /// EXP-03: o motivo da recusa na língua da interface.

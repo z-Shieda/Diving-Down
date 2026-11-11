@@ -237,9 +237,11 @@ T09 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Testes de serviço: sem Frente, sem Verso, sem idioma; erro no meio da gravação deixa as contagens iguais; resultado com cartões, decks e ignorados
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] Test count: pelo menos 151 tests pass
+- [x] Testes de serviço: sem Frente, sem Verso, sem idioma; erro no meio da gravação deixa as contagens iguais; resultado com cartões, decks e ignorados
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Test count: 166 tests pass (piso: 151)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: build

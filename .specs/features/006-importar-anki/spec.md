@@ -216,7 +216,7 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | HIS-04 | P1: Histórico | Phase 1 (T04) | Implemented |
 | HIS-05 | P1: Histórico | Phase 2 (T07) | Implemented |
 | HIS-06 | P1: Histórico | Phase 2 (T07) | Implemented |
-| IMP-01 | P1: Concluir | - | Pending |
+| IMP-01 | P1: Concluir | Phase 2 (T08) | Implemented |
 | IMP-02 | P1: Concluir | - | Pending |
 | IMP-03 | P1: Concluir | - | Pending |
 | IMP-04 | P1: Concluir | - | Pending |

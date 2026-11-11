@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:diving_down/data/database.dart';
 import 'package:diving_down/domain/anki/anki_collection.dart';
 import 'package:diving_down/domain/anki/anki_import_service.dart';
@@ -6,6 +8,8 @@ import 'package:diving_down/domain/daily_queue_service.dart';
 import 'package:diving_down/domain/deck_service.dart';
 import 'package:diving_down/domain/rule_error.dart';
 import 'package:diving_down/domain/scheduler.dart';
+import 'package:diving_down/l10n/app_localizations.dart';
+import 'package:diving_down/l10n/rule_messages.dart';
 import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -449,5 +453,103 @@ void main() {
     final deck = (await decksById()).single;
     final queue = await DailyQueueService(db, now: () => DateTime(2026, 10, 3, 12)).queueFor(deck.id);
     expect(queue.map((c) => c.front).toSet(), {'Sem histórico', 'Só resposta 0', 'Só treino'});
+  });
+
+  Future<(int, int, int)> rowCounts() async => (
+        (await db.select(db.decks).get()).length,
+        (await db.select(db.cards).get()).length,
+        (await db.select(db.reviews).get()).length,
+      );
+
+  test('MAP-05 serviço exige Frente e Verso', () async {
+    final collection = AnkiCollection(noteTypes: const [kana, basic], notes: [
+      note(100, kana, ['あ', 'a', '', '']),
+      note(101, basic, ['F', 'V']),
+    ]);
+    const complete = AnkiFieldMapping(front: 0, back: 1);
+    final missing = [
+      {1: const AnkiFieldMapping(back: 1), 2: complete},
+      {1: const AnkiFieldMapping(front: 0), 2: complete},
+      {1: complete, 2: const AnkiFieldMapping(reading: 0)},
+      {1: complete},
+    ];
+    final throwsMissing = throwsA(isA<RuleError>()
+        .having((e) => e.code, 'code', RuleCode.ankiFieldsMissing)
+        .having((e) => e.reason, 'reason', 'Escolha os campos de Frente e Verso.'));
+
+    for (final mapping in missing) {
+      await expectLater(service.importWith(collection, mapping, DeckLanguage.ja), throwsMissing);
+    }
+    expect(await rowCounts(), (0, 0, 0));
+  });
+
+  test('MAP-06 serviço exige idioma', () async {
+    final collection = AnkiCollection(noteTypes: const [basic], notes: [note(100, basic, ['F', 'V'])]);
+
+    await expectLater(
+      service.importWith(collection, basicMapping, null),
+      throwsA(isA<RuleError>().having((e) => e.code, 'code', RuleCode.deckLanguageMissing)),
+    );
+    expect(
+      ruleMessage(lookupAppLocalizations(const Locale('pt')), const RuleError(RuleCode.deckLanguageMissing)),
+      'Escolha o idioma do deck.',
+    );
+    expect(await rowCounts(), (0, 0, 0));
+  });
+
+  test('ANKI-06 serviço recusa importação sem cartões', () async {
+    final collection = AnkiCollection(noteTypes: const [kana], notes: [
+      note(100, kana, ['só o primeiro campo', '', '', '']),
+    ]);
+
+    await expectLater(
+      service.importWith(collection, {1: const AnkiFieldMapping(front: 1, back: 2)}, DeckLanguage.ja),
+      throwsImportReason(ImportReason.apkgNoCards),
+    );
+    expect(await rowCounts(), (0, 0, 0));
+  });
+
+  test('IMP-01 erro desfaz a importação', () async {
+    final existing = await DeckService(db).create('Existente', DeckLanguage.ja);
+    await db.into(db.cards).insert(CardsCompanion.insert(
+          deckId: existing.id,
+          front: 'f',
+          back: 'b',
+          createdAt: DateTime(2026, 10, 1),
+        ));
+    // A segunda revisão falha, com decks, cartões e uma revisão já gravados.
+    await db.customStatement('''
+      CREATE TRIGGER falha_no_meio BEFORE INSERT ON reviews
+      WHEN (SELECT COUNT(*) FROM reviews) >= 1
+      BEGIN SELECT RAISE(ABORT, 'falha no meio'); END
+    ''');
+    final collection = AnkiCollection(noteTypes: const [basic], notes: [
+      note(100, basic, ['F1', 'V'], reviews: [AnkiReview(id: at(10, 1), ease: 3, type: 1)]),
+      note(101, basic, ['F2', 'V'], deckId: 11, deckName: 'Outro', reviews: [AnkiReview(id: at(10, 2), ease: 3, type: 1)]),
+    ]);
+
+    await expectLater(service.importWith(collection, basicMapping, DeckLanguage.ja), throwsA(isA<Exception>()));
+
+    expect(await rowCounts(), (1, 1, 0));
+    expect((await decksById()).map((d) => d.name), ['Existente']);
+  });
+
+  test('IMP-03 serviço devolve as contagens', () async {
+    final result = await service.importWith(
+      AnkiCollection(noteTypes: const [basic, cloze], notes: [
+        note(100, basic, ['A', 'V'], deckId: 10, deckName: 'Um'),
+        note(101, basic, ['B', 'V'], deckId: 10, deckName: 'Um'),
+        note(102, basic, ['C', 'V'], deckId: 11, deckName: 'Dois'),
+        note(103, basic, ['[sound:x.mp3]', 'V'], deckId: 12, deckName: 'Vazio'),
+        note(104, cloze, ['D', 'V'], deckId: 12, deckName: 'Vazio'),
+      ]),
+      basicMapping,
+      DeckLanguage.pt,
+    );
+
+    expect(result.cards, 3);
+    expect(result.decks, 2);
+    expect(result.ignored, 2);
+    expect(await rowCounts(), (2, 3, 0));
   });
 }
