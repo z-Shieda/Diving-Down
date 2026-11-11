@@ -251,9 +251,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes `SRS-11` a `SRS-15`, com a agenda conferida pelo `Scheduler`
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 222 tests pass
+- [x] Testes `SRS-11` a `SRS-15`, com a agenda conferida pelo `Scheduler`
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 222 tests pass (240)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

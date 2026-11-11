@@ -227,9 +227,9 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | EXE-05 | P1: Exercício | - | Pending |
 | EXE-06 | P1: Exercício | Phase 3 (T07) | Implemented |
 | SRS-11 | P1: Revisão | - | Pending |
-| SRS-12 | P1: Revisão | - | Pending |
-| SRS-13 | P1: Revisão | - | Pending |
-| SRS-14 | P1: Revisão | - | Pending |
+| SRS-12 | P1: Revisão | Phase 3 (T08) | Implemented |
+| SRS-13 | P1: Revisão | Phase 3 (T08) | Implemented |
+| SRS-14 | P1: Revisão | Phase 3 (T08) | Implemented |
 | SRS-15 | P1: Revisão | - | Pending |
 | GEN-01 | P1: Gerar | - | Pending |
 | GEN-02 | P1: Gerar | - | Pending |
