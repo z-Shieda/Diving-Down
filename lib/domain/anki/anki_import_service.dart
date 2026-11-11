@@ -88,7 +88,7 @@ class AnkiImportService {
             language: language!,
             createdAt: _now(),
           ));
-      await _db.into(_db.cards).insert(CardsCompanion.insert(
+      final cardId = await _db.into(_db.cards).insert(CardsCompanion.insert(
             deckId: deckId,
             front: front,
             back: back,
@@ -96,6 +96,18 @@ class AnkiImportService {
             createdAt: DateTime.fromMillisecondsSinceEpoch(note.id),
           ));
       cards++;
+
+      // A agenda sai dessas revisões pelo `Scheduler` (HIS-05).
+      for (final review in note.reviews) {
+        final grade = _grades[review.ease];
+        if (grade == null) continue; // HIS-03
+        await _db.into(_db.reviews).insert(ReviewsCompanion.insert(
+              cardId: cardId,
+              grade: grade,
+              isPractice: Value(review.type == _filteredDeckType),
+              reviewedAt: DateTime.fromMillisecondsSinceEpoch(review.id),
+            ));
+      }
     }
     return AnkiImportResult(cards: cards, decks: deckIds.length, ignored: ignored);
   }
@@ -132,6 +144,12 @@ class AnkiImportService {
   /// O Anki aceita nota com menos campos que o tipo: o que falta é vazio.
   static String _text(AnkiNote note, int index) =>
       index < note.fields.length ? AnkiText.clean(note.fields[index]) : '';
+
+  /// HIS-01: as quatro respostas do Anki.
+  static const _grades = {1: Grade.again, 2: Grade.hard, 3: Grade.good, 4: Grade.easy};
+
+  /// HIS-02: `revlog.type` de revisão em deck filtrado.
+  static const _filteredDeckType = 3;
 
   static const _noCards = RuleError.invalidImport(ImportReason.apkgNoCards, 'nenhum cartão para importar');
 }

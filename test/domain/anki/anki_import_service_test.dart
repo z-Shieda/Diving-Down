@@ -5,6 +5,7 @@ import 'package:diving_down/domain/anki/apkg_reader.dart';
 import 'package:diving_down/domain/daily_queue_service.dart';
 import 'package:diving_down/domain/deck_service.dart';
 import 'package:diving_down/domain/rule_error.dart';
+import 'package:diving_down/domain/scheduler.dart';
 import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -323,5 +324,130 @@ void main() {
     final deck = (await decksById()).single;
     final queue = await DailyQueueService(db).queueFor(deck.id);
     expect(queue.map((c) => c.front).toSet(), expected.take(20).toSet());
+  });
+
+  Future<List<Review>> reviewsInOrder() =>
+      (db.select(db.reviews)..orderBy([(r) => OrderingTerm(expression: r.id)])).get();
+
+  /// Milissegundos de um horário local, como em `revlog.id`.
+  int at(int month, int day, [int hour = 12]) => DateTime(2026, month, day, hour).millisecondsSinceEpoch;
+
+  test('HIS-01 converte respostas e data', () async {
+    final times = [at(10, 1, 9), at(10, 2, 10), at(10, 3, 11), at(10, 4, 12)];
+    await service.importWith(
+      AnkiCollection(noteTypes: const [basic], notes: [
+        note(100, basic, ['F', 'V'], reviews: [
+          AnkiReview(id: times[0], ease: 1, type: 0),
+          AnkiReview(id: times[1], ease: 2, type: 1),
+          AnkiReview(id: times[2], ease: 3, type: 2),
+          AnkiReview(id: times[3], ease: 4, type: 1),
+        ]),
+      ]),
+      basicMapping,
+      DeckLanguage.en,
+    );
+
+    final card = (await cardsInOrder()).single;
+    final reviews = await reviewsInOrder();
+    expect(reviews.map((r) => r.grade), [Grade.again, Grade.hard, Grade.good, Grade.easy]);
+    expect(reviews.map((r) => r.reviewedAt), [
+      DateTime(2026, 10, 1, 9),
+      DateTime(2026, 10, 2, 10),
+      DateTime(2026, 10, 3, 11),
+      DateTime(2026, 10, 4, 12),
+    ]);
+    expect(reviews.map((r) => r.cardId).toSet(), {card.id});
+    expect(reviews.map((r) => r.isPractice), [false, false, false, false]);
+  });
+
+  test('HIS-02 deck filtrado vira treino', () async {
+    await service.importWith(
+      AnkiCollection(noteTypes: const [basic], notes: [
+        note(100, basic, ['F', 'V'], reviews: [
+          AnkiReview(id: at(10, 1), ease: 3, type: 3),
+          AnkiReview(id: at(10, 2), ease: 3, type: 1),
+        ]),
+      ]),
+      basicMapping,
+      DeckLanguage.en,
+    );
+
+    expect((await reviewsInOrder()).map((r) => r.isPractice), [true, false]);
+  });
+
+  test('HIS-03 ignora resposta 0', () async {
+    await service.importWith(
+      AnkiCollection(noteTypes: const [basic], notes: [
+        note(100, basic, ['F', 'V'], reviews: [
+          AnkiReview(id: at(10, 1), ease: 0, type: 1),
+          AnkiReview(id: at(10, 2), ease: 3, type: 1),
+          AnkiReview(id: at(10, 3), ease: 0, type: 3),
+        ]),
+      ]),
+      basicMapping,
+      DeckLanguage.en,
+    );
+
+    final reviews = await reviewsInOrder();
+    expect(reviews.map((r) => r.reviewedAt), [DateTime(2026, 10, 2, 12)]);
+    expect(reviews.single.grade, Grade.good);
+  });
+
+  test('HIS-03 nota ignorada não grava revisões', () async {
+    await service.importWith(
+      AnkiCollection(noteTypes: const [basic, cloze], notes: [
+        note(100, basic, ['F', 'V']),
+        note(101, cloze, ['C', 'V'], reviews: [AnkiReview(id: at(10, 1), ease: 3, type: 1)]),
+      ]),
+      basicMapping,
+      DeckLanguage.en,
+    );
+
+    expect(await reviewsInOrder(), isEmpty);
+  });
+
+  test('HIS-05 agenda sai das revisões importadas', () async {
+    await service.importWith(
+      AnkiCollection(noteTypes: const [basic], notes: [
+        note(100, basic, ['F', 'V'], reviews: [
+          AnkiReview(id: at(10, 1), ease: 3, type: 0), // intervalo 2, vence em 3/10
+          AnkiReview(id: at(10, 4), ease: 3, type: 1), // intervalo 5, vence em 9/10
+          AnkiReview(id: at(10, 5), ease: 1, type: 3), // treino: não conta
+        ]),
+      ]),
+      basicMapping,
+      DeckLanguage.en,
+    );
+
+    final schedule = Scheduler.fromHistory(await reviewsInOrder());
+    expect(schedule.isNew, isFalse);
+    expect(schedule.state.interval, 5);
+    expect(schedule.nextDate, DateTime(2026, 10, 9));
+
+    final deck = (await decksById()).single;
+    final dayBefore = DailyQueueService(db, now: () => DateTime(2026, 10, 8, 12));
+    final dueDay = DailyQueueService(db, now: () => DateTime(2026, 10, 9, 12));
+    expect(await dayBefore.queueFor(deck.id), isEmpty);
+    expect((await dueDay.queueFor(deck.id)).map((c) => c.front), ['F']);
+  });
+
+  test('HIS-06 sem revisão é novo', () async {
+    await service.importWith(
+      AnkiCollection(noteTypes: const [basic], notes: [
+        note(100, basic, ['Sem histórico', 'V']),
+        note(101, basic, ['Só resposta 0', 'V'], reviews: [AnkiReview(id: at(10, 1), ease: 0, type: 1)]),
+        note(102, basic, ['Só treino', 'V'], reviews: [AnkiReview(id: at(10, 2), ease: 3, type: 3)]),
+      ]),
+      basicMapping,
+      DeckLanguage.en,
+    );
+
+    final reviews = await reviewsInOrder();
+    for (final card in await cardsInOrder()) {
+      expect(Scheduler.fromHistory(reviews.where((r) => r.cardId == card.id)).isNew, isTrue, reason: card.front);
+    }
+    final deck = (await decksById()).single;
+    final queue = await DailyQueueService(db, now: () => DateTime(2026, 10, 3, 12)).queueFor(deck.id);
+    expect(queue.map((c) => c.front).toSet(), {'Sem histórico', 'Só resposta 0', 'Só treino'});
   });
 }

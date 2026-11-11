@@ -214,9 +214,11 @@ T09 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Testes `HIS-01` (1 a 4 e data), `HIS-02`, `HIS-03`, `HIS-05` (próxima data igual à do `Scheduler`), `HIS-06`
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 147 tests pass
+- [x] Testes `HIS-01` (1 a 4 e data), `HIS-02`, `HIS-03`, `HIS-05` (próxima data igual à do `Scheduler`), `HIS-06`
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 161 tests pass (piso: 147)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

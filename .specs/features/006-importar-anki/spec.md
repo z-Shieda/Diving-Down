@@ -210,12 +210,12 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | SUB-03 | P1: Decks | Phase 2 (T06) | Implemented |
 | SUB-04 | P1: Decks | Phase 2 (T06) | Implemented |
 | SUB-05 | P1: Decks | Phase 2 (T06) | Implemented |
-| HIS-01 | P1: Histórico | - | Pending |
-| HIS-02 | P1: Histórico | - | Pending |
-| HIS-03 | P1: Histórico | - | Pending |
+| HIS-01 | P1: Histórico | Phase 2 (T07) | Implemented |
+| HIS-02 | P1: Histórico | Phase 2 (T07) | Implemented |
+| HIS-03 | P1: Histórico | Phase 2 (T07) | Implemented |
 | HIS-04 | P1: Histórico | Phase 1 (T04) | Implemented |
-| HIS-05 | P1: Histórico | - | Pending |
-| HIS-06 | P1: Histórico | - | Pending |
+| HIS-05 | P1: Histórico | Phase 2 (T07) | Implemented |
+| HIS-06 | P1: Histórico | Phase 2 (T07) | Implemented |
 | IMP-01 | P1: Concluir | - | Pending |
 | IMP-02 | P1: Concluir | - | Pending |
 | IMP-03 | P1: Concluir | - | Pending |
