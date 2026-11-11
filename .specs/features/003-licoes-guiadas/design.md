@@ -1,7 +1,7 @@
 # 003 — Lições guiadas Design
 
 **Spec**: `.specs/features/003-licoes-guiadas/spec.md`
-**Status**: Draft — esperando aprovação junto com as tarefas
+**Status**: Approved - 2026-11-11 -
 
 ---
 
