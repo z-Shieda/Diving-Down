@@ -20,6 +20,7 @@ import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
 import 'anki_import_page.dart';
 import 'cards_page.dart';
+import 'lessons_page.dart';
 import 'settings_page.dart';
 
 /// Nome do idioma do deck na língua da interface.
@@ -140,6 +141,7 @@ class DecksPage extends StatefulWidget {
     required this.locale,
     required this.theme,
     required this.reading,
+    this.loadLessonPack = loadBundledLessonPack,
     this.files = const FilePickerDeckFiles(),
     this.readApkg = ApkgReader.readInIsolate,
     this.ankiImport,
@@ -151,6 +153,7 @@ class DecksPage extends StatefulWidget {
   final LocaleController locale;
   final ThemeController theme;
   final ReadingSettings reading;
+  final LessonPackLoader loadLessonPack;
   final DeckFiles files;
   final ApkgRead readApkg;
 
@@ -308,6 +311,14 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
     );
   }
 
+  /// LES-01: a lista de lições. Ao voltar, a revisão do dia pode ter mudado.
+  Future<void> _openLessons() async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => LessonsPage(db: widget.db, reading: widget.reading, loadPack: widget.loadLessonPack),
+    ));
+    await _controller.load();
+  }
+
   /// EDIT-05: só apaga depois da confirmação.
   Future<void> _deleteDeck(Deck deck) async {
     final l = AppLocalizations.of(context);
@@ -334,6 +345,11 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
             ? const PreferredSize(preferredSize: Size.fromHeight(4), child: LinearProgressIndicator())
             : null,
         actions: [
+          IconButton(
+            icon: const Icon(Icons.school),
+            tooltip: l.lessonsTitle,
+            onPressed: _openLessons,
+          ),
           IconButton(
             icon: const Icon(Icons.file_open),
             tooltip: l.importDeck,

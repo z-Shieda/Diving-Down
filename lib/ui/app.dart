@@ -7,6 +7,7 @@ import '../domain/anki/anki_import_service.dart';
 import '../domain/anki/apkg_reader.dart';
 import '../l10n/app_localizations.dart';
 import 'decks_page.dart';
+import 'lessons_page.dart';
 import 'settings_page.dart';
 
 /// Raiz do app: abre na lista de decks, na língua escolhida.
@@ -17,6 +18,7 @@ class DivingDownApp extends StatelessWidget {
     required this.locale,
     required this.theme,
     required this.reading,
+    this.loadLessonPack = loadBundledLessonPack,
     this.files = const FilePickerDeckFiles(),
     this.readApkg = ApkgReader.readInIsolate,
     this.ankiImport,
@@ -28,6 +30,7 @@ class DivingDownApp extends StatelessWidget {
   final LocaleController locale;
   final ThemeController theme;
   final ReadingSettings reading;
+  final LessonPackLoader loadLessonPack;
   final DeckFiles files;
   final ApkgRead readApkg;
   final AnkiImportService? ankiImport;
@@ -63,6 +66,7 @@ class DivingDownApp extends StatelessWidget {
           locale: locale,
           theme: theme,
           reading: reading,
+          loadLessonPack: loadLessonPack,
           files: files,
           readApkg: readApkg,
           ankiImport: ankiImport,

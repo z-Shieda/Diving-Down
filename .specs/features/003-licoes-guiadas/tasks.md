@@ -366,9 +366,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes de widget `LES-01`, `LES-02`, `LES-03`
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 235 tests pass
+- [x] Testes de widget `LES-01`, `LES-02`, `LES-03`
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 235 tests pass (257)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

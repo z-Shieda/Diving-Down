@@ -7,6 +7,7 @@ import 'package:diving_down/domain/anki/anki_import_service.dart';
 import 'package:diving_down/domain/anki/apkg_reader.dart';
 import 'package:diving_down/ui/app.dart';
 import 'package:diving_down/ui/decks_page.dart';
+import 'package:diving_down/ui/lessons_page.dart';
 import 'package:diving_down/ui/settings_page.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
@@ -29,6 +30,7 @@ Future<void> pumpApp(
   AppDatabase db, {
   Locale system = const Locale('pt', 'BR'),
   DeckFiles files = const FilePickerDeckFiles(),
+  LessonPackLoader loadLessonPack = loadBundledLessonPack,
   ApkgRead readApkg = readApkgHere,
   AnkiImportService? ankiImport,
   DateTime Function() now = DateTime.now,
@@ -40,6 +42,7 @@ Future<void> pumpApp(
     locale: LocaleController(prefs, system),
     theme: ThemeController(prefs),
     reading: ReadingSettings(prefs),
+    loadLessonPack: loadLessonPack,
     files: files,
     readApkg: readApkg,
     ankiImport: ankiImport,

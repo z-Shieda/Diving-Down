@@ -206,8 +206,8 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| LES-01 | P1: Lista | - | Pending |
-| LES-02 | P1: Lista | - | Pending |
+| LES-01 | P1: Lista | Phase 4 (T13) | Implemented |
+| LES-02 | P1: Lista | Phase 4 (T13) | Implemented |
 | LES-03 | P1: Lista | - | Pending |
 | LES-04 | P1: Lista | - | Pending |
 | WORD-01 | P1: Apresentação | - | Pending |
