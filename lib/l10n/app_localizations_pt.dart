@@ -249,6 +249,12 @@ class AppLocalizationsPt extends AppLocalizations {
       'O limite precisa ser um número de 0 a 999.';
 
   @override
+  String get newCardsPerDay => 'Cartões novos por dia';
+
+  @override
+  String get newCardsLimitTitle => 'Limite de cartões novos';
+
+  @override
   String get interfaceTheme => 'Tema';
 
   @override

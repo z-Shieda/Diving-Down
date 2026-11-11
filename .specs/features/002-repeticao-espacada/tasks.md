@@ -491,10 +491,12 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes de widget `NEW-02` (salvar muda a contagem do dia) e `NEW-03` (mostra o texto exato da spec)
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] `flutter build apk --debug` passa
-- [ ] Test count: pelo menos 103 tests pass
+- [x] Testes de widget `NEW-02` (salvar muda a contagem do dia) e `NEW-03` (mostra o texto exato da spec)
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] `flutter build apk --debug` passa
+- [x] Test count: pelo menos 103 tests pass (real: 113)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: build

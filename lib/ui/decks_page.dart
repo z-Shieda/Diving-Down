@@ -79,6 +79,10 @@ class DecksController extends ChangeNotifier {
   /// EDIT-04: devolve o erro de regra, ou `null` quando renomeou.
   Future<RuleError?> rename(int id, String name) => _run(() => _decks.rename(id, name));
 
+  /// NEW-02/NEW-03: devolve o erro de regra, ou `null` quando salvou.
+  Future<RuleError?> setNewCardsPerDay(int id, String text) =>
+      _run(() => _decks.setNewCardsPerDay(id, text));
+
   /// EXP-02 a EXP-05: cria o deck do arquivo; lança [RuleError] se o arquivo é inválido.
   Future<Deck> importFile(String contents) async {
     final deck = await _import.importDeck(contents);
@@ -103,7 +107,7 @@ class DecksController extends ChangeNotifier {
   }
 }
 
-enum _DeckAction { rename, export, delete }
+enum _DeckAction { rename, newCardsLimit, export, delete }
 
 /// Lista de decks (DECK-01 a DECK-05).
 class DecksPage extends StatefulWidget {
@@ -152,6 +156,16 @@ class _DecksPageState extends State<DecksPage> {
       builder: (_) => RenameDeckDialog(
         name: deck.name,
         onSave: (name) => _controller.rename(deck.id, name),
+      ),
+    );
+  }
+
+  Future<void> _editNewCardsLimit(Deck deck) async {
+    await showDialog<void>(
+      context: context,
+      builder: (_) => NewCardsLimitDialog(
+        limit: deck.newCardsPerDay,
+        onSave: (text) => _controller.setNewCardsPerDay(deck.id, text),
       ),
     );
   }
@@ -258,11 +272,16 @@ class _DecksPageState extends State<DecksPage> {
                   trailing: PopupMenuButton<_DeckAction>(
                     onSelected: (action) => switch (action) {
                       _DeckAction.rename => _renameDeck(deck),
+                      _DeckAction.newCardsLimit => _editNewCardsLimit(deck),
                       _DeckAction.export => _exportDeck(deck),
                       _DeckAction.delete => _deleteDeck(deck),
                     },
                     itemBuilder: (_) => [
                       PopupMenuItem(value: _DeckAction.rename, child: Text(l.rename)),
+                      PopupMenuItem(
+                        value: _DeckAction.newCardsLimit,
+                        child: Text(l.newCardsPerDay),
+                      ),
                       PopupMenuItem(value: _DeckAction.export, child: Text(l.exportDeck)),
                       PopupMenuItem(value: _DeckAction.delete, child: Text(l.delete)),
                     ],
@@ -335,6 +354,69 @@ class _DeckFormDialogState extends State<DeckFormDialog> {
                   onSelected: (_) => setState(() => _language = language),
                 ),
             ],
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: 16),
+            Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+          ],
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(l.cancel)),
+        FilledButton(onPressed: _save, child: Text(l.save)),
+      ],
+    );
+  }
+}
+
+/// Formulário do limite de cartões novos do deck (NEW-02, NEW-03).
+class NewCardsLimitDialog extends StatefulWidget {
+  const NewCardsLimitDialog({super.key, required this.limit, required this.onSave});
+
+  final int limit;
+
+  /// Devolve o erro de regra, ou `null` quando salvou.
+  final Future<RuleError?> Function(String text) onSave;
+
+  @override
+  State<NewCardsLimitDialog> createState() => _NewCardsLimitDialogState();
+}
+
+class _NewCardsLimitDialogState extends State<NewCardsLimitDialog> {
+  late final _limit = TextEditingController(text: '${widget.limit}');
+  String? _error;
+
+  @override
+  void dispose() {
+    _limit.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final l = AppLocalizations.of(context);
+    final error = await widget.onSave(_limit.text);
+    if (!mounted) return;
+    if (error == null) {
+      Navigator.of(context).pop();
+    } else {
+      setState(() => _error = ruleMessage(l, error));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l.newCardsLimitTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            controller: _limit,
+            autofocus: true,
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(labelText: l.newCardsPerDay),
           ),
           if (_error != null) ...[
             const SizedBox(height: 16),

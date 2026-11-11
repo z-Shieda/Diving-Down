@@ -506,6 +506,18 @@ abstract class AppLocalizations {
   /// **'O limite precisa ser um número de 0 a 999.'**
   String get errorNewCardsLimitInvalid;
 
+  /// No description provided for @newCardsPerDay.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cartões novos por dia'**
+  String get newCardsPerDay;
+
+  /// No description provided for @newCardsLimitTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limite de cartões novos'**
+  String get newCardsLimitTitle;
+
   /// No description provided for @interfaceTheme.
   ///
   /// In pt, this message translates to:

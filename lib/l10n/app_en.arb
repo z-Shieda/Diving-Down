@@ -68,6 +68,8 @@
   "reviewEverything": "Review everything anyway",
   "dueToday": "{count} for today",
   "errorNewCardsLimitInvalid": "The limit must be a number from 0 to 999.",
+  "newCardsPerDay": "New cards per day",
+  "newCardsLimitTitle": "New card limit",
   "interfaceTheme": "Theme",
   "themeDark": "Dark",
   "themeLight": "Light"
