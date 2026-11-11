@@ -32,6 +32,30 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: verification.md F5 (test/l10n)
 - last seen: 2026-11-10T22:36:38Z
 
+### L-004 - Recompute day-dependent counts when the app resumes and at midnight
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `lib/ui` · harmful: 0
+- features: 002-repeticao-espacada
+- evidence: verification.md C28/DAY-08 (lib/ui)
+- last seen: 2026-11-11T00:29:23Z
+
+### L-005 - Cap computed intervals so date arithmetic cannot overflow
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `lib/domain` · harmful: 0
+- features: 002-repeticao-espacada
+- evidence: verification.md C18/SRS-07 (lib/domain)
+- last seen: 2026-11-11T00:29:24Z
+
+### L-006 - Enumerate every form and transient surface when a criterion names a class of screens
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `test/ui` · harmful: 0
+- features: 002-repeticao-espacada
+- evidence: verification.md C5/THEME-05 (test/ui)
+- last seen: 2026-11-11T00:29:24Z
+
+### L-007 - Prove random ordering with an injected seed and the exact expected order
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `test/ui` · harmful: 0
+- features: 002-repeticao-espacada
+- evidence: verification.md C25/DAY-05 (test/ui)
+- last seen: 2026-11-11T00:29:24Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

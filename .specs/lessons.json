@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 4,
+  "next_id": 8,
   "lessons": [
     {
       "id": "L-001",
@@ -58,6 +58,78 @@
       ],
       "created": "2026-11-10T22:36:38Z",
       "last_seen": "2026-11-10T22:36:38Z"
+    },
+    {
+      "id": "L-004",
+      "key": "ac_gap::recompute day dependent counts when the app resumes and at midnight",
+      "text": "Recompute day-dependent counts when the app resumes and at midnight",
+      "signal": "ac_gap",
+      "scope": "lib/ui",
+      "status": "candidate",
+      "features": [
+        "002-repeticao-espacada"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md C28/DAY-08 (lib/ui)"
+      ],
+      "created": "2026-11-11T00:29:23Z",
+      "last_seen": "2026-11-11T00:29:23Z"
+    },
+    {
+      "id": "L-005",
+      "key": "ac_gap::cap computed intervals so date arithmetic cannot overflow",
+      "text": "Cap computed intervals so date arithmetic cannot overflow",
+      "signal": "ac_gap",
+      "scope": "lib/domain",
+      "status": "candidate",
+      "features": [
+        "002-repeticao-espacada"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md C18/SRS-07 (lib/domain)"
+      ],
+      "created": "2026-11-11T00:29:24Z",
+      "last_seen": "2026-11-11T00:29:24Z"
+    },
+    {
+      "id": "L-006",
+      "key": "weak_test::enumerate every form and transient surface when a criterion names a class of screens",
+      "text": "Enumerate every form and transient surface when a criterion names a class of screens",
+      "signal": "weak_test",
+      "scope": "test/ui",
+      "status": "candidate",
+      "features": [
+        "002-repeticao-espacada"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md C5/THEME-05 (test/ui)"
+      ],
+      "created": "2026-11-11T00:29:24Z",
+      "last_seen": "2026-11-11T00:29:24Z"
+    },
+    {
+      "id": "L-007",
+      "key": "weak_test::prove random ordering with an injected seed and the exact expected order",
+      "text": "Prove random ordering with an injected seed and the exact expected order",
+      "signal": "weak_test",
+      "scope": "test/ui",
+      "status": "candidate",
+      "features": [
+        "002-repeticao-espacada"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md C25/DAY-05 (test/ui)"
+      ],
+      "created": "2026-11-11T00:29:24Z",
+      "last_seen": "2026-11-11T00:29:24Z"
     }
   ]
 }

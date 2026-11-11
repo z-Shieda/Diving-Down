@@ -1,9 +1,9 @@
 # 002-repeticao-espacada proofs
 
-**HEAD**: f014da0
+**HEAD**: 51024bd
 **Tree**: clean
 **Shell**: C:/Program Files/Git\bin\bash.exe
-**Result**: 46 pass, 0 fail
+**Result**: 47 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -49,6 +49,7 @@
 | C40 | `run unit / ✅ EXP-10 recusa resposta desconhecida` | pass |
 | C41 | `run unit / ✅ SRS-10 intervalo não passa de 36500 dias` | pass |
 | C42 | `run unit / ✅ DAY-09 lista recalcula ao voltar em outro dia` | pass |
+| C43 | `run unit / ✅ THEME-05 aviso de rodapé usa fundo escuro` | pass |
 | Build | `dart run build_runner build --delete-conflicting-outputs` | pass |
 | Build | `flutter analyze` | pass |
 | Build | `flutter build windows --debug` | pass |
@@ -59,13 +60,13 @@
 `Run unit` - exit 0
 
 ```
-✅ G:/Claude/Diving Down languages/test/ui/settings_page_test.dart: UI-02 primeira abertura em sistema inglês mostra inglês
+✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-01 os quatro botões cabem em 360 px de largura
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-02 tocar Errei manda o cartão para o fim
 ✅ G:/Claude/Diving Down languages/test/ui/deck_edit_test.dart: NEW-03 tela mostra erro do limite
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-03 tocar Difícil, Bom ou Fácil tira da fila
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-04 cada toque grava a resposta
-✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-05 telas usam fundo escuro
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-05 placar conta as quatro respostas
+✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-05 telas usam fundo escuro
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-01 tela revisa só os cartões do dia
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-04 tela mostra nada para revisar e o botão
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-05 revisar tudo abre todos os cartões
@@ -73,5 +74,5 @@
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-06 resposta no treino grava a marca
 ::endgroup::
 
-🎉 117 tests passed.
+🎉 118 tests passed.
 ```
