@@ -262,4 +262,49 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get themeLight => 'Claro';
+
+  @override
+  String get importApkgNotZip => 'o arquivo não é um pacote do Anki';
+
+  @override
+  String get importApkgNoDatabase => 'o pacote não tem um banco do Anki';
+
+  @override
+  String get importApkgCorrupted => 'o banco do Anki está corrompido';
+
+  @override
+  String get importApkgBadCompression =>
+      'o banco do Anki não pôde ser descomprimido';
+
+  @override
+  String importApkgUnknownVersion(String detail) {
+    return 'versão do Anki desconhecida: $detail';
+  }
+
+  @override
+  String get importApkgNoCards => 'nenhum cartão para importar';
+
+  @override
+  String get errorAnkiFieldsMissing => 'Escolha os campos de Frente e Verso.';
+
+  @override
+  String get ankiImportTitle => 'Importar do Anki';
+
+  @override
+  String get ankiFieldNone => 'Nenhum';
+
+  @override
+  String get ankiImportConfirm => 'Importar cartões';
+
+  @override
+  String get ankiImporting => 'Importando…';
+
+  @override
+  String get ankiImportFailed =>
+      'Não foi possível importar. Nenhum dado foi alterado.';
+
+  @override
+  String ankiImportResult(int cards, int decks, int ignored) {
+    return 'Importados: $cards cartões em $decks decks. Ignorados: $ignored.';
+  }
 }

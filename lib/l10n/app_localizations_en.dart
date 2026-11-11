@@ -262,4 +262,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeLight => 'Light';
+
+  @override
+  String get importApkgNotZip => 'the file is not an Anki package';
+
+  @override
+  String get importApkgNoDatabase => 'the package has no Anki database';
+
+  @override
+  String get importApkgCorrupted => 'the Anki database is corrupted';
+
+  @override
+  String get importApkgBadCompression =>
+      'the Anki database could not be decompressed';
+
+  @override
+  String importApkgUnknownVersion(String detail) {
+    return 'unknown Anki version: $detail';
+  }
+
+  @override
+  String get importApkgNoCards => 'no cards to import';
+
+  @override
+  String get errorAnkiFieldsMissing => 'Choose the Front and Back fields.';
+
+  @override
+  String get ankiImportTitle => 'Import from Anki';
+
+  @override
+  String get ankiFieldNone => 'None';
+
+  @override
+  String get ankiImportConfirm => 'Import cards';
+
+  @override
+  String get ankiImporting => 'Importing…';
+
+  @override
+  String get ankiImportFailed => 'Could not import. No data was changed.';
+
+  @override
+  String ankiImportResult(int cards, int decks, int ignored) {
+    return 'Imported: $cards cards in $decks decks. Ignored: $ignored.';
+  }
 }

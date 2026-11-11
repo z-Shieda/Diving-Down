@@ -158,5 +158,30 @@
   "newCardsLimitTitle": "Limite de cartões novos",
   "interfaceTheme": "Tema",
   "themeDark": "Escuro",
-  "themeLight": "Claro"
+  "themeLight": "Claro",
+  "importApkgNotZip": "o arquivo não é um pacote do Anki",
+  "importApkgNoDatabase": "o pacote não tem um banco do Anki",
+  "importApkgCorrupted": "o banco do Anki está corrompido",
+  "importApkgBadCompression": "o banco do Anki não pôde ser descomprimido",
+  "importApkgUnknownVersion": "versão do Anki desconhecida: {detail}",
+  "@importApkgUnknownVersion": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
+  },
+  "importApkgNoCards": "nenhum cartão para importar",
+  "errorAnkiFieldsMissing": "Escolha os campos de Frente e Verso.",
+  "ankiImportTitle": "Importar do Anki",
+  "ankiFieldNone": "Nenhum",
+  "ankiImportConfirm": "Importar cartões",
+  "ankiImporting": "Importando…",
+  "ankiImportFailed": "Não foi possível importar. Nenhum dado foi alterado.",
+  "ankiImportResult": "Importados: {cards} cartões em {decks} decks. Ignorados: {ignored}.",
+  "@ankiImportResult": {
+    "placeholders": {
+      "cards": {"type": "int"},
+      "decks": {"type": "int"},
+      "ignored": {"type": "int"}
+    }
+  }
 }

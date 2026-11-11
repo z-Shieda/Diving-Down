@@ -535,6 +535,84 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Claro'**
   String get themeLight;
+
+  /// No description provided for @importApkgNotZip.
+  ///
+  /// In pt, this message translates to:
+  /// **'o arquivo não é um pacote do Anki'**
+  String get importApkgNotZip;
+
+  /// No description provided for @importApkgNoDatabase.
+  ///
+  /// In pt, this message translates to:
+  /// **'o pacote não tem um banco do Anki'**
+  String get importApkgNoDatabase;
+
+  /// No description provided for @importApkgCorrupted.
+  ///
+  /// In pt, this message translates to:
+  /// **'o banco do Anki está corrompido'**
+  String get importApkgCorrupted;
+
+  /// No description provided for @importApkgBadCompression.
+  ///
+  /// In pt, this message translates to:
+  /// **'o banco do Anki não pôde ser descomprimido'**
+  String get importApkgBadCompression;
+
+  /// No description provided for @importApkgUnknownVersion.
+  ///
+  /// In pt, this message translates to:
+  /// **'versão do Anki desconhecida: {detail}'**
+  String importApkgUnknownVersion(String detail);
+
+  /// No description provided for @importApkgNoCards.
+  ///
+  /// In pt, this message translates to:
+  /// **'nenhum cartão para importar'**
+  String get importApkgNoCards;
+
+  /// No description provided for @errorAnkiFieldsMissing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha os campos de Frente e Verso.'**
+  String get errorAnkiFieldsMissing;
+
+  /// No description provided for @ankiImportTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar do Anki'**
+  String get ankiImportTitle;
+
+  /// No description provided for @ankiFieldNone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum'**
+  String get ankiFieldNone;
+
+  /// No description provided for @ankiImportConfirm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar cartões'**
+  String get ankiImportConfirm;
+
+  /// No description provided for @ankiImporting.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importando…'**
+  String get ankiImporting;
+
+  /// No description provided for @ankiImportFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível importar. Nenhum dado foi alterado.'**
+  String get ankiImportFailed;
+
+  /// No description provided for @ankiImportResult.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importados: {cards} cartões em {decks} decks. Ignorados: {ignored}.'**
+  String ankiImportResult(int cards, int decks, int ignored);
 }
 
 class _AppLocalizationsDelegate

@@ -10,7 +10,7 @@ String ruleMessage(AppLocalizations l, RuleError e) => switch (e.code) {
       RuleCode.deckEmpty => l.errorDeckEmpty,
       RuleCode.invalidImport => l.errorInvalidFile(_importReason(l, e)),
       RuleCode.newCardsLimitInvalid => l.errorNewCardsLimitInvalid,
-      RuleCode.ankiFieldsMissing => e.reason ?? '', // Tradução na T09.
+      RuleCode.ankiFieldsMissing => l.errorAnkiFieldsMissing,
     };
 
 /// EXP-03: o motivo da recusa na língua da interface.
@@ -35,14 +35,12 @@ String _importReason(AppLocalizations l, RuleError e) {
     ImportReason.reviewAnswerUnknown => l.importReviewAnswerUnknown(d),
     ImportReason.reviewPracticeInvalid => l.importReviewPracticeInvalid(d),
     ImportReason.invalidNewCardsLimit => l.importInvalidNewCardsLimit(d),
-    // Traduções na T09.
-    ImportReason.apkgNotZip ||
-    ImportReason.apkgNoDatabase ||
-    ImportReason.apkgCorrupted ||
-    ImportReason.apkgBadCompression ||
-    ImportReason.apkgUnknownVersion ||
-    ImportReason.apkgNoCards ||
-    null =>
-      e.reason ?? '',
+    ImportReason.apkgNotZip => l.importApkgNotZip,
+    ImportReason.apkgNoDatabase => l.importApkgNoDatabase,
+    ImportReason.apkgCorrupted => l.importApkgCorrupted,
+    ImportReason.apkgBadCompression => l.importApkgBadCompression,
+    ImportReason.apkgUnknownVersion => l.importApkgUnknownVersion(d),
+    ImportReason.apkgNoCards => l.importApkgNoCards,
+    null => e.reason ?? '',
   };
 }

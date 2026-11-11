@@ -83,4 +83,61 @@ void main() {
     expect(ruleMessage(pt, newCards), 'Arquivo inválido: limite de novos inválido: 1000');
     expect(ruleMessage(en, newCards), 'Invalid file: invalid new card limit: 1000');
   });
+
+  test('ANKI-05 motivos de recusa do apkg em português e inglês', () {
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    final en = lookupAppLocalizations(const Locale('en'));
+    // O texto do `reason` não pode aparecer: a tradução vem das chaves.
+    RuleError refused(ImportReason reason, {String? detail}) =>
+        RuleError.invalidImport(reason, 'não mostrar', detail: detail);
+
+    final cases = {
+      refused(ImportReason.apkgNotZip): (
+        'Arquivo inválido: o arquivo não é um pacote do Anki',
+        'Invalid file: the file is not an Anki package',
+      ),
+      refused(ImportReason.apkgNoDatabase): (
+        'Arquivo inválido: o pacote não tem um banco do Anki',
+        'Invalid file: the package has no Anki database',
+      ),
+      refused(ImportReason.apkgCorrupted): (
+        'Arquivo inválido: o banco do Anki está corrompido',
+        'Invalid file: the Anki database is corrupted',
+      ),
+      refused(ImportReason.apkgBadCompression): (
+        'Arquivo inválido: o banco do Anki não pôde ser descomprimido',
+        'Invalid file: the Anki database could not be decompressed',
+      ),
+      refused(ImportReason.apkgUnknownVersion, detail: '19'): (
+        'Arquivo inválido: versão do Anki desconhecida: 19',
+        'Invalid file: unknown Anki version: 19',
+      ),
+    };
+    cases.forEach((error, expected) {
+      expect(ruleMessage(pt, error), expected.$1);
+      expect(ruleMessage(en, error), expected.$2);
+    });
+  });
+
+  test('ANKI-06 mensagem de arquivo sem cartões em português e inglês', () {
+    const noCards = RuleError.invalidImport(ImportReason.apkgNoCards, 'não mostrar');
+
+    expect(ruleMessage(lookupAppLocalizations(const Locale('pt')), noCards),
+        'Arquivo inválido: nenhum cartão para importar');
+    expect(ruleMessage(lookupAppLocalizations(const Locale('en')), noCards), 'Invalid file: no cards to import');
+  });
+
+  test('MAP-05 mensagem de campos em português e inglês', () {
+    const missing = RuleError(RuleCode.ankiFieldsMissing, 'não mostrar');
+
+    expect(ruleMessage(lookupAppLocalizations(const Locale('pt')), missing), 'Escolha os campos de Frente e Verso.');
+    expect(ruleMessage(lookupAppLocalizations(const Locale('en')), missing), 'Choose the Front and Back fields.');
+  });
+
+  test('IMP-03 texto do resultado em português e inglês', () {
+    expect(lookupAppLocalizations(const Locale('pt')).ankiImportResult(101, 3, 2),
+        'Importados: 101 cartões em 3 decks. Ignorados: 2.');
+    expect(lookupAppLocalizations(const Locale('en')).ankiImportResult(101, 3, 2),
+        'Imported: 101 cards in 3 decks. Ignored: 2.');
+  });
 }

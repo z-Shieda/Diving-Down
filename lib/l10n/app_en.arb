@@ -72,5 +72,18 @@
   "newCardsLimitTitle": "New card limit",
   "interfaceTheme": "Theme",
   "themeDark": "Dark",
-  "themeLight": "Light"
+  "themeLight": "Light",
+  "importApkgNotZip": "the file is not an Anki package",
+  "importApkgNoDatabase": "the package has no Anki database",
+  "importApkgCorrupted": "the Anki database is corrupted",
+  "importApkgBadCompression": "the Anki database could not be decompressed",
+  "importApkgUnknownVersion": "unknown Anki version: {detail}",
+  "importApkgNoCards": "no cards to import",
+  "errorAnkiFieldsMissing": "Choose the Front and Back fields.",
+  "ankiImportTitle": "Import from Anki",
+  "ankiFieldNone": "None",
+  "ankiImportConfirm": "Import cards",
+  "ankiImporting": "Importing…",
+  "ankiImportFailed": "Could not import. No data was changed.",
+  "ankiImportResult": "Imported: {cards} cards in {decks} decks. Ignored: {ignored}."
 }

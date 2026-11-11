@@ -260,10 +260,12 @@ T09 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `app_pt.arb` e `app_en.arb` têm os textos da spec, com `ruleMessage` traduzindo os motivos novos
-- [ ] Testes de l10n continuam verdes, sem exceção nova
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 152 tests pass
+- [x] `app_pt.arb` e `app_en.arb` têm os textos da spec, com `ruleMessage` traduzindo os motivos novos
+- [x] Testes de l10n continuam verdes, sem exceção nova
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 170 tests pass (piso: 152)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
