@@ -1,7 +1,7 @@
 # 006 — Importar do Anki Design
 
 **Spec**: `.specs/features/006-importar-anki/spec.md`
-**Status**: Documento técnico, sem aprovação separada. O usuário aprovou as tarefas que saem dele
+**Status**: Approved - 2026-11-10 -
 
 ---
 
