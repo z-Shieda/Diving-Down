@@ -41,15 +41,14 @@ String _importReason(AppLocalizations l, RuleError e) {
     ImportReason.apkgBadCompression => l.importApkgBadCompression,
     ImportReason.apkgUnknownVersion => l.importApkgUnknownVersion(d),
     ImportReason.apkgNoCards => l.importApkgNoCards,
-    // Motivos da lição: traduzidos na T11; até lá, o texto em português.
-    ImportReason.lessonNotLesson ||
-    ImportReason.lessonUnknownVersion ||
-    ImportReason.lessonMissingTitle ||
-    ImportReason.lessonUnknownLanguage ||
-    ImportReason.lessonMissingWords ||
-    ImportReason.lessonInvalidWord ||
-    ImportReason.lessonWordFieldsEmpty =>
-      e.reason ?? '',
+    // Arquivo de lição (LFILE-02, LFILE-03).
+    ImportReason.lessonNotLesson => l.importLessonNotLesson,
+    ImportReason.lessonUnknownVersion => l.importUnknownVersion(d),
+    ImportReason.lessonMissingTitle => l.importLessonMissingTitle,
+    ImportReason.lessonUnknownLanguage => l.importUnknownLanguage(d),
+    ImportReason.lessonMissingWords => l.importLessonMissingWords,
+    ImportReason.lessonInvalidWord => l.importLessonInvalidWord(d),
+    ImportReason.lessonWordFieldsEmpty => l.importLessonWordFieldsEmpty(d),
     null => e.reason ?? '',
   };
 }

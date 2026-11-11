@@ -613,6 +613,186 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Importados: {cards, plural, =1{1 cartão} other{{cards} cartões}} em {decks, plural, =1{1 deck} other{{decks} decks}}. Ignorados: {ignored}.'**
   String ankiImportResult(int cards, int decks, int ignored);
+
+  /// No description provided for @importLessonNotLesson.
+  ///
+  /// In pt, this message translates to:
+  /// **'o arquivo não é uma lição'**
+  String get importLessonNotLesson;
+
+  /// No description provided for @importLessonMissingTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'a lição não tem título'**
+  String get importLessonMissingTitle;
+
+  /// No description provided for @importLessonMissingWords.
+  ///
+  /// In pt, this message translates to:
+  /// **'a lição não tem palavras'**
+  String get importLessonMissingWords;
+
+  /// No description provided for @importLessonInvalidWord.
+  ///
+  /// In pt, this message translates to:
+  /// **'palavra {detail} inválida'**
+  String importLessonInvalidWord(String detail);
+
+  /// No description provided for @importLessonWordFieldsEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'palavra {detail} sem escrita, kana ou tradução'**
+  String importLessonWordFieldsEmpty(String detail);
+
+  /// No description provided for @lessonsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lições'**
+  String get lessonsTitle;
+
+  /// No description provided for @lessonWordCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 palavra} other{{count} palavras}}'**
+  String lessonWordCount(int count);
+
+  /// No description provided for @lessonCompleted.
+  ///
+  /// In pt, this message translates to:
+  /// **'Concluída'**
+  String get lessonCompleted;
+
+  /// No description provided for @lessonProgress.
+  ///
+  /// In pt, this message translates to:
+  /// **'Palavra {current} de {total}'**
+  String lessonProgress(int current, int total);
+
+  /// No description provided for @lessonNext.
+  ///
+  /// In pt, this message translates to:
+  /// **'Próxima'**
+  String get lessonNext;
+
+  /// No description provided for @lessonTapToReveal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque para ver a leitura'**
+  String get lessonTapToReveal;
+
+  /// No description provided for @exerciseTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exercício'**
+  String get exerciseTitle;
+
+  /// No description provided for @exerciseQuestion.
+  ///
+  /// In pt, this message translates to:
+  /// **'Qual é a tradução?'**
+  String get exerciseQuestion;
+
+  /// No description provided for @exerciseContinue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar'**
+  String get exerciseContinue;
+
+  /// No description provided for @exerciseScore.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acertos: {correct}, Erros: {wrong}'**
+  String exerciseScore(int correct, int wrong);
+
+  /// No description provided for @exerciseLessonDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lição concluída'**
+  String get exerciseLessonDone;
+
+  /// No description provided for @exerciseBackToLessons.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar às lições'**
+  String get exerciseBackToLessons;
+
+  /// No description provided for @settingsReading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leitura'**
+  String get settingsReading;
+
+  /// No description provided for @settingsShowRomaji.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar romaji'**
+  String get settingsShowRomaji;
+
+  /// No description provided for @settingsShowKana.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar kana'**
+  String get settingsShowKana;
+
+  /// No description provided for @settingsCredits.
+  ///
+  /// In pt, this message translates to:
+  /// **'Créditos'**
+  String get settingsCredits;
+
+  /// No description provided for @creditsIntro.
+  ///
+  /// In pt, this message translates to:
+  /// **'O conteúdo das lições vem destas fontes abertas.'**
+  String get creditsIntro;
+
+  /// No description provided for @creditsLicense.
+  ///
+  /// In pt, this message translates to:
+  /// **'Licença: {license}'**
+  String creditsLicense(String license);
+
+  /// No description provided for @generateLesson.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerar lição com Claude'**
+  String get generateLesson;
+
+  /// No description provided for @generateFromPdf.
+  ///
+  /// In pt, this message translates to:
+  /// **'A partir de um PDF'**
+  String get generateFromPdf;
+
+  /// No description provided for @generateFromTheme.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sobre um tema'**
+  String get generateFromTheme;
+
+  /// No description provided for @generateFromProgress.
+  ///
+  /// In pt, this message translates to:
+  /// **'A partir do meu progresso'**
+  String get generateFromProgress;
+
+  /// No description provided for @generatePromptCopied.
+  ///
+  /// In pt, this message translates to:
+  /// **'Prompt copiado. Cole no Claude e anexe o seu material.'**
+  String get generatePromptCopied;
+
+  /// No description provided for @generateClaudeFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível abrir o Claude. O prompt está copiado.'**
+  String get generateClaudeFailed;
+
+  /// No description provided for @lessonImported.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lição importada: {title}'**
+  String lessonImported(String title);
 }
 
 class _AppLocalizationsDelegate

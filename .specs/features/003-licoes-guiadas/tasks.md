@@ -320,9 +320,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Textos exatos da spec; testes de l10n verdes sem exceção nova
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 229 tests pass
+- [x] Textos exatos da spec; testes de l10n verdes sem exceção nova
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 229 tests pass (249)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

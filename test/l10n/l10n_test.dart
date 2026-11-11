@@ -150,4 +150,71 @@ void main() {
     expect(pt.ankiImportResult(2, 1, 1), 'Importados: 2 cartões em 1 deck. Ignorados: 1.');
     expect(en.ankiImportResult(1, 2, 3), 'Imported: 1 card in 2 decks. Ignored: 3.');
   });
+
+  test('LFILE-02 motivos de recusa da lição em português e inglês', () {
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    final en = lookupAppLocalizations(const Locale('en'));
+    // O texto do `reason` não pode aparecer: a tradução vem das chaves.
+    RuleError refused(ImportReason reason, {String? detail}) =>
+        RuleError.invalidImport(reason, 'não mostrar', detail: detail);
+
+    final cases = {
+      refused(ImportReason.lessonNotLesson): (
+        'Arquivo inválido: o arquivo não é uma lição',
+        'Invalid file: the file is not a lesson',
+      ),
+      refused(ImportReason.lessonUnknownVersion, detail: '2'): (
+        'Arquivo inválido: versão de formato desconhecida: 2',
+        'Invalid file: unknown format version: 2',
+      ),
+      refused(ImportReason.lessonMissingTitle): (
+        'Arquivo inválido: a lição não tem título',
+        'Invalid file: the lesson has no title',
+      ),
+      refused(ImportReason.lessonUnknownLanguage, detail: 'en'): (
+        'Arquivo inválido: idioma desconhecido: en',
+        'Invalid file: unknown language: en',
+      ),
+      refused(ImportReason.lessonMissingWords): (
+        'Arquivo inválido: a lição não tem palavras',
+        'Invalid file: the lesson has no words',
+      ),
+      refused(ImportReason.lessonInvalidWord, detail: '4'): (
+        'Arquivo inválido: palavra 4 inválida',
+        'Invalid file: word 4 is invalid',
+      ),
+      refused(ImportReason.lessonWordFieldsEmpty, detail: '7'): (
+        'Arquivo inválido: palavra 7 sem escrita, kana ou tradução',
+        'Invalid file: word 7 has no writing, kana or translation',
+      ),
+    };
+    expect(cases, hasLength(7));
+    cases.forEach((error, expected) {
+      expect(ruleMessage(pt, error), expected.$1);
+      expect(ruleMessage(en, error), expected.$2);
+    });
+  });
+
+  test('GEN-04 GEN-05 avisos do Claude em português e inglês', () {
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    final en = lookupAppLocalizations(const Locale('en'));
+
+    expect(pt.generatePromptCopied, 'Prompt copiado. Cole no Claude e anexe o seu material.');
+    expect(en.generatePromptCopied, 'Prompt copied. Paste it into Claude and attach your material.');
+    expect(pt.generateClaudeFailed, 'Não foi possível abrir o Claude. O prompt está copiado.');
+    expect(en.generateClaudeFailed, 'Could not open Claude. The prompt is copied.');
+    expect([pt.generateLesson, pt.generateFromPdf, pt.generateFromTheme, pt.generateFromProgress],
+        ['Gerar lição com Claude', 'A partir de um PDF', 'Sobre um tema', 'A partir do meu progresso']);
+  });
+
+  test('EXE-05 placar e textos da lição em português e inglês', () {
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    final en = lookupAppLocalizations(const Locale('en'));
+
+    expect(pt.exerciseScore(9, 1), 'Acertos: 9, Erros: 1');
+    expect(en.exerciseScore(9, 1), 'Correct: 9, Wrong: 1');
+    expect([pt.lessonWordCount(1), pt.lessonWordCount(10)], ['1 palavra', '10 palavras']);
+    expect([en.lessonWordCount(1), en.lessonWordCount(10)], ['1 word', '10 words']);
+    expect([pt.settingsShowRomaji, pt.settingsShowKana, pt.lessonNext], ['Mostrar romaji', 'Mostrar kana', 'Próxima']);
+  });
 }

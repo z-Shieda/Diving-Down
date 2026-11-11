@@ -183,5 +183,72 @@
       "decks": {"type": "int"},
       "ignored": {"type": "int"}
     }
+  },
+  "importLessonNotLesson": "o arquivo não é uma lição",
+  "importLessonMissingTitle": "a lição não tem título",
+  "importLessonMissingWords": "a lição não tem palavras",
+  "importLessonInvalidWord": "palavra {detail} inválida",
+  "@importLessonInvalidWord": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
+  },
+  "importLessonWordFieldsEmpty": "palavra {detail} sem escrita, kana ou tradução",
+  "@importLessonWordFieldsEmpty": {
+    "placeholders": {
+      "detail": {"type": "String"}
+    }
+  },
+  "lessonsTitle": "Lições",
+  "lessonWordCount": "{count, plural, =1{1 palavra} other{{count} palavras}}",
+  "@lessonWordCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "lessonCompleted": "Concluída",
+  "lessonProgress": "Palavra {current} de {total}",
+  "@lessonProgress": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "lessonNext": "Próxima",
+  "lessonTapToReveal": "Toque para ver a leitura",
+  "exerciseTitle": "Exercício",
+  "exerciseQuestion": "Qual é a tradução?",
+  "exerciseContinue": "Continuar",
+  "exerciseScore": "Acertos: {correct}, Erros: {wrong}",
+  "@exerciseScore": {
+    "placeholders": {
+      "correct": {"type": "int"},
+      "wrong": {"type": "int"}
+    }
+  },
+  "exerciseLessonDone": "Lição concluída",
+  "exerciseBackToLessons": "Voltar às lições",
+  "settingsReading": "Leitura",
+  "settingsShowRomaji": "Mostrar romaji",
+  "settingsShowKana": "Mostrar kana",
+  "settingsCredits": "Créditos",
+  "creditsIntro": "O conteúdo das lições vem destas fontes abertas.",
+  "creditsLicense": "Licença: {license}",
+  "@creditsLicense": {
+    "placeholders": {
+      "license": {"type": "String"}
+    }
+  },
+  "generateLesson": "Gerar lição com Claude",
+  "generateFromPdf": "A partir de um PDF",
+  "generateFromTheme": "Sobre um tema",
+  "generateFromProgress": "A partir do meu progresso",
+  "generatePromptCopied": "Prompt copiado. Cole no Claude e anexe o seu material.",
+  "generateClaudeFailed": "Não foi possível abrir o Claude. O prompt está copiado.",
+  "lessonImported": "Lição importada: {title}",
+  "@lessonImported": {
+    "placeholders": {
+      "title": {"type": "String"}
+    }
   }
 }

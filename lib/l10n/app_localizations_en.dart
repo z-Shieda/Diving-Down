@@ -318,4 +318,117 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return 'Imported: $_temp0 in $_temp1. Ignored: $ignored.';
   }
+
+  @override
+  String get importLessonNotLesson => 'the file is not a lesson';
+
+  @override
+  String get importLessonMissingTitle => 'the lesson has no title';
+
+  @override
+  String get importLessonMissingWords => 'the lesson has no words';
+
+  @override
+  String importLessonInvalidWord(String detail) {
+    return 'word $detail is invalid';
+  }
+
+  @override
+  String importLessonWordFieldsEmpty(String detail) {
+    return 'word $detail has no writing, kana or translation';
+  }
+
+  @override
+  String get lessonsTitle => 'Lessons';
+
+  @override
+  String lessonWordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count words',
+      one: '1 word',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lessonCompleted => 'Completed';
+
+  @override
+  String lessonProgress(int current, int total) {
+    return 'Word $current of $total';
+  }
+
+  @override
+  String get lessonNext => 'Next';
+
+  @override
+  String get lessonTapToReveal => 'Tap to show the reading';
+
+  @override
+  String get exerciseTitle => 'Exercise';
+
+  @override
+  String get exerciseQuestion => 'What is the translation?';
+
+  @override
+  String get exerciseContinue => 'Continue';
+
+  @override
+  String exerciseScore(int correct, int wrong) {
+    return 'Correct: $correct, Wrong: $wrong';
+  }
+
+  @override
+  String get exerciseLessonDone => 'Lesson completed';
+
+  @override
+  String get exerciseBackToLessons => 'Back to lessons';
+
+  @override
+  String get settingsReading => 'Reading';
+
+  @override
+  String get settingsShowRomaji => 'Show romaji';
+
+  @override
+  String get settingsShowKana => 'Show kana';
+
+  @override
+  String get settingsCredits => 'Credits';
+
+  @override
+  String get creditsIntro =>
+      'The lesson content comes from these open sources.';
+
+  @override
+  String creditsLicense(String license) {
+    return 'License: $license';
+  }
+
+  @override
+  String get generateLesson => 'Generate lesson with Claude';
+
+  @override
+  String get generateFromPdf => 'From a PDF';
+
+  @override
+  String get generateFromTheme => 'About a topic';
+
+  @override
+  String get generateFromProgress => 'From my progress';
+
+  @override
+  String get generatePromptCopied =>
+      'Prompt copied. Paste it into Claude and attach your material.';
+
+  @override
+  String get generateClaudeFailed =>
+      'Could not open Claude. The prompt is copied.';
+
+  @override
+  String lessonImported(String title) {
+    return 'Lesson imported: $title';
+  }
 }

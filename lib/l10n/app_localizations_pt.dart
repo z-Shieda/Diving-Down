@@ -319,4 +319,116 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return 'Importados: $_temp0 em $_temp1. Ignorados: $ignored.';
   }
+
+  @override
+  String get importLessonNotLesson => 'o arquivo não é uma lição';
+
+  @override
+  String get importLessonMissingTitle => 'a lição não tem título';
+
+  @override
+  String get importLessonMissingWords => 'a lição não tem palavras';
+
+  @override
+  String importLessonInvalidWord(String detail) {
+    return 'palavra $detail inválida';
+  }
+
+  @override
+  String importLessonWordFieldsEmpty(String detail) {
+    return 'palavra $detail sem escrita, kana ou tradução';
+  }
+
+  @override
+  String get lessonsTitle => 'Lições';
+
+  @override
+  String lessonWordCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count palavras',
+      one: '1 palavra',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lessonCompleted => 'Concluída';
+
+  @override
+  String lessonProgress(int current, int total) {
+    return 'Palavra $current de $total';
+  }
+
+  @override
+  String get lessonNext => 'Próxima';
+
+  @override
+  String get lessonTapToReveal => 'Toque para ver a leitura';
+
+  @override
+  String get exerciseTitle => 'Exercício';
+
+  @override
+  String get exerciseQuestion => 'Qual é a tradução?';
+
+  @override
+  String get exerciseContinue => 'Continuar';
+
+  @override
+  String exerciseScore(int correct, int wrong) {
+    return 'Acertos: $correct, Erros: $wrong';
+  }
+
+  @override
+  String get exerciseLessonDone => 'Lição concluída';
+
+  @override
+  String get exerciseBackToLessons => 'Voltar às lições';
+
+  @override
+  String get settingsReading => 'Leitura';
+
+  @override
+  String get settingsShowRomaji => 'Mostrar romaji';
+
+  @override
+  String get settingsShowKana => 'Mostrar kana';
+
+  @override
+  String get settingsCredits => 'Créditos';
+
+  @override
+  String get creditsIntro => 'O conteúdo das lições vem destas fontes abertas.';
+
+  @override
+  String creditsLicense(String license) {
+    return 'Licença: $license';
+  }
+
+  @override
+  String get generateLesson => 'Gerar lição com Claude';
+
+  @override
+  String get generateFromPdf => 'A partir de um PDF';
+
+  @override
+  String get generateFromTheme => 'Sobre um tema';
+
+  @override
+  String get generateFromProgress => 'A partir do meu progresso';
+
+  @override
+  String get generatePromptCopied =>
+      'Prompt copiado. Cole no Claude e anexe o seu material.';
+
+  @override
+  String get generateClaudeFailed =>
+      'Não foi possível abrir o Claude. O prompt está copiado.';
+
+  @override
+  String lessonImported(String title) {
+    return 'Lição importada: $title';
+  }
 }
