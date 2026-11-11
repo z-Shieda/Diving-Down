@@ -458,6 +458,9 @@ Proof: run unit | ✅ IMP-03 tela mostra resultado
 **C36** - A importação funciona sem rede (IMP-04, AC 4)
 Proof: walk - em modo avião no emulador Android, importar `All Decks.apkg` e ver "Importados: 101 cartões em 3 decks. Ignorados: 0."
 
+**C37** - Cartão em deck filtrado entra no deck de origem (SUB-06, AC 6)
+Proof: run unit | ✅ SUB-06 cartão em deck filtrado entra no deck de origem
+
 ---
 
 ## Phase Execution Map

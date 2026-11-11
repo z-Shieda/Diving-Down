@@ -151,8 +151,13 @@ abstract final class ApkgReader {
   static AnkiCollection _assemble(Database db, List<AnkiNoteType> noteTypes, Map<int, String> decks) {
     // Vale o cartão de menor `ord` (CONT-07, HIS-04).
     final firstCard = <int, ({int id, int deckId})>{};
-    for (final row in db.select('SELECT id, nid, did FROM cards ORDER BY nid, ord, id')) {
-      firstCard.putIfAbsent(row['nid'] as int, () => (id: row['id'] as int, deckId: row['did'] as int));
+    for (final row in db.select('SELECT id, nid, did, odid FROM cards ORDER BY nid, ord, id')) {
+      // SUB-06: em deck filtrado, `odid` guarda o deck de origem.
+      final originalDeck = row['odid'] as int;
+      firstCard.putIfAbsent(
+        row['nid'] as int,
+        () => (id: row['id'] as int, deckId: originalDeck != 0 ? originalDeck : row['did'] as int),
+      );
     }
     final reviewsByCard = <int, List<AnkiReview>>{};
     for (final row in db.select('SELECT id, cid, ease, type FROM revlog ORDER BY id')) {

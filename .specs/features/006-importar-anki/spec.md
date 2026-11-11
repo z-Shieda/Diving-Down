@@ -131,6 +131,7 @@ Respostas de 2026-11-10 — e. Detalhes em `context.md`.
 3. IF um deck do Anki não tem cartões THEN o sistema SHALL não criar esse deck <!-- SUB-03 -->
 4. IF o nome do deck já existe THEN o sistema SHALL usar as regras EXP-04 e EXP-05 de "(cópia)" <!-- SUB-04 -->
 5. The system SHALL manter nos cartões importados a ordem de criação das notas do Anki <!-- SUB-05 -->
+6. IF um cartão está em deck filtrado THEN o sistema SHALL colocá-lo no deck de origem <!-- SUB-06 -->
 
 **Independent Test**: Importar `All Decks.apkg` e ver 3 decks, com 46, 25 e 30 cartões, sem "Default" e sem o deck pai vazio.
 
@@ -210,6 +211,7 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | SUB-03 | P1: Decks | Phase 2 (T06) | Implemented |
 | SUB-04 | P1: Decks | Phase 2 (T06) | Implemented |
 | SUB-05 | P1: Decks | Phase 2 (T06) | Implemented |
+| SUB-06 | P1: Decks | Fix antes da verificação | Implemented |
 | HIS-01 | P1: Histórico | Phase 2 (T07) | Implemented |
 | HIS-02 | P1: Histórico | Phase 2 (T07) | Implemented |
 | HIS-03 | P1: Histórico | Phase 2 (T07) | Implemented |
@@ -219,9 +221,9 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | IMP-01 | P1: Concluir | Phase 2 (T08) | Implemented |
 | IMP-02 | P1: Concluir | Phase 3 (T12) | Implemented |
 | IMP-03 | P1: Concluir | Phase 3 (T12) | Implemented |
-| IMP-04 | P1: Concluir | - | Pending |
+| IMP-04 | P1: Concluir | Walk (C36) | Implemented |
 
-**Coverage:** 36 total, 0 mapped to tasks (tasks vêm depois da aprovação e do design).
+**Coverage:** 37 total, 0 mapped to tasks (tasks vêm depois da aprovação e do design).
 
 ---
 

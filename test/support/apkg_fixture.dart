@@ -30,11 +30,14 @@ class ApkgNote {
 }
 
 class ApkgCard {
-  const ApkgCard(this.id, this.noteId, this.deckId, {this.ord = 0});
+  const ApkgCard(this.id, this.noteId, this.deckId, {this.ord = 0, this.originalDeckId = 0});
   final int id;
   final int noteId;
   final int deckId;
   final int ord;
+
+  /// `odid`: deck de origem de um cartão que está em deck filtrado; 0 fora disso.
+  final int originalDeckId;
 }
 
 class ApkgReview {
@@ -172,7 +175,7 @@ void _createCommon(Database db, int version, String models, String decks) {
   db.execute('''
     CREATE TABLE col(id INTEGER PRIMARY KEY, ver INTEGER NOT NULL, models TEXT NOT NULL, decks TEXT NOT NULL);
     CREATE TABLE notes(id INTEGER PRIMARY KEY, mid INTEGER NOT NULL, flds TEXT NOT NULL);
-    CREATE TABLE cards(id INTEGER PRIMARY KEY, nid INTEGER NOT NULL, did INTEGER NOT NULL, ord INTEGER NOT NULL);
+    CREATE TABLE cards(id INTEGER PRIMARY KEY, nid INTEGER NOT NULL, did INTEGER NOT NULL, ord INTEGER NOT NULL, odid INTEGER NOT NULL);
     CREATE TABLE revlog(id INTEGER PRIMARY KEY, cid INTEGER NOT NULL, ease INTEGER NOT NULL, type INTEGER NOT NULL);
   ''');
   db.execute('INSERT INTO col VALUES (1, ?, ?, ?)', [version, models, decks]);
@@ -183,7 +186,8 @@ void _insertCommon(Database db, ApkgData data) {
     db.execute('INSERT INTO notes VALUES (?, ?, ?)', [note.id, note.noteTypeId, note.fields.join('\x1f')]);
   }
   for (final card in data.cards) {
-    db.execute('INSERT INTO cards VALUES (?, ?, ?, ?)', [card.id, card.noteId, card.deckId, card.ord]);
+    db.execute('INSERT INTO cards VALUES (?, ?, ?, ?, ?)',
+        [card.id, card.noteId, card.deckId, card.ord, card.originalDeckId]);
   }
   for (final review in data.reviews) {
     db.execute('INSERT INTO revlog VALUES (?, ?, ?, ?)', [review.id, review.cardId, review.ease, review.type]);

@@ -170,6 +170,21 @@ void main() {
     }
   });
 
+  test('SUB-06 cartão em deck filtrado entra no deck de origem', () {
+    const filtered = ApkgData(
+      noteTypes: [ApkgNoteType(1000, 'Dois', ['Frente', 'Verso'])],
+      decks: [ApkgDeck(1, ['Origem']), ApkgDeck(2, ['Filtrado'])],
+      notes: [ApkgNote(100, 1000, ['F', 'V'])],
+      cards: [ApkgCard(200, 100, 2, originalDeckId: 1)],
+    );
+    for (final format in ApkgFormat.values) {
+      final notes = ApkgReader.read(buildApkg(filtered, format)).notes;
+
+      expect(notes.single.deckId, 1);
+      expect(notes.single.deckName, 'Origem');
+    }
+  });
+
   test('HIS-04 revisões do primeiro cartão', () {
     for (final format in ApkgFormat.values) {
       final reviews = ApkgReader.read(buildApkg(twoCards, format)).notes.single.reviews;
