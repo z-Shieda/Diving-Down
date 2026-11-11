@@ -210,13 +210,13 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | LES-02 | P1: Lista | Phase 4 (T13) | Implemented |
 | LES-03 | P1: Lista | - | Pending |
 | LES-04 | P1: Lista | - | Pending |
-| WORD-01 | P1: Apresentação | - | Pending |
-| WORD-02 | P1: Apresentação | - | Pending |
-| WORD-03 | P1: Apresentação | - | Pending |
+| WORD-01 | P1: Apresentação | Phase 4 (T14) | Implemented |
+| WORD-02 | P1: Apresentação | Phase 4 (T14) | Implemented |
+| WORD-03 | P1: Apresentação | Phase 4 (T14) | Implemented |
 | WORD-04 | P1: Apresentação | - | Pending |
 | READ-01 | P1: Leitura | - | Pending |
 | READ-02 | P1: Leitura | - | Pending |
-| READ-03 | P1: Leitura | - | Pending |
+| READ-03 | P1: Leitura | Phase 4 (T14) | Implemented |
 | READ-04 | P1: Leitura | Phase 4 (T12) | Implemented |
 | READ-05 | P1: Leitura | Phase 1 (T01) | Implemented |
 | READ-06 | P1: Leitura | - | Pending |

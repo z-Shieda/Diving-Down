@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../data/database.dart';
 import '../domain/lessons/lesson_repository.dart';
 import '../l10n/app_localizations.dart';
+import 'lesson_page.dart';
 import 'settings_page.dart';
 
 /// Lê o pacote de lições. Os testes trocam por um pacote pequeno.
@@ -40,6 +41,21 @@ class _LessonsPageState extends State<LessonsPage> {
     if (mounted) setState(() => _entries = entries);
   }
 
+  /// Abre a apresentação da lição; ao voltar, a marca de concluída pode ter mudado.
+  Future<void> _open(LessonEntry entry) async {
+    final lesson = await LessonRepository(widget.db, await _pack).load(entry.key);
+    if (!mounted) return;
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (context) => LessonPage(
+        lesson: lesson,
+        reading: widget.reading,
+        // WORD-04: a tela do exercício entra na T15; até lá, volta para a lista.
+        onStartExercise: () => Navigator.of(context).pop(),
+      ),
+    ));
+    await _reload();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -65,6 +81,7 @@ class _LessonsPageState extends State<LessonsPage> {
                             ],
                           )
                         : null,
+                    onTap: () => _open(entry),
                   ),
               ],
             ),

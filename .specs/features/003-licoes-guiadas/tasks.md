@@ -389,9 +389,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes de widget `WORD-01` a `WORD-04`, `READ-01` a `READ-03`, a 360 px e no tema escuro
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] Test count: pelo menos 242 tests pass
+- [x] Testes de widget `WORD-01` a `WORD-04`, `READ-01` a `READ-03`, a 360 px e no tema escuro
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Test count: pelo menos 242 tests pass (265)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: build
