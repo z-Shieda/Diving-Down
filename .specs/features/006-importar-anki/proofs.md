@@ -1,6 +1,6 @@
 # 006-importar-anki proofs
 
-**HEAD**: fa56493
+**HEAD**: e81107e
 **Tree**: clean
 **Shell**: C:/Program Files/Git\bin\bash.exe
 **Result**: 41 pass, 0 fail
@@ -55,9 +55,9 @@
 
 ```
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-06 resposta no treino grava a marca
+✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-05 telas usam fundo escuro
 ✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: MAP-05 tela exige Frente e Verso
 ✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: MAP-06 tela exige idioma
-✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-05 telas usam fundo escuro
 ✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: MAP-07 cancelar não altera dados
 ✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: ANKI-06 campos escolhidos vazios recusam na tela
 ✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: MAP-01 tela cabe em 360 px no tema escuro
@@ -68,5 +68,5 @@
 ✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: IMP-03 resultado aparece em inglês
 ::endgroup::
 
-🎉 195 tests passed.
+🎉 198 tests passed.
 ```

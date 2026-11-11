@@ -56,6 +56,30 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: verification.md C25/DAY-05 (test/ui)
 - last seen: 2026-11-11T00:29:24Z
 
+### L-008 - Strip HTML comments and the contents of style and script blocks, not only tags
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `lib/domain/anki` · harmful: 0
+- features: 006-importar-anki
+- evidence: verification.md CONT-01 comentário e style/script (lib/domain/anki)
+- last seen: 2026-11-11T21:46:55Z
+
+### L-009 - Decode the full named entity table, not a hand-picked subset
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `lib/domain/anki` · harmful: 0
+- features: 006-importar-anki
+- evidence: verification.md CONT-02 entidades (lib/domain/anki)
+- last seen: 2026-11-11T21:46:55Z
+
+### L-010 - Scan markup with a quote-aware reader that falls back when a quote never closes
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `lib/domain/anki` · harmful: 0
+- features: 006-importar-anki
+- evidence: verification.md CONT-03 img com apóstrofo (lib/domain/anki)
+- last seen: 2026-11-11T21:46:56Z
+
+### L-011 - Use at least two records when a criterion picks the first one
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `test/ui` · harmful: 0
+- features: 006-importar-anki
+- evidence: verification.md C8/MAP-01 (test/ui)
+- last seen: 2026-11-11T21:46:56Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

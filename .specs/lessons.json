@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 8,
+  "next_id": 12,
   "lessons": [
     {
       "id": "L-001",
@@ -130,6 +130,78 @@
       ],
       "created": "2026-11-11T00:29:24Z",
       "last_seen": "2026-11-11T00:29:24Z"
+    },
+    {
+      "id": "L-008",
+      "key": "ac_gap::strip html comments and the contents of style and script blocks not only tags",
+      "text": "Strip HTML comments and the contents of style and script blocks, not only tags",
+      "signal": "ac_gap",
+      "scope": "lib/domain/anki",
+      "status": "candidate",
+      "features": [
+        "006-importar-anki"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md CONT-01 comentário e style/script (lib/domain/anki)"
+      ],
+      "created": "2026-11-11T21:46:55Z",
+      "last_seen": "2026-11-11T21:46:55Z"
+    },
+    {
+      "id": "L-009",
+      "key": "ac_gap::decode the full named entity table not a hand picked subset",
+      "text": "Decode the full named entity table, not a hand-picked subset",
+      "signal": "ac_gap",
+      "scope": "lib/domain/anki",
+      "status": "candidate",
+      "features": [
+        "006-importar-anki"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md CONT-02 entidades (lib/domain/anki)"
+      ],
+      "created": "2026-11-11T21:46:55Z",
+      "last_seen": "2026-11-11T21:46:55Z"
+    },
+    {
+      "id": "L-010",
+      "key": "ac_gap::scan markup with a quote aware reader that falls back when a quote never closes",
+      "text": "Scan markup with a quote-aware reader that falls back when a quote never closes",
+      "signal": "ac_gap",
+      "scope": "lib/domain/anki",
+      "status": "candidate",
+      "features": [
+        "006-importar-anki"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md CONT-03 img com apóstrofo (lib/domain/anki)"
+      ],
+      "created": "2026-11-11T21:46:56Z",
+      "last_seen": "2026-11-11T21:46:56Z"
+    },
+    {
+      "id": "L-011",
+      "key": "weak_test::use at least two records when a criterion picks the first one",
+      "text": "Use at least two records when a criterion picks the first one",
+      "signal": "weak_test",
+      "scope": "test/ui",
+      "status": "candidate",
+      "features": [
+        "006-importar-anki"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "verification.md C8/MAP-01 (test/ui)"
+      ],
+      "created": "2026-11-11T21:46:56Z",
+      "last_seen": "2026-11-11T21:46:56Z"
     }
   ]
 }
