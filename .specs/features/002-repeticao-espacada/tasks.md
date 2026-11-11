@@ -582,7 +582,7 @@ Proof: run unit | ✅ DAY-03 fila em ordem aleatória
 Proof: run unit | ✅ DAY-04 tela mostra nada para revisar e o botão
 
 **C25** - "Revisar tudo mesmo assim" abre todos os cartões (DAY-05, AC 5)
-Proof: run unit | ✅ DAY-05 revisar tudo abre todos os cartões
+Proof: run unit | ✅ DAY-05 treino livre tem todos os cartões em ordem aleatória
 
 **C26** - A resposta no treino livre é gravada como treino (DAY-06, AC 6)
 Proof: run unit | ✅ DAY-06 resposta no treino grava a marca
@@ -628,6 +628,12 @@ Proof: run unit | ✅ EXP-09 recusa versão desconhecida
 
 **C40** - Resposta desconhecida é recusada sem mudar dados (EXP-10, AC 5)
 Proof: run unit | ✅ EXP-10 recusa resposta desconhecida
+
+**C41** - O intervalo não passa de 36500 dias (SRS-10, AC 10; finding F3 do Verifier)
+Proof: run unit | ✅ SRS-10 intervalo não passa de 36500 dias
+
+**C42** - A lista recalcula "N para hoje" ao voltar ao app em outro dia (DAY-08, DAY-09; finding F2 do Verifier)
+Proof: run unit | ✅ DAY-09 lista recalcula ao voltar em outro dia
 
 ---
 

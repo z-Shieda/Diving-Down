@@ -15,6 +15,26 @@ Review review(int id, DateTime at, Grade grade, {bool practice = false}) => Revi
     );
 
 void main() {
+  test('SRS-10 intervalo não passa de 36500 dias', () {
+    // Um "Bom" por dia, durante 60 dias: sem teto, a data estoura.
+    final start = DateTime(2026, 1, 1, 12);
+    final history = [
+      for (var i = 0; i < 60; i++)
+        review(i + 1, DateTime(start.year, start.month, start.day + i, 12), Grade.good),
+    ];
+
+    final schedule = Scheduler.fromHistory(history);
+
+    expect(schedule.state.interval, 36500);
+    final lastDay = DateTime(2026, 1, 60);
+    expect(schedule.nextDate, DateTime(lastDay.year, lastDay.month, lastDay.day + 36500));
+    expect(schedule.nextDate!.isAfter(lastDay), isTrue);
+    for (final grade in [Grade.hard, Grade.good, Grade.easy]) {
+      expect(after(36500, 2.5, grade), 36500, reason: '$grade');
+    }
+    expect(after(36500, 2.5, Grade.again), 1);
+  });
+
   test('SRS-05 cartão novo dá 1, 1, 2 e 3 dias', () {
     const fresh = CardState();
     expect(fresh.interval, 0);

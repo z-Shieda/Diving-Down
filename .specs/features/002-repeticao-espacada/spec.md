@@ -50,6 +50,7 @@ Respostas de 2026-11-10 —. Detalhes em `context.md`.
 | Tela nativa de abertura | Sempre escura, antes de o app saber a escolha | O pedido fala em escuro "por completo"; o sistema mostra essa tela antes do app carregar | y |
 | Algoritmo (SM-2 ou FSRS) | Decidido no Design, com recomendação | Decisão técnica; os critérios abaixo valem para os dois | y |
 | Sessão aberta na virada do dia | A fila é montada ao iniciar e não muda até o fim | Uma fila que muda no meio confunde o placar | y |
+| Teto do intervalo | 36500 dias (100 anos) | Sem teto a data estoura com histórico longo (finding F3 do Verifier); não afeta o uso normal | n - a confirmar com o usuário |
 | Concorrência | N/A because um único usuário em um aparelho por vez; sincronização é a 004 | — | y |
 | Login, permissões, limites de uso | N/A because app pessoal sem conta | — | y |
 | Dependência externa | N/A because nada usa rede (AD-002) | — | y |
@@ -110,11 +111,12 @@ Respostas de 2026-11-10 —. Detalhes em `context.md`.
 2. WHEN o usuário dá a primeira resposta do dia a um cartão THEN o sistema SHALL calcular a próxima data desse cartão <!-- SRS-02 -->
 3. IF o cartão já recebeu uma resposta que contou no mesmo dia THEN o sistema SHALL manter a próxima data calculada pela primeira <!-- SRS-03 -->
 4. WHEN a primeira resposta do dia é "Errei" THEN o sistema SHALL marcar a próxima data para o dia seguinte <!-- SRS-04 -->
-5. The system SHALL dar, para o mesmo estado do cartão, intervalo de "Fácil" maior que o de "Bom" e intervalo de "Bom" maior que o de "Difícil" <!-- SRS-05 -->
+5. The system SHALL dar, para o mesmo estado do cartão e abaixo do teto da SRS-10, intervalo de "Fácil" maior que o de "Bom" e intervalo de "Bom" maior que o de "Difícil" <!-- SRS-05 -->
 6. The system SHALL dar a "Difícil" um intervalo de pelo menos 1 dia <!-- SRS-06 -->
-7. WHEN um cartão recebe "Bom" em dias diferentes em sequência THEN o sistema SHALL dar a cada resposta um intervalo maior que o da anterior <!-- SRS-07 -->
+7. WHEN um cartão recebe "Bom" em dias diferentes em sequência THEN o sistema SHALL dar a cada resposta, até o teto da SRS-10, um intervalo maior que o da anterior <!-- SRS-07 -->
 8. The system SHALL calcular a agenda a partir das revisões gravadas <!-- SRS-08 -->
 9. WHEN a agenda lê uma revisão da 001 THEN o sistema SHALL contar acerto como "Bom" e erro como "Errei" <!-- SRS-09 -->
+10. The system SHALL limitar o intervalo de um cartão a 36500 dias <!-- SRS-10, finding F3 do Verifier -->
 
 **Independent Test**: Com o relógio simulado, responder "Bom" a um cartão em dias seguidos e conferir que cada próxima data fica mais distante; responder "Errei" e conferir que ele volta no dia seguinte.
 
@@ -224,6 +226,7 @@ Regras da 001 que continuam valendo: REV-01, REV-07 (sair no meio mantém as res
 | SRS-07 | P1: Agenda | Phase 1 (T02) | Implemented |
 | SRS-08 | P1: Agenda | Phase 1 (T03) | Implemented |
 | SRS-09 | P1: Agenda | Phase 1 (T01) | Implemented |
+| SRS-10 | P1: Agenda | Fix pós-verificação | Implemented |
 | DAY-01 | P1: Revisão do dia | Phase 5 (T16) | Implemented |
 | DAY-02 | P1: Revisão do dia | Phase 2 (T07) | Implemented |
 | DAY-03 | P1: Revisão do dia | Phase 2 (T07) | Implemented |
@@ -245,7 +248,7 @@ Regras da 001 que continuam valendo: REV-01, REV-07 (sair no meio mantém as res
 | EXP-09 | P2: Exportar e importar | Phase 3 (T10) | Implemented |
 | EXP-10 | P2: Exportar e importar | Phase 3 (T10) | Implemented |
 
-**Coverage:** 40 total, 0 mapped to tasks (tasks vêm depois da aprovação e do design).
+**Coverage:** 41 total, 0 mapped to tasks (tasks vêm depois da aprovação e do design).
 
 ---
 
