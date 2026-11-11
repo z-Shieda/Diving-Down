@@ -297,9 +297,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Teste: o exemplo de arquivo dentro de cada prompt é lido por `LessonFile.parse` sem erro; cada prompt pede arquivo para baixar; o de progresso pede prioridade às palavras com mais erros
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] Test count: pelo menos 228 tests pass
+- [x] Teste: o exemplo de arquivo dentro de cada prompt é lido por `LessonFile.parse` sem erro; cada prompt pede arquivo para baixar; o de progresso pede prioridade às palavras com mais erros
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Test count: pelo menos 228 tests pass (246)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: build

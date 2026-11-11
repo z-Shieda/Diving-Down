@@ -233,10 +233,10 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | SRS-15 | P1: Revisão | - | Pending |
 | GEN-01 | P1: Gerar | - | Pending |
 | GEN-02 | P1: Gerar | - | Pending |
-| GEN-03 | P1: Gerar | - | Pending |
+| GEN-03 | P1: Gerar | Phase 3 (T10) | Implemented |
 | GEN-04 | P1: Gerar | - | Pending |
 | GEN-05 | P1: Gerar | - | Pending |
-| GEN-06 | P1: Gerar | - | Pending |
+| GEN-06 | P1: Gerar | Phase 3 (T10) | Implemented |
 | LFILE-01 | P1: Importar | - | Pending |
 | LFILE-02 | P1: Importar | - | Pending |
 | LFILE-03 | P1: Importar | - | Pending |
