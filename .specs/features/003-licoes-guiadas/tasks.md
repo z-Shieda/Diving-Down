@@ -181,9 +181,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Script com README; downloads e saída intermediária fora do git
-- [ ] Rascunho com 300 itens, cada um com escrita, kana, significados em inglês e, quando houver, frase do Tatoeba com tradução em português
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Script com README; downloads e saída intermediária fora do git
+- [x] Rascunho com 300 itens, cada um com escrita, kana, significados em inglês e, quando houver, frase do Tatoeba com tradução em português
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+
+**Status**: ✅ Complete
 
 **Tests**: none
 **Gate**: build
