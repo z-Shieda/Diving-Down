@@ -1,6 +1,6 @@
 # 002-repeticao-espacada proofs
 
-**HEAD**: 7f9348f
+**HEAD**: f014da0
 **Tree**: clean
 **Shell**: C:/Program Files/Git\bin\bash.exe
 **Result**: 46 pass, 0 fail
@@ -59,13 +59,13 @@
 `Run unit` - exit 0
 
 ```
-✅ G:/Claude/Diving Down languages/test/ui/decks_page_test.dart: DAY-08 lista atualiza ao voltar da tela de cartões
+✅ G:/Claude/Diving Down languages/test/ui/settings_page_test.dart: UI-02 primeira abertura em sistema inglês mostra inglês
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-02 tocar Errei manda o cartão para o fim
-✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-03 tocar Difícil, Bom ou Fácil tira da fila
 ✅ G:/Claude/Diving Down languages/test/ui/deck_edit_test.dart: NEW-03 tela mostra erro do limite
+✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-03 tocar Difícil, Bom ou Fácil tira da fila
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-04 cada toque grava a resposta
-✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-05 placar conta as quatro respostas
 ✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-05 telas usam fundo escuro
+✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-05 placar conta as quatro respostas
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-01 tela revisa só os cartões do dia
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-04 tela mostra nada para revisar e o botão
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-05 revisar tudo abre todos os cartões

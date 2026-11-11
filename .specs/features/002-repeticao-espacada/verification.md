@@ -13,7 +13,7 @@
 | C3 | `test/ui/theme_test.dart` `THEME-03 escolher Escuro muda na hora` | yes |
 | C4 | `test/ui/theme_test.dart` `THEME-04 tema fica guardado ao reabrir` | yes - controlador novo sobre as mesmas preferências, nos dois sentidos |
 | C5 | `test/ui/theme_test.dart` `THEME-05 telas usam fundo escuro` | weak - não abre o formulário do limite de novos, criado nesta feature |
-| C6 | walk, linha `**Walked:**` de `tasks.md` | no - só o Android foi percorrido; a linha diz "Windows: não feito pelo agente" |
+| C6 | walk, linha `**Walked:**` de `tasks.md` | yes - round 2: Android no walk do orquestrador; Windows pelo usuário, registrado em tasks.md `**Walked:**`; julgado pelo orquestrador, não pelo Verifier |
 | C7 | `test/ui/review_page_test.dart` `ANS-01 mostrar verso traz os quatro botões` | yes |
 | C8 | `test/ui/review_page_test.dart` `ANS-02 tocar Errei manda o cartão para o fim` | yes |
 | C9 | `test/ui/review_page_test.dart` `ANS-03 tocar Difícil, Bom ou Fácil tira da fila` | yes |
@@ -50,12 +50,13 @@
 | C40 | `test/domain/import_service_test.dart` `EXP-10 recusa resposta desconhecida` | yes |
 | C41 | `test/domain/scheduler_test.dart` `SRS-10 intervalo não passa de 36500 dias` | yes - julgado pelo orquestrador no round 2, não pelo Verifier: 60 respostas Bom param em 36500 e a data fica válida |
 | C42 | `test/ui/decks_page_test.dart` `DAY-09 lista recalcula ao voltar em outro dia` | yes - julgado pelo orquestrador no round 2, não pelo Verifier: sem a recarga, o teste falha (mutação conferida) |
+| C43 | `test/ui/theme_test.dart` `THEME-05 aviso de rodapé usa fundo escuro` | yes - julgado pelo orquestrador no round 2, não pelo Verifier: antes da correção o teste falhou com luminância 0.76 |
 
 ## Findings
 
 | Finding | Evidence | Fix | Closed |
 | --- | --- | --- | --- |
-| Major - C6/THEME-06: a metade Windows nunca foi percorrida, e `proofs.md` marca C6 como `pass (Walked)` | `tasks.md:638`: "Windows: não feito pelo agente. Pendente para o usuário: metade Windows de C6". O script só confere que a linha existe. A leitura de `windows/runner/flutter_window.cpp:31` indica que a janela só aparece no primeiro quadro, mas a prova escolhida é o walk | abrir o app no Windows, confirmar que não há fundo branco antes da primeira tela e registrar na linha `**Walked:**` | |
+| Major - C6/THEME-06: a metade Windows nunca foi percorrida, e `proofs.md` marca C6 como `pass (Walked)` | `tasks.md:638`: "Windows: não feito pelo agente. Pendente para o usuário: metade Windows de C6". O script só confere que a linha existe. A leitura de `windows/runner/flutter_window.cpp:31` indica que a janela só aparece no primeiro quadro, mas a prova escolhida é o walk | abrir o app no Windows, confirmar que não há fundo branco antes da primeira tela e registrar na linha `**Walked:**` | ec1d349 |
 | Major - C28/DAY-08 e DAY-09: a lista de decks fica com a contagem de ontem depois da meia-noite | `lib/ui/decks_page.dart:134-138` e `:180`: `load` só roda ao abrir a tela e ao voltar dos cartões; nada observa o dia nem o retorno do app. Teste descartável: cartão com Errei em 10/11 às 23:50, lista "0 para hoje"; relógio em 11/11 às 8h, app `paused` e `resumed`; `countFor` devolve 1 e a tela continua "0 para hoje" | recalcular a contagem quando o app volta ao primeiro plano e na virada do dia, com um teste de widget que avance o relógio sem navegar | 4cf58bc |
 | Major - C18/SRS-07 e DAY-02: o intervalo não tem teto e a próxima data estoura em sequências longas | `lib/domain/scheduler.dart:33-34` e `:73`. Teste descartável, 1 Bom por dia: n=20 dá intervalo 77489063 e data no ano 214183; n=21 dá 193722658 e data no ano -52134, no passado; n=60 dá intervalo 9223372036854775807, que para de crescer, e data 2026-02-28. Arquivo versão 1 com 21 acertos em dias seguidos: em 22/01/2026 `countFor` devolve 1, e o esperado é 0, porque o cartão volta como vencido. Acontece com histórico da 001 (SRS-09, que mostrava todos os cartões em toda sessão) ou arquivo importado; só com respostas da 002 não se alcança. `test/domain/scheduler_test.dart:85-86` para em 33 dias | limitar o intervalo a um máximo que caiba em `DateTime` e testar uma sequência longa, por `next` e por `fromHistory` | 9ad3f48 |
 | Minor - C5/THEME-05: o formulário do limite de novos não é conferido | `test/ui/theme_test.dart:109-155` abre os formulários de renomear, criar deck e cartão, mas não `NewCardsLimitDialog` (`lib/ui/decks_page.dart:373`), e a THEME-05 nomeia "formulários" | abrir esse formulário no teste e chamar `expectDarkBackground` | 4cf58bc |
@@ -65,4 +66,4 @@ Exemplos próprios em HEAD, além dos achados: limite salvo abaixo do já gasto 
 
 ## Round 2
 
-C28/DAY-08, C5 e C25 fechados em 4cf58bc; C18/SRS-07 em 9ad3f48, com o novo critério SRS-10 na spec. O achado de C6 continua aberto: depende de o usuário abrir o app no Windows. O veredito FAIL acima é o do Verifier no round 1, mantido como foi escrito.
+C28/DAY-08, C5 e C25 fechados em 4cf58bc; C18/SRS-07 em 9ad3f48, com o novo critério SRS-10 na spec. O achado de C6 fechou em ec1d349: o usuário abriu o app no Windows e não viu fundo branco. O veredito FAIL acima é o do Verifier no round 1, mantido como foi escrito.
