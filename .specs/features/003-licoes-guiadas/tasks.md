@@ -135,9 +135,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Teste de migração com banco real no schema 2: dados da 002 intactos e tabelas novas vazias
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter test -r github`
-- [ ] Test count: pelo menos 207 tests pass
+- [x] Teste de migração com banco real no schema 2: dados da 002 intactos e tabelas novas vazias
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter test -r github`
+- [x] Test count: pelo menos 207 tests pass (217)
+
+**Status**: ✅ Complete
 
 **Tests**: integration
 **Gate**: full

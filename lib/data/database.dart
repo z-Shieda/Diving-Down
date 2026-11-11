@@ -35,19 +35,52 @@ class Reviews extends Table {
   DateTimeColumn get reviewedAt => dateTime()();
 }
 
-@DriftDatabase(tables: [Decks, Cards, Reviews])
+/// Lição importada (LES-02). As do pacote vêm do asset, não do banco.
+@DataClassName('ImportedLesson')
+class Lessons extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get title => text()();
+  TextColumn get language => text()();
+  DateTimeColumn get createdAt => dateTime()();
+}
+
+/// Palavra de uma lição importada, na ordem de [position].
+@DataClassName('ImportedLessonWord')
+class LessonWords extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get lessonId => integer().references(Lessons, #id)();
+  IntColumn get position => integer()();
+  TextColumn get writing => text()();
+  TextColumn get kana => text()();
+  TextColumn get translation => text()();
+  TextColumn get example => text().nullable()();
+  TextColumn get exampleTranslation => text().nullable()();
+}
+
+/// Lição concluída (LES-03): `pack:<n>` ou `imported:<id>`.
+@DataClassName('CompletedLesson')
+class CompletedLessons extends Table {
+  TextColumn get lessonKey => text()();
+  DateTimeColumn get completedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {lessonKey};
+}
+
+@DriftDatabase(tables: [Decks, Cards, Reviews, Lessons, LessonWords, CompletedLessons])
 class AppDatabase extends _$AppDatabase {
   /// Sem [executor], abre o banco do app no aparelho.
   AppDatabase([QueryExecutor? executor])
       : super(executor ?? driftDatabase(name: 'diving_down'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onUpgrade: (m, from, to) async {
           if (from < 2) await transaction(() => _migrateTo2(m));
+          if (from < 3) await transaction(() => _migrateTo3(m));
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
@@ -66,5 +99,12 @@ class AppDatabase extends _$AppDatabase {
       newColumns: [reviews.grade, reviews.isPractice],
     ));
     await m.createIndex(reviewsCardId);
+  }
+
+  /// 003: só cria as tabelas de lições; os dados da 002 ficam como estão.
+  Future<void> _migrateTo3(Migrator m) async {
+    await m.createTable(lessons);
+    await m.createTable(lessonWords);
+    await m.createTable(completedLessons);
   }
 }

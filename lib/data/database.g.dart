@@ -1119,12 +1119,1058 @@ class ReviewsCompanion extends UpdateCompanion<Review> {
   }
 }
 
+class $LessonsTable extends Lessons
+    with TableInfo<$LessonsTable, ImportedLesson> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LessonsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _languageMeta = const VerificationMeta(
+    'language',
+  );
+  @override
+  late final GeneratedColumn<String> language = GeneratedColumn<String>(
+    'language',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, title, language, createdAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'lessons';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ImportedLesson> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('language')) {
+      context.handle(
+        _languageMeta,
+        language.isAcceptableOrUnknown(data['language']!, _languageMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_languageMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ImportedLesson map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ImportedLesson(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      language: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}language'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $LessonsTable createAlias(String alias) {
+    return $LessonsTable(attachedDatabase, alias);
+  }
+}
+
+class ImportedLesson extends DataClass implements Insertable<ImportedLesson> {
+  final int id;
+  final String title;
+  final String language;
+  final DateTime createdAt;
+  const ImportedLesson({
+    required this.id,
+    required this.title,
+    required this.language,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['title'] = Variable<String>(title);
+    map['language'] = Variable<String>(language);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  LessonsCompanion toCompanion(bool nullToAbsent) {
+    return LessonsCompanion(
+      id: Value(id),
+      title: Value(title),
+      language: Value(language),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory ImportedLesson.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ImportedLesson(
+      id: serializer.fromJson<int>(json['id']),
+      title: serializer.fromJson<String>(json['title']),
+      language: serializer.fromJson<String>(json['language']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'title': serializer.toJson<String>(title),
+      'language': serializer.toJson<String>(language),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  ImportedLesson copyWith({
+    int? id,
+    String? title,
+    String? language,
+    DateTime? createdAt,
+  }) => ImportedLesson(
+    id: id ?? this.id,
+    title: title ?? this.title,
+    language: language ?? this.language,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  ImportedLesson copyWithCompanion(LessonsCompanion data) {
+    return ImportedLesson(
+      id: data.id.present ? data.id.value : this.id,
+      title: data.title.present ? data.title.value : this.title,
+      language: data.language.present ? data.language.value : this.language,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportedLesson(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('language: $language, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, title, language, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ImportedLesson &&
+          other.id == this.id &&
+          other.title == this.title &&
+          other.language == this.language &&
+          other.createdAt == this.createdAt);
+}
+
+class LessonsCompanion extends UpdateCompanion<ImportedLesson> {
+  final Value<int> id;
+  final Value<String> title;
+  final Value<String> language;
+  final Value<DateTime> createdAt;
+  const LessonsCompanion({
+    this.id = const Value.absent(),
+    this.title = const Value.absent(),
+    this.language = const Value.absent(),
+    this.createdAt = const Value.absent(),
+  });
+  LessonsCompanion.insert({
+    this.id = const Value.absent(),
+    required String title,
+    required String language,
+    required DateTime createdAt,
+  }) : title = Value(title),
+       language = Value(language),
+       createdAt = Value(createdAt);
+  static Insertable<ImportedLesson> custom({
+    Expression<int>? id,
+    Expression<String>? title,
+    Expression<String>? language,
+    Expression<DateTime>? createdAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (title != null) 'title': title,
+      if (language != null) 'language': language,
+      if (createdAt != null) 'created_at': createdAt,
+    });
+  }
+
+  LessonsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? title,
+    Value<String>? language,
+    Value<DateTime>? createdAt,
+  }) {
+    return LessonsCompanion(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      language: language ?? this.language,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (language.present) {
+      map['language'] = Variable<String>(language.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LessonsCompanion(')
+          ..write('id: $id, ')
+          ..write('title: $title, ')
+          ..write('language: $language, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $LessonWordsTable extends LessonWords
+    with TableInfo<$LessonWordsTable, ImportedLessonWord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LessonWordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _lessonIdMeta = const VerificationMeta(
+    'lessonId',
+  );
+  @override
+  late final GeneratedColumn<int> lessonId = GeneratedColumn<int>(
+    'lesson_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES lessons (id)',
+    ),
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _writingMeta = const VerificationMeta(
+    'writing',
+  );
+  @override
+  late final GeneratedColumn<String> writing = GeneratedColumn<String>(
+    'writing',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kanaMeta = const VerificationMeta('kana');
+  @override
+  late final GeneratedColumn<String> kana = GeneratedColumn<String>(
+    'kana',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _translationMeta = const VerificationMeta(
+    'translation',
+  );
+  @override
+  late final GeneratedColumn<String> translation = GeneratedColumn<String>(
+    'translation',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _exampleMeta = const VerificationMeta(
+    'example',
+  );
+  @override
+  late final GeneratedColumn<String> example = GeneratedColumn<String>(
+    'example',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _exampleTranslationMeta =
+      const VerificationMeta('exampleTranslation');
+  @override
+  late final GeneratedColumn<String> exampleTranslation =
+      GeneratedColumn<String>(
+        'example_translation',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    lessonId,
+    position,
+    writing,
+    kana,
+    translation,
+    example,
+    exampleTranslation,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'lesson_words';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ImportedLessonWord> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('lesson_id')) {
+      context.handle(
+        _lessonIdMeta,
+        lessonId.isAcceptableOrUnknown(data['lesson_id']!, _lessonIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_lessonIdMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('writing')) {
+      context.handle(
+        _writingMeta,
+        writing.isAcceptableOrUnknown(data['writing']!, _writingMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_writingMeta);
+    }
+    if (data.containsKey('kana')) {
+      context.handle(
+        _kanaMeta,
+        kana.isAcceptableOrUnknown(data['kana']!, _kanaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kanaMeta);
+    }
+    if (data.containsKey('translation')) {
+      context.handle(
+        _translationMeta,
+        translation.isAcceptableOrUnknown(
+          data['translation']!,
+          _translationMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_translationMeta);
+    }
+    if (data.containsKey('example')) {
+      context.handle(
+        _exampleMeta,
+        example.isAcceptableOrUnknown(data['example']!, _exampleMeta),
+      );
+    }
+    if (data.containsKey('example_translation')) {
+      context.handle(
+        _exampleTranslationMeta,
+        exampleTranslation.isAcceptableOrUnknown(
+          data['example_translation']!,
+          _exampleTranslationMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ImportedLessonWord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ImportedLessonWord(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      lessonId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}lesson_id'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      writing: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}writing'],
+      )!,
+      kana: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kana'],
+      )!,
+      translation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}translation'],
+      )!,
+      example: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}example'],
+      ),
+      exampleTranslation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}example_translation'],
+      ),
+    );
+  }
+
+  @override
+  $LessonWordsTable createAlias(String alias) {
+    return $LessonWordsTable(attachedDatabase, alias);
+  }
+}
+
+class ImportedLessonWord extends DataClass
+    implements Insertable<ImportedLessonWord> {
+  final int id;
+  final int lessonId;
+  final int position;
+  final String writing;
+  final String kana;
+  final String translation;
+  final String? example;
+  final String? exampleTranslation;
+  const ImportedLessonWord({
+    required this.id,
+    required this.lessonId,
+    required this.position,
+    required this.writing,
+    required this.kana,
+    required this.translation,
+    this.example,
+    this.exampleTranslation,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['lesson_id'] = Variable<int>(lessonId);
+    map['position'] = Variable<int>(position);
+    map['writing'] = Variable<String>(writing);
+    map['kana'] = Variable<String>(kana);
+    map['translation'] = Variable<String>(translation);
+    if (!nullToAbsent || example != null) {
+      map['example'] = Variable<String>(example);
+    }
+    if (!nullToAbsent || exampleTranslation != null) {
+      map['example_translation'] = Variable<String>(exampleTranslation);
+    }
+    return map;
+  }
+
+  LessonWordsCompanion toCompanion(bool nullToAbsent) {
+    return LessonWordsCompanion(
+      id: Value(id),
+      lessonId: Value(lessonId),
+      position: Value(position),
+      writing: Value(writing),
+      kana: Value(kana),
+      translation: Value(translation),
+      example: example == null && nullToAbsent
+          ? const Value.absent()
+          : Value(example),
+      exampleTranslation: exampleTranslation == null && nullToAbsent
+          ? const Value.absent()
+          : Value(exampleTranslation),
+    );
+  }
+
+  factory ImportedLessonWord.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ImportedLessonWord(
+      id: serializer.fromJson<int>(json['id']),
+      lessonId: serializer.fromJson<int>(json['lessonId']),
+      position: serializer.fromJson<int>(json['position']),
+      writing: serializer.fromJson<String>(json['writing']),
+      kana: serializer.fromJson<String>(json['kana']),
+      translation: serializer.fromJson<String>(json['translation']),
+      example: serializer.fromJson<String?>(json['example']),
+      exampleTranslation: serializer.fromJson<String?>(
+        json['exampleTranslation'],
+      ),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'lessonId': serializer.toJson<int>(lessonId),
+      'position': serializer.toJson<int>(position),
+      'writing': serializer.toJson<String>(writing),
+      'kana': serializer.toJson<String>(kana),
+      'translation': serializer.toJson<String>(translation),
+      'example': serializer.toJson<String?>(example),
+      'exampleTranslation': serializer.toJson<String?>(exampleTranslation),
+    };
+  }
+
+  ImportedLessonWord copyWith({
+    int? id,
+    int? lessonId,
+    int? position,
+    String? writing,
+    String? kana,
+    String? translation,
+    Value<String?> example = const Value.absent(),
+    Value<String?> exampleTranslation = const Value.absent(),
+  }) => ImportedLessonWord(
+    id: id ?? this.id,
+    lessonId: lessonId ?? this.lessonId,
+    position: position ?? this.position,
+    writing: writing ?? this.writing,
+    kana: kana ?? this.kana,
+    translation: translation ?? this.translation,
+    example: example.present ? example.value : this.example,
+    exampleTranslation: exampleTranslation.present
+        ? exampleTranslation.value
+        : this.exampleTranslation,
+  );
+  ImportedLessonWord copyWithCompanion(LessonWordsCompanion data) {
+    return ImportedLessonWord(
+      id: data.id.present ? data.id.value : this.id,
+      lessonId: data.lessonId.present ? data.lessonId.value : this.lessonId,
+      position: data.position.present ? data.position.value : this.position,
+      writing: data.writing.present ? data.writing.value : this.writing,
+      kana: data.kana.present ? data.kana.value : this.kana,
+      translation: data.translation.present
+          ? data.translation.value
+          : this.translation,
+      example: data.example.present ? data.example.value : this.example,
+      exampleTranslation: data.exampleTranslation.present
+          ? data.exampleTranslation.value
+          : this.exampleTranslation,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportedLessonWord(')
+          ..write('id: $id, ')
+          ..write('lessonId: $lessonId, ')
+          ..write('position: $position, ')
+          ..write('writing: $writing, ')
+          ..write('kana: $kana, ')
+          ..write('translation: $translation, ')
+          ..write('example: $example, ')
+          ..write('exampleTranslation: $exampleTranslation')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    lessonId,
+    position,
+    writing,
+    kana,
+    translation,
+    example,
+    exampleTranslation,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ImportedLessonWord &&
+          other.id == this.id &&
+          other.lessonId == this.lessonId &&
+          other.position == this.position &&
+          other.writing == this.writing &&
+          other.kana == this.kana &&
+          other.translation == this.translation &&
+          other.example == this.example &&
+          other.exampleTranslation == this.exampleTranslation);
+}
+
+class LessonWordsCompanion extends UpdateCompanion<ImportedLessonWord> {
+  final Value<int> id;
+  final Value<int> lessonId;
+  final Value<int> position;
+  final Value<String> writing;
+  final Value<String> kana;
+  final Value<String> translation;
+  final Value<String?> example;
+  final Value<String?> exampleTranslation;
+  const LessonWordsCompanion({
+    this.id = const Value.absent(),
+    this.lessonId = const Value.absent(),
+    this.position = const Value.absent(),
+    this.writing = const Value.absent(),
+    this.kana = const Value.absent(),
+    this.translation = const Value.absent(),
+    this.example = const Value.absent(),
+    this.exampleTranslation = const Value.absent(),
+  });
+  LessonWordsCompanion.insert({
+    this.id = const Value.absent(),
+    required int lessonId,
+    required int position,
+    required String writing,
+    required String kana,
+    required String translation,
+    this.example = const Value.absent(),
+    this.exampleTranslation = const Value.absent(),
+  }) : lessonId = Value(lessonId),
+       position = Value(position),
+       writing = Value(writing),
+       kana = Value(kana),
+       translation = Value(translation);
+  static Insertable<ImportedLessonWord> custom({
+    Expression<int>? id,
+    Expression<int>? lessonId,
+    Expression<int>? position,
+    Expression<String>? writing,
+    Expression<String>? kana,
+    Expression<String>? translation,
+    Expression<String>? example,
+    Expression<String>? exampleTranslation,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (lessonId != null) 'lesson_id': lessonId,
+      if (position != null) 'position': position,
+      if (writing != null) 'writing': writing,
+      if (kana != null) 'kana': kana,
+      if (translation != null) 'translation': translation,
+      if (example != null) 'example': example,
+      if (exampleTranslation != null) 'example_translation': exampleTranslation,
+    });
+  }
+
+  LessonWordsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? lessonId,
+    Value<int>? position,
+    Value<String>? writing,
+    Value<String>? kana,
+    Value<String>? translation,
+    Value<String?>? example,
+    Value<String?>? exampleTranslation,
+  }) {
+    return LessonWordsCompanion(
+      id: id ?? this.id,
+      lessonId: lessonId ?? this.lessonId,
+      position: position ?? this.position,
+      writing: writing ?? this.writing,
+      kana: kana ?? this.kana,
+      translation: translation ?? this.translation,
+      example: example ?? this.example,
+      exampleTranslation: exampleTranslation ?? this.exampleTranslation,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (lessonId.present) {
+      map['lesson_id'] = Variable<int>(lessonId.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (writing.present) {
+      map['writing'] = Variable<String>(writing.value);
+    }
+    if (kana.present) {
+      map['kana'] = Variable<String>(kana.value);
+    }
+    if (translation.present) {
+      map['translation'] = Variable<String>(translation.value);
+    }
+    if (example.present) {
+      map['example'] = Variable<String>(example.value);
+    }
+    if (exampleTranslation.present) {
+      map['example_translation'] = Variable<String>(exampleTranslation.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LessonWordsCompanion(')
+          ..write('id: $id, ')
+          ..write('lessonId: $lessonId, ')
+          ..write('position: $position, ')
+          ..write('writing: $writing, ')
+          ..write('kana: $kana, ')
+          ..write('translation: $translation, ')
+          ..write('example: $example, ')
+          ..write('exampleTranslation: $exampleTranslation')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CompletedLessonsTable extends CompletedLessons
+    with TableInfo<$CompletedLessonsTable, CompletedLesson> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CompletedLessonsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _lessonKeyMeta = const VerificationMeta(
+    'lessonKey',
+  );
+  @override
+  late final GeneratedColumn<String> lessonKey = GeneratedColumn<String>(
+    'lesson_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _completedAtMeta = const VerificationMeta(
+    'completedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> completedAt = GeneratedColumn<DateTime>(
+    'completed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [lessonKey, completedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'completed_lessons';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CompletedLesson> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('lesson_key')) {
+      context.handle(
+        _lessonKeyMeta,
+        lessonKey.isAcceptableOrUnknown(data['lesson_key']!, _lessonKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_lessonKeyMeta);
+    }
+    if (data.containsKey('completed_at')) {
+      context.handle(
+        _completedAtMeta,
+        completedAt.isAcceptableOrUnknown(
+          data['completed_at']!,
+          _completedAtMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_completedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {lessonKey};
+  @override
+  CompletedLesson map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CompletedLesson(
+      lessonKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lesson_key'],
+      )!,
+      completedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}completed_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CompletedLessonsTable createAlias(String alias) {
+    return $CompletedLessonsTable(attachedDatabase, alias);
+  }
+}
+
+class CompletedLesson extends DataClass implements Insertable<CompletedLesson> {
+  final String lessonKey;
+  final DateTime completedAt;
+  const CompletedLesson({required this.lessonKey, required this.completedAt});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['lesson_key'] = Variable<String>(lessonKey);
+    map['completed_at'] = Variable<DateTime>(completedAt);
+    return map;
+  }
+
+  CompletedLessonsCompanion toCompanion(bool nullToAbsent) {
+    return CompletedLessonsCompanion(
+      lessonKey: Value(lessonKey),
+      completedAt: Value(completedAt),
+    );
+  }
+
+  factory CompletedLesson.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CompletedLesson(
+      lessonKey: serializer.fromJson<String>(json['lessonKey']),
+      completedAt: serializer.fromJson<DateTime>(json['completedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'lessonKey': serializer.toJson<String>(lessonKey),
+      'completedAt': serializer.toJson<DateTime>(completedAt),
+    };
+  }
+
+  CompletedLesson copyWith({String? lessonKey, DateTime? completedAt}) =>
+      CompletedLesson(
+        lessonKey: lessonKey ?? this.lessonKey,
+        completedAt: completedAt ?? this.completedAt,
+      );
+  CompletedLesson copyWithCompanion(CompletedLessonsCompanion data) {
+    return CompletedLesson(
+      lessonKey: data.lessonKey.present ? data.lessonKey.value : this.lessonKey,
+      completedAt: data.completedAt.present
+          ? data.completedAt.value
+          : this.completedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CompletedLesson(')
+          ..write('lessonKey: $lessonKey, ')
+          ..write('completedAt: $completedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(lessonKey, completedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CompletedLesson &&
+          other.lessonKey == this.lessonKey &&
+          other.completedAt == this.completedAt);
+}
+
+class CompletedLessonsCompanion extends UpdateCompanion<CompletedLesson> {
+  final Value<String> lessonKey;
+  final Value<DateTime> completedAt;
+  final Value<int> rowid;
+  const CompletedLessonsCompanion({
+    this.lessonKey = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CompletedLessonsCompanion.insert({
+    required String lessonKey,
+    required DateTime completedAt,
+    this.rowid = const Value.absent(),
+  }) : lessonKey = Value(lessonKey),
+       completedAt = Value(completedAt);
+  static Insertable<CompletedLesson> custom({
+    Expression<String>? lessonKey,
+    Expression<DateTime>? completedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (lessonKey != null) 'lesson_key': lessonKey,
+      if (completedAt != null) 'completed_at': completedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CompletedLessonsCompanion copyWith({
+    Value<String>? lessonKey,
+    Value<DateTime>? completedAt,
+    Value<int>? rowid,
+  }) {
+    return CompletedLessonsCompanion(
+      lessonKey: lessonKey ?? this.lessonKey,
+      completedAt: completedAt ?? this.completedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (lessonKey.present) {
+      map['lesson_key'] = Variable<String>(lessonKey.value);
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<DateTime>(completedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CompletedLessonsCompanion(')
+          ..write('lessonKey: $lessonKey, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $DecksTable decks = $DecksTable(this);
   late final $CardsTable cards = $CardsTable(this);
   late final $ReviewsTable reviews = $ReviewsTable(this);
+  late final $LessonsTable lessons = $LessonsTable(this);
+  late final $LessonWordsTable lessonWords = $LessonWordsTable(this);
+  late final $CompletedLessonsTable completedLessons = $CompletedLessonsTable(
+    this,
+  );
   late final Index reviewsCardId = Index(
     'reviews_card_id',
     'CREATE INDEX reviews_card_id ON reviews (card_id)',
@@ -1137,6 +2183,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     decks,
     cards,
     reviews,
+    lessons,
+    lessonWords,
+    completedLessons,
     reviewsCardId,
   ];
 }
@@ -2161,6 +3210,811 @@ typedef $$ReviewsTableProcessedTableManager =
       Review,
       PrefetchHooks Function({bool cardId})
     >;
+typedef $$LessonsTableCreateCompanionBuilder = LessonsCompanion Function({
+  Value<int> id,
+  required String title,
+  required String language,
+  required DateTime createdAt,
+});
+typedef $$LessonsTableUpdateCompanionBuilder = LessonsCompanion Function({
+  Value<int> id,
+  Value<String> title,
+  Value<String> language,
+  Value<DateTime> createdAt,
+});
+
+final class $$LessonsTableReferences
+    extends BaseReferences<_$AppDatabase, $LessonsTable, ImportedLesson> {
+  $$LessonsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$LessonWordsTable, List<ImportedLessonWord>>
+  _lessonWordsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.lessonWords,
+    aliasName: 'lessons__id__lesson_words__lesson_id',
+  );
+
+  $$LessonWordsTableProcessedTableManager get lessonWordsRefs {
+    final manager = $$LessonWordsTableTableManager(
+      $_db,
+      $_db.lessonWords,
+    ).filter((f) => f.lessonId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_lessonWordsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$LessonsTableFilterComposer
+    extends Composer<_$AppDatabase, $LessonsTable> {
+  $$LessonsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get language => $composableBuilder(
+    column: $table.language,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> lessonWordsRefs(
+    Expression<bool> Function($$LessonWordsTableFilterComposer f) f,
+  ) {
+    final $$LessonWordsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.lessonWords,
+      getReferencedColumn: (t) => t.lessonId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LessonWordsTableFilterComposer(
+            $db: $db,
+            $table: $db.lessonWords,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$LessonsTableOrderingComposer
+    extends Composer<_$AppDatabase, $LessonsTable> {
+  $$LessonsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get language => $composableBuilder(
+    column: $table.language,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LessonsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LessonsTable> {
+  $$LessonsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get language =>
+      $composableBuilder(column: $table.language, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  Expression<T> lessonWordsRefs<T extends Object>(
+    Expression<T> Function($$LessonWordsTableAnnotationComposer a) f,
+  ) {
+    final $$LessonWordsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.lessonWords,
+      getReferencedColumn: (t) => t.lessonId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LessonWordsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.lessonWords,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$LessonsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LessonsTable,
+          ImportedLesson,
+          $$LessonsTableFilterComposer,
+          $$LessonsTableOrderingComposer,
+          $$LessonsTableAnnotationComposer,
+          $$LessonsTableCreateCompanionBuilder,
+          $$LessonsTableUpdateCompanionBuilder,
+          (ImportedLesson, $$LessonsTableReferences),
+          ImportedLesson,
+          PrefetchHooks Function({bool lessonWordsRefs})
+        > {
+  $$LessonsTableTableManager(_$AppDatabase db, $LessonsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LessonsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LessonsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LessonsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> language = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+              }) => LessonsCompanion(
+                id: id,
+                title: title,
+                language: language,
+                createdAt: createdAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String title,
+                required String language,
+                required DateTime createdAt,
+              }) => LessonsCompanion.insert(
+                id: id,
+                title: title,
+                language: language,
+                createdAt: createdAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LessonsTable, ImportedLesson>(table),
+                  $$LessonsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({lessonWordsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (lessonWordsRefs) db.lessonWords],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (lessonWordsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      ImportedLesson,
+                      $LessonsTable,
+                      ImportedLessonWord,
+                      $LessonWordsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$LessonsTableReferences
+                          ._lessonWordsRefsTable(db),
+                      managerFromTypedResult: (p0) => $$LessonsTableReferences(
+                        db,
+                        table,
+                        p0,
+                      ).lessonWordsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'lesson_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$LessonsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LessonsTable,
+      ImportedLesson,
+      $$LessonsTableFilterComposer,
+      $$LessonsTableOrderingComposer,
+      $$LessonsTableAnnotationComposer,
+      $$LessonsTableCreateCompanionBuilder,
+      $$LessonsTableUpdateCompanionBuilder,
+      (ImportedLesson, $$LessonsTableReferences),
+      ImportedLesson,
+      PrefetchHooks Function({bool lessonWordsRefs})
+    >;
+typedef $$LessonWordsTableCreateCompanionBuilder =
+    LessonWordsCompanion Function({
+      Value<int> id,
+      required int lessonId,
+      required int position,
+      required String writing,
+      required String kana,
+      required String translation,
+      Value<String?> example,
+      Value<String?> exampleTranslation,
+    });
+typedef $$LessonWordsTableUpdateCompanionBuilder =
+    LessonWordsCompanion Function({
+      Value<int> id,
+      Value<int> lessonId,
+      Value<int> position,
+      Value<String> writing,
+      Value<String> kana,
+      Value<String> translation,
+      Value<String?> example,
+      Value<String?> exampleTranslation,
+    });
+
+final class $$LessonWordsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $LessonWordsTable, ImportedLessonWord> {
+  $$LessonWordsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $LessonsTable _lessonIdTable(_$AppDatabase db) =>
+      db.lessons.createAlias('lesson_words__lesson_id__lessons__id');
+
+  $$LessonsTableProcessedTableManager get lessonId {
+    final $_column = $_itemColumn<int>('lesson_id')!;
+
+    final manager = $$LessonsTableTableManager(
+      $_db,
+      $_db.lessons,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_lessonIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$LessonWordsTableFilterComposer
+    extends Composer<_$AppDatabase, $LessonWordsTable> {
+  $$LessonWordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get writing => $composableBuilder(
+    column: $table.writing,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kana => $composableBuilder(
+    column: $table.kana,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get translation => $composableBuilder(
+    column: $table.translation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get example => $composableBuilder(
+    column: $table.example,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get exampleTranslation => $composableBuilder(
+    column: $table.exampleTranslation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$LessonsTableFilterComposer get lessonId {
+    final $$LessonsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.lessonId,
+      referencedTable: $db.lessons,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LessonsTableFilterComposer(
+            $db: $db,
+            $table: $db.lessons,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$LessonWordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $LessonWordsTable> {
+  $$LessonWordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get writing => $composableBuilder(
+    column: $table.writing,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kana => $composableBuilder(
+    column: $table.kana,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get translation => $composableBuilder(
+    column: $table.translation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get example => $composableBuilder(
+    column: $table.example,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get exampleTranslation => $composableBuilder(
+    column: $table.exampleTranslation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$LessonsTableOrderingComposer get lessonId {
+    final $$LessonsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.lessonId,
+      referencedTable: $db.lessons,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LessonsTableOrderingComposer(
+            $db: $db,
+            $table: $db.lessons,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$LessonWordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LessonWordsTable> {
+  $$LessonWordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<String> get writing =>
+      $composableBuilder(column: $table.writing, builder: (column) => column);
+
+  GeneratedColumn<String> get kana =>
+      $composableBuilder(column: $table.kana, builder: (column) => column);
+
+  GeneratedColumn<String> get translation => $composableBuilder(
+    column: $table.translation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get example =>
+      $composableBuilder(column: $table.example, builder: (column) => column);
+
+  GeneratedColumn<String> get exampleTranslation => $composableBuilder(
+    column: $table.exampleTranslation,
+    builder: (column) => column,
+  );
+
+  $$LessonsTableAnnotationComposer get lessonId {
+    final $$LessonsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.lessonId,
+      referencedTable: $db.lessons,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LessonsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.lessons,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$LessonWordsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LessonWordsTable,
+          ImportedLessonWord,
+          $$LessonWordsTableFilterComposer,
+          $$LessonWordsTableOrderingComposer,
+          $$LessonWordsTableAnnotationComposer,
+          $$LessonWordsTableCreateCompanionBuilder,
+          $$LessonWordsTableUpdateCompanionBuilder,
+          (ImportedLessonWord, $$LessonWordsTableReferences),
+          ImportedLessonWord,
+          PrefetchHooks Function({bool lessonId})
+        > {
+  $$LessonWordsTableTableManager(_$AppDatabase db, $LessonWordsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LessonWordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LessonWordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LessonWordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> lessonId = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<String> writing = const Value.absent(),
+                Value<String> kana = const Value.absent(),
+                Value<String> translation = const Value.absent(),
+                Value<String?> example = const Value.absent(),
+                Value<String?> exampleTranslation = const Value.absent(),
+              }) => LessonWordsCompanion(
+                id: id,
+                lessonId: lessonId,
+                position: position,
+                writing: writing,
+                kana: kana,
+                translation: translation,
+                example: example,
+                exampleTranslation: exampleTranslation,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int lessonId,
+                required int position,
+                required String writing,
+                required String kana,
+                required String translation,
+                Value<String?> example = const Value.absent(),
+                Value<String?> exampleTranslation = const Value.absent(),
+              }) => LessonWordsCompanion.insert(
+                id: id,
+                lessonId: lessonId,
+                position: position,
+                writing: writing,
+                kana: kana,
+                translation: translation,
+                example: example,
+                exampleTranslation: exampleTranslation,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LessonWordsTable, ImportedLessonWord>(table),
+                  $$LessonWordsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({lessonId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (lessonId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.lessonId,
+                        referencedTable: $$LessonWordsTableReferences
+                            ._lessonIdTable(db),
+                        referencedColumn: $$LessonWordsTableReferences
+                            ._lessonIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$LessonWordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LessonWordsTable,
+      ImportedLessonWord,
+      $$LessonWordsTableFilterComposer,
+      $$LessonWordsTableOrderingComposer,
+      $$LessonWordsTableAnnotationComposer,
+      $$LessonWordsTableCreateCompanionBuilder,
+      $$LessonWordsTableUpdateCompanionBuilder,
+      (ImportedLessonWord, $$LessonWordsTableReferences),
+      ImportedLessonWord,
+      PrefetchHooks Function({bool lessonId})
+    >;
+typedef $$CompletedLessonsTableCreateCompanionBuilder =
+    CompletedLessonsCompanion Function({
+      required String lessonKey,
+      required DateTime completedAt,
+      Value<int> rowid,
+    });
+typedef $$CompletedLessonsTableUpdateCompanionBuilder =
+    CompletedLessonsCompanion Function({
+      Value<String> lessonKey,
+      Value<DateTime> completedAt,
+      Value<int> rowid,
+    });
+
+class $$CompletedLessonsTableFilterComposer
+    extends Composer<_$AppDatabase, $CompletedLessonsTable> {
+  $$CompletedLessonsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get lessonKey => $composableBuilder(
+    column: $table.lessonKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CompletedLessonsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CompletedLessonsTable> {
+  $$CompletedLessonsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get lessonKey => $composableBuilder(
+    column: $table.lessonKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CompletedLessonsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CompletedLessonsTable> {
+  $$CompletedLessonsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get lessonKey =>
+      $composableBuilder(column: $table.lessonKey, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => column,
+  );
+}
+
+class $$CompletedLessonsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CompletedLessonsTable,
+          CompletedLesson,
+          $$CompletedLessonsTableFilterComposer,
+          $$CompletedLessonsTableOrderingComposer,
+          $$CompletedLessonsTableAnnotationComposer,
+          $$CompletedLessonsTableCreateCompanionBuilder,
+          $$CompletedLessonsTableUpdateCompanionBuilder,
+          (
+            CompletedLesson,
+            BaseReferences<
+              _$AppDatabase,
+              $CompletedLessonsTable,
+              CompletedLesson
+            >,
+          ),
+          CompletedLesson,
+          PrefetchHooks Function()
+        > {
+  $$CompletedLessonsTableTableManager(
+    _$AppDatabase db,
+    $CompletedLessonsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CompletedLessonsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CompletedLessonsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CompletedLessonsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> lessonKey = const Value.absent(),
+                Value<DateTime> completedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CompletedLessonsCompanion(
+                lessonKey: lessonKey,
+                completedAt: completedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String lessonKey,
+                required DateTime completedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => CompletedLessonsCompanion.insert(
+                lessonKey: lessonKey,
+                completedAt: completedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CompletedLessonsTable, CompletedLesson>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CompletedLessonsTable,
+                    CompletedLesson
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CompletedLessonsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CompletedLessonsTable,
+      CompletedLesson,
+      $$CompletedLessonsTableFilterComposer,
+      $$CompletedLessonsTableOrderingComposer,
+      $$CompletedLessonsTableAnnotationComposer,
+      $$CompletedLessonsTableCreateCompanionBuilder,
+      $$CompletedLessonsTableUpdateCompanionBuilder,
+      (
+        CompletedLesson,
+        BaseReferences<_$AppDatabase, $CompletedLessonsTable, CompletedLesson>,
+      ),
+      CompletedLesson,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2171,4 +4025,10 @@ class $AppDatabaseManager {
       $$CardsTableTableManager(_db, _db.cards);
   $$ReviewsTableTableManager get reviews =>
       $$ReviewsTableTableManager(_db, _db.reviews);
+  $$LessonsTableTableManager get lessons =>
+      $$LessonsTableTableManager(_db, _db.lessons);
+  $$LessonWordsTableTableManager get lessonWords =>
+      $$LessonWordsTableTableManager(_db, _db.lessonWords);
+  $$CompletedLessonsTableTableManager get completedLessons =>
+      $$CompletedLessonsTableTableManager(_db, _db.completedLessons);
 }
