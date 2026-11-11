@@ -139,6 +139,7 @@ class DecksPage extends StatefulWidget {
     required this.db,
     required this.locale,
     required this.theme,
+    required this.reading,
     this.files = const FilePickerDeckFiles(),
     this.readApkg = ApkgReader.readInIsolate,
     this.ankiImport,
@@ -149,6 +150,7 @@ class DecksPage extends StatefulWidget {
   final AppDatabase db;
   final LocaleController locale;
   final ThemeController theme;
+  final ReadingSettings reading;
   final DeckFiles files;
   final ApkgRead readApkg;
 
@@ -342,7 +344,7 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
             tooltip: l.settings,
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
-                builder: (_) => SettingsPage(locale: widget.locale, theme: widget.theme),
+                builder: (_) => SettingsPage(locale: widget.locale, theme: widget.theme, reading: widget.reading),
               ),
             ),
           ),

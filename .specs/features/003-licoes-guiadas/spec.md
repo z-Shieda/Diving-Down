@@ -217,7 +217,7 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | READ-01 | P1: Leitura | - | Pending |
 | READ-02 | P1: Leitura | - | Pending |
 | READ-03 | P1: Leitura | - | Pending |
-| READ-04 | P1: Leitura | - | Pending |
+| READ-04 | P1: Leitura | Phase 4 (T12) | Implemented |
 | READ-05 | P1: Leitura | Phase 1 (T01) | Implemented |
 | READ-06 | P1: Leitura | - | Pending |
 | EXE-01 | P1: Exercício | - | Pending |

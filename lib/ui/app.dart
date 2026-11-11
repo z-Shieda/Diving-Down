@@ -16,6 +16,7 @@ class DivingDownApp extends StatelessWidget {
     required this.db,
     required this.locale,
     required this.theme,
+    required this.reading,
     this.files = const FilePickerDeckFiles(),
     this.readApkg = ApkgReader.readInIsolate,
     this.ankiImport,
@@ -26,6 +27,7 @@ class DivingDownApp extends StatelessWidget {
   final AppDatabase db;
   final LocaleController locale;
   final ThemeController theme;
+  final ReadingSettings reading;
   final DeckFiles files;
   final ApkgRead readApkg;
   final AnkiImportService? ankiImport;
@@ -60,6 +62,7 @@ class DivingDownApp extends StatelessWidget {
           db: db,
           locale: locale,
           theme: theme,
+          reading: reading,
           files: files,
           readApkg: readApkg,
           ankiImport: ankiImport,

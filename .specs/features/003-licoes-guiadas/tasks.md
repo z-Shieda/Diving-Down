@@ -343,9 +343,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes de widget `READ-04` e das opções nas configurações
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 232 tests pass
+- [x] Testes de widget `READ-04` e das opções nas configurações
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 232 tests pass (252)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

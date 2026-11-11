@@ -51,11 +51,48 @@ class ThemeController extends ChangeNotifier {
       ThemeMode.values.where((m) => m.name == prefs.getString(_key)).firstOrNull;
 }
 
+/// Opções de leitura (READ-01, READ-02, READ-04), guardadas como o tema.
+class ReadingSettings extends ChangeNotifier {
+  /// Sem escolha guardada, mostra o kana e o romaji.
+  ReadingSettings(this._prefs)
+      : _showRomaji = _prefs.getBool(_romajiKey) ?? true,
+        _showKana = _prefs.getBool(_kanaKey) ?? true;
+
+  static const _romajiKey = 'reading_show_romaji';
+  static const _kanaKey = 'reading_show_kana';
+
+  final SharedPreferences _prefs;
+  bool _showRomaji;
+  bool _showKana;
+
+  /// A opção "Mostrar romaji".
+  bool get showRomaji => _showRomaji;
+
+  /// A opção "Mostrar kana".
+  bool get showKana => _showKana;
+
+  /// READ-02: sem o kana, o romaji também fica escondido.
+  bool get romajiVisible => _showRomaji && _showKana;
+
+  Future<void> setShowRomaji(bool value) async {
+    _showRomaji = value;
+    notifyListeners();
+    await _prefs.setBool(_romajiKey, value);
+  }
+
+  Future<void> setShowKana(bool value) async {
+    _showKana = value;
+    notifyListeners();
+    await _prefs.setBool(_kanaKey, value);
+  }
+}
+
 class SettingsPage extends StatelessWidget {
-  const SettingsPage({super.key, required this.locale, required this.theme});
+  const SettingsPage({super.key, required this.locale, required this.theme, required this.reading});
 
   final LocaleController locale;
   final ThemeController theme;
+  final ReadingSettings reading;
 
   @override
   Widget build(BuildContext context) {
@@ -84,6 +121,24 @@ class SettingsPage extends StatelessWidget {
           ListTile(title: Text(l.interfaceTheme, style: Theme.of(context).textTheme.titleSmall)),
           themeOption(ThemeMode.dark, Brightness.dark, l.themeDark),
           themeOption(ThemeMode.light, Brightness.light, l.themeLight),
+          ListTile(title: Text(l.settingsReading, style: Theme.of(context).textTheme.titleSmall)),
+          ListenableBuilder(
+            listenable: reading,
+            builder: (context, _) => Column(
+              children: [
+                SwitchListTile(
+                  title: Text(l.settingsShowRomaji),
+                  value: reading.showRomaji,
+                  onChanged: reading.setShowRomaji,
+                ),
+                SwitchListTile(
+                  title: Text(l.settingsShowKana),
+                  value: reading.showKana,
+                  onChanged: reading.setShowKana,
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

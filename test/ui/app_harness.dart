@@ -39,6 +39,7 @@ Future<void> pumpApp(
     db: db,
     locale: LocaleController(prefs, system),
     theme: ThemeController(prefs),
+    reading: ReadingSettings(prefs),
     files: files,
     readApkg: readApkg,
     ankiImport: ankiImport,
