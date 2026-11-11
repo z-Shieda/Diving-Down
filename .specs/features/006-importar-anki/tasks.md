@@ -122,9 +122,11 @@ T09 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Testes `ANKI-03` e `ANKI-04` leem os mesmos dados do `ANKI-02`, com `::` nos subdecks
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 126 tests pass
+- [x] Testes `ANKI-03` e `ANKI-04` leem os mesmos dados do `ANKI-02`, com `::` nos subdecks
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 135 tests pass (piso: 126)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

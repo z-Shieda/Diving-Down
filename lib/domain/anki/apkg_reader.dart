@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -12,14 +13,16 @@ import 'anki_collection.dart';
 /// Só as entradas `collection.*` são descomprimidas: a mídia nunca é lida.
 abstract final class ApkgReader {
   static const _latestSchema = 18;
+  static const _legacySchema = 11;
 
   static AnkiCollection read(Uint8List bytes) {
     final archive = _openZip(bytes);
+    // A ordem importa: no formato atual, `collection.anki2` é só um aviso.
     final latest = archive.find('collection.anki21b');
-    if (latest == null) {
-      throw const RuleError.invalidImport(ImportReason.apkgNoDatabase, 'o pacote não tem um banco do Anki');
-    }
-    return _readDatabase(_decompress(_entryBytes(latest)), _readLatest);
+    if (latest != null) return _readDatabase(_decompress(_entryBytes(latest)), _readLatest);
+    final legacy = archive.find('collection.anki21') ?? archive.find('collection.anki2');
+    if (legacy != null) return _readDatabase(_entryBytes(legacy), _readLegacy);
+    throw const RuleError.invalidImport(ImportReason.apkgNoDatabase, 'o pacote não tem um banco do Anki');
   }
 
   static Archive _openZip(Uint8List bytes) {
@@ -92,6 +95,32 @@ abstract final class ApkgReader {
         row['id'] as int: (row['name'] as String).replaceAll('\x1f', ' - '),
     };
     return _assemble(db, noteTypes, decks);
+  }
+
+  /// `collection.anki21` e `collection.anki2`: tipos de nota e decks em JSON no `col`.
+  static AnkiCollection _readLegacy(Database db) {
+    _checkVersion(db, _legacySchema);
+    final col = db.select('SELECT models, decks FROM col').first;
+    final models = jsonDecode(col['models'] as String) as Map<String, Object?>;
+    final noteTypes = [
+      for (final MapEntry(:key, :value) in models.entries)
+        if (value case {'name': final String name, 'flds': final List<Object?> fields})
+          AnkiNoteType(id: int.parse(key), name: name, fields: _legacyFields(fields))
+        else
+          throw _corrupted,
+    ];
+    final deckMap = jsonDecode(col['decks'] as String) as Map<String, Object?>;
+    final decks = {
+      for (final MapEntry(:key, :value) in deckMap.entries)
+        int.parse(key): ((value as Map<String, Object?>)['name'] as String).replaceAll('::', ' - '),
+    };
+    return _assemble(db, noteTypes, decks);
+  }
+
+  static List<String> _legacyFields(List<Object?> fields) {
+    final byOrd = [for (final f in fields) f as Map<String, Object?>]
+      ..sort((a, b) => (a['ord'] as int).compareTo(b['ord'] as int));
+    return [for (final f in byOrd) f['name'] as String];
   }
 
   static void _checkVersion(Database db, int newest) {

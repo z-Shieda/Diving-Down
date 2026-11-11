@@ -70,6 +70,35 @@ void main() {
     expect(ApkgReader.read(apkg).notes, hasLength(2));
   });
 
+  test('ANKI-03 lê collection.anki21', () {
+    final apkg = buildApkg(sample, ApkgFormat.anki21);
+
+    // Traz também o aviso em collection.anki2, que não pode ser lido.
+    expect(ZipDecoder().decodeBytes(apkg, throwOnError: true).find('collection.anki2'), isNotNull);
+    expectSample(ApkgReader.read(apkg));
+  });
+
+  test('ANKI-04 lê collection.anki2', () {
+    expectSample(ApkgReader.read(buildApkg(sample, ApkgFormat.anki2)));
+  });
+
+  test('ANKI-05 leitor recusa JSON inválido nos formatos antigos', () {
+    final badJson = zipOf({'collection.anki2': legacyDatabase(sample, models: '{quebrado')});
+
+    expect(() => ApkgReader.read(badJson), throwsImportReason(ImportReason.apkgCorrupted));
+  });
+
+  test('ANKI-05 leitor recusa versão antiga desconhecida', () {
+    final apkg = buildApkg(sample, ApkgFormat.anki21, version: 12);
+
+    expect(
+      () => ApkgReader.read(apkg),
+      throwsA(isA<RuleError>()
+          .having((e) => e.importReason, 'importReason', ImportReason.apkgUnknownVersion)
+          .having((e) => e.detail, 'detail', '12')),
+    );
+  });
+
   test('ANKI-05 leitor recusa bytes que não são zip', () {
     expect(
       () => ApkgReader.read(Uint8List.fromList('{"versao_formato": 2}'.codeUnits)),

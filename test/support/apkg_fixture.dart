@@ -147,8 +147,10 @@ Uint8List latestDatabase(ApkgData data, {int version = 18}) => _database((db) {
     });
 
 /// Banco de `collection.anki21` e `collection.anki2`: tipos de nota e decks em JSON.
-Uint8List legacyDatabase(ApkgData data, {int version = 11}) => _database((db) {
-      final models = {
+///
+/// [models] substitui o JSON dos tipos de nota.
+Uint8List legacyDatabase(ApkgData data, {int version = 11, String? models}) => _database((db) {
+      final modelMap = {
         for (final type in data.noteTypes)
           '${type.id}': {
             'id': type.id,
@@ -162,7 +164,7 @@ Uint8List legacyDatabase(ApkgData data, {int version = 11}) => _database((db) {
       final decks = {
         for (final deck in data.decks) '${deck.id}': {'id': deck.id, 'name': deck.path.join('::')},
       };
-      _createCommon(db, version, jsonEncode(models), jsonEncode(decks));
+      _createCommon(db, version, models ?? jsonEncode(modelMap), jsonEncode(decks));
       _insertCommon(db, data);
     });
 
