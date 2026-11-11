@@ -73,9 +73,11 @@ T09 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Testes `CONT-01` (`<u>A</u>` vira "A"; `<br>` e `<div>` viram quebra de linha), `CONT-02` (`&nbsp;`, `&amp;`, `&lt;`, numéricas), `CONT-03` (`[sound:x.mp3]`, `<img src="y.png">`), `CONT-04` ("あ", "漢字" intactos)
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 122 tests pass
+- [x] Testes `CONT-01` (`<u>A</u>` vira "A"; `<br>` e `<div>` viram quebra de linha), `CONT-02` (`&nbsp;`, `&amp;`, `&lt;`, numéricas), `CONT-03` (`[sound:x.mp3]`, `<img src="y.png">`), `CONT-04` ("あ", "漢字" intactos)
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 122 tests pass (piso: 122)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

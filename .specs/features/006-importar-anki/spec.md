@@ -198,10 +198,10 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | MAP-05 | P1: Campos | - | Pending |
 | MAP-06 | P1: Campos | - | Pending |
 | MAP-07 | P1: Campos | - | Pending |
-| CONT-01 | P1: Conteúdo | - | Pending |
-| CONT-02 | P1: Conteúdo | - | Pending |
-| CONT-03 | P1: Conteúdo | - | Pending |
-| CONT-04 | P1: Conteúdo | - | Pending |
+| CONT-01 | P1: Conteúdo | Phase 1 (T01) | Implemented |
+| CONT-02 | P1: Conteúdo | Phase 1 (T01) | Implemented |
+| CONT-03 | P1: Conteúdo | Phase 1 (T01) | Implemented |
+| CONT-04 | P1: Conteúdo | Phase 1 (T01) | Implemented |
 | CONT-05 | P1: Conteúdo | - | Pending |
 | CONT-06 | P1: Conteúdo | - | Pending |
 | CONT-07 | P1: Conteúdo | - | Pending |
