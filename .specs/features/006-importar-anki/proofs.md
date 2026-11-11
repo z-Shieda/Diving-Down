@@ -1,9 +1,9 @@
 # 006-importar-anki proofs
 
-**HEAD**: e81107e
+**HEAD**: 115de54
 **Tree**: clean
 **Shell**: C:/Program Files/Git\bin\bash.exe
-**Result**: 41 pass, 0 fail
+**Result**: 42 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -44,6 +44,7 @@
 | C35 | `run unit / ✅ IMP-03 tela mostra resultado` | pass |
 | C36 | `walk - em modo avião no emulador Android, importar All Decks.apkg e ver "Importados: 101 cartões em 3 decks. I` | pass (Walked) |
 | C37 | `run unit / ✅ SUB-06 cartão em deck filtrado entra no deck de origem` | pass |
+| C38 | `run unit / ✅ IMP-03 resultado usa singular para um cartão e um deck` | pass |
 | Build | `dart run build_runner build --delete-conflicting-outputs` | pass |
 | Build | `flutter analyze` | pass |
 | Build | `flutter build windows --debug` | pass |
@@ -54,10 +55,10 @@
 `Run unit` - exit 0
 
 ```
-✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-06 resposta no treino grava a marca
-✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-05 telas usam fundo escuro
 ✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: MAP-05 tela exige Frente e Verso
+✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-05 treino livre tem todos os cartões em ordem aleatória
 ✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: MAP-06 tela exige idioma
+✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-06 resposta no treino grava a marca
 ✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: MAP-07 cancelar não altera dados
 ✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: ANKI-06 campos escolhidos vazios recusam na tela
 ✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: MAP-01 tela cabe em 360 px no tema escuro
@@ -68,5 +69,5 @@
 ✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: IMP-03 resultado aparece em inglês
 ::endgroup::
 
-🎉 198 tests passed.
+🎉 199 tests passed.
 ```
