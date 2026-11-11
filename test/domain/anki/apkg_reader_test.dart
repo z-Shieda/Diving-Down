@@ -82,6 +82,83 @@ void main() {
     expectSample(ApkgReader.read(buildApkg(sample, ApkgFormat.anki2)));
   });
 
+  const clozeData = ApkgData(
+    noteTypes: [
+      ApkgNoteType(1000, 'Básico', ['Frente', 'Verso']),
+      ApkgNoteType(3000, 'Cloze', ['Text', 'Extra'], cloze: true),
+    ],
+    decks: [ApkgDeck(1, ['Deck'])],
+    notes: [
+      ApkgNote(100, 1000, ['Comum', 'Verso']),
+      ApkgNote(101, 3000, ['Sem lacuna no texto', '']),
+      ApkgNote(102, 1000, ['Um {{c1::buraco}}', 'Verso']),
+      ApkgNote(103, 1000, ['Outro {{c12::buraco}}', 'Verso']),
+      ApkgNote(104, 1000, ['Só {chaves} e c1::', 'Verso']),
+    ],
+    cards: [ApkgCard(200, 100, 1), ApkgCard(201, 101, 1), ApkgCard(202, 102, 1), ApkgCard(203, 103, 1), ApkgCard(204, 104, 1)],
+  );
+
+  test('CONT-06 leitor marca tipo cloze por 08 01', () {
+    final collection = ApkgReader.read(buildApkg(clozeData, ApkgFormat.latest));
+
+    expect({for (final t in collection.noteTypes) t.id: t.isCloze}, {1000: false, 3000: true});
+    expect(collection.notes.firstWhere((n) => n.id == 100).isCloze, isFalse);
+    expect(collection.notes.firstWhere((n) => n.id == 101).isCloze, isTrue);
+  });
+
+  test('CONT-06 leitor marca tipo cloze por type 1 no JSON', () {
+    for (final format in [ApkgFormat.anki21, ApkgFormat.anki2]) {
+      final collection = ApkgReader.read(buildApkg(clozeData, format));
+
+      expect({for (final t in collection.noteTypes) t.id: t.isCloze}, {1000: false, 3000: true});
+      expect(collection.notes.firstWhere((n) => n.id == 100).isCloze, isFalse);
+      expect(collection.notes.firstWhere((n) => n.id == 101).isCloze, isTrue);
+    }
+  });
+
+  test('CONT-06 leitor marca nota com lacuna no texto', () {
+    for (final format in ApkgFormat.values) {
+      final notes = ApkgReader.read(buildApkg(clozeData, format)).notes;
+
+      expect(notes.firstWhere((n) => n.id == 102).isCloze, isTrue);
+      expect(notes.firstWhere((n) => n.id == 103).isCloze, isTrue);
+      expect(notes.firstWhere((n) => n.id == 104).isCloze, isFalse);
+    }
+  });
+
+  // O cartão de menor `ord` tem o `id` maior e está em outro deck.
+  const twoCards = ApkgData(
+    noteTypes: [ApkgNoteType(1000, 'Dois', ['Frente', 'Verso'])],
+    decks: [ApkgDeck(1, ['Segundo']), ApkgDeck(2, ['Primeiro'])],
+    notes: [ApkgNote(100, 1000, ['F', 'V']), ApkgNote(101, 1000, ['Sem cartão', 'V'])],
+    cards: [ApkgCard(200, 100, 1, ord: 1), ApkgCard(201, 100, 2, ord: 0)],
+    reviews: [
+      ApkgReview(1000, 200, 1, type: 0),
+      ApkgReview(1002, 201, 3, type: 3),
+      ApkgReview(1001, 201, 0, type: 1),
+      ApkgReview(1003, 200, 4, type: 1),
+    ],
+  );
+
+  test('CONT-07 leitor usa o cartão de menor ord', () {
+    for (final format in ApkgFormat.values) {
+      final notes = ApkgReader.read(buildApkg(twoCards, format)).notes;
+
+      // A nota sem cartão não entra; a de dois cartões entra uma vez.
+      expect(notes.map((n) => n.id), [100]);
+      expect(notes.single.deckId, 2);
+      expect(notes.single.deckName, 'Primeiro');
+    }
+  });
+
+  test('HIS-04 revisões do primeiro cartão', () {
+    for (final format in ApkgFormat.values) {
+      final reviews = ApkgReader.read(buildApkg(twoCards, format)).notes.single.reviews;
+
+      expect(reviews.map((r) => (r.id, r.ease, r.type)), [(1001, 0, 1), (1002, 3, 3)]);
+    }
+  });
+
   test('ANKI-05 leitor recusa JSON inválido nos formatos antigos', () {
     final badJson = zipOf({'collection.anki2': legacyDatabase(sample, models: '{quebrado')});
 

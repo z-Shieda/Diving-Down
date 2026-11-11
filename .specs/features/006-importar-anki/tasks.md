@@ -145,9 +145,11 @@ T09 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Testes de leitura: tipo cloze por `08 01`, por `type` 1 no JSON e por `{{c1::` no texto; nota com 2 cartões usa o de menor `ord`, com as revisões dele
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] Test count: pelo menos 129 tests pass
+- [x] Testes de leitura: tipo cloze por `08 01`, por `type` 1 no JSON e por `{{c1::` no texto; nota com 2 cartões usa o de menor `ord`, com as revisões dele
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Test count: 140 tests pass (piso: 129)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: build

@@ -213,7 +213,7 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | HIS-01 | P1: Histórico | - | Pending |
 | HIS-02 | P1: Histórico | - | Pending |
 | HIS-03 | P1: Histórico | - | Pending |
-| HIS-04 | P1: Histórico | - | Pending |
+| HIS-04 | P1: Histórico | Phase 1 (T04) | Implemented |
 | HIS-05 | P1: Histórico | - | Pending |
 | HIS-06 | P1: Histórico | - | Pending |
 | IMP-01 | P1: Concluir | - | Pending |

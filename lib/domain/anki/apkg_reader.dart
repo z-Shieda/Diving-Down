@@ -14,6 +14,7 @@ import 'anki_collection.dart';
 abstract final class ApkgReader {
   static const _latestSchema = 18;
   static const _legacySchema = 11;
+  static final _clozeMark = RegExp(r'\{\{c\d+::');
 
   static AnkiCollection read(Uint8List bytes) {
     final archive = _openZip(bytes);
@@ -83,11 +84,12 @@ abstract final class ApkgReader {
       fields.putIfAbsent(row['ntid'] as int, () => []).add(row['name'] as String);
     }
     final noteTypes = [
-      for (final row in db.select('SELECT id, name FROM notetypes'))
+      for (final row in db.select('SELECT id, name, config FROM notetypes'))
         AnkiNoteType(
           id: row['id'] as int,
           name: row['name'] as String,
           fields: fields[row['id'] as int] ?? const [],
+          isCloze: _isClozeConfig(row['config'] as Uint8List),
         ),
     ];
     final decks = {
@@ -97,6 +99,10 @@ abstract final class ApkgReader {
     return _assemble(db, noteTypes, decks);
   }
 
+  /// `notetypes.config` é protobuf: `kind` vem primeiro quando não é o padrão,
+  /// então cloze começa com `08 01`.
+  static bool _isClozeConfig(Uint8List config) => config.length >= 2 && config[0] == 0x08 && config[1] == 0x01;
+
   /// `collection.anki21` e `collection.anki2`: tipos de nota e decks em JSON no `col`.
   static AnkiCollection _readLegacy(Database db) {
     _checkVersion(db, _legacySchema);
@@ -104,8 +110,8 @@ abstract final class ApkgReader {
     final models = jsonDecode(col['models'] as String) as Map<String, Object?>;
     final noteTypes = [
       for (final MapEntry(:key, :value) in models.entries)
-        if (value case {'name': final String name, 'flds': final List<Object?> fields})
-          AnkiNoteType(id: int.parse(key), name: name, fields: _legacyFields(fields))
+        if (value case {'name': final String name, 'flds': final List<Object?> fields, 'type': final int type})
+          AnkiNoteType(id: int.parse(key), name: name, fields: _legacyFields(fields), isCloze: type == 1)
         else
           throw _corrupted,
     ];
@@ -136,25 +142,35 @@ abstract final class ApkgReader {
 
   /// Junta notas, primeiro cartão e deck. Nota sem cartão não é importável.
   static AnkiCollection _assemble(Database db, List<AnkiNoteType> noteTypes, Map<int, String> decks) {
-    final deckByNote = <int, int>{};
-    for (final row in db.select('SELECT nid, did FROM cards ORDER BY nid, ord, id')) {
-      deckByNote.putIfAbsent(row['nid'] as int, () => row['did'] as int);
+    // Vale o cartão de menor `ord` (CONT-07, HIS-04).
+    final firstCard = <int, ({int id, int deckId})>{};
+    for (final row in db.select('SELECT id, nid, did FROM cards ORDER BY nid, ord, id')) {
+      firstCard.putIfAbsent(row['nid'] as int, () => (id: row['id'] as int, deckId: row['did'] as int));
+    }
+    final reviewsByCard = <int, List<AnkiReview>>{};
+    for (final row in db.select('SELECT id, cid, ease, type FROM revlog ORDER BY id')) {
+      reviewsByCard.putIfAbsent(row['cid'] as int, () => []).add(
+            AnkiReview(id: row['id'] as int, ease: row['ease'] as int, type: row['type'] as int),
+          );
     }
 
-    final typeIds = noteTypes.map((t) => t.id).toSet();
+    final types = {for (final t in noteTypes) t.id: t};
     final notes = <AnkiNote>[];
     for (final row in db.select('SELECT id, mid, flds FROM notes ORDER BY id')) {
-      final deckId = deckByNote[row['id'] as int];
-      if (deckId == null) continue;
-      final deckName = decks[deckId];
-      final noteTypeId = row['mid'] as int;
-      if (deckName == null || !typeIds.contains(noteTypeId)) throw _corrupted;
+      final card = firstCard[row['id'] as int];
+      if (card == null) continue;
+      final deckName = decks[card.deckId];
+      final type = types[row['mid'] as int];
+      if (deckName == null || type == null) throw _corrupted;
+      final fields = (row['flds'] as String).split('\x1f');
       notes.add(AnkiNote(
         id: row['id'] as int,
-        noteTypeId: noteTypeId,
-        fields: (row['flds'] as String).split('\x1f'),
-        deckId: deckId,
+        noteTypeId: type.id,
+        fields: fields,
+        deckId: card.deckId,
         deckName: deckName,
+        isCloze: type.isCloze || fields.any(_clozeMark.hasMatch),
+        reviews: reviewsByCard[card.id] ?? const [],
       ));
     }
 
