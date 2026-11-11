@@ -53,6 +53,14 @@ enum ImportReason {
   apkgBadCompression,
   apkgUnknownVersion,
   apkgNoCards,
+  // Arquivo de lição (LFILE-02, LFILE-03).
+  lessonNotLesson,
+  lessonUnknownVersion,
+  lessonMissingTitle,
+  lessonUnknownLanguage,
+  lessonMissingWords,
+  lessonInvalidWord,
+  lessonWordFieldsEmpty,
 }
 
 /// Erro de regra de negócio, com o código da regra e, na importação, o motivo.

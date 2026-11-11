@@ -41,6 +41,15 @@ String _importReason(AppLocalizations l, RuleError e) {
     ImportReason.apkgBadCompression => l.importApkgBadCompression,
     ImportReason.apkgUnknownVersion => l.importApkgUnknownVersion(d),
     ImportReason.apkgNoCards => l.importApkgNoCards,
+    // Motivos da lição: traduzidos na T11; até lá, o texto em português.
+    ImportReason.lessonNotLesson ||
+    ImportReason.lessonUnknownVersion ||
+    ImportReason.lessonMissingTitle ||
+    ImportReason.lessonUnknownLanguage ||
+    ImportReason.lessonMissingWords ||
+    ImportReason.lessonInvalidWord ||
+    ImportReason.lessonWordFieldsEmpty =>
+      e.reason ?? '',
     null => e.reason ?? '',
   };
 }
