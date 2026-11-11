@@ -274,9 +274,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes de gravação e de "(cópia)", "(cópia 2)"
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 225 tests pass
+- [x] Testes de gravação e de "(cópia)", "(cópia 2)"
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 225 tests pass (244)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

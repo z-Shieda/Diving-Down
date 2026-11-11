@@ -240,7 +240,7 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | LFILE-01 | P1: Importar | - | Pending |
 | LFILE-02 | P1: Importar | - | Pending |
 | LFILE-03 | P1: Importar | - | Pending |
-| LFILE-04 | P1: Importar | - | Pending |
+| LFILE-04 | P1: Importar | Phase 3 (T09) | Implemented |
 | LFILE-05 | P1: Importar | - | Pending |
 | CRED-01 | P2: Créditos | - | Pending |
 

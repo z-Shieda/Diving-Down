@@ -53,10 +53,13 @@ class ImportService {
   }
 
   /// EXP-04/EXP-05: `nome`, depois `nome (cópia)`, `nome (cópia 2)`, `nome (cópia 3)`...
-  static Future<String> freeName(DeckService decks, String name) async {
-    if (!await decks.nameTaken(name)) return name;
+  static Future<String> freeName(DeckService decks, String name) => freeNameBy(name, decks.nameTaken);
+
+  /// EXP-04 e EXP-05 com outra regra de nome ocupado (LFILE-04: títulos de lição).
+  static Future<String> freeNameBy(String name, Future<bool> Function(String) taken) async {
+    if (!await taken(name)) return name;
     var candidate = '$name (cópia)';
-    for (var n = 2; await decks.nameTaken(candidate); n++) {
+    for (var n = 2; await taken(candidate); n++) {
       candidate = '$name (cópia $n)';
     }
     return candidate;
