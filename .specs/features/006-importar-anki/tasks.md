@@ -96,12 +96,14 @@ T09 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] `archive` 4.6.0 e `sqlite3` 3.5.2 no `pubspec.yaml`, com versões fixas
-- [ ] `test/support/apkg_fixture.dart` gera um `.apkg` sintético com zstd sem tamanho no cabeçalho, `collection.anki2` de aviso e collation `unicase`
-- [ ] Teste `ANKI-02` lê tipos de nota, campos, notas e caminho do deck, ignorando o aviso e as linhas órfãs de `fields`
-- [ ] Testes `ANKI-05`: bytes que não são zip, zip sem banco, banco corrompido, zstd inválido
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 124 tests pass
+- [x] `archive` 4.6.0 e `sqlite3` 3.5.2 no `pubspec.yaml`, com versões fixas
+- [x] `test/support/apkg_fixture.dart` gera um `.apkg` sintético com zstd sem tamanho no cabeçalho, `collection.anki2` de aviso e collation `unicase`
+- [x] Teste `ANKI-02` lê tipos de nota, campos, notas e caminho do deck, ignorando o aviso e as linhas órfãs de `fields`
+- [x] Testes `ANKI-05`: bytes que não são zip, zip sem banco, banco corrompido, zstd inválido
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 131 tests pass (piso: 124)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

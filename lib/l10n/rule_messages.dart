@@ -34,6 +34,13 @@ String _importReason(AppLocalizations l, RuleError e) {
     ImportReason.reviewAnswerUnknown => l.importReviewAnswerUnknown(d),
     ImportReason.reviewPracticeInvalid => l.importReviewPracticeInvalid(d),
     ImportReason.invalidNewCardsLimit => l.importInvalidNewCardsLimit(d),
-    null => e.reason ?? '',
+    // Traduções na T09.
+    ImportReason.apkgNotZip ||
+    ImportReason.apkgNoDatabase ||
+    ImportReason.apkgCorrupted ||
+    ImportReason.apkgBadCompression ||
+    ImportReason.apkgUnknownVersion ||
+    null =>
+      e.reason ?? '',
   };
 }

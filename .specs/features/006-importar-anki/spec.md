@@ -185,7 +185,7 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
 | ANKI-01 | P1: Abrir | - | Pending |
-| ANKI-02 | P1: Abrir | - | Pending |
+| ANKI-02 | P1: Abrir | Phase 1 (T02) | Implemented |
 | ANKI-03 | P1: Abrir | - | Pending |
 | ANKI-04 | P1: Abrir | - | Pending |
 | ANKI-05 | P1: Abrir | - | Pending |

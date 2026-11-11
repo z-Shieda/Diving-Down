@@ -44,6 +44,11 @@ enum ImportReason {
   reviewAnswerUnknown,
   reviewPracticeInvalid,
   invalidNewCardsLimit,
+  apkgNotZip,
+  apkgNoDatabase,
+  apkgCorrupted,
+  apkgBadCompression,
+  apkgUnknownVersion,
 }
 
 /// Erro de regra de negócio, com o código da regra e, na importação, o motivo.
