@@ -45,6 +45,7 @@
 | C35 | `test/ui/anki_import_test.dart` `IMP-03 tela mostra resultado` | yes |
 | C36 | walk - linha `**Walked:**` de `tasks.md` (modo avião, 101 cartões em 3 decks) | yes - feito em fd76e25; fa56493 só muda o `odid` no leitor, e `lib/` não usa rede |
 | C37 | `test/domain/anki/apkg_reader_test.dart` `SUB-06 cartão em deck filtrado entra no deck de origem` | yes - nos três formatos |
+| C38 | `test/l10n/l10n_test.dart` `IMP-03 resultado usa singular para um cartão e um deck` | yes - julgado pelo orquestrador depois da verificação, não pelo Verifier: antes da correção o teste falhou com "1 cards in 1 decks" |
 
 ## Findings
 
