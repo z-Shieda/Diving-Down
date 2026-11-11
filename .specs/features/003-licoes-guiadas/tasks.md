@@ -228,9 +228,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes com `Random(seed)` e ordem exata; opções distintas e de outras palavras; lição de 3 palavras; placar
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 217 tests pass
+- [x] Testes com `Random(seed)` e ordem exata; opções distintas e de outras palavras; lição de 3 palavras; placar
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 217 tests pass (234)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
