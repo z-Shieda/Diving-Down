@@ -89,9 +89,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Teste `READ-05`: "toukyou", "kitte", "sensei", "kon'nichiha" ou a regra de "n'" do design, "kyou", "jaa", "koohii" para コーヒー, "chotto", "shashin", "tsukue"
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 202 tests pass
+- [x] Teste `READ-05`: "toukyou", "kitte", "sensei", "kon'nichiha" ou a regra de "n'" do design, "kyou", "jaa", "koohii" para コーヒー, "chotto", "shashin", "tsukue"
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 202 tests pass (205)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
