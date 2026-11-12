@@ -1,9 +1,9 @@
 # 003-licoes-guiadas proofs
 
-**HEAD**: 7713aed
+**HEAD**: 5aab4d7
 **Tree**: clean
 **Shell**: C:/Program Files/Git\bin\bash.exe
-**Result**: 41 pass, 0 fail
+**Result**: 43 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -18,6 +18,7 @@
 | C9 | `run unit / ✅ READ-01 esconder romaji na lição` | pass |
 | C10 | `run unit / ✅ READ-02 esconder kana na lição` | pass |
 | C11 | `run unit / ✅ READ-03 tocar revela a leitura` | pass |
+| C11 | `run unit / ✅ READ-03 exercício: tocar na palavra revela a leitura` | pass |
 | C12 | `run unit / ✅ READ-04 opções de leitura ficam guardadas` | pass |
 | C13 | `run unit / ✅ READ-05 romaji no estilo de digitação` | pass |
 | C14 | `run unit / ✅ READ-06 revisão mostra romaji da leitura` | pass |
@@ -44,6 +45,7 @@
 | C35 | `run unit / ✅ LFILE-04 título repetido vira cópia` | pass |
 | C36 | `run unit / ✅ LFILE-05 decks importam como antes` | pass |
 | C37 | `run unit / ✅ CRED-01 tela de créditos mostra as fontes` | pass |
+| C38 | `run unit / ✅ LES-05 botão não cobre a última lição` | pass |
 | Build | `dart run build_runner build --delete-conflicting-outputs` | pass |
 | Build | `flutter analyze` | pass |
 | Build | `flutter build windows --debug` | pass |
@@ -54,19 +56,19 @@
 `Run unit` - exit 0
 
 ```
-✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: IMP-02 mostra progresso e bloqueia
-✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-04 tema fica guardado ao reabrir
-✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-04 tela mostra nada para revisar e o botão
-✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-05 aviso de rodapé usa fundo escuro
+✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-01 tela revisa só os cartões do dia
 ✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: IMP-02 erro inesperado na leitura libera Importar
+✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-04 tela mostra nada para revisar e o botão
+✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: IMP-01 tela mostra erro de gravação e libera confirmar
+✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-04 tema fica guardado ao reabrir
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-05 revisar tudo abre todos os cartões
+✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: IMP-03 tela mostra resultado
+✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-05 aviso de rodapé usa fundo escuro
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-05 treino livre tem todos os cartões em ordem aleatória
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-06 resposta no treino grava a marca
-✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: IMP-01 tela mostra erro de gravação e libera confirmar
-✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-05 telas usam fundo escuro
-✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: IMP-03 tela mostra resultado
 ✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: IMP-03 resultado aparece em inglês
+✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-05 telas usam fundo escuro
 ::endgroup::
 
-🎉 290 tests passed.
+🎉 292 tests passed.
 ```
