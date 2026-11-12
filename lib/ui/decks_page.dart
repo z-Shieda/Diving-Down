@@ -15,6 +15,8 @@ import '../domain/daily_queue_service.dart';
 import '../domain/deck_service.dart';
 import '../domain/export_service.dart';
 import '../domain/import_service.dart';
+import '../domain/lessons/lesson_file.dart';
+import '../domain/lessons/lesson_import_service.dart';
 import '../domain/rule_error.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
@@ -271,7 +273,14 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
     String message;
     try {
       final contents = utf8.decode(file.bytes, allowMalformed: true);
-      message = l.deckImported((await _controller.importFile(contents)).name);
+      if (LessonFile.isLessonFile(contents)) {
+        // LFILE-01 a LFILE-04: a lição vai para o fim da lista de lições.
+        final pack = await widget.loadLessonPack();
+        final lesson = await LessonImportService(widget.db, pack, now: widget.now).importLesson(contents);
+        message = l.lessonImported(lesson.title);
+      } else {
+        message = l.deckImported((await _controller.importFile(contents)).name);
+      }
     } on RuleError catch (e) {
       message = ruleMessage(l, e);
     }
@@ -369,7 +378,12 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
             tooltip: l.settings,
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
-                builder: (_) => SettingsPage(locale: widget.locale, theme: widget.theme, reading: widget.reading),
+                builder: (_) => SettingsPage(
+                  locale: widget.locale,
+                  theme: widget.theme,
+                  reading: widget.reading,
+                  loadLessonPack: widget.loadLessonPack,
+                ),
               ),
             ),
           ),

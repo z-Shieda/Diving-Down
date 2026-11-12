@@ -3,6 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/app_localizations.dart';
 import '../l10n/initial_locale.dart';
+import 'credits_page.dart';
+import 'lessons_page.dart';
 
 /// Língua da interface (UI-01, UI-02). A escolha fica guardada no aparelho.
 class LocaleController extends ChangeNotifier {
@@ -88,11 +90,18 @@ class ReadingSettings extends ChangeNotifier {
 }
 
 class SettingsPage extends StatelessWidget {
-  const SettingsPage({super.key, required this.locale, required this.theme, required this.reading});
+  const SettingsPage({
+    super.key,
+    required this.locale,
+    required this.theme,
+    required this.reading,
+    this.loadLessonPack = loadBundledLessonPack,
+  });
 
   final LocaleController locale;
   final ThemeController theme;
   final ReadingSettings reading;
+  final LessonPackLoader loadLessonPack;
 
   @override
   Widget build(BuildContext context) {
@@ -137,6 +146,14 @@ class SettingsPage extends StatelessWidget {
                   onChanged: reading.setShowKana,
                 ),
               ],
+            ),
+          ),
+          // CRED-01: as fontes do conteúdo das lições.
+          ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: Text(l.settingsCredits),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => CreditsPage(loadPack: loadLessonPack)),
             ),
           ),
         ],

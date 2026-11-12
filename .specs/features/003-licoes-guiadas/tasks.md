@@ -482,10 +482,12 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes de widget de lição importada, recusa com texto exato e número da palavra, deck `.json` e `.apkg` como antes, créditos com as fontes
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] `flutter build apk --debug` passa
-- [ ] Test count: pelo menos 259 tests pass
+- [x] Testes de widget de lição importada, recusa com texto exato e número da palavra, deck `.json` e `.apkg` como antes, créditos com as fontes
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] `flutter build apk --debug` passa
+- [x] Test count: pelo menos 259 tests pass (290)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: build

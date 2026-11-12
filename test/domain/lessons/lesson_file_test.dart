@@ -137,4 +137,13 @@ void main() {
       refused(ImportReason.lessonInvalidWord, 'palavra 2 inválida', '2'),
     );
   });
+
+  test('LFILE-05 só objeto JSON com tipo licao é arquivo de lição', () {
+    expect(LessonFile.isLessonFile(jsonEncode({'tipo': 'licao'})), isTrue);
+    expect(LessonFile.isLessonFile(jsonEncode({'tipo': 'licao', 'versao_formato': 9})), isTrue);
+    expect(LessonFile.isLessonFile(jsonEncode({'versao_formato': 1, 'deck': {'nome': 'x'}})), isFalse);
+    expect(LessonFile.isLessonFile(jsonEncode({'tipo': 'deck'})), isFalse);
+    expect(LessonFile.isLessonFile(jsonEncode(['licao'])), isFalse);
+    expect(LessonFile.isLessonFile('isto não é json {'), isFalse);
+  });
 }

@@ -209,7 +209,7 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | LES-01 | P1: Lista | Phase 4 (T13) | Implemented |
 | LES-02 | P1: Lista | Phase 4 (T13) | Implemented |
 | LES-03 | P1: Lista | Phase 5 (T15) | Implemented |
-| LES-04 | P1: Lista | - | Pending |
+| LES-04 | P1: Lista | Phase 2 (T06) | Implemented |
 | WORD-01 | P1: Apresentação | Phase 4 (T14) | Implemented |
 | WORD-02 | P1: Apresentação | Phase 4 (T14) | Implemented |
 | WORD-03 | P1: Apresentação | Phase 4 (T14) | Implemented |
@@ -237,14 +237,14 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | GEN-04 | P1: Gerar | Phase 5 (T17) | Implemented |
 | GEN-05 | P1: Gerar | Phase 5 (T17) | Implemented |
 | GEN-06 | P1: Gerar | Phase 3 (T10) | Implemented |
-| LFILE-01 | P1: Importar | - | Pending |
-| LFILE-02 | P1: Importar | - | Pending |
-| LFILE-03 | P1: Importar | - | Pending |
+| LFILE-01 | P1: Importar | Phase 5 (T18) | Implemented |
+| LFILE-02 | P1: Importar | Phase 5 (T18) | Implemented |
+| LFILE-03 | P1: Importar | Phase 5 (T18) | Implemented |
 | LFILE-04 | P1: Importar | Phase 3 (T09) | Implemented |
-| LFILE-05 | P1: Importar | - | Pending |
-| CRED-01 | P2: Créditos | - | Pending |
+| LFILE-05 | P1: Importar | Phase 5 (T18) | Implemented |
+| CRED-01 | P2: Créditos | Phase 5 (T18) | Implemented |
 
-**Coverage:** 37 total, 0 mapped to tasks.
+**Coverage:** 37 total, 37 mapped to tasks.
 
 ---
 

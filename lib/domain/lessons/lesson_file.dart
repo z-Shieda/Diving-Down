@@ -36,6 +36,17 @@ class LessonFile {
 
   static const formatVersion = 1;
 
+  /// LFILE-05: só um objeto JSON com `"tipo": "licao"` é arquivo de lição;
+  /// o resto segue para a importação de deck.
+  static bool isLessonFile(String file) {
+    try {
+      final root = jsonDecode(file);
+      return root is Map<String, Object?> && root['tipo'] == 'licao';
+    } on FormatException {
+      return false;
+    }
+  }
+
   static Lesson parse(String file) {
     final Object? root;
     try {
