@@ -1,7 +1,7 @@
 /// Kana para romaji no estilo de digitação do teclado japonês (READ-05).
 ///
 /// `っ` dobra a primeira letra da sílaba seguinte, `ん` vira "n" ("n'" antes de
-/// vogal ou y), vogais longas ficam escritas ("ou", "ei") e o `ー` do katakana
+/// vogal, y ou な行, como se digita: こんにちは = "kon'nichiha"), vogais longas ficam escritas ("ou", "ei") e o `ー` do katakana
 /// repete a vogal anterior. O que não é kana passa sem mudança.
 class Romaji {
   Romaji._();
@@ -30,7 +30,9 @@ class Romaji {
         final first = next.isEmpty ? '' : next[0];
         out.write(first.isEmpty || _vowels.contains(first) || !_isLatin(first) ? 'xtsu' : first);
       } else if (s == 'ん') {
-        out.write(next.isNotEmpty && (_vowels.contains(next[0]) || next[0] == 'y') ? "n'" : 'n');
+        out.write(next.isNotEmpty && (_vowels.contains(next[0]) || next[0] == 'y' || next[0] == 'n')
+            ? "n'"
+            : 'n');
       } else if (s == 'ー') {
         final written = out.toString();
         final last = written.isEmpty ? '' : written[written.length - 1];

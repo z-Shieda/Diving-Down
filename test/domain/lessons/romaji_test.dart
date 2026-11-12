@@ -13,11 +13,22 @@ void main() {
     expect(Romaji.fromKana('ちょっと'), 'chotto');
     expect(Romaji.fromKana('しゃしん'), 'shashin');
     expect(Romaji.fromKana('つくえ'), 'tsukue');
-    // "n'" só antes de vogal ou y (design.md); antes de な fica "n".
-    expect(Romaji.fromKana('こんにちは'), 'konnichiha');
+    // ん antes de な行 leva apóstrofo, como se digita (decisão do usuário,
+    // "kon'nichiha (Recomendado)"); antes de outra consoante fica "n".
+    expect(Romaji.fromKana('こんにちは'), "kon'nichiha");
+    expect(Romaji.fromKana('どんな'), "don'na");
+    expect(Romaji.fromKana('こんな'), "kon'na");
+    expect(Romaji.fromKana('そんな'), "son'na");
+    expect(Romaji.fromKana('あんない'), "an'nai");
+    expect(Romaji.fromKana('さんぽ'), 'sanpo');
   });
 
-  test('READ-05 ん vira n apóstrofo antes de vogal e de y', () {
+  test('READ-05 ん vira n apóstrofo antes de vogal, de y e de な行', () {
+    expect(Romaji.fromKana('みんな'), "min'na");
+    expect(Romaji.fromKana('おんねん'), "on'nen");
+    expect(Romaji.fromKana('こんぬ'), "kon'nu");
+    expect(Romaji.fromKana('ほんの'), "hon'no");
+    expect(Romaji.fromKana('ナンニ'), "nan'ni");
     expect(Romaji.fromKana('ほんや'), "hon'ya");
     expect(Romaji.fromKana('きんえん'), "kin'en");
     expect(Romaji.fromKana('ぜんいん'), "zen'in");

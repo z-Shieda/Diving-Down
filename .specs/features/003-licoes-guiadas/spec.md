@@ -101,7 +101,7 @@ Respostas de 2026-11-11 — e. Detalhes em `context.md`.
 2. WHEN o usuário desliga "Mostrar kana" THEN o sistema SHALL esconder o kana e o romaji nas lições e na revisão <!-- READ-02 -->
 3. WHILE uma leitura está escondida o sistema SHALL mostrá-la quando o usuário toca na palavra <!-- READ-03 -->
 4. WHEN o usuário fecha e reabre o app THEN o sistema SHALL manter essas escolhas <!-- READ-04 -->
-5. The system SHALL calcular o romaji a partir do kana no estilo de digitação, como "toukyou" para とうきょう e "kitte" para きって <!-- READ-05 -->
+5. The system SHALL calcular o romaji a partir do kana no estilo de digitação, como "toukyou" para とうきょう e "kitte" para きって; ん antes de vogal, de や行 ou de な行 vira "n'", como "kon'nichiha" para こんにちは e "don'na" para どんな, e antes de outra consoante vira "n", como "sanpo" para さんぽ (decisão de 2026-11-11) <!-- READ-05 -->
 6. WHEN um cartão tem a leitura só em kana THEN o sistema SHALL mostrar também o romaji na revisão, seguindo "Mostrar romaji" <!-- READ-06 -->
 
 **Independent Test**: Desligar "Mostrar romaji": a lição mostra só kanji e kana; tocar na palavra mostra o romaji; reabrir o app mantém a escolha.

@@ -56,7 +56,7 @@ O mesmo formato serve para o pacote, para o arquivo que o Claude gera e para a i
 
 | Componente | Local | Responsabilidade |
 |---|---|---|
-| `Romaji.fromKana` | `lib/domain/lessons/romaji.dart` | Kana para romaji no estilo de digitação: `っ` dobra a consoante, `ん` vira "n" (e "n'" antes de vogal ou y), vogais longas ficam escritas ("ou", "ei"), katakana `ー` repete a vogal |
+| `Romaji.fromKana` | `lib/domain/lessons/romaji.dart` | Kana para romaji no estilo de digitação: `っ` dobra a consoante, `ん` vira "n" (e "n'" antes de vogal, y ou な行), vogais longas ficam escritas ("ou", "ei"), katakana `ー` repete a vogal |
 | `Lesson`, `LessonWord`, `LessonFile.parse` | `lib/domain/lessons/lesson_file.dart` | Modelo e leitura do formato, com motivos de recusa |
 | `LessonRepository` | `lib/domain/lessons/lesson_repository.dart` | Lista ordenada: pacote primeiro, importadas depois; marca de concluída |
 | `ExerciseSession` | `lib/domain/lessons/exercise_session.dart` | Ordem aleatória (`Random` injetado), 4 opções sem repetição, placar |
