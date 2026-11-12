@@ -135,8 +135,15 @@ class _LessonsPageState extends State<LessonsPage> {
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     await Clipboard.setData(ClipboardData(text: LessonPrompts.forKind(kind)));
+    // O aviso aparece antes de o Claude abrir: depois, o app já está ao fundo.
+    messenger.showSnackBar(SnackBar(content: Text(l.generatePromptCopied)));
+    await WidgetsBinding.instance.endOfFrame;
     final opened = await widget.openUrl(claudeUrl);
-    messenger.showSnackBar(SnackBar(content: Text(opened ? l.generatePromptCopied : l.generateClaudeFailed)));
+    if (!opened) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l.generateClaudeFailed)));
+    }
   }
 
   @override

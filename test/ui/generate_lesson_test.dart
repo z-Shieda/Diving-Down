@@ -13,7 +13,8 @@ class Outside {
 }
 
 /// Abre "Lições" com a área de transferência simulada e o abridor de links [opens].
-Future<Outside> openLessonsWith(WidgetTester tester, {bool opens = true}) async {
+/// [onOpen] roda no instante em que o app pede para abrir o link.
+Future<Outside> openLessonsWith(WidgetTester tester, {bool opens = true, void Function()? onOpen}) async {
   final outside = Outside();
   tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
     if (call.method == 'Clipboard.setData') {
@@ -24,6 +25,7 @@ Future<Outside> openLessonsWith(WidgetTester tester, {bool opens = true}) async 
   addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
   await pumpApp(tester, openDb(), loadLessonPack: loadTestPack, openUrl: (url) async {
     outside.opened.add(url);
+    onOpen?.call();
     return opens;
   });
   await openLessons(tester);
@@ -78,11 +80,16 @@ void main() {
   });
 
   testWidgets('GEN-04 tela avisa prompt copiado', (tester) async {
-    await openLessonsWith(tester);
+    // No aparelho o app vai ao fundo quando o Claude abre: o aviso tem de já
+    // estar na tela no instante em que o app pede para abrir o link.
+    const copied = 'Prompt copiado. Cole no Claude e anexe o seu material.';
+    bool? shownWhenOpening;
+    await openLessonsWith(tester, onOpen: () => shownWhenOpening = find.text(copied).evaluate().isNotEmpty);
 
     await chooseOption(tester, 'Sobre um tema');
 
-    expect(find.text('Prompt copiado. Cole no Claude e anexe o seu material.'), findsOneWidget);
+    expect(shownWhenOpening, isTrue);
+    expect(find.text(copied), findsOneWidget);
     expect(find.text('Não foi possível abrir o Claude. O prompt está copiado.'), findsNothing);
   });
 
