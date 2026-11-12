@@ -24,6 +24,7 @@ class DivingDownApp extends StatelessWidget {
     this.ankiImport,
     this.now = DateTime.now,
     this.random,
+    this.openUrl = openExternalUrl,
   });
 
   final AppDatabase db;
@@ -36,6 +37,7 @@ class DivingDownApp extends StatelessWidget {
   final AnkiImportService? ankiImport;
   final DateTime Function() now;
   final Random? random;
+  final UrlOpener openUrl;
 
   /// THEME-05: o Material inverte a cor do aviso de rodapé; aqui ele fica escuro.
   static ThemeData _darkTheme() {
@@ -72,6 +74,7 @@ class DivingDownApp extends StatelessWidget {
           ankiImport: ankiImport,
           now: now,
           random: random,
+          openUrl: openUrl,
         ),
       ),
     );

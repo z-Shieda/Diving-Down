@@ -458,10 +458,12 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] `url_launcher` com versão fixa; abridor injetado para o teste
-- [ ] Testes de widget `GEN-01`, `GEN-02` (conteúdo da área de transferência e link aberto), `GEN-04`, `GEN-05`
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 254 tests pass
+- [x] `url_launcher` com versão fixa; abridor injetado para o teste
+- [x] Testes de widget `GEN-01`, `GEN-02` (conteúdo da área de transferência e link aberto), `GEN-04`, `GEN-05`
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 254 tests pass (284)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

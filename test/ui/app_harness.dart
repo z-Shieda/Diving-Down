@@ -35,6 +35,7 @@ Future<void> pumpApp(
   AnkiImportService? ankiImport,
   DateTime Function() now = DateTime.now,
   Random? random,
+  UrlOpener openUrl = openExternalUrl,
 }) async {
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(DivingDownApp(
@@ -48,6 +49,7 @@ Future<void> pumpApp(
     ankiImport: ankiImport,
     now: now,
     random: random,
+    openUrl: openUrl,
   ));
   await tester.pumpAndSettle();
 }

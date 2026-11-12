@@ -2,10 +2,12 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../data/database.dart';
 import '../domain/lessons/exercise_session.dart';
 import '../domain/lessons/lesson_completion_service.dart';
+import '../domain/lessons/lesson_prompts.dart';
 import '../domain/lessons/lesson_repository.dart';
 import '../l10n/app_localizations.dart';
 import 'exercise_page.dart';
@@ -19,7 +21,22 @@ typedef LessonPackLoader = Future<LessonPack> Function();
 Future<LessonPack> loadBundledLessonPack() async =>
     LessonPack.parse(await rootBundle.loadString('assets/lessons/pack_ja_v1.json'));
 
-/// Lista de lições: LES-01 a LES-03.
+/// Abre um link fora do app; `false` quando não abriu. Os testes trocam.
+typedef UrlOpener = Future<bool> Function(Uri url);
+
+/// Abre [url] no navegador ou no app que o sistema escolher (GEN-02).
+Future<bool> openExternalUrl(Uri url) async {
+  try {
+    return await launchUrl(url, mode: LaunchMode.externalApplication);
+  } on PlatformException {
+    return false;
+  }
+}
+
+/// O Claude, onde o usuário cola o prompt (GEN-02).
+final claudeUrl = Uri.parse('https://claude.ai/new');
+
+/// Lista de lições: LES-01 a LES-03. Gerar lição com o Claude: GEN-01, GEN-02, GEN-04, GEN-05.
 class LessonsPage extends StatefulWidget {
   const LessonsPage({
     super.key,
@@ -28,6 +45,7 @@ class LessonsPage extends StatefulWidget {
     this.loadPack = loadBundledLessonPack,
     this.now = DateTime.now,
     this.random,
+    this.openUrl = openExternalUrl,
   });
 
   final AppDatabase db;
@@ -37,6 +55,7 @@ class LessonsPage extends StatefulWidget {
 
   /// Ordem do exercício; os testes passam uma semente.
   final Random? random;
+  final UrlOpener openUrl;
 
   @override
   State<LessonsPage> createState() => _LessonsPageState();
@@ -83,15 +102,59 @@ class _LessonsPageState extends State<LessonsPage> {
     await _reload();
   }
 
+  /// GEN-01: as três opções.
+  Future<void> _generate() async {
+    final l = AppLocalizations.of(context);
+    final kind = await showModalBottomSheet<LessonPromptKind>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final (kind, label, icon) in [
+              (LessonPromptKind.pdf, l.generateFromPdf, Icons.picture_as_pdf),
+              (LessonPromptKind.theme, l.generateFromTheme, Icons.lightbulb),
+              (LessonPromptKind.progress, l.generateFromProgress, Icons.insights),
+            ])
+              ListTile(
+                leading: Icon(icon),
+                title: Text(label),
+                onTap: () => Navigator.of(context).pop(kind),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (kind == null || !mounted) return;
+    await _sendToClaude(kind);
+  }
+
+  /// GEN-02: copia o prompt e abre o Claude. GEN-04/GEN-05: avisa o resultado;
+  /// o prompt fica copiado mesmo quando o Claude não abre.
+  Future<void> _sendToClaude(LessonPromptKind kind) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    await Clipboard.setData(ClipboardData(text: LessonPrompts.forKind(kind)));
+    final opened = await widget.openUrl(claudeUrl);
+    messenger.showSnackBar(SnackBar(content: Text(opened ? l.generatePromptCopied : l.generateClaudeFailed)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final entries = _entries;
     return Scaffold(
       appBar: AppBar(title: Text(l.lessonsTitle)),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: _generate,
+        icon: const Icon(Icons.auto_awesome),
+        label: Text(l.generateLesson),
+      ),
       body: entries == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(
+              // O botão "Gerar lição com Claude" não cobre a última lição.
+              padding: const EdgeInsets.only(bottom: 88),
               children: [
                 for (final entry in entries)
                   ListTile(

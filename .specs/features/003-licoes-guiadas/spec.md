@@ -231,11 +231,11 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | SRS-13 | P1: Revisão | Phase 3 (T08) | Implemented |
 | SRS-14 | P1: Revisão | Phase 3 (T08) | Implemented |
 | SRS-15 | P1: Revisão | Phase 5 (T15) | Implemented |
-| GEN-01 | P1: Gerar | - | Pending |
-| GEN-02 | P1: Gerar | - | Pending |
+| GEN-01 | P1: Gerar | Phase 5 (T17) | Implemented |
+| GEN-02 | P1: Gerar | Phase 5 (T17) | Implemented |
 | GEN-03 | P1: Gerar | Phase 3 (T10) | Implemented |
-| GEN-04 | P1: Gerar | - | Pending |
-| GEN-05 | P1: Gerar | - | Pending |
+| GEN-04 | P1: Gerar | Phase 5 (T17) | Implemented |
+| GEN-05 | P1: Gerar | Phase 5 (T17) | Implemented |
 | GEN-06 | P1: Gerar | Phase 3 (T10) | Implemented |
 | LFILE-01 | P1: Importar | - | Pending |
 | LFILE-02 | P1: Importar | - | Pending |

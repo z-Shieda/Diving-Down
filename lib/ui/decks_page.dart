@@ -147,6 +147,7 @@ class DecksPage extends StatefulWidget {
     this.ankiImport,
     this.now = DateTime.now,
     this.random,
+    this.openUrl = openExternalUrl,
   });
 
   final AppDatabase db;
@@ -161,6 +162,7 @@ class DecksPage extends StatefulWidget {
   final AnkiImportService? ankiImport;
   final DateTime Function() now;
   final Random? random;
+  final UrlOpener openUrl;
 
   @override
   State<DecksPage> createState() => _DecksPageState();
@@ -320,6 +322,7 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
         loadPack: widget.loadLessonPack,
         now: widget.now,
         random: widget.random,
+        openUrl: widget.openUrl,
       ),
     ));
     await _controller.load();
