@@ -314,7 +314,13 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
   /// LES-01: a lista de lições. Ao voltar, a revisão do dia pode ter mudado.
   Future<void> _openLessons() async {
     await Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => LessonsPage(db: widget.db, reading: widget.reading, loadPack: widget.loadLessonPack),
+      builder: (_) => LessonsPage(
+        db: widget.db,
+        reading: widget.reading,
+        loadPack: widget.loadLessonPack,
+        now: widget.now,
+        random: widget.random,
+      ),
     ));
     await _controller.load();
   }

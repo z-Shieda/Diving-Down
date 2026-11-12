@@ -412,9 +412,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes de widget: tocar certo, tocar errado (mostra a certa), placar, cartões criados ao concluir, nada criado ao sair no meio
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 247 tests pass
+- [x] Testes de widget: tocar certo, tocar errado (mostra a certa), placar, cartões criados ao concluir, nada criado ao sair no meio
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 247 tests pass (273)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick
@@ -514,7 +516,7 @@ Proof: run unit | ✅ WORD-02 palavra sem kanji não repete o kana
 Proof: run unit | ✅ WORD-03 próxima mostra a palavra seguinte
 
 **C8** - "Próxima" na última palavra inicia o exercício (WORD-04, AC 4)
-Proof: run unit | ✅ WORD-04 última palavra inicia o exercício
+Proof: run unit | ✅ WORD-04 última palavra abre a tela do exercício
 
 **C9** - "Mostrar romaji" desligado esconde o romaji (READ-01, AC 1)
 Proof: run unit | ✅ READ-01 esconder romaji na lição

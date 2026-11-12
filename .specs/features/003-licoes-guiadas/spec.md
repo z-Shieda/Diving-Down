@@ -208,29 +208,29 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | -------------- | ----- | ----- | ------ |
 | LES-01 | P1: Lista | Phase 4 (T13) | Implemented |
 | LES-02 | P1: Lista | Phase 4 (T13) | Implemented |
-| LES-03 | P1: Lista | - | Pending |
+| LES-03 | P1: Lista | Phase 5 (T15) | Implemented |
 | LES-04 | P1: Lista | - | Pending |
 | WORD-01 | P1: Apresentação | Phase 4 (T14) | Implemented |
 | WORD-02 | P1: Apresentação | Phase 4 (T14) | Implemented |
 | WORD-03 | P1: Apresentação | Phase 4 (T14) | Implemented |
-| WORD-04 | P1: Apresentação | - | Pending |
+| WORD-04 | P1: Apresentação | Phase 5 (T15) | Implemented |
 | READ-01 | P1: Leitura | - | Pending |
 | READ-02 | P1: Leitura | - | Pending |
 | READ-03 | P1: Leitura | Phase 4 (T14) | Implemented |
 | READ-04 | P1: Leitura | Phase 4 (T12) | Implemented |
 | READ-05 | P1: Leitura | Phase 1 (T01) | Implemented |
 | READ-06 | P1: Leitura | - | Pending |
-| EXE-01 | P1: Exercício | - | Pending |
+| EXE-01 | P1: Exercício | Phase 5 (T15) | Implemented |
 | EXE-02 | P1: Exercício | Phase 3 (T07) | Implemented |
-| EXE-03 | P1: Exercício | - | Pending |
-| EXE-04 | P1: Exercício | - | Pending |
-| EXE-05 | P1: Exercício | - | Pending |
+| EXE-03 | P1: Exercício | Phase 5 (T15) | Implemented |
+| EXE-04 | P1: Exercício | Phase 5 (T15) | Implemented |
+| EXE-05 | P1: Exercício | Phase 5 (T15) | Implemented |
 | EXE-06 | P1: Exercício | Phase 3 (T07) | Implemented |
-| SRS-11 | P1: Revisão | - | Pending |
+| SRS-11 | P1: Revisão | Phase 5 (T15) | Implemented |
 | SRS-12 | P1: Revisão | Phase 3 (T08) | Implemented |
 | SRS-13 | P1: Revisão | Phase 3 (T08) | Implemented |
 | SRS-14 | P1: Revisão | Phase 3 (T08) | Implemented |
-| SRS-15 | P1: Revisão | - | Pending |
+| SRS-15 | P1: Revisão | Phase 5 (T15) | Implemented |
 | GEN-01 | P1: Gerar | - | Pending |
 | GEN-02 | P1: Gerar | - | Pending |
 | GEN-03 | P1: Gerar | Phase 3 (T10) | Implemented |
