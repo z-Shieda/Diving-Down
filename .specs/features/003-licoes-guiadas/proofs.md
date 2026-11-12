@@ -1,6 +1,6 @@
 # 003-licoes-guiadas proofs
 
-**HEAD**: 5aab4d7
+**HEAD**: e33d98d
 **Tree**: clean
 **Shell**: C:/Program Files/Git\bin\bash.exe
 **Result**: 43 pass, 0 fail
@@ -56,17 +56,17 @@
 `Run unit` - exit 0
 
 ```
-✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-01 tela revisa só os cartões do dia
-✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: IMP-02 erro inesperado na leitura libera Importar
-✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-04 tela mostra nada para revisar e o botão
-✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: IMP-01 tela mostra erro de gravação e libera confirmar
-✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-04 tema fica guardado ao reabrir
-✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-05 revisar tudo abre todos os cartões
+✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-05 placar conta as quatro respostas
+✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-03 escolher Escuro muda na hora
 ✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: IMP-03 tela mostra resultado
+✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-01 tela revisa só os cartões do dia
+✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-04 tela mostra nada para revisar e o botão
+✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-04 tema fica guardado ao reabrir
+✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: IMP-03 resultado aparece em inglês
+✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-05 revisar tudo abre todos os cartões
 ✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-05 aviso de rodapé usa fundo escuro
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-05 treino livre tem todos os cartões em ordem aleatória
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-06 resposta no treino grava a marca
-✅ G:/Claude/Diving Down languages/test/ui/anki_import_test.dart: IMP-03 resultado aparece em inglês
 ✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-05 telas usam fundo escuro
 ::endgroup::
 

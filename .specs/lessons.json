@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 12,
+  "next_id": 16,
   "lessons": [
     {
       "id": "L-001",
@@ -202,6 +202,78 @@
       ],
       "created": "2026-11-11T21:46:56Z",
       "last_seen": "2026-11-11T21:46:56Z"
+    },
+    {
+      "id": "L-012",
+      "key": "spec_precision_gap::when a criterion names a convention such as typing romaji fix the exact output for the ambiguous cases in the spec",
+      "text": "When a criterion names a convention such as typing romaji, fix the exact output for the ambiguous cases in the spec",
+      "signal": "spec_precision_gap",
+      "scope": "domain",
+      "status": "candidate",
+      "features": [
+        "003-licoes-guiadas"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "READ-05 lib/domain/lessons/romaji.dart:33 (domain)"
+      ],
+      "created": "2026-11-12T00:52:10Z",
+      "last_seen": "2026-11-12T00:52:10Z"
+    },
+    {
+      "id": "L-013",
+      "key": "weak_test::when an action sends the app to the background test that its feedback is on screen before the external call starts",
+      "text": "When an action sends the app to the background, test that its feedback is on screen before the external call starts",
+      "signal": "weak_test",
+      "scope": "ui",
+      "status": "candidate",
+      "features": [
+        "003-licoes-guiadas"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "GEN-04 lib/ui/lessons_page.dart:138 (ui)"
+      ],
+      "created": "2026-11-12T00:52:10Z",
+      "last_seen": "2026-11-12T00:52:10Z"
+    },
+    {
+      "id": "L-014",
+      "key": "ac_gap::a reading rule that applies to several screens needs a widget test on each screen that shows the reading",
+      "text": "A reading rule that applies to several screens needs a widget test on each screen that shows the reading",
+      "signal": "ac_gap",
+      "scope": "ui",
+      "status": "candidate",
+      "features": [
+        "003-licoes-guiadas"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "READ-03 lib/ui/exercise_page.dart:104 (ui)"
+      ],
+      "created": "2026-11-12T00:52:10Z",
+      "last_seen": "2026-11-12T00:52:10Z"
+    },
+    {
+      "id": "L-015",
+      "key": "spec_precision_gap::specify how the screen advances after feedback by tap or by timer and ask the user before building it",
+      "text": "Specify how the screen advances after feedback, by tap or by timer, and ask the user before building it",
+      "signal": "spec_precision_gap",
+      "scope": "ui",
+      "status": "candidate",
+      "features": [
+        "003-licoes-guiadas"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "EXE-03/EXE-04 lib/ui/exercise_page.dart:42 (ui)"
+      ],
+      "created": "2026-11-12T00:52:10Z",
+      "last_seen": "2026-11-12T00:52:10Z"
     }
   ]
 }

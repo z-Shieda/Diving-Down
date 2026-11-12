@@ -80,6 +80,30 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: verification.md C8/MAP-01 (test/ui)
 - last seen: 2026-11-11T21:46:56Z
 
+### L-012 - When a criterion names a convention such as typing romaji, fix the exact output for the ambiguous cases in the spec
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `domain` · harmful: 0
+- features: 003-licoes-guiadas
+- evidence: READ-05 lib/domain/lessons/romaji.dart:33 (domain)
+- last seen: 2026-11-12T00:52:10Z
+
+### L-013 - When an action sends the app to the background, test that its feedback is on screen before the external call starts
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `ui` · harmful: 0
+- features: 003-licoes-guiadas
+- evidence: GEN-04 lib/ui/lessons_page.dart:138 (ui)
+- last seen: 2026-11-12T00:52:10Z
+
+### L-014 - A reading rule that applies to several screens needs a widget test on each screen that shows the reading
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `ui` · harmful: 0
+- features: 003-licoes-guiadas
+- evidence: READ-03 lib/ui/exercise_page.dart:104 (ui)
+- last seen: 2026-11-12T00:52:10Z
+
+### L-015 - Specify how the screen advances after feedback, by tap or by timer, and ask the user before building it
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `ui` · harmful: 0
+- features: 003-licoes-guiadas
+- evidence: EXE-03/EXE-04 lib/ui/exercise_page.dart:42 (ui)
+- last seen: 2026-11-12T00:52:10Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
