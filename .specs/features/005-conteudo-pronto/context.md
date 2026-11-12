@@ -1,0 +1,40 @@
+# 005 — Conteúdo pronto Context
+
+**Gathered:** 2026-11-12
+**Spec:** `.specs/features/005-conteudo-pronto/spec.md`
+**Status:** Ready for spec
+
+---
+
+## Feature Boundary
+
+Conteúdo de japonês pronto, embutido no app e offline: decks de kana, deck de kanji básicos e um segundo pacote de lições.
+
+---
+
+## Implementation Decisions
+
+### Conteúdo
+- Kana (hiragana e katakana), kanji básicos e mais lições de japonês.
+- Inglês fica de fora.
+
+### Formato
+- Uma tela "Conteúdo pronto" lista os decks; o usuário toca em "Adicionar" e ele vira um deck dela, com revisão diária; nada aparece sem ela pedir.
+
+### Kana
+- Dois decks, Hiragana e Katakana, 104 cartões cada: 46 básicos, 25 com ゛゜, 33 combinações. Frente: kana; verso: romaji.
+
+### Kanji
+- Um deck com os 100 kanji mais frequentes (KANJIDIC); verso com significado em português, leituras on/kun e uma palavra de exemplo.
+
+### Segundo pacote de lições
+- Lições 31 a 60 (palavras 301 a 600 por frequência) direto na tela Lições, depois da 30, sem passar pelo catálogo.
+
+### Deck já adicionado
+- O botão vira "Já adicionado" enquanto o deck existir; apagado o deck, dá para adicionar de novo.Já adicionado\"".
+
+---
+
+## Deferred Ideas
+
+- Conteúdo de inglês.
