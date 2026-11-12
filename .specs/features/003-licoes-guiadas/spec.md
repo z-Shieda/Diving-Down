@@ -214,12 +214,12 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | WORD-02 | P1: Apresentação | Phase 4 (T14) | Implemented |
 | WORD-03 | P1: Apresentação | Phase 4 (T14) | Implemented |
 | WORD-04 | P1: Apresentação | Phase 5 (T15) | Implemented |
-| READ-01 | P1: Leitura | - | Pending |
-| READ-02 | P1: Leitura | - | Pending |
+| READ-01 | P1: Leitura | Phase 5 (T16) | Implemented |
+| READ-02 | P1: Leitura | Phase 5 (T16) | Implemented |
 | READ-03 | P1: Leitura | Phase 4 (T14) | Implemented |
 | READ-04 | P1: Leitura | Phase 4 (T12) | Implemented |
 | READ-05 | P1: Leitura | Phase 1 (T01) | Implemented |
-| READ-06 | P1: Leitura | - | Pending |
+| READ-06 | P1: Leitura | Phase 5 (T16) | Implemented |
 | EXE-01 | P1: Exercício | Phase 5 (T15) | Implemented |
 | EXE-02 | P1: Exercício | Phase 3 (T07) | Implemented |
 | EXE-03 | P1: Exercício | Phase 5 (T15) | Implemented |

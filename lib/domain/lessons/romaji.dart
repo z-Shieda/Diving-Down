@@ -6,6 +6,9 @@
 class Romaji {
   Romaji._();
 
+  /// Verdadeiro quando [text] tem só hiragana, katakana e `ー` (READ-06).
+  static bool isKana(String text) => RegExp(r'^[ぁ-ゟァ-ヿ]+$').hasMatch(text);
+
   static String fromKana(String kana) {
     final chars = _toHiragana(kana).split('');
     final syllables = <String>[];

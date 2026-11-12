@@ -435,9 +435,11 @@ T15 → T16 → T17 → T18
 
 **Done when**:
 
-- [ ] Testes de widget `READ-06`: leitura em kana mostra o romaji; leitura com letras não; opções desligadas escondem
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: pelo menos 250 tests pass
+- [x] Testes de widget `READ-06`: leitura em kana mostra o romaji; leitura com letras não; opções desligadas escondem
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: pelo menos 250 tests pass (279)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

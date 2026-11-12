@@ -10,6 +10,7 @@ import '../domain/rule_error.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
 import 'review_page.dart';
+import 'settings_page.dart';
 
 /// Estado da lista de cartões de um deck. As regras ficam na [CardService].
 class CardsController extends ChangeNotifier {
@@ -53,12 +54,14 @@ class CardsPage extends StatefulWidget {
     super.key,
     required this.db,
     required this.deck,
+    required this.reading,
     this.now = DateTime.now,
     this.random,
   });
 
   final AppDatabase db;
   final Deck deck;
+  final ReadingSettings reading;
   final DateTime Function() now;
   final Random? random;
 
@@ -113,7 +116,7 @@ class _CardsPageState extends State<CardsPage> {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) =>
-            ReviewPage(db: widget.db, session: session, practice: practice, now: widget.now),
+            ReviewPage(db: widget.db, session: session, reading: widget.reading, practice: practice, now: widget.now),
       ),
     );
   }

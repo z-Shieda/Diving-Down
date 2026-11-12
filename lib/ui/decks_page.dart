@@ -242,7 +242,7 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
   Future<void> _openDeck(Deck deck) async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => CardsPage(db: widget.db, deck: deck, now: widget.now, random: widget.random),
+        builder: (_) => CardsPage(db: widget.db, deck: deck, reading: widget.reading, now: widget.now, random: widget.random),
       ),
     );
     if (mounted) await _controller.load();
