@@ -6,6 +6,7 @@ import 'package:diving_down/domain/lessons/lesson_file.dart';
 import 'package:diving_down/domain/lessons/lesson_repository.dart';
 import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_harness.dart';
 
@@ -112,6 +113,29 @@ void main() {
       await tapContinue(tester);
     }
     expect(asked.toSet(), translationOf.keys.toSet(), reason: 'cada palavra uma vez');
+  });
+
+  testWidgets('READ-03 exercício: tocar na palavra revela a leitura', (tester) async {
+    SharedPreferences.setMockInitialValues({'reading_show_kana': false, 'reading_show_romaji': false});
+    await openExercise(tester, openDb());
+    const romajiOf = {'今日': 'kyou', '先生': 'sensei', 'ありがとう': 'arigatou', '水': 'mizu', '本': 'hon'};
+    final kanaOf = {for (final w in words) w.writing: w.kana};
+
+    // Cada palavra começa com a leitura escondida e mostra kana e romaji ao toque.
+    for (var i = 0; i < words.length; i++) {
+      final word = shownWord(tester);
+      final hasKanaLine = kanaOf[word] != word;
+      if (hasKanaLine) expect(find.text(kanaOf[word]!), findsNothing, reason: word);
+      expect(find.text(romajiOf[word]!), findsNothing, reason: word);
+
+      await tester.tap(find.text(word));
+      await tester.pumpAndSettle();
+
+      if (hasKanaLine) expect(find.text(kanaOf[word]!), findsOneWidget, reason: word);
+      expect(find.text(romajiOf[word]!), findsOneWidget, reason: word);
+      await choose(tester, translationOf[word]!);
+      await tapContinue(tester);
+    }
   });
 
   testWidgets('EXE-03 tocar certo avança', (tester) async {

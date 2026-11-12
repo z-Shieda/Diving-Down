@@ -532,6 +532,7 @@ Proof: run unit | ✅ READ-02 esconder kana na lição
 
 **C11** - Tocar na palavra revela a leitura escondida (READ-03, AC 3)
 Proof: run unit | ✅ READ-03 tocar revela a leitura
+Proof: run unit | ✅ READ-03 exercício: tocar na palavra revela a leitura
 
 **C12** - As escolhas de leitura continuam depois de reabrir (READ-04, AC 4)
 Proof: run unit | ✅ READ-04 opções de leitura ficam guardadas

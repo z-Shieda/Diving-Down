@@ -39,6 +39,9 @@ class _ExercisePageState extends State<ExercisePage> {
   /// Depois da última resposta e de "Continuar": o placar.
   bool _showScore = false;
 
+  /// READ-03: o usuário tocou na palavra para ver a leitura escondida.
+  bool _revealed = false;
+
   Future<void> _choose(String option) async {
     final answer = widget.session.answer(option);
     setState(() => _answer = answer);
@@ -54,6 +57,7 @@ class _ExercisePageState extends State<ExercisePage> {
       } else {
         _question = next;
         _answer = null;
+        _revealed = false;
       }
     });
   }
@@ -100,11 +104,7 @@ class _ExercisePageState extends State<ExercisePage> {
           Text(l.lessonProgress(widget.session.answers.length + (answer == null ? 1 : 0), widget.session.questions.length),
               style: text.labelLarge, textAlign: TextAlign.center),
           const SizedBox(height: 24),
-          Text(word.writing, style: text.displayMedium, textAlign: TextAlign.center),
-          if (word.writing != word.kana && widget.reading.showKana)
-            Text(word.kana, style: text.titleLarge, textAlign: TextAlign.center),
-          if (widget.reading.romajiVisible)
-            Text(Romaji.fromKana(word.kana), style: text.titleMedium, textAlign: TextAlign.center),
+          _wordView(l, word, text),
           const SizedBox(height: 24),
           Text(l.exerciseQuestion, style: text.titleMedium, textAlign: TextAlign.center),
           const SizedBox(height: 16),
@@ -117,6 +117,26 @@ class _ExercisePageState extends State<ExercisePage> {
             const SizedBox(height: 16),
             FilledButton(onPressed: _continue, child: Text(l.exerciseContinue)),
           ],
+        ],
+      ),
+    );
+  }
+
+  /// A palavra perguntada; a leitura escondida aparece ao toque (READ-03).
+  Widget _wordView(AppLocalizations l, LessonWord word, TextTheme text) {
+    final hasKanaLine = word.writing != word.kana;
+    final showKana = widget.reading.showKana || _revealed;
+    final showRomaji = widget.reading.romajiVisible || _revealed;
+    final hidden = (hasKanaLine && !showKana) || !showRomaji;
+    return InkWell(
+      key: const ValueKey('exercise-word'),
+      onTap: hidden ? () => setState(() => _revealed = true) : null,
+      child: Column(
+        children: [
+          Text(word.writing, style: text.displayMedium, textAlign: TextAlign.center),
+          if (hasKanaLine && showKana) Text(word.kana, style: text.titleLarge, textAlign: TextAlign.center),
+          if (showRomaji) Text(Romaji.fromKana(word.kana), style: text.titleMedium, textAlign: TextAlign.center),
+          if (hidden) Text(l.lessonTapToReveal, style: text.bodySmall, textAlign: TextAlign.center),
         ],
       ),
     );
