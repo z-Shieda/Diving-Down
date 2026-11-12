@@ -70,6 +70,7 @@ Respostas de 2026-11-11 — e. Detalhes em `context.md`.
 2. The system SHALL mostrar as lições importadas depois das lições do pacote <!-- LES-02 -->
 3. WHEN uma lição foi concluída THEN o sistema SHALL marcá-la como concluída na lista <!-- LES-03 -->
 4. The system SHALL abrir as lições do pacote sem nenhuma conexão de rede <!-- LES-04 -->
+5. WHEN o usuário rola a lista de lições até o fim THEN o sistema SHALL mostrar a última lição inteira acima do botão "Gerar lição com Claude", também com a barra de navegação do sistema (achado do walk de 2026-11-11) <!-- LES-05 -->
 
 **Independent Test**: Em modo avião, abrir "Lições" e ver 30 lições em ordem; concluir a primeira e vê-la marcada.
 
@@ -213,6 +214,7 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | LES-02 | P1: Lista | Phase 4 (T13) | Implemented |
 | LES-03 | P1: Lista | Phase 5 (T15) | Implemented |
 | LES-04 | P1: Lista | Phase 2 (T06) | Implemented |
+| LES-05 | P1: Lista | Correção pós-walk | Implemented |
 | WORD-01 | P1: Apresentação | Phase 4 (T14) | Implemented |
 | WORD-02 | P1: Apresentação | Phase 4 (T14) | Implemented |
 | WORD-03 | P1: Apresentação | Phase 4 (T14) | Implemented |
@@ -247,7 +249,7 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 | LFILE-05 | P1: Importar | Phase 5 (T18) | Implemented |
 | CRED-01 | P2: Créditos | Phase 5 (T18) | Implemented |
 
-**Coverage:** 37 total, 37 mapped to tasks.
+**Coverage:** 38 total, 38 mapped to tasks (LES-05 entrou depois do walk, com a correção).
 
 ---
 

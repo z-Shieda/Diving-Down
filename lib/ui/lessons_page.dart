@@ -160,8 +160,9 @@ class _LessonsPageState extends State<LessonsPage> {
       body: entries == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(
-              // O botão "Gerar lição com Claude" não cobre a última lição.
-              padding: const EdgeInsets.only(bottom: 88),
+              // LES-05: o botão "Gerar lição com Claude" não cobre a última lição. Um
+              // padding explícito tira o da barra do sistema, que o botão respeita.
+              padding: EdgeInsets.only(bottom: 88 + MediaQuery.paddingOf(context).bottom),
               children: [
                 for (final entry in entries)
                   ListTile(

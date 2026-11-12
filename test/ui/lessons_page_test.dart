@@ -147,4 +147,30 @@ void main() {
     expect(Theme.of(tester.element(find.text('Lição 1 - Cumprimentos'))).brightness, Brightness.dark);
     expect(tester.getRect(find.text('Concluída')).right, lessThanOrEqualTo(360));
   });
+  testWidgets('LES-05 botão não cobre a última lição', (tester) async {
+    // Celular de 360 x 640 com a barra de navegação do Android embaixo (48 px).
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    tester.view.padding = const FakeViewPadding(bottom: 48);
+    tester.view.viewPadding = const FakeViewPadding(bottom: 48);
+    addTearDown(tester.view.reset);
+    final pack = LessonPack(
+      lessons: [
+        for (var i = 1; i <= 30; i++)
+          Lesson(title: 'Lição $i', language: 'ja', words: const [
+            LessonWord(writing: '一', kana: 'いち', translation: 'um'),
+          ]),
+      ],
+      sources: const [],
+    );
+    await pumpApp(tester, openDb(), loadLessonPack: () async => pack);
+    await openLessons(tester);
+
+    await tester.drag(find.byType(ListView), const Offset(0, -5000));
+    await tester.pumpAndSettle();
+
+    final last = tester.getRect(tileOf('Lição 30'));
+    final button = tester.getRect(find.byType(FloatingActionButton));
+    expect(last.bottom, lessThanOrEqualTo(button.top), reason: 'última lição $last, botão $button');
+  });
 }

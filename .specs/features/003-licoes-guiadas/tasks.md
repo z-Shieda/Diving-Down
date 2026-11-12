@@ -612,6 +612,9 @@ Proof: run unit | ✅ LFILE-05 decks importam como antes
 **C37** - "Créditos" mostra nome, licença e site de cada fonte (CRED-01, AC 1)
 Proof: run unit | ✅ CRED-01 tela de créditos mostra as fontes
 
+**C38** - Rolada até o fim, a última lição fica inteira acima do botão "Gerar lição com Claude", com a barra de navegação do sistema (LES-05, AC 5)
+Proof: run unit | ✅ LES-05 botão não cobre a última lição
+
 ---
 
 ## Phase Execution Map
