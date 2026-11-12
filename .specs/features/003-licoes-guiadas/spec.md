@@ -48,6 +48,9 @@ Respostas de 2026-11-11 — e. Detalhes em `context.md`.
 | Login, permissões, limites de uso | N/A because o app não tem conta; o Claude usa a conta do usuário no app dele | — | y |
 | Dependência externa | Só ao tocar em "Gerar lição com Claude"; o resto é offline (AD-002) | — | y |
 | Observabilidade | N/A because app local; erros aparecem na tela | — | y |
+| Leitura no exercício | O exercício mostra escrita, kana e romaji conforme as opções de leitura (READ-01, READ-02), com toque para revelar (READ-03) | Escolha do Lote 3, aprovada em 2026-11-11 | y |
+| Momento da conclusão | A conclusão (EXE-05, SRS-11) é gravada na última resposta; o placar aparece no toque seguinte, em "Continuar" | Escolha do Lote 3, aprovada em 2026-11-11 | y |
+| Leitura na revisão | Na revisão, uma leitura que não é só kana (READ-06) aparece sempre, mesmo com as opções de leitura desligadas | Escolha do Lote 3, aprovada em 2026-11-11 | y |
 
 **Open questions:** none - all resolved or logged above.
 
