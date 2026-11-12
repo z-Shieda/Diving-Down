@@ -118,8 +118,8 @@ Respostas de 2026-11-11 — e. Detalhes em `context.md`.
 
 1. WHEN o exercício começa THEN o sistema SHALL perguntar cada palavra da lição uma vez, em ordem aleatória, com 4 opções de tradução <!-- EXE-01 -->
 2. The system SHALL tirar as 3 opções erradas das traduções de outras palavras da mesma lição, sem repetir opção <!-- EXE-02 -->
-3. WHEN o usuário escolhe a opção certa THEN o sistema SHALL marcar a opção como certa e passar para a próxima palavra <!-- EXE-03 -->
-4. WHEN o usuário escolhe uma opção errada THEN o sistema SHALL marcar a escolhida como errada, mostrar a certa e passar para a próxima palavra <!-- EXE-04 -->
+3. WHEN o usuário escolhe a opção certa THEN o sistema SHALL marcar a opção como certa e mostrar a próxima palavra quando o usuário toca em "Continuar"; antes do toque a palavra e a marca ficam na tela (decisão de 2026-11-11) <!-- EXE-03 -->
+4. WHEN o usuário escolhe uma opção errada THEN o sistema SHALL marcar a escolhida como errada, mostrar a certa e mostrar a próxima palavra quando o usuário toca em "Continuar"; antes do toque a palavra e a marca ficam na tela (decisão de 2026-11-11) <!-- EXE-04 -->
 5. WHEN a última palavra é respondida THEN o sistema SHALL mostrar "Acertos: N, Erros: M" e marcar a lição como concluída <!-- EXE-05 -->
 6. IF a lição tem menos de 4 palavras THEN o sistema SHALL mostrar todas as traduções da lição como opções <!-- EXE-06 -->
 

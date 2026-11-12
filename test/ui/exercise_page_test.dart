@@ -154,6 +154,15 @@ void main() {
       expect(tester.widget<OutlinedButton>(optionButton(o)).onPressed, isNull, reason: o);
     }
 
+    // Spec EXE-03/EXE-04: depois da marca, a próxima palavra só vem com "Continuar",
+    // nem depois de esperar.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(shownWord(tester), first);
+    expect(find.text('Palavra 1 de 5'), findsOneWidget);
+    expect(find.text('Palavra 2 de 5'), findsNothing);
+    expect(find.text('Continuar'), findsOneWidget);
+
     await tapContinue(tester);
 
     expect(find.text('Palavra 2 de 5'), findsOneWidget);
@@ -174,6 +183,15 @@ void main() {
     expect(markIn(right, 'correct'), findsOneWidget);
     expect(find.byKey(const ValueKey('exercise-mark-wrong')), findsOneWidget);
     expect(find.byKey(const ValueKey('exercise-mark-correct')), findsOneWidget);
+
+    // Spec EXE-03/EXE-04: depois da marca, a próxima palavra só vem com "Continuar",
+    // nem depois de esperar.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(shownWord(tester), first);
+    expect(find.text('Palavra 1 de 5'), findsOneWidget);
+    expect(find.text('Palavra 2 de 5'), findsNothing);
+    expect(find.text('Continuar'), findsOneWidget);
 
     await tapContinue(tester);
 

@@ -549,10 +549,10 @@ Proof: run unit | ✅ EXE-01 exercício pergunta cada palavra uma vez
 **C16** - As 3 opções erradas são de outras palavras da lição, sem repetir (EXE-02, AC 2)
 Proof: run unit | ✅ EXE-02 opções erradas vêm da lição
 
-**C17** - Opção certa: marca certa e avança (EXE-03, AC 3)
+**C17** - Opção certa: marca certa; a próxima palavra só vem ao tocar em "Continuar" (EXE-03, AC 3)
 Proof: run unit | ✅ EXE-03 tocar certo avança
 
-**C18** - Opção errada: marca errada, mostra a certa e avança (EXE-04, AC 4)
+**C18** - Opção errada: marca errada, mostra a certa; a próxima palavra só vem ao tocar em "Continuar" (EXE-04, AC 4)
 Proof: run unit | ✅ EXE-04 tocar errado mostra a certa
 
 **C19** - Fim: "Acertos: N, Erros: M" e lição concluída (EXE-05, AC 5)
