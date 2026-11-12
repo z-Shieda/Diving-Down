@@ -44,3 +44,11 @@ Nenhuma - aberto a abordagens padrão.
 ## Deferred Ideas
 
 - Google Drive como segunda nuvem (feature futura).
+
+---
+
+## Design (2026-11-12)
+
+- Abordagem: login no navegador que volta para o app (Android e Windows) e um arquivo único na nuvem, como no SYNC-08.
+- Registro do app: a Microsoft exige uma conta Azure (diretório) para registrar o app desde 2024. O usuário pediu o passo a passo do Azure e do Google Drive antes de decidir a nuvem. O design fica em Draft até essa escolha.
+ a conta gratuita é desativada se não for atualizada (não confirmado se o registro do app sobrevive). Google Cloud: sem cartão; o escopo `drive.appdata` é não sensível, então o app pode ser publicado "Em produção" sem verificação e o login não expira a cada 7 dias (expira em modo Teste). Aguardando a escolha da nuvem.
