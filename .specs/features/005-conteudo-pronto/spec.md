@@ -165,7 +165,7 @@ Regras que continuam valendo: tema escuro nas telas novas (THEME-05), telas a 36
 | PACK2-03 | P1: Segundo pacote | Phase 2 (T07, T08) | Implemented |
 | PACK2-04 | P1: Segundo pacote | Phase 2 (T07, T08) | Implemented |
 | PACK2-05 | P1: Segundo pacote | Phase 1 (T04), Phase 3 (T12) | Implemented |
-| CRED-01 | Edge Cases | Design | Pending |
+| CRED-01 | Edge Cases | Phase 3 (T13) | Implemented |
 | CRED-02 | Edge Cases | Phase 3 (T09) | Implemented |
 
 **Coverage:** 25 total, 0 mapped to tasks, 25 unmapped ⚠️ (tarefas ainda não escritas)

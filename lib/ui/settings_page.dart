@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/app_localizations.dart';
 import '../l10n/initial_locale.dart';
+import 'catalog_page.dart';
 import 'credits_page.dart';
 import 'lessons_page.dart';
 
@@ -96,12 +97,14 @@ class SettingsPage extends StatelessWidget {
     required this.theme,
     required this.reading,
     this.loadLessonPack = loadBundledLessonPack,
+    this.loadCatalog = loadBundledCatalog,
   });
 
   final LocaleController locale;
   final ThemeController theme;
   final ReadingSettings reading;
   final LessonPackLoader loadLessonPack;
+  final CatalogLoader loadCatalog;
 
   @override
   Widget build(BuildContext context) {
@@ -148,12 +151,12 @@ class SettingsPage extends StatelessWidget {
               ],
             ),
           ),
-          // CRED-01: as fontes do conteúdo das lições.
+          // CRED-01: as fontes do conteúdo das lições e do catálogo.
           ListTile(
             leading: const Icon(Icons.info_outline),
             title: Text(l.settingsCredits),
             onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => CreditsPage(loadPack: loadLessonPack)),
+              MaterialPageRoute<void>(builder: (_) => CreditsPage(loadPack: loadLessonPack, loadCatalog: loadCatalog)),
             ),
           ),
         ],

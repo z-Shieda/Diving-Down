@@ -384,10 +384,12 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Teste de widget `CRED-01 créditos listam KANJIDIC, JMdict e Tatoeba` com os assets reais, pelo caminho Configurações → Créditos: "KANJIDIC (EDRDG)" com "Licença: CC BY-SA 4.0" e o site, JMdict e Tatoeba como antes, JMdict uma vez só
-- [ ] Teste da 003 `CRED-01 tela de créditos mostra as fontes` continua verde
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: contagem anterior + pelo menos 1 (anotar)
+- [x] Teste de widget `CRED-01 créditos listam KANJIDIC, JMdict e Tatoeba` com os assets reais, pelo caminho Configurações → Créditos: "KANJIDIC (EDRDG)" com "Licença: CC BY-SA 4.0" e o site, JMdict e Tatoeba como antes, JMdict uma vez só
+- [x] Teste da 003 `CRED-01 tela de créditos mostra as fontes` continua verde
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: contagem anterior + pelo menos 1 (337)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

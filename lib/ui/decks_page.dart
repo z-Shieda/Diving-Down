@@ -399,6 +399,7 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
                   theme: widget.theme,
                   reading: widget.reading,
                   loadLessonPack: widget.loadLessonPack,
+                  loadCatalog: widget.loadCatalog,
                 ),
               ),
             ),
