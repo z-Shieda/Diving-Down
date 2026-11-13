@@ -104,7 +104,7 @@ Respostas de 2026-11-12 —Já adicionado\"". Detalhes em `context.md`.
 
 1. The system SHALL ter no deck "Kanji básicos" exatamente 100 cartões, os 100 kanji de maior frequência do KANJIDIC, do mais frequente para o menos frequente <!-- KANJI-01 -->
 2. The system SHALL mostrar na frente de cada cartão de kanji só o kanji <!-- KANJI-02 -->
-3. The system SHALL mostrar no verso o significado em português, as leituras on (katakana) e kun (hiragana) e uma palavra de exemplo com kana e tradução, por exemplo 日 → "dia; sol", "ニチ、ジツ", "ひ、か", "日本 (にほん) Japão" <!-- KANJI-03 -->
+3. The system SHALL mostrar no verso o significado em português, as leituras on (katakana) e kun (hiragana) e uma palavra de exemplo com kana e tradução, por exemplo 日 → "dia; sol", "ニチ、ジツ", "ひ、か", "今日 (きょう) hoje" (exemplo de 日 aprovado em 2026-11-12; ver context.md) <!-- KANJI-03 -->
 4. The system SHALL ter em todo cartão de kanji um significado em português não vazio e pelo menos uma leitura <!-- KANJI-04 -->
 
 **Independent Test**: Adicionar "Kanji básicos", revisar o primeiro cartão, mostrar o verso e ver significado, leituras e exemplo.

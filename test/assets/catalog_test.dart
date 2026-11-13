@@ -125,6 +125,8 @@ void main() {
     final sunExample = exampleLine.firstMatch(sun.last);
     expect(sunExample, isNotNull, reason: sun.last);
     expect(sunExample!.group(1), contains('日'));
+    expect(cards.first.front, '日');
+    expect(sun, ['dia; sol', 'ニチ、ジツ', 'ひ、か', '今日 (きょう) hoje']);
 
     for (final c in cards) {
       final lines = c.back.split('\n');
