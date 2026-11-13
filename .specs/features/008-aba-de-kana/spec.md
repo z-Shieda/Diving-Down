@@ -217,13 +217,13 @@ Pedido
 | STATE-05 | P1: Estado | Phase 1 (T03) | Implemented |
 | STATE-06 | P1: Estado | Phase 1 (T03) | Implemented |
 | STATE-07 | P1: Estado | Phase 1 (T03) | Implemented |
-| STATE-08 | P1: Estado | Tasks | Pending |
-| STATE-09 | Edge | Tasks | Pending |
-| STATE-10 | Edge | Tasks | Pending |
-| PROG-01 | P1: Barras | Tasks | Pending |
-| PROG-02 | P1: Barras | Tasks | Pending |
+| STATE-08 | P1: Estado | Phase 1 (T04) | Implemented |
+| STATE-09 | Edge | Phase 1 (T04) | Implemented |
+| STATE-10 | Edge | Phase 1 (T04), Phase 3 (T11) | In progress |
+| PROG-01 | P1: Barras | Phase 1 (T04), Phase 3 (T10) | In progress |
+| PROG-02 | P1: Barras | Phase 1 (T04), Phase 3 (T10) | In progress |
 | PROG-03 | P1: Barras | Tasks | Pending |
-| PROG-04 | P1: Barras | Tasks | Pending |
+| PROG-04 | P1: Barras | Phase 1 (T04), Phase 3 (T10) | In progress |
 | PROG-05 | P1: Barras | Tasks | Pending |
 | PROG-06 | P1: Barras | Tasks | Pending |
 | QUIZ-01 | P1: Quiz | Tasks | Pending |

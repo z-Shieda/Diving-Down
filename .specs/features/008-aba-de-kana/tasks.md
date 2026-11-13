@@ -154,10 +154,12 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Testes em `test/domain/kana/kana_progress_test.dart` com banco em memória: associação pela frente do cartão no deck com `catalogId`; deck de outro catalogId ou sem catalogId ignorado; cartão apagado → Novo; deck apagado → todos Novo e `deck` nulo; contagens "learned/learning/total" por grupo e geral nas três fontes; na fonte review os extras ficam fora (total 104) e são Novo; total 105/127 em combined e quiz
-- [ ] Duas consultas (cartões do deck, revisões com `cardId IN`), sem consulta por cartão
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 7
+- [x] Testes em `test/domain/kana/kana_progress_test.dart` com banco em memória: associação pela frente do cartão no deck com `catalogId`; deck de outro catalogId ou sem catalogId ignorado; cartão apagado → Novo; deck apagado → todos Novo e `deck` nulo; contagens "learned/learning/total" por grupo e geral nas três fontes; na fonte review os extras ficam fora (total 104) e são Novo; total 105/127 em combined e quiz
+- [x] Duas consultas (cartões do deck, revisões com `cardId IN`), sem consulta por cartão
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 7 (364)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
