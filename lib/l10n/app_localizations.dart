@@ -578,6 +578,12 @@ abstract class AppLocalizations {
   /// **'Escolha os campos de Frente e Verso.'**
   String get errorAnkiFieldsMissing;
 
+  /// No description provided for @errorCatalogAlreadyAdded.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este deck já foi adicionado.'**
+  String get errorCatalogAlreadyAdded;
+
   /// No description provided for @ankiImportTitle.
   ///
   /// In pt, this message translates to:

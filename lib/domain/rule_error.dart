@@ -23,6 +23,9 @@ enum RuleCode {
 
   /// MAP-05: Frente ou Verso sem campo escolhido.
   ankiFieldsMissing,
+
+  /// CAT-03: o item do catálogo já tem um deck adicionado.
+  catalogAlreadyAdded,
 }
 
 /// Por que o arquivo de importação foi recusado (EXP-03). A tela traduz o

@@ -80,6 +80,7 @@
   "importApkgUnknownVersion": "unknown Anki version: {detail}",
   "importApkgNoCards": "no cards to import",
   "errorAnkiFieldsMissing": "Choose the Front and Back fields.",
+  "errorCatalogAlreadyAdded": "This deck has already been added.",
   "ankiImportTitle": "Import from Anki",
   "ankiFieldNone": "None",
   "ankiImportConfirm": "Import cards",

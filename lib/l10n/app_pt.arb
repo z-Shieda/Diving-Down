@@ -171,6 +171,7 @@
   },
   "importApkgNoCards": "nenhum cartão para importar",
   "errorAnkiFieldsMissing": "Escolha os campos de Frente e Verso.",
+  "errorCatalogAlreadyAdded": "Este deck já foi adicionado.",
   "ankiImportTitle": "Importar do Anki",
   "ankiFieldNone": "Nenhum",
   "ankiImportConfirm": "Importar cartões",

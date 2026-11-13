@@ -143,13 +143,13 @@ Regras que continuam valendo: tema escuro nas telas novas (THEME-05), telas a 36
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
 | CAT-01 | P1: Catálogo | Design | Pending |
-| CAT-02 | P1: Catálogo | Design | Pending |
-| CAT-03 | P1: Catálogo | Phase 1 (T01) | In progress |
-| CAT-04 | P1: Catálogo | Phase 1 (T01) | In progress |
-| CAT-05 | P1: Catálogo | Phase 1 (T01) | In progress |
-| CAT-06 | P1: Catálogo | Design | Pending |
-| CAT-07 | P1: Catálogo | Design | Pending |
-| CAT-08 | P1: Catálogo | Design | Pending |
+| CAT-02 | P1: Catálogo | Phase 1 (T03) | In progress |
+| CAT-03 | P1: Catálogo | Phase 1 (T01, T03) | In progress |
+| CAT-04 | P1: Catálogo | Phase 1 (T01, T03) | In progress |
+| CAT-05 | P1: Catálogo | Phase 1 (T01, T03) | In progress |
+| CAT-06 | P1: Catálogo | Phase 1 (T03) | In progress |
+| CAT-07 | P1: Catálogo | Phase 1 (T03) | In progress |
+| CAT-08 | P1: Catálogo | Phase 1 (T03) | Implemented |
 | CAT-09 | P1: Catálogo | Design | Pending |
 | KANA-01 | P1: Decks de kana | Design | Pending |
 | KANA-02 | P1: Decks de kana | Design | Pending |

@@ -11,6 +11,7 @@ String ruleMessage(AppLocalizations l, RuleError e) => switch (e.code) {
       RuleCode.invalidImport => l.errorInvalidFile(_importReason(l, e)),
       RuleCode.newCardsLimitInvalid => l.errorNewCardsLimitInvalid,
       RuleCode.ankiFieldsMissing => l.errorAnkiFieldsMissing,
+      RuleCode.catalogAlreadyAdded => l.errorCatalogAlreadyAdded,
     };
 
 /// EXP-03: o motivo da recusa na língua da interface.

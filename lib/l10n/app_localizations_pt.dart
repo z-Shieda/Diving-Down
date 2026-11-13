@@ -288,6 +288,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get errorAnkiFieldsMissing => 'Escolha os campos de Frente e Verso.';
 
   @override
+  String get errorCatalogAlreadyAdded => 'Este deck já foi adicionado.';
+
+  @override
   String get ankiImportTitle => 'Importar do Anki';
 
   @override

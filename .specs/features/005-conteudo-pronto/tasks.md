@@ -126,10 +126,12 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Testes em `test/domain/catalog/catalog_service_test.dart`: `CAT-02` cartões na ordem do catálogo (pelo menos 3); `CAT-03` `addedIds` e segunda chamada recusada com `catalogAlreadyAdded`; `CAT-04` apagar pelo `DeckService.delete` libera; `CAT-05` renomear pelo `DeckService.rename` mantém; `CAT-06` "Hiragana (cópia)" e "Hiragana (cópia 2)" com decks do usuário; `CAT-07 falha no meio não cria deck nem cartão` com gatilho SQL que aborta o 3º cartão (como `anki_import_service_test.dart:522`); `CAT-08 deck do catálogo em japonês com 20 novos`
-- [ ] `RuleCode.catalogAlreadyAdded` com mensagem em `rule_messages.dart` (pt/en nos `.arb`)
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: contagem anterior + pelo menos 7 (anotar)
+- [x] Testes em `test/domain/catalog/catalog_service_test.dart`: `CAT-02` cartões na ordem do catálogo (pelo menos 3); `CAT-03` `addedIds` e segunda chamada recusada com `catalogAlreadyAdded`; `CAT-04` apagar pelo `DeckService.delete` libera; `CAT-05` renomear pelo `DeckService.rename` mantém; `CAT-06` "Hiragana (cópia)" e "Hiragana (cópia 2)" com decks do usuário; `CAT-07 falha no meio não cria deck nem cartão` com gatilho SQL que aborta o 3º cartão (como `anki_import_service_test.dart:522`); `CAT-08 deck do catálogo em japonês com 20 novos`
+- [x] `RuleCode.catalogAlreadyAdded` com mensagem em `rule_messages.dart` (pt/en nos `.arb`)
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: contagem anterior + pelo menos 7 (309)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
