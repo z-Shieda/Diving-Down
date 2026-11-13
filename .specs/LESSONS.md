@@ -122,6 +122,12 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: KANA-03 test/assets/catalog_test.dart:63 (assets)
 - last seen: 2026-11-13T01:33:53Z
 
+### L-019 - Run the task's gate on the final tree right before each commit, never chained to an earlier green run: a lazy ListView in a screen stops building off-screen widgets and silently reddens earlier widget tests.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `ui` · harmful: 0
+- features: 008-aba-de-kana
+- evidence: T11 lib/ui/kana_page.dart (ListView lazy) (ui)
+- last seen: 2026-11-13T23:28:19Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

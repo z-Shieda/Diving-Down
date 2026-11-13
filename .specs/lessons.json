@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 19,
+  "next_id": 20,
   "lessons": [
     {
       "id": "L-001",
@@ -328,6 +328,24 @@
       ],
       "created": "2026-11-13T01:33:53Z",
       "last_seen": "2026-11-13T01:33:53Z"
+    },
+    {
+      "id": "L-019",
+      "key": "gate_fail::run the task s gate on the final tree right before each commit never chained to an earlier green run a lazy listview in a screen stops building off screen widgets and silently reddens earlier widget tests",
+      "text": "Run the task's gate on the final tree right before each commit, never chained to an earlier green run: a lazy ListView in a screen stops building off-screen widgets and silently reddens earlier widget tests.",
+      "signal": "gate_fail",
+      "scope": "ui",
+      "status": "candidate",
+      "features": [
+        "008-aba-de-kana"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "T11 lib/ui/kana_page.dart (ListView lazy) (ui)"
+      ],
+      "created": "2026-11-13T23:28:19Z",
+      "last_seen": "2026-11-13T23:28:19Z"
     }
   ]
 }
