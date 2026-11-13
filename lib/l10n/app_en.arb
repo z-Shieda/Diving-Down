@@ -128,5 +128,6 @@
   "catalogAdd": "Add",
   "catalogAlreadyAdded": "Already added",
   "catalogDeckAdded": "Deck added: {name}",
-  "catalogAddFailed": "Could not add the deck."
+  "catalogAddFailed": "Could not add the deck.",
+  "errorKanaQuizNoRows": "Select at least one row."
 }

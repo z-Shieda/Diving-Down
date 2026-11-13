@@ -12,6 +12,7 @@ String ruleMessage(AppLocalizations l, RuleError e) => switch (e.code) {
       RuleCode.newCardsLimitInvalid => l.errorNewCardsLimitInvalid,
       RuleCode.ankiFieldsMissing => l.errorAnkiFieldsMissing,
       RuleCode.catalogAlreadyAdded => l.errorCatalogAlreadyAdded,
+      RuleCode.kanaQuizNoRows => l.errorKanaQuizNoRows,
     };
 
 /// EXP-03: o motivo da recusa na língua da interface.

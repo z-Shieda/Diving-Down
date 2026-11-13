@@ -26,6 +26,9 @@ enum RuleCode {
 
   /// CAT-03: o item do catálogo já tem um deck adicionado.
   catalogAlreadyAdded,
+
+  /// QUIZ-02: quiz de kana sem nenhuma linha marcada.
+  kanaQuizNoRows,
 }
 
 /// Por que o arquivo de importação foi recusado (EXP-03). A tela traduz o

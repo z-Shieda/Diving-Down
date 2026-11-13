@@ -483,4 +483,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catalogAddFailed => 'Could not add the deck.';
+
+  @override
+  String get errorKanaQuizNoRows => 'Select at least one row.';
 }

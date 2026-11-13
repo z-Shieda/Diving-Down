@@ -273,5 +273,6 @@
       "name": {"type": "String"}
     }
   },
-  "catalogAddFailed": "Não foi possível adicionar o deck."
+  "catalogAddFailed": "Não foi possível adicionar o deck.",
+  "errorKanaQuizNoRows": "Marque ao menos uma linha."
 }

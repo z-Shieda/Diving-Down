@@ -15,13 +15,8 @@ class KanaCounts {
 
 /// Estados de um alfabeto pelas duas fontes, prontos para a tela.
 class KanaProgress {
-  KanaProgress({
-    required this.chart,
-    required this.deck,
-    required Map<String, KanaStatus> review,
-    required Map<String, KanaStatus> quiz,
-  })  : _review = review,
-        _quiz = quiz;
+  /// [_review] e [_quiz]: estado de cada kana com revisão ou resposta no quiz.
+  KanaProgress(this.chart, this.deck, this._review, this._quiz);
 
   final KanaChart chart;
 
@@ -100,6 +95,6 @@ class KanaProgressService {
     }
     final quiz = {for (final e in byKana.entries) e.key: KanaStatusRules.fromQuiz(e.value)};
 
-    return KanaProgress(chart: chart, deck: deck, review: review, quiz: quiz);
+    return KanaProgress(chart, deck, review, quiz);
   }
 }

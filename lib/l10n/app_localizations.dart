@@ -871,6 +871,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Não foi possível adicionar o deck.'**
   String get catalogAddFailed;
+
+  /// No description provided for @errorKanaQuizNoRows.
+  ///
+  /// In pt, this message translates to:
+  /// **'Marque ao menos uma linha.'**
+  String get errorKanaQuizNoRows;
 }
 
 class _AppLocalizationsDelegate

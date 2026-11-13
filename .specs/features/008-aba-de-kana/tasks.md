@@ -178,10 +178,12 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Testes em `test/domain/kana/kana_quiz_test.dart` com `Random` de semente fixa e 200 rodadas: sempre 10 perguntas; só kana das linhas marcadas (só あ行 → repete); os dois sentidos aparecem; 4 alternativas distintas, uma certa, mesmo alfabeto, sem romaji repetido; っ/ッ/ー perguntam por palavra com alternativas de palavras; `rowIds` vazio → `RuleError`
-- [ ] `record` grava kana, acerto e hora em `KanaQuizAttempts` e não cria `Reviews` (QUIZ-10)
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 7
+- [x] Testes em `test/domain/kana/kana_quiz_test.dart` com `Random` de semente fixa e 200 rodadas: sempre 10 perguntas; só kana das linhas marcadas (só あ行 → repete); os dois sentidos aparecem; 4 alternativas distintas, uma certa, mesmo alfabeto, sem romaji repetido; っ/ッ/ー perguntam por palavra com alternativas de palavras; `rowIds` vazio → `RuleError`
+- [x] `record` grava kana, acerto e hora em `KanaQuizAttempts` e não cria `Reviews` (QUIZ-10)
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 7 (373)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
