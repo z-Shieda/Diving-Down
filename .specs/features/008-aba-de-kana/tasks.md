@@ -131,9 +131,11 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Testes em `test/domain/kana/kana_status_test.dart`, um por critério: sem revisão / só treino → Novo; revisão com intervalo < 7 → Aprendendo; intervalo ≥ 7 → Aprendido e "Errei" depois → Aprendendo; quiz só com erros → Novo; 1 acerto → Aprendendo; acertos em 3 dias diferentes → Aprendido; 3 acertos no mesmo dia → Aprendendo; erro depois de Aprendido zera; combinação devolve o maior nos 9 pares
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 9
+- [x] Testes em `test/domain/kana/kana_status_test.dart`, um por critério: sem revisão / só treino → Novo; revisão com intervalo < 7 → Aprendendo; intervalo ≥ 7 → Aprendido e "Errei" depois → Aprendendo; quiz só com erros → Novo; 1 acerto → Aprendendo; acertos em 3 dias diferentes → Aprendido; 3 acertos no mesmo dia → Aprendendo; erro depois de Aprendido zera; combinação devolve o maior nos 9 pares
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 9 (357)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

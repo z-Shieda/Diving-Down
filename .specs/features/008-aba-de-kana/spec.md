@@ -210,13 +210,13 @@ Pedido
 | BOARD-04 | P1: Quadro | Phase 1 (T02), Phase 3 (T09) | In progress |
 | BOARD-05 | P1: Quadro | Tasks | Pending |
 | BOARD-06 | P1: Quadro | Tasks | Pending |
-| STATE-01 | P1: Estado | Tasks | Pending |
-| STATE-02 | P1: Estado | Tasks | Pending |
-| STATE-03 | P1: Estado | Tasks | Pending |
-| STATE-04 | P1: Estado | Tasks | Pending |
-| STATE-05 | P1: Estado | Tasks | Pending |
-| STATE-06 | P1: Estado | Tasks | Pending |
-| STATE-07 | P1: Estado | Tasks | Pending |
+| STATE-01 | P1: Estado | Phase 1 (T03) | Implemented |
+| STATE-02 | P1: Estado | Phase 1 (T03) | Implemented |
+| STATE-03 | P1: Estado | Phase 1 (T03) | Implemented |
+| STATE-04 | P1: Estado | Phase 1 (T03) | Implemented |
+| STATE-05 | P1: Estado | Phase 1 (T03) | Implemented |
+| STATE-06 | P1: Estado | Phase 1 (T03) | Implemented |
+| STATE-07 | P1: Estado | Phase 1 (T03) | Implemented |
 | STATE-08 | P1: Estado | Tasks | Pending |
 | STATE-09 | Edge | Tasks | Pending |
 | STATE-10 | Edge | Tasks | Pending |
