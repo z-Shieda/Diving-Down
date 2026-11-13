@@ -12,6 +12,16 @@ class PackSource {
   final String name;
   final String license;
   final String site;
+
+  /// Fontes de várias listas, sem repetir pelo nome: a primeira de cada nome, na ordem.
+  static List<PackSource> merge(List<List<PackSource>> lists) {
+    final seen = <String>{};
+    return [
+      for (final list in lists)
+        for (final s in list)
+          if (seen.add(s.name)) s,
+    ];
+  }
 }
 
 /// O pacote embutido: lições em ordem e as fontes do conteúdo.
@@ -20,6 +30,13 @@ class LessonPack {
 
   final List<Lesson> lessons;
   final List<PackSource> sources;
+
+  /// Soma pacotes: as lições de cada um em sequência, então `pack:<n>` dos primeiros
+  /// não muda (PACK2-05); fontes sem repetir pelo nome.
+  static LessonPack combine(List<LessonPack> packs) => LessonPack(
+        lessons: [for (final p in packs) ...p.lessons],
+        sources: PackSource.merge([for (final p in packs) p.sources]),
+      );
 
   /// Lê o texto do asset: `licoes` no formato do arquivo de lição e `fontes`.
   static LessonPack parse(String text) {

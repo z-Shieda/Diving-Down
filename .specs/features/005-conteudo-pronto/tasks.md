@@ -150,9 +150,11 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Testes em `test/domain/lessons/lesson_repository_test.dart`: dois pacotes de teste (2 + 2 lições) somados dão `pack:1.4` em ordem, importadas no fim (`PACK2-01`); `PACK2-05 lições concluídas de 1 a 30 continuam concluídas` (conclusões gravadas em `pack:1` e `pack:2` antes de somar continuam marcadas, `pack:3` não); fontes repetidas pelo nome aparecem uma vez, na ordem
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] Test count: contagem anterior + pelo menos 3 (anotar)
+- [x] Testes em `test/domain/lessons/lesson_repository_test.dart`: dois pacotes de teste (2 + 2 lições) somados dão `pack:1.4` em ordem, importadas no fim (`PACK2-01`); `PACK2-05 lições concluídas de 1 a 30 continuam concluídas` (conclusões gravadas em `pack:1` e `pack:2` antes de somar continuam marcadas, `pack:3` não); fontes repetidas pelo nome aparecem uma vez, na ordem
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Test count: contagem anterior + pelo menos 3 (312)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: build

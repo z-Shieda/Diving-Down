@@ -153,4 +153,68 @@ void main() {
       ('Tatoeba', 'CC BY 2.0 FR', 'https://tatoeba.org'),
     ]);
   });
+
+  /// Segundo pacote de teste: 2 lições e as fontes JMdict (repetida) e KANJIDIC.
+  String secondPack() => jsonEncode({
+        'pacote': 'teste 2',
+        'fontes': [
+          {'nome': 'KANJIDIC', 'licenca': 'CC BY-SA 4.0', 'site': 'https://www.edrdg.org/kanjidic'},
+          {'nome': 'JMdict', 'licenca': 'outra', 'site': 'https://outro.example'},
+        ],
+        'licoes': [
+          lessonJson('Lição 31 - Casa', [('家', 'いえ', 'casa'), ('窓', 'まど', 'janela')]),
+          lessonJson('Lição 32 - Cores', [('赤', 'あか', 'vermelho'), ('青', 'あお', 'azul')]),
+        ],
+      });
+
+  /// Primeiro pacote com 2 lições (as duas primeiras do pacote de teste).
+  LessonPack firstPack() {
+    final p = LessonPack.parse(testPack());
+    return LessonPack(lessons: p.lessons.take(2).toList(), sources: p.sources);
+  }
+
+  test('PACK2-01 pacotes somados ficam em sequência e as importadas no fim', () async {
+    final db = openDb();
+    final imported = await insertImported(db, 'Do PDF', [(0, '駅', 'えき', 'estação')]);
+    final repo = LessonRepository(db, LessonPack.combine([firstPack(), LessonPack.parse(secondPack())]));
+
+    final list = await repo.list();
+
+    expect(list.map((e) => (e.key, e.title, e.wordCount)), [
+      ('pack:1', 'Lição 1 - Cumprimentos', 2),
+      ('pack:2', 'Lição 2 - Números', 3),
+      ('pack:3', 'Lição 31 - Casa', 2),
+      ('pack:4', 'Lição 32 - Cores', 2),
+      ('imported:$imported', 'Do PDF', 1),
+    ]);
+    final third = await repo.load('pack:3');
+    expect(third.words.map((w) => (w.writing, w.kana, w.translation)), [('家', 'いえ', 'casa'), ('窓', 'まど', 'janela')]);
+  });
+
+  test('PACK2-05 lições concluídas de 1 a 30 continuam concluídas', () async {
+    final db = openDb();
+    await complete(db, 'pack:1');
+    await complete(db, 'pack:2');
+    final before = await LessonRepository(db, firstPack()).list();
+    expect(before.map((e) => (e.key, e.completed)), [('pack:1', true), ('pack:2', true)]);
+
+    final repo = LessonRepository(db, LessonPack.combine([firstPack(), LessonPack.parse(secondPack())]));
+
+    expect((await repo.list()).map((e) => (e.key, e.title, e.completed)), [
+      ('pack:1', 'Lição 1 - Cumprimentos', true),
+      ('pack:2', 'Lição 2 - Números', true),
+      ('pack:3', 'Lição 31 - Casa', false),
+      ('pack:4', 'Lição 32 - Cores', false),
+    ]);
+  });
+
+  test('PACK2-01 fontes somadas aparecem uma vez por nome, na ordem', () {
+    final pack = LessonPack.combine([firstPack(), LessonPack.parse(secondPack())]);
+
+    expect(pack.sources.map((s) => (s.name, s.license, s.site)), [
+      ('JMdict', 'CC BY-SA 4.0', 'https://www.edrdg.org'),
+      ('Tatoeba', 'CC BY 2.0 FR', 'https://tatoeba.org'),
+      ('KANJIDIC', 'CC BY-SA 4.0', 'https://www.edrdg.org/kanjidic'),
+    ]);
+  });
 }

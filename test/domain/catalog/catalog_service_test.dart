@@ -4,7 +4,6 @@ import 'package:diving_down/domain/catalog/catalog.dart';
 import 'package:diving_down/domain/catalog/catalog_service.dart';
 import 'package:diving_down/domain/deck_service.dart';
 import 'package:diving_down/domain/rule_error.dart';
-import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
