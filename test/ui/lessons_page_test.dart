@@ -5,6 +5,7 @@ import 'package:diving_down/data/database.dart';
 import 'package:diving_down/domain/lessons/lesson_file.dart';
 import 'package:diving_down/domain/lessons/lesson_import_service.dart';
 import 'package:diving_down/domain/lessons/lesson_repository.dart';
+import 'package:diving_down/ui/lessons_page.dart' show loadBundledLessonPack;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -173,4 +174,84 @@ void main() {
     final button = tester.getRect(find.byType(FloatingActionButton));
     expect(last.bottom, lessThanOrEqualTo(button.top), reason: 'última lição $last, botão $button');
   });
+
+  testWidgets('PACK2-01 tela mostra as lições 31 a 60 depois da 30 e antes das importadas', (tester) async {
+    final t30 = assetLessonTitle('pack_ja_v1.json', 29);
+    final t31 = assetLessonTitle('pack_ja_v2.json', 0);
+    final t59 = assetLessonTitle('pack_ja_v2.json', 28);
+    final t60 = assetLessonTitle('pack_ja_v2.json', 29);
+    expect([t30, t31, t60], everyElement(isNotEmpty));
+    expect(t30, startsWith('Lição 30 - '));
+    expect(t31, startsWith('Lição 31 - '));
+    expect(t60, startsWith('Lição 60 - '));
+    final db = openDb();
+    await tester.runAsync(() async {
+      final pack = await loadBundledLessonPack();
+      await LessonImportService(db, pack).importLesson(lessonFile('Sobre comida', 2));
+    });
+
+    await openBundledLessons(tester, db);
+
+    await scrollTo(tester, t31);
+    expect(find.text(t30), findsOneWidget);
+    expect(tester.getRect(tileOf(t31)).top, closeTo(tester.getRect(tileOf(t30)).bottom, 1));
+
+    // No fim da lista: a 59, a 60 e a importada.
+    await tester.drag(find.byType(ListView), const Offset(0, -100000));
+    await tester.pumpAndSettle();
+    expect(find.text(t60), findsOneWidget);
+    expect(tester.getRect(tileOf(t60)).top, closeTo(tester.getRect(tileOf(t59)).bottom, 1));
+    expect(tester.getRect(tileOf('Sobre comida')).top, closeTo(tester.getRect(tileOf(t60)).bottom, 1));
+    expect(find.descendant(of: tileOf(t60), matching: find.text('10 palavras')), findsOneWidget);
+  });
+
+  testWidgets('PACK2-05 lição 1 continua concluída e a 31 não', (tester) async {
+    final t1 = assetLessonTitle('pack_ja_v1.json', 0);
+    final t31 = assetLessonTitle('pack_ja_v2.json', 0);
+    final db = openDb();
+    await tester.runAsync(() async {
+      await db.into(db.completedLessons).insert(
+            CompletedLessonsCompanion.insert(lessonKey: 'pack:1', completedAt: DateTime(2026, 11, 11)),
+          );
+    });
+
+    await openBundledLessons(tester, db);
+
+    expect(find.descendant(of: tileOf(t1), matching: find.text('Concluída')), findsOneWidget);
+    await scrollTo(tester, t31);
+    expect(find.descendant(of: tileOf(t31), matching: find.text('Concluída')), findsNothing);
+    expect(find.text('Concluída'), findsNothing, reason: 'só a lição 1 está concluída');
+  });
+}
+
+/// Título da lição [index] (a partir de 0) no asset [file].
+String assetLessonTitle(String file, int index) {
+  final asset = jsonDecode(File('assets/lessons/$file').readAsStringSync()) as Map<String, Object?>;
+  return ((asset['licoes'] as List)[index] as Map<String, Object?>)['titulo'] as String;
+}
+
+/// Abre a tela Lições com os pacotes embutidos, lidos de verdade.
+Future<void> openBundledLessons(WidgetTester tester, AppDatabase db) async {
+  final first = assetLessonTitle('pack_ja_v1.json', 0);
+  await pumpApp(tester, db);
+  await tester.tap(find.byTooltip('Lições'));
+  await tester.pump();
+  for (var i = 0; i < 50 && find.text(first).evaluate().isEmpty; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await tester.pump();
+  }
+  await tester.pumpAndSettle();
+  expect(find.text(first), findsOneWidget);
+}
+
+/// Rola a lista aos poucos até a lição [title] entrar inteira na tela.
+Future<void> scrollTo(WidgetTester tester, String title) async {
+  final height = tester.view.physicalSize.height / tester.view.devicePixelRatio;
+  for (var i = 0; i < 200; i++) {
+    final shown = find.text(title).evaluate().isNotEmpty && tester.getRect(tileOf(title)).bottom <= height;
+    if (shown) return;
+    await tester.drag(find.byType(ListView), const Offset(0, -50));
+    await tester.pumpAndSettle();
+  }
+  fail('lição "$title" não apareceu');
 }

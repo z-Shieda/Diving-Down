@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -17,9 +18,18 @@ import 'settings_page.dart';
 /// Lê o pacote de lições. Os testes trocam por um pacote pequeno.
 typedef LessonPackLoader = Future<LessonPack> Function();
 
-/// O pacote embutido no app (LES-04: sem rede).
-Future<LessonPack> loadBundledLessonPack() async =>
-    LessonPack.parse(await rootBundle.loadString('assets/lessons/pack_ja_v1.json'));
+/// Texto de um asset embutido. Lê os bytes e decodifica aqui, sem o cache e o
+/// isolate de `loadString`, que travam a leitura repetida nos testes de tela.
+Future<String> loadAssetText(String path) async {
+  final data = await rootBundle.load(path);
+  return utf8.decode(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
+}
+
+/// Os pacotes embutidos no app (LES-04: sem rede): lições 1 a 30 e 31 a 60 (PACK2-01).
+Future<LessonPack> loadBundledLessonPack() async => LessonPack.combine([
+      LessonPack.parse(await loadAssetText('assets/lessons/pack_ja_v1.json')),
+      LessonPack.parse(await loadAssetText('assets/lessons/pack_ja_v2.json')),
+    ]);
 
 /// Abre um link fora do app; `false` quando não abriu. Os testes trocam.
 typedef UrlOpener = Future<bool> Function(Uri url);

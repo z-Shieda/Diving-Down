@@ -359,11 +359,13 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Teste de widget `PACK2-01 tela mostra as lições 31 a 60 depois da 30 e antes das importadas` com os assets reais e uma lição importada: títulos da 30 e da 31 em sequência, a 60 por último antes da importada
-- [ ] Teste de widget: com `pack:1` concluída, a lição 1 mostra "Concluída" e a 31 não
-- [ ] Testes da 003 sobre o pacote 1 continuam verdes sem mudança
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: contagem anterior + pelo menos 2 (anotar)
+- [x] Teste de widget `PACK2-01 tela mostra as lições 31 a 60 depois da 30 e antes das importadas` com os assets reais e uma lição importada: títulos da 30 e da 31 em sequência, a 60 por último antes da importada
+- [x] Teste de widget: com `pack:1` concluída, a lição 1 mostra "Concluída" e a 31 não
+- [x] Testes da 003 sobre o pacote 1 continuam verdes sem mudança
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: contagem anterior + pelo menos 2 (336)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick
