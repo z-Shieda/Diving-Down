@@ -47,4 +47,5 @@ Aprovadas em bloco.
 - Pacote 2: a frequência é crescente dentro do pacote 2; as palavras frequentes que o pacote 1 tinha descartado (ex. 良い) abrem o pacote 2 (ajusta PACK2-04).
 - Leituras on estrangeiras do KANJIDIC (立 リットル, 米 メエトル, 法 フラン, 力 リイ) ficam.
 - As 10 traduções incertas do pacote 2 ficam como estão.
+- O exemplo de 日 é "今日 (きょう) hoje", não "日本 (にほん) Japão" (apresentado ao usuário antes da aprovação em bloco).
 - Escolhas do Lote 2: ícone `library_add` entre "Importar" e "Configurações"; "Ready-made content"; "Basic kanji"; frases dos decks; "Já adicionado" como texto; erro "Não foi possível adicionar o deck."; créditos com a introdução atual.

@@ -28,6 +28,10 @@ const combined = [
   'じゃ', 'じゅ', 'じょ', 'びゃ', 'びゅ', 'びょ', 'ぴゃ', 'ぴゅ', 'ぴょ',
 ];
 
+/// Os 100 kanji de frequência 1 a 100 do KANJIDIC, nessa ordem, escritos à mão (KANJI-01).
+const top100 = '日一国会人年大十二本中長出三同時政事自行社見月分議後前民生連五発間対上部東者党地合市業内相方四定今回新場金員九'
+    '入選立開手米力学問高代明実円関決子動京全目表戦経通外最言氏現理調体化田当八六約主題下首意法';
+
 /// Hiragana -> katakana pela tabela Unicode (U+3041..U+3096 -> U+30A1..U+30F6).
 String toKatakana(String s) => String.fromCharCodes(s.runes.map((r) => r >= 0x3041 && r <= 0x3096 ? r + 0x60 : r));
 
@@ -98,6 +102,7 @@ void main() {
     expect(kanji.kanji.map((k) => k.frequency), [for (var i = 1; i <= 100; i++) i]);
     expect(kanji.kanji.map((k) => k.kanji).toSet(), hasLength(100));
     expect(kanji.kanji.first.kanji, '日');
+    expect(kanji.kanji.map((k) => k.kanji).toList(), top100.split(''));
     expect(kanji.cardCount, 100);
   });
 
