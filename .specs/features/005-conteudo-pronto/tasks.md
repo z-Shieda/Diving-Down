@@ -492,7 +492,7 @@ Proof: run unit | ✅ PACK2-02 pacote 2 tem 30 lições de 10 palavras completas
 **C21** - Nenhuma palavra de 31 a 60 repete escrita e kana de 1 a 30 (PACK2-03, AC 3)
 Proof: run unit | ✅ PACK2-03 pacote 2 não repete palavra do pacote 1
 
-**C22** - As palavras de 31 a 60 seguem a frequência, continuando o pacote 1 (PACK2-04, AC 4)
+**C22** - As palavras de 31 a 60 seguem a frequência, da maior para a menor dentro do pacote 2 (PACK2-04, AC 4)
 Proof: run unit | ✅ PACK2-04 pacote 2 segue a frequência
 
 **C23** - Lições já concluídas de 1 a 30 continuam concluídas (PACK2-05, AC 5)

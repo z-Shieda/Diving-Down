@@ -122,7 +122,7 @@ Respostas de 2026-11-12 —Já adicionado\"". Detalhes em `context.md`.
 1. WHEN o usuário abre "Lições" THEN o sistema SHALL mostrar as lições 31 a 60 depois da lição 30 e antes das lições importadas <!-- PACK2-01 -->
 2. The system SHALL ter em cada lição de 31 a 60 exatamente 10 palavras, com escrita, kana, tradução, frase de exemplo e tradução da frase, no formato da 003 <!-- PACK2-02 -->
 3. The system SHALL não repetir nas lições 31 a 60 nenhuma palavra (mesma escrita e mesmo kana) das lições 1 a 30 <!-- PACK2-03 -->
-4. The system SHALL ordenar as palavras de 31 a 60 por frequência de uso, continuando a ordem do pacote 1 <!-- PACK2-04 -->
+4. The system SHALL ordenar as palavras de 31 a 60 por frequência de uso, da mais frequente para a menos frequente dentro do pacote 2; palavras frequentes que o pacote 1 tinha descartado abrem o pacote 2 <!-- PACK2-04 -->
 5. WHEN o usuário já concluiu lições de 1 a 30 THEN o sistema SHALL mantê-las concluídas depois da atualização <!-- PACK2-05 -->
 
 **Independent Test**: Abrir "Lições", rolar até a 31, abrir, ver 10 palavras com exemplo; concluir a lição 31 e vê-la marcada; a lição 1 continua concluída.
