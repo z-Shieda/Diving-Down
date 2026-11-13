@@ -49,6 +49,22 @@ Na montagem do pacote:
 - Frase do Tatoeba com tradução em português quando houver; senão, a frase japonesa com tradução escrita na montagem.
 - `fontes` na raiz, com nome, licença e site de cada fonte usada.
 
+## Pacote 2 (lições 31 a 60)
+
+```powershell
+cd $env:TEMP
+py -3 -I "<repo>\tool\lesson_pack\build_pack.py" --data "<pasta-dos-downloads>" --out "<pasta>\rascunho_v2.json" --count 300 --skip "<repo>\assets\lessons\pack_ja_v1.json"
+```
+
+`--skip <pacote>` (repetível) tira da lista ordenada as palavras do pacote pronto, pela mesma `escrita` e o mesmo `kana`, antes de escolher as `--count` e a `reserva`; assim o rascunho traz as 300 palavras seguintes na mesma ordem. Sem `--skip`, a saída é a mesma de antes.
+
+Na montagem de `assets/lessons/pack_ja_v2.json` ("Lição 31 - <tema>" a "Lição 60 - <tema>"):
+
+- As 300 palavras entram na ordem do rascunho, sem reagrupar por tema; o tema de cada lição resume as suas 10 palavras.
+- Padrão de gramática descartado é trocado pela próxima palavra da `reserva`, mantendo a ordem.
+- Cada palavra leva `frequencia` (as `frases_tatoeba` do rascunho); o teste confere que ela nunca sobe de uma palavra para a seguinte.
+- Tradução e frase como no pacote 1.
+
 ## Catálogo de conteúdo pronto
 
 ```powershell

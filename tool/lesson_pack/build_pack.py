@@ -193,11 +193,13 @@ def _is_kanji(ch: str) -> bool:
     return "一" <= ch <= "鿿" or ch == "々"
 
 
-def select(entries: list[dict], used: dict[int, dict[int, bool]], count: int) -> tuple[list[dict], list[dict]]:
+def select(entries: list[dict], used: dict[int, dict[int, bool]], count: int,
+           skip: frozenset[tuple[str, str]] = frozenset()) -> tuple[list[dict], list[dict]]:
     """As [count] entradas com marca de frequência que mais aparecem no Tatoeba, e a reserva.
 
     A reserva traz as 200 seguintes e todas as expressões com pelo menos 5 frases,
     para a montagem trocar padrões de gramática por expressões do dia a dia.
+    As palavras de [skip] (escrita, kana) saem antes da escolha, da lista e da reserva.
     """
     cands = [c for e in entries if (c := candidate(e))]
     for c in cands:
@@ -208,6 +210,8 @@ def select(entries: list[dict], used: dict[int, dict[int, bool]], count: int) ->
         if c["escrita"] in seen:
             continue
         seen.add(c["escrita"])
+        if (c["escrita"], c["kana"]) in skip:
+            continue
         if len(chosen) < count:
             chosen.append(c)
         elif len(reserve) < 200 or (c["expressao"] and c["frases_tatoeba"] >= 5):
@@ -275,11 +279,24 @@ def attach_examples(chosen: list[dict], used: dict[int, dict[int, bool]], data: 
         ]
 
 
+def read_skip(paths: list[Path]) -> frozenset[tuple[str, str]]:
+    """Pares (escrita, kana) das palavras dos pacotes prontos passados em --skip."""
+    pairs = set()
+    for path in paths:
+        pack = json.loads(path.read_text(encoding="utf-8"))
+        for lesson in pack["licoes"]:
+            for w in lesson["palavras"]:
+                pairs.add((w["escrita"], w["kana"]))
+    return frozenset(pairs)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data", type=Path, required=True, help="pasta dos downloads, fora do repositório")
     parser.add_argument("--out", type=Path, required=True, help="arquivo do rascunho, fora do repositório")
     parser.add_argument("--count", type=int, default=300)
+    parser.add_argument("--skip", type=Path, action="append", default=[],
+                        help="pacote pronto cujas palavras (escrita e kana) ficam de fora; repetível")
     args = parser.parse_args()
     for path in (args.data, args.out):
         if path.resolve().is_relative_to(REPO):
@@ -288,7 +305,7 @@ def main() -> int:
     download(args.data)
     entries = read_jmdict(args.data / "JMdict_e.gz")
     used = usage(entries, read_indices(args.data / "jpn_indices.tar.bz2"))
-    chosen, reserve = select(entries, used, args.count)
+    chosen, reserve = select(entries, used, args.count, read_skip(args.skip))
     attach_examples(chosen + reserve, used, args.data)
     for i, c in enumerate(chosen + reserve, 1):
         c["ordem"] = i

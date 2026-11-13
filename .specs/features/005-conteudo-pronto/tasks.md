@@ -229,10 +229,12 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Com `--skip assets/lessons/pack_ja_v1.json --count 300`, o rascunho tem 300 itens novos na ordem do script, nenhum com a mesma escrita e o mesmo kana de uma palavra do pacote 1; a reserva também pula o pacote 1
-- [ ] Sem `--skip`, a saída é a mesma de antes
-- [ ] README atualizado com o comando do pacote 2
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Com `--skip assets/lessons/pack_ja_v1.json --count 300`, o rascunho tem 300 itens novos na ordem do script, nenhum com a mesma escrita e o mesmo kana de uma palavra do pacote 1; a reserva também pula o pacote 1
+- [x] Sem `--skip`, a saída é a mesma de antes
+- [x] README atualizado com o comando do pacote 2
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+
+**Status**: ✅ Complete
 
 **Tests**: none
 **Gate**: build
