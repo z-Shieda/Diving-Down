@@ -3,12 +3,14 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../data/database.dart';
+import '../domain/catalog/catalog.dart';
 import '../domain/kana/kana_chart.dart';
 import '../domain/kana/kana_progress.dart';
 import '../domain/kana/kana_status.dart';
 import '../l10n/app_localizations.dart';
 import 'catalog_page.dart';
 import 'kana_board.dart';
+import 'kana_deck_banner.dart';
 import 'kana_progress_bar.dart';
 import 'settings_page.dart';
 
@@ -34,14 +36,14 @@ class KanaPage extends StatefulWidget {
 }
 
 class _KanaPageState extends State<KanaPage> with SingleTickerProviderStateMixin {
-  late final _tabs = TabController(length: KanaScript.values.length, vsync: this)
-    ..addListener(() => setState(() {}));
+  late final _tabs = TabController(length: KanaScript.values.length, vsync: this)..addListener(() => setState(() {}));
 
   /// PROG-05: a tela abre em Somados.
   KanaSource _source = KanaSource.combined;
 
   /// Progresso de cada alfabeto; nulo até a primeira leitura (BOARD-06).
   Map<KanaScript, KanaProgress>? _progress;
+  late Catalog _catalog;
 
   @override
   void initState() {
@@ -63,41 +65,65 @@ class _KanaPageState extends State<KanaPage> with SingleTickerProviderStateMixin
       final deck = catalog.decks.singleWhere((d) => d.id == script.catalogId);
       progress[script] = await service.load(KanaChart.build(script, deck));
     }
-    if (mounted) setState(() => _progress = progress);
+    if (mounted) {
+      setState(() {
+        _catalog = catalog;
+        _progress = progress;
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final progress = _progress?[KanaScript.values[_tabs.index]];
+    final script = KanaScript.values[_tabs.index];
+    final progress = _progress?[script];
     return Scaffold(
       appBar: AppBar(
         title: Text(l.kanaTitle),
         bottom: TabBar(
           controller: _tabs,
-          tabs: [Tab(text: l.catalogHiraganaName), Tab(text: l.catalogKatakanaName)],
+          tabs: [
+            Tab(text: l.catalogHiraganaName),
+            Tab(text: l.catalogKatakanaName),
+          ],
         ),
       ),
       // Sem TabBarView: só a aba escolhida é desenhada, sem rolagem horizontal (BOARD-05).
       body: progress == null
           ? const Center(child: CircularProgressIndicator())
-          : ListView(
+          // Tudo construído de uma vez: o quadro inteiro tem ~230 células.
+          : SingleChildScrollView(
               padding: const EdgeInsets.all(16),
-              children: [
-                SegmentedButton<KanaSource>(
-                  segments: [
-                    ButtonSegment(value: KanaSource.combined, label: Text(l.kanaSourceCombined)),
-                    ButtonSegment(value: KanaSource.review, label: Text(l.kanaSourceReview)),
-                    ButtonSegment(value: KanaSource.quiz, label: Text(l.kanaQuiz)),
-                  ],
-                  selected: {_source},
-                  showSelectedIcon: false,
-                  onSelectionChanged: (s) => setState(() => _source = s.single),
-                ),
-                const SizedBox(height: 16),
-                KanaProgressBars(progress: progress, source: _source),
-                KanaBoard(progress: progress, source: _source),
-              ],
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  KanaDeckBanner(
+                    key: ValueKey(script),
+                    db: widget.db,
+                    catalogDeck: _catalog.decks.singleWhere((d) => d.id == script.catalogId),
+                    deck: progress.deck,
+                    reading: widget.reading,
+                    onChanged: _load,
+                    now: widget.now,
+                    random: widget.random,
+                  ),
+                  const SizedBox(height: 16),
+                  SegmentedButton<KanaSource>(
+                    segments: [
+                      ButtonSegment(value: KanaSource.combined, label: Text(l.kanaSourceCombined)),
+                      ButtonSegment(value: KanaSource.review, label: Text(l.kanaSourceReview)),
+                      ButtonSegment(value: KanaSource.quiz, label: Text(l.kanaQuiz)),
+                    ],
+                    selected: {_source},
+                    showSelectedIcon: false,
+                    onSelectionChanged: (s) => setState(() => _source = s.single),
+                  ),
+                  const SizedBox(height: 16),
+                  KanaProgressBars(progress: progress, source: _source),
+                  KanaBoard(progress: progress, source: _source),
+                ],
+              ),
             ),
     );
   }

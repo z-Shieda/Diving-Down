@@ -319,9 +319,11 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Testes em `test/ui/kana_deck_banner_test.dart`: sem deck mostra o aviso exato; "Adicionar deck" cria o deck (aparece na lista de decks) e troca por "Revisar deck"; "Revisar deck" abre a revisão do deck; falha na adição mostra "Não foi possível adicionar o deck." e mantém o aviso; deck apagado volta o aviso
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 5
+- [x] Testes em `test/ui/kana_deck_banner_test.dart`: sem deck mostra o aviso exato; "Adicionar deck" cria o deck (aparece na lista de decks) e troca por "Revisar deck"; "Revisar deck" abre a revisão do deck; falha na adição mostra "Não foi possível adicionar o deck." e mantém o aviso; deck apagado volta o aviso
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 5 (394)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

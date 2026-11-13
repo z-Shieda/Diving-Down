@@ -20,6 +20,16 @@ Future<void> openKanaPage(
   bool wait = true,
 }) async {
   await pumpApp(tester, db);
+  await pushKanaPage(tester, db, loadCatalog: loadCatalog, wait: wait);
+}
+
+/// Abre a tela de kana por cima da lista de decks já aberta.
+Future<void> pushKanaPage(
+  WidgetTester tester,
+  AppDatabase db, {
+  CatalogLoader loadCatalog = loadBundledCatalog,
+  bool wait = true,
+}) async {
   final decks = tester.widget<DecksPage>(find.byType(DecksPage));
   Navigator.of(tester.element(find.byType(DecksPage))).push(MaterialPageRoute<void>(
     builder: (_) => KanaPage(db: db, reading: decks.reading, loadCatalog: loadCatalog),

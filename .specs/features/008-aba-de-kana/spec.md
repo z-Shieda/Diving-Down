@@ -219,7 +219,7 @@ Pedido
 | STATE-07 | P1: Estado | Phase 1 (T03) | Implemented |
 | STATE-08 | P1: Estado | Phase 1 (T04) | Implemented |
 | STATE-09 | Edge | Phase 1 (T04) | Implemented |
-| STATE-10 | Edge | Phase 1 (T04), Phase 3 (T11) | In progress |
+| STATE-10 | Edge | Phase 1 (T04), Phase 3 (T11) | Implemented |
 | PROG-01 | P1: Barras | Phase 1 (T04), Phase 3 (T10) | Implemented |
 | PROG-02 | P1: Barras | Phase 1 (T04), Phase 3 (T10) | Implemented |
 | PROG-03 | P1: Barras | Phase 3 (T08) | Implemented |
@@ -236,10 +236,10 @@ Pedido
 | QUIZ-08 | P1: Quiz | Tasks | Pending |
 | QUIZ-09 | P1: Quiz | Tasks | Pending |
 | QUIZ-10 | Edge | Phase 1 (T05) | Implemented |
-| DECK-01 | P2: Decks | Tasks | Pending |
-| DECK-02 | P2: Decks | Tasks | Pending |
-| DECK-03 | P2: Decks | Phase 2 (T07), Phase 3 (T11) | In progress |
-| DECK-04 | P2: Decks | Tasks | Pending |
+| DECK-01 | P2: Decks | Phase 3 (T11) | Implemented |
+| DECK-02 | P2: Decks | Phase 3 (T11) | Implemented |
+| DECK-03 | P2: Decks | Phase 2 (T07), Phase 3 (T11) | Implemented |
+| DECK-04 | P2: Decks | Phase 3 (T11) | Implemented |
 
 **Coverage:** 39 total, 0 mapped to tasks, 39 unmapped ⚠️ (mapeados na fase Tasks)
 
