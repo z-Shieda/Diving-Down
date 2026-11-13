@@ -799,6 +799,78 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Lição importada: {title}'**
   String lessonImported(String title);
+
+  /// No description provided for @catalogTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conteúdo pronto'**
+  String get catalogTitle;
+
+  /// No description provided for @catalogHiraganaName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hiragana'**
+  String get catalogHiraganaName;
+
+  /// No description provided for @catalogHiraganaDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aprenda a ler os 104 sons do hiragana.'**
+  String get catalogHiraganaDescription;
+
+  /// No description provided for @catalogKatakanaName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Katakana'**
+  String get catalogKatakanaName;
+
+  /// No description provided for @catalogKatakanaDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aprenda a ler os 104 sons do katakana.'**
+  String get catalogKatakanaDescription;
+
+  /// No description provided for @catalogKanjiName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Kanji básicos'**
+  String get catalogKanjiName;
+
+  /// No description provided for @catalogKanjiDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Os 100 kanji mais usados, com significado, leituras e exemplo.'**
+  String get catalogKanjiDescription;
+
+  /// No description provided for @catalogCardCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 cartão} other{{count} cartões}}'**
+  String catalogCardCount(int count);
+
+  /// No description provided for @catalogAdd.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar'**
+  String get catalogAdd;
+
+  /// No description provided for @catalogAlreadyAdded.
+  ///
+  /// In pt, this message translates to:
+  /// **'Já adicionado'**
+  String get catalogAlreadyAdded;
+
+  /// No description provided for @catalogDeckAdded.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deck adicionado: {name}'**
+  String catalogDeckAdded(String name);
+
+  /// No description provided for @catalogAddFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível adicionar o deck.'**
+  String get catalogAddFailed;
 }
 
 class _AppLocalizationsDelegate

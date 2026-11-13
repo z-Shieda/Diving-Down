@@ -280,10 +280,12 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Mesmas chaves em `app_en.arb`; nomes dos decks de Hiragana e Katakana entram em `sameInBoth` (iguais por definição)
-- [ ] Teste `CRED-02 textos do catálogo em português e inglês`: cada chave nova tem o texto exato em pt e um texto en diferente, fora as duas de `sameInBoth`
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: contagem anterior + pelo menos 1 (anotar)
+- [x] Mesmas chaves em `app_en.arb`; nomes dos decks de Hiragana e Katakana entram em `sameInBoth` (iguais por definição)
+- [x] Teste `CRED-02 textos do catálogo em português e inglês`: cada chave nova tem o texto exato em pt e um texto en diferente, fora as duas de `sameInBoth`
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: contagem anterior + pelo menos 1 (325)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

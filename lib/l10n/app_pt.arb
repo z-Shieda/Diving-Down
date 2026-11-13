@@ -251,5 +251,27 @@
     "placeholders": {
       "title": {"type": "String"}
     }
-  }
+  },
+  "catalogTitle": "Conteúdo pronto",
+  "catalogHiraganaName": "Hiragana",
+  "catalogHiraganaDescription": "Aprenda a ler os 104 sons do hiragana.",
+  "catalogKatakanaName": "Katakana",
+  "catalogKatakanaDescription": "Aprenda a ler os 104 sons do katakana.",
+  "catalogKanjiName": "Kanji básicos",
+  "catalogKanjiDescription": "Os 100 kanji mais usados, com significado, leituras e exemplo.",
+  "catalogCardCount": "{count, plural, =1{1 cartão} other{{count} cartões}}",
+  "@catalogCardCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "catalogAdd": "Adicionar",
+  "catalogAlreadyAdded": "Já adicionado",
+  "catalogDeckAdded": "Deck adicionado: {name}",
+  "@catalogDeckAdded": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "catalogAddFailed": "Não foi possível adicionar o deck."
 }

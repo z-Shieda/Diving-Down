@@ -116,5 +116,17 @@
   "generateFromProgress": "From my progress",
   "generatePromptCopied": "Prompt copied. Paste it into Claude and attach your material.",
   "generateClaudeFailed": "Could not open Claude. The prompt is copied.",
-  "lessonImported": "Lesson imported: {title}"
+  "lessonImported": "Lesson imported: {title}",
+  "catalogTitle": "Ready-made content",
+  "catalogHiraganaName": "Hiragana",
+  "catalogHiraganaDescription": "Learn to read the 104 hiragana sounds.",
+  "catalogKatakanaName": "Katakana",
+  "catalogKatakanaDescription": "Learn to read the 104 katakana sounds.",
+  "catalogKanjiName": "Basic kanji",
+  "catalogKanjiDescription": "The 100 most used kanji, with meaning, readings and an example.",
+  "catalogCardCount": "{count, plural, =1{1 card} other{{count} cards}}",
+  "catalogAdd": "Add",
+  "catalogAlreadyAdded": "Already added",
+  "catalogDeckAdded": "Deck added: {name}",
+  "catalogAddFailed": "Could not add the deck."
 }

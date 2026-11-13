@@ -29,7 +29,13 @@ void main() {
 
   test('UI-01 inglês traduz todos os textos', () {
     // Nomes próprios que são iguais nas duas línguas por definição.
-    const sameInBoth = {'appTitle', 'settingsPortuguese', 'settingsEnglish'};
+    const sameInBoth = {
+      'appTitle',
+      'settingsPortuguese',
+      'settingsEnglish',
+      'catalogHiraganaName',
+      'catalogKatakanaName',
+    };
     final pt = readArb('app_pt.arb');
     final en = readArb('app_en.arb');
 
@@ -216,5 +222,39 @@ void main() {
     expect([pt.lessonWordCount(1), pt.lessonWordCount(10)], ['1 palavra', '10 palavras']);
     expect([en.lessonWordCount(1), en.lessonWordCount(10)], ['1 word', '10 words']);
     expect([pt.settingsShowRomaji, pt.settingsShowKana, pt.lessonNext], ['Mostrar romaji', 'Mostrar kana', 'Próxima']);
+  });
+
+  test('CRED-02 textos do catálogo em português e inglês', () {
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    final en = lookupAppLocalizations(const Locale('en'));
+
+    // Cada texto novo: valor exato em português e em inglês, diferentes entre si.
+    final pairs = <(String, String, String)>[
+      (pt.catalogTitle, en.catalogTitle, 'Conteúdo pronto'),
+      (pt.catalogKanjiName, en.catalogKanjiName, 'Kanji básicos'),
+      (pt.catalogHiraganaDescription, en.catalogHiraganaDescription, 'Aprenda a ler os 104 sons do hiragana.'),
+      (pt.catalogKatakanaDescription, en.catalogKatakanaDescription, 'Aprenda a ler os 104 sons do katakana.'),
+      (pt.catalogKanjiDescription, en.catalogKanjiDescription,
+          'Os 100 kanji mais usados, com significado, leituras e exemplo.'),
+      (pt.catalogCardCount(104), en.catalogCardCount(104), '104 cartões'),
+      (pt.catalogAdd, en.catalogAdd, 'Adicionar'),
+      (pt.catalogAlreadyAdded, en.catalogAlreadyAdded, 'Já adicionado'),
+      (pt.catalogDeckAdded('Hiragana'), en.catalogDeckAdded('Hiragana'), 'Deck adicionado: Hiragana'),
+      (pt.catalogAddFailed, en.catalogAddFailed, 'Não foi possível adicionar o deck.'),
+    ];
+    for (final (ptText, enText, expected) in pairs) {
+      expect(ptText, expected);
+      expect(enText.trim(), isNotEmpty, reason: expected);
+      expect(enText, isNot(ptText), reason: expected);
+    }
+    expect([en.catalogTitle, en.catalogKanjiName, en.catalogAdd, en.catalogAlreadyAdded],
+        ['Ready-made content', 'Basic kanji', 'Add', 'Already added']);
+    expect([en.catalogCardCount(100), en.catalogCardCount(1), pt.catalogCardCount(1)],
+        ['100 cards', '1 card', '1 cartão']);
+    expect([en.catalogDeckAdded('Basic kanji'), en.catalogAddFailed],
+        ['Deck added: Basic kanji', 'Could not add the deck.']);
+    // Hiragana e Katakana são nomes iguais nas duas línguas por definição.
+    expect([pt.catalogHiraganaName, pt.catalogKatakanaName], ['Hiragana', 'Katakana']);
+    expect([en.catalogHiraganaName, en.catalogKatakanaName], ['Hiragana', 'Katakana']);
   });
 }

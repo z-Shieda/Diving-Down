@@ -434,4 +434,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String lessonImported(String title) {
     return 'Lesson imported: $title';
   }
+
+  @override
+  String get catalogTitle => 'Ready-made content';
+
+  @override
+  String get catalogHiraganaName => 'Hiragana';
+
+  @override
+  String get catalogHiraganaDescription =>
+      'Learn to read the 104 hiragana sounds.';
+
+  @override
+  String get catalogKatakanaName => 'Katakana';
+
+  @override
+  String get catalogKatakanaDescription =>
+      'Learn to read the 104 katakana sounds.';
+
+  @override
+  String get catalogKanjiName => 'Basic kanji';
+
+  @override
+  String get catalogKanjiDescription =>
+      'The 100 most used kanji, with meaning, readings and an example.';
+
+  @override
+  String catalogCardCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cards',
+      one: '1 card',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get catalogAdd => 'Add';
+
+  @override
+  String get catalogAlreadyAdded => 'Already added';
+
+  @override
+  String catalogDeckAdded(String name) {
+    return 'Deck added: $name';
+  }
+
+  @override
+  String get catalogAddFailed => 'Could not add the deck.';
 }
