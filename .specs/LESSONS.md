@@ -104,6 +104,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: EXE-03/EXE-04 lib/ui/exercise_page.dart:42 (ui)
 - last seen: 2026-11-12T00:52:10Z
 
+### L-016 - When a criterion fixes an ordered list of content, assert the whole sequence, not its first item or a self-declared rank
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `assets` · harmful: 0
+- features: 005-conteudo-pronto
+- evidence: KANJI-01 test/assets/catalog_test.dart:94 (assets)
+- last seen: 2026-11-13T01:33:53Z
+
+### L-017 - An example in a criterion must be the real output, or the spec must say which rule picks it
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `assets` · harmful: 0
+- features: 005-conteudo-pronto
+- evidence: KANJI-03 spec.md:107 (assets)
+- last seen: 2026-11-13T01:33:53Z
+
+### L-018 - When a rule applies to every item of a fixed set, check every item against an independent hand-written table
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `assets` · harmful: 0
+- features: 005-conteudo-pronto
+- evidence: KANA-03 test/assets/catalog_test.dart:63 (assets)
+- last seen: 2026-11-13T01:33:53Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
