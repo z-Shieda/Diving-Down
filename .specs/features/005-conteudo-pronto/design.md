@@ -1,7 +1,8 @@
 # 005 — Conteúdo pronto Design
 
 **Spec**: `.specs/features/005-conteudo-pronto/spec.md`
-**Status**: Draft
+**Status**: Approved
+**Approved**: 2026-11-12 -
 
 ---
 

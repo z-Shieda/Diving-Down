@@ -87,10 +87,10 @@ Respostas de 2026-11-12 —Já adicionado\"". Detalhes em `context.md`.
 1. The system SHALL ter no deck "Hiragana" exatamente 104 cartões: os 46 básicos (あ a ん), os 25 com ゛ e ゜ (が a ぽ) e as 33 combinações (きゃ a ぴょ) <!-- KANA-01 -->
 2. The system SHALL ter no deck "Katakana" os 104 equivalentes em katakana (ア a ン, ガ a ポ, キャ a ピョ) <!-- KANA-02 -->
 3. The system SHALL mostrar em cada cartão de kana o kana na frente e o romaji no verso, no estilo de digitação: し = "shi", ち = "chi", つ = "tsu", ふ = "fu", を = "wo", ん = "n", しゃ = "sha", じゃ = "ja" <!-- KANA-03 -->
-4. The system SHALL ordenar os cartões de kana pelo quadro (あいうえお, かきくけこ…), depois os com ゛ e ゜, depois as combinações <!-- KANA-04 -->
+4. The system SHALL ordenar os cartões de kana pelo quadro (あいうえお, かきくけこ…), depois os com ゛ e ゜, depois as combinações; essa é a ordem em que os cartões novos chegam à revisão, e a revisão embaralha os cartões do dia (002) <!-- KANA-04 -->
 5. The system SHALL não mostrar linha de leitura nos cartões de kana <!-- KANA-05 -->
 
-**Independent Test**: Adicionar "Hiragana", revisar: o primeiro cartão é あ com verso "a"; contar 104 cartões; o cartão し tem verso "shi".
+**Independent Test**: Adicionar "Hiragana", revisar: os cartões do primeiro dia são os 20 primeiros do quadro (あ a と), em ordem aleatória, e あ tem verso "a"; contar 104 cartões; o cartão し tem verso "shi".
 
 ---
 
