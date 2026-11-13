@@ -108,9 +108,11 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Testes em `test/domain/kana/kana_chart_test.dart` com o catálogo real (`assets/catalog/catalog_ja_v1.json`): hiragana 105 itens (46/25/33/1), katakana 127 (46/25/33/23), ordem dos grupos e do catálogo; linhas あ行…ん行, が行…ぱ行, きゃ…ぴゃ, Extras; romaji あ "a", し "shi", しゃ "sha", ティ "ti", ファ "fa", ヴ "vu", ジェ "je" e os 21 estendidos da spec; ウォ ausente; っ/ッ/ー com o sinal e as 4 palavras com romaji (きって "kitte", コーヒー "koohii", ロボット "robotto")
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 6
+- [x] Testes em `test/domain/kana/kana_chart_test.dart` com o catálogo real (`assets/catalog/catalog_ja_v1.json`): hiragana 105 itens (46/25/33/1), katakana 127 (46/25/33/23), ordem dos grupos e do catálogo; linhas あ行…ん行, が行…ぱ行, きゃ…ぴゃ, Extras; romaji あ "a", し "shi", しゃ "sha", ティ "ti", ファ "fa", ヴ "vu", ジェ "je" e os 21 estendidos da spec; ウォ ausente; っ/ッ/ー com o sinal e as 4 palavras com romaji (きって "kitte", コーヒー "koohii", ロボット "robotto")
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 6 (347)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
