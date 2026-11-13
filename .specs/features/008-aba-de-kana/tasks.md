@@ -365,9 +365,11 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Testes em `test/ui/kana_quiz_setup_test.dart`: grupos e linhas do alfabeto da aba; "Marcar todo o grupo" marca as linhas do grupo; "Começar" desativado sem marcação e ativo com uma linha; 360 px sem overflow
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 3
+- [x] Testes em `test/ui/kana_quiz_setup_test.dart`: grupos e linhas do alfabeto da aba; "Marcar todo o grupo" marca as linhas do grupo; "Começar" desativado sem marcação e ativo com uma linha; 360 px sem overflow
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 3 (402)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

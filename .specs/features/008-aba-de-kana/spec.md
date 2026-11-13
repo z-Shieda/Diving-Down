@@ -226,8 +226,8 @@ Pedido
 | PROG-04 | P1: Barras | Phase 1 (T04), Phase 3 (T10) | Implemented |
 | PROG-05 | P1: Barras | Phase 3 (T08) | Implemented |
 | PROG-06 | P1: Barras | Tasks | Pending |
-| QUIZ-01 | P1: Quiz | Tasks | Pending |
-| QUIZ-02 | P1: Quiz | Tasks | Pending |
+| QUIZ-01 | P1: Quiz | Phase 4 (T13) | In progress |
+| QUIZ-02 | P1: Quiz | Phase 4 (T13) | Implemented |
 | QUIZ-03 | P1: Quiz | Phase 1 (T05), Phase 4 (T14) | In progress |
 | QUIZ-04 | P1: Quiz | Phase 1 (T05), Phase 4 (T14) | In progress |
 | QUIZ-05 | P1: Quiz | Phase 1 (T05) | Implemented |
