@@ -51,6 +51,7 @@ Respostas de 2026-11-13 (AskUserQuestion), nas palavras do usuário:
 - T05: rodada sem linha marcada recusa com o código novo `RuleCode.kanaQuizNoRows` (texto "Marque ao menos uma linha." / "Select at least one row."), que entrou junto com o quiz para o app compilar; a tela já desativa "Começar" (QUIZ-02).
 - T05: nas perguntas de っ, ッ e ー as alternativas vêm só das palavras de exemplo do mesmo alfabeto (QUIZ-05): no hiragana são as 4 de っ; no katakana, as 8 de ッ e ー. O design falava das 12 palavras, mas misturar alfabetos feriria QUIZ-05.
 - T05: os kana da rodada saem do conjunto marcado embaralhado e repetido até 10, então com menos de 10 kana cada um aparece o mesmo número de vezes (±1).
+- T06: as abas usam `catalogHiraganaName`/`catalogKatakanaName` e a falha de adição usa `catalogAddFailed` ("Não foi possível adicionar o deck."), que já existiam na 005. "Kana", "Quiz" e "Extras" são iguais em pt e en e entraram na lista de nomes iguais do teste UI-01. Textos não ditados pela spec (escolhidos pelo agente): "Geral" (barra do alfabeto), "Com ゛ e ゜", "Exemplos", "Escolha o que treinar", "Pergunta N de 10", "Certo!", "Errado", "Errados".
 
 ---
 

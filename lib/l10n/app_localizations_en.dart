@@ -486,4 +486,102 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorKanaQuizNoRows => 'Select at least one row.';
+
+  @override
+  String get kanaTitle => 'Kana';
+
+  @override
+  String get kanaSourceCombined => 'Combined';
+
+  @override
+  String get kanaSourceReview => 'Review';
+
+  @override
+  String get kanaQuiz => 'Quiz';
+
+  @override
+  String get kanaGroupAll => 'Overall';
+
+  @override
+  String get kanaGroupBasic => 'Basic';
+
+  @override
+  String get kanaGroupVoiced => 'With ゛ and ゜';
+
+  @override
+  String get kanaGroupCombo => 'Combinations';
+
+  @override
+  String get kanaGroupExtra => 'Extras';
+
+  @override
+  String get kanaStatusNew => 'New';
+
+  @override
+  String get kanaStatusLearning => 'Learning';
+
+  @override
+  String get kanaStatusLearned => 'Learned';
+
+  @override
+  String kanaProgressCounts(int learned, int learning, int total) {
+    return '$learned learned · $learning learning · of $total';
+  }
+
+  @override
+  String kanaDeckMissing(String name) {
+    return 'The $name deck has not been added yet';
+  }
+
+  @override
+  String get kanaAddDeck => 'Add deck';
+
+  @override
+  String get kanaReviewDeck => 'Review deck';
+
+  @override
+  String get kanaSignDoubleConsonant => 'Doubles the next consonant';
+
+  @override
+  String get kanaSignLongVowel => 'Lengthens the previous vowel';
+
+  @override
+  String get kanaExamples => 'Examples';
+
+  @override
+  String get kanaQuizSetupTitle => 'Choose what to practice';
+
+  @override
+  String get kanaQuizSelectGroup => 'Select the whole group';
+
+  @override
+  String get kanaQuizStart => 'Start';
+
+  @override
+  String kanaQuizProgress(int current, int total) {
+    return 'Question $current of $total';
+  }
+
+  @override
+  String get kanaQuizCorrect => 'Correct!';
+
+  @override
+  String get kanaQuizWrong => 'Wrong';
+
+  @override
+  String get kanaQuizContinue => 'Continue';
+
+  @override
+  String kanaQuizScore(int correct, int total) {
+    return 'You got $correct of $total right';
+  }
+
+  @override
+  String get kanaQuizMistakes => 'Missed';
+
+  @override
+  String get kanaQuizPlayAgain => 'Play again';
+
+  @override
+  String get kanaQuizBack => 'Back';
 }

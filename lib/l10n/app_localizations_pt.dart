@@ -486,4 +486,102 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get errorKanaQuizNoRows => 'Marque ao menos uma linha.';
+
+  @override
+  String get kanaTitle => 'Kana';
+
+  @override
+  String get kanaSourceCombined => 'Somados';
+
+  @override
+  String get kanaSourceReview => 'Revisão';
+
+  @override
+  String get kanaQuiz => 'Quiz';
+
+  @override
+  String get kanaGroupAll => 'Geral';
+
+  @override
+  String get kanaGroupBasic => 'Básicos';
+
+  @override
+  String get kanaGroupVoiced => 'Com ゛ e ゜';
+
+  @override
+  String get kanaGroupCombo => 'Combinações';
+
+  @override
+  String get kanaGroupExtra => 'Extras';
+
+  @override
+  String get kanaStatusNew => 'Novo';
+
+  @override
+  String get kanaStatusLearning => 'Aprendendo';
+
+  @override
+  String get kanaStatusLearned => 'Aprendido';
+
+  @override
+  String kanaProgressCounts(int learned, int learning, int total) {
+    return '$learned aprendidos · $learning aprendendo · de $total';
+  }
+
+  @override
+  String kanaDeckMissing(String name) {
+    return 'O deck $name ainda não foi adicionado';
+  }
+
+  @override
+  String get kanaAddDeck => 'Adicionar deck';
+
+  @override
+  String get kanaReviewDeck => 'Revisar deck';
+
+  @override
+  String get kanaSignDoubleConsonant => 'Dobra a consoante seguinte';
+
+  @override
+  String get kanaSignLongVowel => 'Alonga a vogal anterior';
+
+  @override
+  String get kanaExamples => 'Exemplos';
+
+  @override
+  String get kanaQuizSetupTitle => 'Escolha o que treinar';
+
+  @override
+  String get kanaQuizSelectGroup => 'Marcar todo o grupo';
+
+  @override
+  String get kanaQuizStart => 'Começar';
+
+  @override
+  String kanaQuizProgress(int current, int total) {
+    return 'Pergunta $current de $total';
+  }
+
+  @override
+  String get kanaQuizCorrect => 'Certo!';
+
+  @override
+  String get kanaQuizWrong => 'Errado';
+
+  @override
+  String get kanaQuizContinue => 'Continuar';
+
+  @override
+  String kanaQuizScore(int correct, int total) {
+    return 'Acertou $correct de $total';
+  }
+
+  @override
+  String get kanaQuizMistakes => 'Errados';
+
+  @override
+  String get kanaQuizPlayAgain => 'Jogar de novo';
+
+  @override
+  String get kanaQuizBack => 'Voltar';
 }

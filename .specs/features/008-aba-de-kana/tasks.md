@@ -202,10 +202,12 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Chaves em `app_pt.arb` e `app_en.arb` (mesmo commit), `flutter gen-l10n`: Kana, Hiragana, Katakana, Somados/Revisão/Quiz, grupos, Extras, estados, "<A> aprendidos · <B> aprendendo · de <N>", aviso de deck, "Adicionar deck", "Revisar deck", "Não foi possível adicionar o deck.", explicações de っ e ー, Quiz, "Marcar todo o grupo", "Começar", "Continuar", "Acertou X de 10", "Jogar de novo", "Voltar"
-- [ ] Teste `test/l10n/kana_l10n_test.dart` compara cada valor novo em pt e en
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 1
+- [x] Chaves em `app_pt.arb` e `app_en.arb` (mesmo commit), `flutter gen-l10n`: Kana, Hiragana, Katakana, Somados/Revisão/Quiz, grupos, Extras, estados, "<A> aprendidos · <B> aprendendo · de <N>", aviso de deck, "Adicionar deck", "Revisar deck", "Não foi possível adicionar o deck.", explicações de っ e ー, Quiz, "Marcar todo o grupo", "Começar", "Continuar", "Acertou X de 10", "Jogar de novo", "Voltar"
+- [x] Teste `test/l10n/kana_l10n_test.dart` compara cada valor novo em pt e en
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 1 (374)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

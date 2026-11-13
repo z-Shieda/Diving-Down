@@ -877,6 +877,186 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Marque ao menos uma linha.'**
   String get errorKanaQuizNoRows;
+
+  /// No description provided for @kanaTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Kana'**
+  String get kanaTitle;
+
+  /// No description provided for @kanaSourceCombined.
+  ///
+  /// In pt, this message translates to:
+  /// **'Somados'**
+  String get kanaSourceCombined;
+
+  /// No description provided for @kanaSourceReview.
+  ///
+  /// In pt, this message translates to:
+  /// **'Revisão'**
+  String get kanaSourceReview;
+
+  /// No description provided for @kanaQuiz.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quiz'**
+  String get kanaQuiz;
+
+  /// No description provided for @kanaGroupAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Geral'**
+  String get kanaGroupAll;
+
+  /// No description provided for @kanaGroupBasic.
+  ///
+  /// In pt, this message translates to:
+  /// **'Básicos'**
+  String get kanaGroupBasic;
+
+  /// No description provided for @kanaGroupVoiced.
+  ///
+  /// In pt, this message translates to:
+  /// **'Com ゛ e ゜'**
+  String get kanaGroupVoiced;
+
+  /// No description provided for @kanaGroupCombo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Combinações'**
+  String get kanaGroupCombo;
+
+  /// No description provided for @kanaGroupExtra.
+  ///
+  /// In pt, this message translates to:
+  /// **'Extras'**
+  String get kanaGroupExtra;
+
+  /// No description provided for @kanaStatusNew.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo'**
+  String get kanaStatusNew;
+
+  /// No description provided for @kanaStatusLearning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aprendendo'**
+  String get kanaStatusLearning;
+
+  /// No description provided for @kanaStatusLearned.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aprendido'**
+  String get kanaStatusLearned;
+
+  /// No description provided for @kanaProgressCounts.
+  ///
+  /// In pt, this message translates to:
+  /// **'{learned} aprendidos · {learning} aprendendo · de {total}'**
+  String kanaProgressCounts(int learned, int learning, int total);
+
+  /// No description provided for @kanaDeckMissing.
+  ///
+  /// In pt, this message translates to:
+  /// **'O deck {name} ainda não foi adicionado'**
+  String kanaDeckMissing(String name);
+
+  /// No description provided for @kanaAddDeck.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar deck'**
+  String get kanaAddDeck;
+
+  /// No description provided for @kanaReviewDeck.
+  ///
+  /// In pt, this message translates to:
+  /// **'Revisar deck'**
+  String get kanaReviewDeck;
+
+  /// No description provided for @kanaSignDoubleConsonant.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dobra a consoante seguinte'**
+  String get kanaSignDoubleConsonant;
+
+  /// No description provided for @kanaSignLongVowel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alonga a vogal anterior'**
+  String get kanaSignLongVowel;
+
+  /// No description provided for @kanaExamples.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exemplos'**
+  String get kanaExamples;
+
+  /// No description provided for @kanaQuizSetupTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha o que treinar'**
+  String get kanaQuizSetupTitle;
+
+  /// No description provided for @kanaQuizSelectGroup.
+  ///
+  /// In pt, this message translates to:
+  /// **'Marcar todo o grupo'**
+  String get kanaQuizSelectGroup;
+
+  /// No description provided for @kanaQuizStart.
+  ///
+  /// In pt, this message translates to:
+  /// **'Começar'**
+  String get kanaQuizStart;
+
+  /// No description provided for @kanaQuizProgress.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pergunta {current} de {total}'**
+  String kanaQuizProgress(int current, int total);
+
+  /// No description provided for @kanaQuizCorrect.
+  ///
+  /// In pt, this message translates to:
+  /// **'Certo!'**
+  String get kanaQuizCorrect;
+
+  /// No description provided for @kanaQuizWrong.
+  ///
+  /// In pt, this message translates to:
+  /// **'Errado'**
+  String get kanaQuizWrong;
+
+  /// No description provided for @kanaQuizContinue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar'**
+  String get kanaQuizContinue;
+
+  /// No description provided for @kanaQuizScore.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acertou {correct} de {total}'**
+  String kanaQuizScore(int correct, int total);
+
+  /// No description provided for @kanaQuizMistakes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Errados'**
+  String get kanaQuizMistakes;
+
+  /// No description provided for @kanaQuizPlayAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Jogar de novo'**
+  String get kanaQuizPlayAgain;
+
+  /// No description provided for @kanaQuizBack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar'**
+  String get kanaQuizBack;
 }
 
 class _AppLocalizationsDelegate

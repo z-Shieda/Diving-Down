@@ -1,0 +1,126 @@
+import 'dart:ui';
+
+import 'package:diving_down/domain/rule_error.dart';
+import 'package:diving_down/l10n/app_localizations.dart';
+import 'package:diving_down/l10n/rule_messages.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('NAV-02 textos da tela de kana em pt e en', () {
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    final en = lookupAppLocalizations(const Locale('en'));
+    const noRows = RuleError(RuleCode.kanaQuizNoRows);
+
+    // (chave, português, inglês), valor a valor.
+    final texts = <(String, String, String)>[
+      ('kanaTitle', pt.kanaTitle, en.kanaTitle),
+      ('catalogHiraganaName', pt.catalogHiraganaName, en.catalogHiraganaName),
+      ('catalogKatakanaName', pt.catalogKatakanaName, en.catalogKatakanaName),
+      ('kanaSourceCombined', pt.kanaSourceCombined, en.kanaSourceCombined),
+      ('kanaSourceReview', pt.kanaSourceReview, en.kanaSourceReview),
+      ('kanaQuiz', pt.kanaQuiz, en.kanaQuiz),
+      ('kanaGroupAll', pt.kanaGroupAll, en.kanaGroupAll),
+      ('kanaGroupBasic', pt.kanaGroupBasic, en.kanaGroupBasic),
+      ('kanaGroupVoiced', pt.kanaGroupVoiced, en.kanaGroupVoiced),
+      ('kanaGroupCombo', pt.kanaGroupCombo, en.kanaGroupCombo),
+      ('kanaGroupExtra', pt.kanaGroupExtra, en.kanaGroupExtra),
+      ('kanaStatusNew', pt.kanaStatusNew, en.kanaStatusNew),
+      ('kanaStatusLearning', pt.kanaStatusLearning, en.kanaStatusLearning),
+      ('kanaStatusLearned', pt.kanaStatusLearned, en.kanaStatusLearned),
+      ('kanaProgressCounts', pt.kanaProgressCounts(2, 3, 46), en.kanaProgressCounts(2, 3, 46)),
+      ('kanaDeckMissing', pt.kanaDeckMissing('Hiragana'), en.kanaDeckMissing('Hiragana')),
+      ('kanaAddDeck', pt.kanaAddDeck, en.kanaAddDeck),
+      ('kanaReviewDeck', pt.kanaReviewDeck, en.kanaReviewDeck),
+      ('catalogAddFailed', pt.catalogAddFailed, en.catalogAddFailed),
+      ('kanaSignDoubleConsonant', pt.kanaSignDoubleConsonant, en.kanaSignDoubleConsonant),
+      ('kanaSignLongVowel', pt.kanaSignLongVowel, en.kanaSignLongVowel),
+      ('kanaExamples', pt.kanaExamples, en.kanaExamples),
+      ('kanaQuizSetupTitle', pt.kanaQuizSetupTitle, en.kanaQuizSetupTitle),
+      ('kanaQuizSelectGroup', pt.kanaQuizSelectGroup, en.kanaQuizSelectGroup),
+      ('kanaQuizStart', pt.kanaQuizStart, en.kanaQuizStart),
+      ('kanaQuizProgress', pt.kanaQuizProgress(3, 10), en.kanaQuizProgress(3, 10)),
+      ('kanaQuizCorrect', pt.kanaQuizCorrect, en.kanaQuizCorrect),
+      ('kanaQuizWrong', pt.kanaQuizWrong, en.kanaQuizWrong),
+      ('kanaQuizContinue', pt.kanaQuizContinue, en.kanaQuizContinue),
+      ('kanaQuizScore', pt.kanaQuizScore(7, 10), en.kanaQuizScore(7, 10)),
+      ('kanaQuizMistakes', pt.kanaQuizMistakes, en.kanaQuizMistakes),
+      ('kanaQuizPlayAgain', pt.kanaQuizPlayAgain, en.kanaQuizPlayAgain),
+      ('kanaQuizBack', pt.kanaQuizBack, en.kanaQuizBack),
+      ('errorKanaQuizNoRows', ruleMessage(pt, noRows), ruleMessage(en, noRows)),
+    ];
+
+    expect([for (final t in texts) (t.$1, t.$2)], [
+      ('kanaTitle', 'Kana'),
+      ('catalogHiraganaName', 'Hiragana'),
+      ('catalogKatakanaName', 'Katakana'),
+      ('kanaSourceCombined', 'Somados'),
+      ('kanaSourceReview', 'Revisão'),
+      ('kanaQuiz', 'Quiz'),
+      ('kanaGroupAll', 'Geral'),
+      ('kanaGroupBasic', 'Básicos'),
+      ('kanaGroupVoiced', 'Com ゛ e ゜'),
+      ('kanaGroupCombo', 'Combinações'),
+      ('kanaGroupExtra', 'Extras'),
+      ('kanaStatusNew', 'Novo'),
+      ('kanaStatusLearning', 'Aprendendo'),
+      ('kanaStatusLearned', 'Aprendido'),
+      ('kanaProgressCounts', '2 aprendidos · 3 aprendendo · de 46'),
+      ('kanaDeckMissing', 'O deck Hiragana ainda não foi adicionado'),
+      ('kanaAddDeck', 'Adicionar deck'),
+      ('kanaReviewDeck', 'Revisar deck'),
+      ('catalogAddFailed', 'Não foi possível adicionar o deck.'),
+      ('kanaSignDoubleConsonant', 'Dobra a consoante seguinte'),
+      ('kanaSignLongVowel', 'Alonga a vogal anterior'),
+      ('kanaExamples', 'Exemplos'),
+      ('kanaQuizSetupTitle', 'Escolha o que treinar'),
+      ('kanaQuizSelectGroup', 'Marcar todo o grupo'),
+      ('kanaQuizStart', 'Começar'),
+      ('kanaQuizProgress', 'Pergunta 3 de 10'),
+      ('kanaQuizCorrect', 'Certo!'),
+      ('kanaQuizWrong', 'Errado'),
+      ('kanaQuizContinue', 'Continuar'),
+      ('kanaQuizScore', 'Acertou 7 de 10'),
+      ('kanaQuizMistakes', 'Errados'),
+      ('kanaQuizPlayAgain', 'Jogar de novo'),
+      ('kanaQuizBack', 'Voltar'),
+      ('errorKanaQuizNoRows', 'Marque ao menos uma linha.'),
+    ]);
+
+    expect([for (final t in texts) (t.$1, t.$3)], [
+      ('kanaTitle', 'Kana'),
+      ('catalogHiraganaName', 'Hiragana'),
+      ('catalogKatakanaName', 'Katakana'),
+      ('kanaSourceCombined', 'Combined'),
+      ('kanaSourceReview', 'Review'),
+      ('kanaQuiz', 'Quiz'),
+      ('kanaGroupAll', 'Overall'),
+      ('kanaGroupBasic', 'Basic'),
+      ('kanaGroupVoiced', 'With ゛ and ゜'),
+      ('kanaGroupCombo', 'Combinations'),
+      ('kanaGroupExtra', 'Extras'),
+      ('kanaStatusNew', 'New'),
+      ('kanaStatusLearning', 'Learning'),
+      ('kanaStatusLearned', 'Learned'),
+      ('kanaProgressCounts', '2 learned · 3 learning · of 46'),
+      ('kanaDeckMissing', 'The Hiragana deck has not been added yet'),
+      ('kanaAddDeck', 'Add deck'),
+      ('kanaReviewDeck', 'Review deck'),
+      ('catalogAddFailed', 'Could not add the deck.'),
+      ('kanaSignDoubleConsonant', 'Doubles the next consonant'),
+      ('kanaSignLongVowel', 'Lengthens the previous vowel'),
+      ('kanaExamples', 'Examples'),
+      ('kanaQuizSetupTitle', 'Choose what to practice'),
+      ('kanaQuizSelectGroup', 'Select the whole group'),
+      ('kanaQuizStart', 'Start'),
+      ('kanaQuizProgress', 'Question 3 of 10'),
+      ('kanaQuizCorrect', 'Correct!'),
+      ('kanaQuizWrong', 'Wrong'),
+      ('kanaQuizContinue', 'Continue'),
+      ('kanaQuizScore', 'You got 7 of 10 right'),
+      ('kanaQuizMistakes', 'Missed'),
+      ('kanaQuizPlayAgain', 'Play again'),
+      ('kanaQuizBack', 'Back'),
+      ('errorKanaQuizNoRows', 'Select at least one row.'),
+    ]);
+  });
+}

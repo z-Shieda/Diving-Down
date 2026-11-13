@@ -35,6 +35,9 @@ void main() {
       'settingsEnglish',
       'catalogHiraganaName',
       'catalogKatakanaName',
+      'kanaTitle',
+      'kanaQuiz',
+      'kanaGroupExtra',
     };
     final pt = readArb('app_pt.arb');
     final en = readArb('app_en.arb');

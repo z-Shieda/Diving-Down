@@ -274,5 +274,59 @@
     }
   },
   "catalogAddFailed": "Não foi possível adicionar o deck.",
-  "errorKanaQuizNoRows": "Marque ao menos uma linha."
+  "errorKanaQuizNoRows": "Marque ao menos uma linha.",
+  "kanaTitle": "Kana",
+  "kanaSourceCombined": "Somados",
+  "kanaSourceReview": "Revisão",
+  "kanaQuiz": "Quiz",
+  "kanaGroupAll": "Geral",
+  "kanaGroupBasic": "Básicos",
+  "kanaGroupVoiced": "Com ゛ e ゜",
+  "kanaGroupCombo": "Combinações",
+  "kanaGroupExtra": "Extras",
+  "kanaStatusNew": "Novo",
+  "kanaStatusLearning": "Aprendendo",
+  "kanaStatusLearned": "Aprendido",
+  "kanaProgressCounts": "{learned} aprendidos · {learning} aprendendo · de {total}",
+  "@kanaProgressCounts": {
+    "placeholders": {
+      "learned": {"type": "int"},
+      "learning": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "kanaDeckMissing": "O deck {name} ainda não foi adicionado",
+  "@kanaDeckMissing": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "kanaAddDeck": "Adicionar deck",
+  "kanaReviewDeck": "Revisar deck",
+  "kanaSignDoubleConsonant": "Dobra a consoante seguinte",
+  "kanaSignLongVowel": "Alonga a vogal anterior",
+  "kanaExamples": "Exemplos",
+  "kanaQuizSetupTitle": "Escolha o que treinar",
+  "kanaQuizSelectGroup": "Marcar todo o grupo",
+  "kanaQuizStart": "Começar",
+  "kanaQuizProgress": "Pergunta {current} de {total}",
+  "@kanaQuizProgress": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "kanaQuizCorrect": "Certo!",
+  "kanaQuizWrong": "Errado",
+  "kanaQuizContinue": "Continuar",
+  "kanaQuizScore": "Acertou {correct} de {total}",
+  "@kanaQuizScore": {
+    "placeholders": {
+      "correct": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "kanaQuizMistakes": "Errados",
+  "kanaQuizPlayAgain": "Jogar de novo",
+  "kanaQuizBack": "Voltar"
 }

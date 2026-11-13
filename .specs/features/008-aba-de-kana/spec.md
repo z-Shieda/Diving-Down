@@ -202,7 +202,7 @@ Pedido
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
 | NAV-01 | P1: Abrir a tela | Tasks | Pending |
-| NAV-02 | P1: Abrir a tela | Tasks | Pending |
+| NAV-02 | P1: Abrir a tela | Phase 2 (T06), Phase 3 (T12) | In progress |
 | NAV-03 | P1: Abrir a tela | Tasks | Pending |
 | BOARD-01 | P1: Quadro | Phase 1 (T02), Phase 3 (T09) | In progress |
 | BOARD-02 | P1: Quadro | Tasks | Pending |
