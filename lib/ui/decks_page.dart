@@ -22,6 +22,7 @@ import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
 import 'anki_import_page.dart';
 import 'cards_page.dart';
+import 'catalog_page.dart';
 import 'lessons_page.dart';
 import 'settings_page.dart';
 
@@ -144,6 +145,7 @@ class DecksPage extends StatefulWidget {
     required this.theme,
     required this.reading,
     this.loadLessonPack = loadBundledLessonPack,
+    this.loadCatalog = loadBundledCatalog,
     this.files = const FilePickerDeckFiles(),
     this.readApkg = ApkgReader.readInIsolate,
     this.ankiImport,
@@ -157,6 +159,7 @@ class DecksPage extends StatefulWidget {
   final ThemeController theme;
   final ReadingSettings reading;
   final LessonPackLoader loadLessonPack;
+  final CatalogLoader loadCatalog;
   final DeckFiles files;
   final ApkgRead readApkg;
 
@@ -337,6 +340,14 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
     await _controller.load();
   }
 
+  /// CAT-01: o catálogo. Ao voltar, a lista mostra os decks adicionados.
+  Future<void> _openCatalog() async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => CatalogPage(db: widget.db, loadCatalog: widget.loadCatalog, now: widget.now),
+    ));
+    await _controller.load();
+  }
+
   /// EDIT-05: só apaga depois da confirmação.
   Future<void> _deleteDeck(Deck deck) async {
     final l = AppLocalizations.of(context);
@@ -372,6 +383,11 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
             icon: const Icon(Icons.file_open),
             tooltip: l.importDeck,
             onPressed: _readingApkg ? null : _importDeck,
+          ),
+          IconButton(
+            icon: const Icon(Icons.library_add),
+            tooltip: l.catalogTitle,
+            onPressed: _openCatalog,
           ),
           IconButton(
             icon: const Icon(Icons.settings),

@@ -333,12 +333,14 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Testes de widget em `test/ui/catalog_flow_test.dart`, com gestos na tela real:
+- [x] Testes de widget em `test/ui/catalog_flow_test.dart`, com gestos na tela real:
  - abrir pelo ícone "Conteúdo pronto" e voltar com o deck novo na lista
  - `CAT-04 apagar o deck volta Adicionar`: adicionar Hiragana, apagar pela lista de decks (menu, confirmar), abrir o catálogo e ver "Adicionar" no Hiragana
  - `CAT-05 renomear o deck mantém Já adicionado`: adicionar Katakana, renomear para "Meu katakana" pela lista, abrir o catálogo e ver "Já adicionado" no Katakana
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: contagem anterior + pelo menos 3 (anotar)
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: contagem anterior + pelo menos 3 (334)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick
