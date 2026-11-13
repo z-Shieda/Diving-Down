@@ -408,13 +408,15 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Testes de widget em `test/ui/catalog_review_test.dart`:
+- [x] Testes de widget em `test/ui/catalog_review_test.dart`:
  - `KANA-05 revisão de kana sem linha de leitura`: deck Hiragana adicionado, revisar, "Mostrar verso": o romaji aparece e nenhuma linha de leitura (nem "Toque para ver a leitura"), com "Mostrar romaji" e "Mostrar kana" ligados e desligados
  - verso de 生 (o kanji com mais leituras) a 360×640 sem erro de layout, com as 4 linhas visíveis ao rolar e os botões de resposta alcançáveis
-- [ ] Testes da revisão da 002 e da 003 (`review_page_test.dart`, `review_romaji_test.dart`) continuam verdes
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] `flutter build apk --debug` passa
-- [ ] Test count: contagem anterior + pelo menos 2 (anotar)
+- [x] Testes da revisão da 002 e da 003 (`review_page_test.dart`, `review_romaji_test.dart`) continuam verdes
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] `flutter build apk --debug` passa
+- [x] Test count: contagem anterior + pelo menos 2 (339)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: build

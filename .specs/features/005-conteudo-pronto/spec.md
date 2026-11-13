@@ -155,10 +155,10 @@ Regras que continuam valendo: tema escuro nas telas novas (THEME-05), telas a 36
 | KANA-02 | P1: Decks de kana | Phase 2 (T06) | Implemented |
 | KANA-03 | P1: Decks de kana | Phase 1 (T02, T06) | Implemented |
 | KANA-04 | P1: Decks de kana | Phase 2 (T06) | Implemented |
-| KANA-05 | P1: Decks de kana | Phase 1 (T02) | In progress |
+| KANA-05 | P1: Decks de kana | Phase 1 (T02), Phase 3 (T14) | Implemented |
 | KANJI-01 | P1: Kanji básicos | Phase 2 (T06) | Implemented |
 | KANJI-02 | P1: Kanji básicos | Phase 1 (T02, T06) | Implemented |
-| KANJI-03 | P1: Kanji básicos | Phase 1 (T02, T06) | In progress |
+| KANJI-03 | P1: Kanji básicos | Phase 1 (T02, T06), Phase 3 (T14) | Implemented |
 | KANJI-04 | P1: Kanji básicos | Phase 2 (T06) | Implemented |
 | PACK2-01 | P1: Segundo pacote | Phase 1 (T04), Phase 3 (T12) | Implemented |
 | PACK2-02 | P1: Segundo pacote | Phase 2 (T08) | Implemented |

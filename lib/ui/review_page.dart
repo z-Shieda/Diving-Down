@@ -62,8 +62,9 @@ class _ReviewPageState extends State<ReviewPage> {
     final text = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(title: Text(l.review)),
+      // KANJI-03: o verso do kanji pode passar da altura da tela; o cartão rola.
       body: Center(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: session.finished ? _finished(l, text) : _card(l, text, session.current!),
         ),
