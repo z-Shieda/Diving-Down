@@ -153,12 +153,12 @@ Regras que continuam valendo: tema escuro nas telas novas (THEME-05), telas a 36
 | CAT-09 | P1: Catálogo | Design | Pending |
 | KANA-01 | P1: Decks de kana | Design | Pending |
 | KANA-02 | P1: Decks de kana | Design | Pending |
-| KANA-03 | P1: Decks de kana | Design | Pending |
+| KANA-03 | P1: Decks de kana | Phase 1 (T02) | In progress |
 | KANA-04 | P1: Decks de kana | Design | Pending |
-| KANA-05 | P1: Decks de kana | Design | Pending |
+| KANA-05 | P1: Decks de kana | Phase 1 (T02) | In progress |
 | KANJI-01 | P1: Kanji básicos | Design | Pending |
-| KANJI-02 | P1: Kanji básicos | Design | Pending |
-| KANJI-03 | P1: Kanji básicos | Design | Pending |
+| KANJI-02 | P1: Kanji básicos | Phase 1 (T02) | In progress |
+| KANJI-03 | P1: Kanji básicos | Phase 1 (T02) | In progress |
 | KANJI-04 | P1: Kanji básicos | Design | Pending |
 | PACK2-01 | P1: Segundo pacote | Design | Pending |
 | PACK2-02 | P1: Segundo pacote | Design | Pending |

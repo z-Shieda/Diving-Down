@@ -102,10 +102,12 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Testes em `test/domain/catalog/catalog_test.dart` com um catálogo de teste (2 kana, 2 kanji): verso de し = "shi", ん = "n", しゃ = "sha", じゃ = "ja", ツ = "tsu"; leitura nula em todos; frente do kanji = só o kanji; verso de 日 = `dia; sol\nニチ、ジツ\nひ、か\n日本 (にほん) Japão`; kanji sem kun não tem a linha de kun; `cardCount`
-- [ ] Recusa clara (`FormatException`) para `tipo` ou `versao_formato` diferentes
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: contagem anterior + pelo menos 6 (anotar)
+- [x] Testes em `test/domain/catalog/catalog_test.dart` com um catálogo de teste (2 kana, 2 kanji): verso de し = "shi", ん = "n", しゃ = "sha", じゃ = "ja", ツ = "tsu"; leitura nula em todos; frente do kanji = só o kanji; verso de 日 = `dia; sol\nニチ、ジツ\nひ、か\n日本 (にほん) Japão`; kanji sem kun não tem a linha de kun; `cardCount`
+- [x] Recusa clara (`FormatException`) para `tipo` ou `versao_formato` diferentes
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: contagem anterior + pelo menos 6 (302)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
