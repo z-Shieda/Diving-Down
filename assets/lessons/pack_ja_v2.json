@@ -1,0 +1,2658 @@
+{
+ "pacote": "ja-v2",
+ "licenca": "CC BY-SA 4.0",
+ "fontes": [
+  {
+   "nome": "JMdict (EDRDG)",
+   "licenca": "CC BY-SA 4.0",
+   "site": "https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project"
+  },
+  {
+   "nome": "Tatoeba",
+   "licenca": "CC BY 2.0 FR",
+   "site": "https://tatoeba.org"
+  }
+ ],
+ "licoes": [
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 31 - Pessoas e quantidades",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "良い",
+     "kana": "よい",
+     "traducao": "bom",
+     "exemplo": "良くなりました。",
+     "exemplo_traducao": "Melhorou.",
+     "frequencia": 2084
+    },
+    {
+     "escrita": "我々",
+     "kana": "われわれ",
+     "traducao": "nós",
+     "exemplo": "我々は夕方ここに着いた。",
+     "exemplo_traducao": "Nós chegamos aqui à noite.",
+     "frequencia": 1668
+    },
+    {
+     "escrita": "多く",
+     "kana": "おおく",
+     "traducao": "muitos; muito",
+     "exemplo": "日本には多くの伝説がある。",
+     "exemplo_traducao": "Há muitas lendas no Japão.",
+     "frequencia": 840
+    },
+    {
+     "escrita": "過ぎる",
+     "kana": "すぎる",
+     "traducao": "passar; exceder",
+     "exemplo": "このスープは、しょっぱ過ぎて飲めないよ。",
+     "exemplo_traducao": "Essa sopa está tão salgada que não dá pra tomar!",
+     "frequencia": 730
+    },
+    {
+     "escrita": "方",
+     "kana": "ほう",
+     "traducao": "lado; direção",
+     "exemplo": "彼らは出口のほうに進んだ。",
+     "exemplo_traducao": "Eles foram em direção à saída.",
+     "frequencia": 640
+    },
+    {
+     "escrita": "人々",
+     "kana": "ひとびと",
+     "traducao": "pessoas",
+     "exemplo": "公園は人々でいっぱいでした。",
+     "exemplo_traducao": "O parque estava cheio de gente.",
+     "frequencia": 604
+    },
+    {
+     "escrita": "大きな",
+     "kana": "おおきな",
+     "traducao": "grande",
+     "exemplo": "その台風はその村に大きな被害を与えた。",
+     "exemplo_traducao": "Esse tufão causou muitos danos a essa vila.",
+     "frequencia": 535
+    },
+    {
+     "escrita": "内",
+     "kana": "うち",
+     "traducao": "dentro; parte de dentro",
+     "exemplo": "うちはうち、そとはそと。",
+     "exemplo_traducao": "Nossa casa é nossa casa, lá fora é lá fora.",
+     "frequencia": 520
+    },
+    {
+     "escrita": "間",
+     "kana": "あいだ",
+     "traducao": "intervalo; entre",
+     "exemplo": "二人の間がしっくり行かない。",
+     "exemplo_traducao": "Eles não ficam bem juntos.",
+     "frequencia": 510
+    },
+    {
+     "escrita": "誰も",
+     "kana": "だれも",
+     "traducao": "ninguém; todo mundo",
+     "exemplo": "誰も落第しなかった。",
+     "exemplo_traducao": "Ninguém ficou reprovado.",
+     "frequencia": 507
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 32 - Ideias e amigos",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "考え",
+     "kana": "かんがえ",
+     "traducao": "ideia; pensamento",
+     "exemplo": "僕は君の考えには賛成できない。",
+     "exemplo_traducao": "Não consigo concordar com sua ideia.",
+     "frequencia": 469
+    },
+    {
+     "escrita": "何も",
+     "kana": "なにも",
+     "traducao": "nada",
+     "exemplo": "彼女はなにも言わなかった。",
+     "exemplo_traducao": "Ela não disse nada.",
+     "frequencia": 469
+    },
+    {
+     "escrita": "本当",
+     "kana": "ほんとう",
+     "traducao": "verdade",
+     "exemplo": "本当の筈がない。",
+     "exemplo_traducao": "Não pode ser verdade.",
+     "frequencia": 447
+    },
+    {
+     "escrita": "友人",
+     "kana": "ゆうじん",
+     "traducao": "amigo",
+     "exemplo": "友人の家は大家族です。",
+     "exemplo_traducao": "Meu amigo tem uma grande família.",
+     "frequencia": 441
+    },
+    {
+     "escrita": "すぐ",
+     "kana": "すぐ",
+     "traducao": "logo; imediatamente",
+     "exemplo": "すぐ出かける必要はないよ。",
+     "exemplo_traducao": "Não há necessidade de sair imediatamente.",
+     "frequencia": 438
+    },
+    {
+     "escrita": "そう",
+     "kana": "そう",
+     "traducao": "assim",
+     "exemplo": "私もそう思う。",
+     "exemplo_traducao": "Eu também acho.",
+     "frequencia": 392
+    },
+    {
+     "escrita": "しあい",
+     "kana": "しあい",
+     "traducao": "partida; jogo",
+     "exemplo": "野球の試合をしよう。",
+     "exemplo_traducao": "Vamos jogar uma partida de beisebol.",
+     "frequencia": 388
+    },
+    {
+     "escrita": "子",
+     "kana": "こ",
+     "traducao": "criança; filho",
+     "exemplo": "あの子が来たとき、君は何をしていたんだ。",
+     "exemplo_traducao": "O que você estava fazendo quando ela veio?",
+     "frequencia": 360
+    },
+    {
+     "escrita": "船",
+     "kana": "ふね",
+     "traducao": "navio; barco",
+     "exemplo": "船が波に浮かんでいた。",
+     "exemplo_traducao": "O navio navegou sobre as ondas.",
+     "frequencia": 336
+    },
+    {
+     "escrita": "すばらしい",
+     "kana": "すばらしい",
+     "traducao": "maravilhoso",
+     "exemplo": "それは本当にすばらしいです。",
+     "exemplo_traducao": "Isso é maravilhoso!",
+     "frequencia": 334
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 33 - Escolher e vestir",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "女の子",
+     "kana": "おんなのこ",
+     "traducao": "menina",
+     "exemplo": "女の子達はどこにいるの？",
+     "exemplo_traducao": "cadê as meninas?",
+     "frequencia": 333
+    },
+    {
+     "escrita": "誰か",
+     "kana": "だれか",
+     "traducao": "alguém",
+     "exemplo": "誰か乗せてってほしい人いる？",
+     "exemplo_traducao": "Alguém quer uma carona?",
+     "frequencia": 332
+    },
+    {
+     "escrita": "求める",
+     "kana": "もとめる",
+     "traducao": "pedir; buscar",
+     "exemplo": "ライオンは餌を求めて相争った。",
+     "exemplo_traducao": "Os leões brigaram por comida.",
+     "frequencia": 331
+    },
+    {
+     "escrita": "開ける",
+     "kana": "あける",
+     "traducao": "abrir",
+     "exemplo": "窓をあけておくな。",
+     "exemplo_traducao": "Não deixe a janela aberta.",
+     "frequencia": 330
+    },
+    {
+     "escrita": "上手",
+     "kana": "じょうず",
+     "traducao": "habilidoso; bom em",
+     "exemplo": "料理が上手ですね。",
+     "exemplo_traducao": "Você cozinha bem.",
+     "frequencia": 329
+    },
+    {
+     "escrita": "着る",
+     "kana": "きる",
+     "traducao": "vestir",
+     "exemplo": "彼女はすばやく服を着た。",
+     "exemplo_traducao": "Ela se vestiu rapidamente.",
+     "frequencia": 328
+    },
+    {
+     "escrita": "選ぶ",
+     "kana": "えらぶ",
+     "traducao": "escolher",
+     "exemplo": "どうやって新鮮な魚をえらぶのですか。",
+     "exemplo_traducao": "Como se escolhe peixe fresco?",
+     "frequencia": 324
+    },
+    {
+     "escrita": "警察",
+     "kana": "けいさつ",
+     "traducao": "polícia",
+     "exemplo": "警察を呼んで！",
+     "exemplo_traducao": "Ligue para a polícia.",
+     "frequencia": 323
+    },
+    {
+     "escrita": "急ぐ",
+     "kana": "いそぐ",
+     "traducao": "apressar-se",
+     "exemplo": "急ぐと無駄が出来る。",
+     "exemplo_traducao": "A pressa produz lixo.",
+     "frequencia": 318
+    },
+    {
+     "escrita": "雪",
+     "kana": "ゆき",
+     "traducao": "neve",
+     "exemplo": "雨は雪に変わった。",
+     "exemplo_traducao": "A chuva se transformou em neve.",
+     "frequencia": 317
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 34 - Fatos e viagens",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "重要",
+     "kana": "じゅうよう",
+     "traducao": "importante",
+     "exemplo": "量より質が重要だ。",
+     "exemplo_traducao": "Qualidade é mais importante do que quantidade.",
+     "frequencia": 316
+    },
+    {
+     "escrita": "必ず",
+     "kana": "かならず",
+     "traducao": "sem falta",
+     "exemplo": "離れる前に必ず火を消しなさい。",
+     "exemplo_traducao": "Antes que você se afaste, esteja certo de apagar o fogo.",
+     "frequencia": 316
+    },
+    {
+     "escrita": "最近",
+     "kana": "さいきん",
+     "traducao": "recentemente",
+     "exemplo": "それは最近の写真？",
+     "exemplo_traducao": "Essa é uma foto recente?",
+     "frequencia": 314
+    },
+    {
+     "escrita": "事実",
+     "kana": "じじつ",
+     "traducao": "fato",
+     "exemplo": "彼はまだ事実を知らない。",
+     "exemplo_traducao": "Ele ainda não sabe a verdade.",
+     "frequencia": 314
+    },
+    {
+     "escrita": "眠る",
+     "kana": "ねむる",
+     "traducao": "dormir",
+     "exemplo": "彼は眠っている。",
+     "exemplo_traducao": "Ele está dormindo.",
+     "frequencia": 314
+    },
+    {
+     "escrita": "送る",
+     "kana": "おくる",
+     "traducao": "enviar",
+     "exemplo": "私は彼女を家まで送った。",
+     "exemplo_traducao": "Eu a levei até em casa.",
+     "frequencia": 313
+    },
+    {
+     "escrita": "強い",
+     "kana": "つよい",
+     "traducao": "forte",
+     "exemplo": "彼は何て強いんだ。",
+     "exemplo_traducao": "Como ele é forte!",
+     "frequencia": 311
+    },
+    {
+     "escrita": "窓",
+     "kana": "まど",
+     "traducao": "janela",
+     "exemplo": "窓をあけておくな。",
+     "exemplo_traducao": "Não deixe a janela aberta.",
+     "frequencia": 310
+    },
+    {
+     "escrita": "ホテル",
+     "kana": "ホテル",
+     "traducao": "hotel",
+     "exemplo": "この辺にホテルはありますか。",
+     "exemplo_traducao": "Tem algum hotel na região ?",
+     "frequencia": 309
+    },
+    {
+     "escrita": "運転",
+     "kana": "うんてん",
+     "traducao": "dirigir; condução",
+     "exemplo": "トムは車を運転した。",
+     "exemplo_traducao": "Tom dirigiu o carro.",
+     "frequencia": 308
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 35 - Escola e decisões",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "宿題",
+     "kana": "しゅくだい",
+     "traducao": "lição de casa",
+     "exemplo": "宿題を一緒にしよう。",
+     "exemplo_traducao": "Vamos fazer a tarefa juntos.",
+     "frequencia": 308
+    },
+    {
+     "escrita": "一人で",
+     "kana": "ひとりで",
+     "traducao": "sozinho",
+     "exemplo": "この人形、一人で作ったの？",
+     "exemplo_traducao": "Você fez essa boneca sozinho?",
+     "frequencia": 307
+    },
+    {
+     "escrita": "呼ぶ",
+     "kana": "よぶ",
+     "traducao": "chamar",
+     "exemplo": "警察を呼んで！",
+     "exemplo_traducao": "Ligue para a polícia.",
+     "frequencia": 306
+    },
+    {
+     "escrita": "全部",
+     "kana": "ぜんぶ",
+     "traducao": "tudo",
+     "exemplo": "彼女はどうにか自分でバッグ全部を運んだ。",
+     "exemplo_traducao": "De uma maneira ou de outra ela conseguiu carregar todas suas bolsas.",
+     "frequencia": 303
+    },
+    {
+     "escrita": "人生",
+     "kana": "じんせい",
+     "traducao": "vida",
+     "exemplo": "人生は旅のようなものだ。",
+     "exemplo_traducao": "A vida parece uma viagem.",
+     "frequencia": 298
+    },
+    {
+     "escrita": "注意",
+     "kana": "ちゅうい",
+     "traducao": "atenção; cuidado",
+     "exemplo": "猛犬に注意！",
+     "exemplo_traducao": "Cuidado com o cão!",
+     "frequencia": 297
+    },
+    {
+     "escrita": "笑う",
+     "kana": "わらう",
+     "traducao": "rir",
+     "exemplo": "彼はみんなに笑われた。",
+     "exemplo_traducao": "Todo mundo riu dele.",
+     "frequencia": 296
+    },
+    {
+     "escrita": "得る",
+     "kana": "える",
+     "traducao": "obter",
+     "exemplo": "先週彼はその賞を得た。",
+     "exemplo_traducao": "Ele ganhou o prêmio há uma semana.",
+     "frequencia": 296
+    },
+    {
+     "escrita": "午後",
+     "kana": "ごご",
+     "traducao": "tarde (depois do meio-dia)",
+     "exemplo": "彼は午後には来るでしょう。",
+     "exemplo_traducao": "Ele virá nesta tarde.",
+     "frequencia": 295
+    },
+    {
+     "escrita": "決める",
+     "kana": "きめる",
+     "traducao": "decidir",
+     "exemplo": "彼女は赤い上着に決めた。",
+     "exemplo_traducao": "Ela decidiu escolher uma blusa vermelha.",
+     "frequencia": 295
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 36 - Ajuda e perigo",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "合う",
+     "kana": "あう",
+     "traducao": "combinar; servir",
+     "exemplo": "豚肉は私には合わない。",
+     "exemplo_traducao": "Não me dou bem com carne de porco.",
+     "frequencia": 294
+    },
+    {
+     "escrita": "やってくる",
+     "kana": "やってくる",
+     "traducao": "aparecer; chegar",
+     "exemplo": "別れる時がやって来た。",
+     "exemplo_traducao": "É chegada a hora de nos separarmos.",
+     "frequencia": 294
+    },
+    {
+     "escrita": "クラス",
+     "kana": "クラス",
+     "traducao": "turma; classe",
+     "exemplo": "あなたはうちのクラスで歓迎されています。",
+     "exemplo_traducao": "Você é bem-vindo na nossa turma.",
+     "frequencia": 293
+    },
+    {
+     "escrita": "助ける",
+     "kana": "たすける",
+     "traducao": "ajudar; salvar",
+     "exemplo": "助けてくれ。",
+     "exemplo_traducao": "Ajude-me, por favor.",
+     "frequencia": 292
+    },
+    {
+     "escrita": "世界",
+     "kana": "せかい",
+     "traducao": "mundo",
+     "exemplo": "「世界のみなさん、こんにちは」",
+     "exemplo_traducao": "\"Olá, pessoas do mundo!\"",
+     "frequencia": 291
+    },
+    {
+     "escrita": "危険",
+     "kana": "きけん",
+     "traducao": "perigo",
+     "exemplo": "彼は危険を恐れない。",
+     "exemplo_traducao": "Ele não tem medo do perigo.",
+     "frequencia": 291
+    },
+    {
+     "escrita": "母親",
+     "kana": "ははおや",
+     "traducao": "mãe",
+     "exemplo": "彼女は母親似です。",
+     "exemplo_traducao": "Ela puxou para a mãe.",
+     "frequencia": 289
+    },
+    {
+     "escrita": "辞書",
+     "kana": "じしょ",
+     "traducao": "dicionário",
+     "exemplo": "辞書にもいろいろある。",
+     "exemplo_traducao": "Há dicionários e dicionários.",
+     "frequencia": 289
+    },
+    {
+     "escrita": "間違う",
+     "kana": "まちがう",
+     "traducao": "errar",
+     "exemplo": "番号を間違っていると思います。",
+     "exemplo_traducao": "Acho que você ligou para o número errado.",
+     "frequencia": 289
+    },
+    {
+     "escrita": "点",
+     "kana": "てん",
+     "traducao": "ponto; nota",
+     "exemplo": "博識の点で彼に及ぶものはいない。",
+     "exemplo_traducao": "Ninguém se compara a ele em conhecimento.",
+     "frequencia": 288
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 37 - Sentimentos e opiniões",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "かける",
+     "kana": "かける",
+     "traducao": "pendurar; telefonar",
+     "exemplo": "４掛ける２は８だ。",
+     "exemplo_traducao": "Quatro vezes dois é oito.",
+     "frequencia": 288
+    },
+    {
+     "escrita": "妻",
+     "kana": "つま",
+     "traducao": "esposa",
+     "exemplo": "ちなみに今日は６月８日、妻の誕生日です。",
+     "exemplo_traducao": "A propósito, hoje dia 8 de junho, é aniversário da minha esposa.",
+     "frequencia": 287
+    },
+    {
+     "escrita": "違う",
+     "kana": "ちがう",
+     "traducao": "ser diferente; estar errado",
+     "exemplo": "違うんだ。",
+     "exemplo_traducao": "Errado.",
+     "frequencia": 285
+    },
+    {
+     "escrita": "心配",
+     "kana": "しんぱい",
+     "traducao": "preocupação",
+     "exemplo": "心配しないで。",
+     "exemplo_traducao": "Não se preocupe.",
+     "frequencia": 284
+    },
+    {
+     "escrita": "反対",
+     "kana": "はんたい",
+     "traducao": "oposição; ser contra",
+     "exemplo": "平和の反対は戦争である。",
+     "exemplo_traducao": "O contrário da paz é a guerra.",
+     "frequencia": 283
+    },
+    {
+     "escrita": "感じる",
+     "kana": "かんじる",
+     "traducao": "sentir",
+     "exemplo": "彼らは互いに失望を感じている。",
+     "exemplo_traducao": "Eles estão se sentindo desapontados um com outro.",
+     "frequencia": 282
+    },
+    {
+     "escrita": "日曜日",
+     "kana": "にちようび",
+     "traducao": "domingo",
+     "exemplo": "今日は日曜日だ。",
+     "exemplo_traducao": "Hoje é domingo.",
+     "frequencia": 282
+    },
+    {
+     "escrita": "最初",
+     "kana": "さいしょ",
+     "traducao": "começo; primeiro",
+     "exemplo": "それは最初から僕が言っていたことです。",
+     "exemplo_traducao": "Tenho dito isto desde o início.",
+     "frequencia": 281
+    },
+    {
+     "escrita": "新聞",
+     "kana": "しんぶん",
+     "traducao": "jornal",
+     "exemplo": "新聞どこ？",
+     "exemplo_traducao": "Onde está o jornal?",
+     "frequencia": 277
+    },
+    {
+     "escrita": "動物",
+     "kana": "どうぶつ",
+     "traducao": "animal",
+     "exemplo": "夜に活動する動物もいる。",
+     "exemplo_traducao": "Alguns animais tem atividades noturnas.",
+     "frequencia": 277
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 38 - Perguntas e propostas",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "鳥",
+     "kana": "とり",
+     "traducao": "pássaro",
+     "exemplo": "鳥には翼がある。",
+     "exemplo_traducao": "Um pássaro tem asas.",
+     "frequencia": 276
+    },
+    {
+     "escrita": "昨夜",
+     "kana": "ゆうべ",
+     "traducao": "ontem à noite",
+     "exemplo": "昨夜は夢を見なかった。",
+     "exemplo_traducao": "Eu não sonhei noite passada.",
+     "frequencia": 275
+    },
+    {
+     "escrita": "有名",
+     "kana": "ゆうめい",
+     "traducao": "famoso",
+     "exemplo": "私の妹は有名だ。",
+     "exemplo_traducao": "Minha irmã é famosa.",
+     "frequencia": 274
+    },
+    {
+     "escrita": "夏",
+     "kana": "なつ",
+     "traducao": "verão",
+     "exemplo": "涼しい夏は好きですか。",
+     "exemplo_traducao": "Você gosta de um verão fresco?",
+     "frequencia": 273
+    },
+    {
+     "escrita": "質問",
+     "kana": "しつもん",
+     "traducao": "pergunta",
+     "exemplo": "更に質問がありますか。",
+     "exemplo_traducao": "Você tem mais alguma pergunta?",
+     "frequencia": 273
+    },
+    {
+     "escrita": "どうして",
+     "kana": "どうして",
+     "traducao": "por quê; como",
+     "exemplo": "そのニュースはどうして漏れたのだろう。",
+     "exemplo_traducao": "Como a notícia vazou?",
+     "frequencia": 273
+    },
+    {
+     "escrita": "行動",
+     "kana": "こうどう",
+     "traducao": "ação; comportamento",
+     "exemplo": "彼の行動に私は、困惑した。",
+     "exemplo_traducao": "Sua conduta deixou-me admirado.",
+     "frequencia": 272
+    },
+    {
+     "escrita": "提案",
+     "kana": "ていあん",
+     "traducao": "proposta",
+     "exemplo": "君の提案は少し過激だ。",
+     "exemplo_traducao": "Sua proposta é um pouco extrema.",
+     "frequencia": 272
+    },
+    {
+     "escrita": "出席",
+     "kana": "しゅっせき",
+     "traducao": "presença; comparecer",
+     "exemplo": "委員は全員出席している。",
+     "exemplo_traducao": "Todos os membros do comitê estão presentes.",
+     "frequencia": 272
+    },
+    {
+     "escrita": "怒る",
+     "kana": "おこる",
+     "traducao": "ficar bravo",
+     "exemplo": "上司に怒られてしまう。",
+     "exemplo_traducao": "O chefe vai ficar furioso comigo.",
+     "frequencia": 272
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 39 - Memória e sorte",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "フランス語",
+     "kana": "フランスご",
+     "traducao": "francês (língua)",
+     "exemplo": "彼はフランス語を話します。",
+     "exemplo_traducao": "Ele fala francês.",
+     "frequencia": 272
+    },
+    {
+     "escrita": "勝つ",
+     "kana": "かつ",
+     "traducao": "vencer",
+     "exemplo": "彼はそのレースに簡単に勝った。",
+     "exemplo_traducao": "Ele ganhou essa corrida com facilidade.",
+     "frequencia": 271
+    },
+    {
+     "escrita": "近く",
+     "kana": "ちかく",
+     "traducao": "perto; vizinhança",
+     "exemplo": "僕の家この近くなんだ。",
+     "exemplo_traducao": "Minha casa fica aqui perto.",
+     "frequencia": 271
+    },
+    {
+     "escrita": "理由",
+     "kana": "りゆう",
+     "traducao": "motivo",
+     "exemplo": "火災の理由は何か。",
+     "exemplo_traducao": "Qual foi a causa do incêndio?",
+     "frequencia": 270
+    },
+    {
+     "escrita": "どの",
+     "kana": "どの",
+     "traducao": "qual",
+     "exemplo": "どのゲームをやっても、彼はいつも勝つ。",
+     "exemplo_traducao": "Não importa qual jogo ele jogue, sempre vence.",
+     "frequencia": 270
+    },
+    {
+     "escrita": "覚える",
+     "kana": "おぼえる",
+     "traducao": "memorizar; lembrar",
+     "exemplo": "彼は詩を覚えていた。",
+     "exemplo_traducao": "Ele estava memorizando o poema.",
+     "frequencia": 270
+    },
+    {
+     "escrita": "見せる",
+     "kana": "みせる",
+     "traducao": "mostrar",
+     "exemplo": "取り繕うように、笑ってみせる。",
+     "exemplo_traducao": "Ela mostra um sorriso para manter as aparências.",
+     "frequencia": 270
+    },
+    {
+     "escrita": "昔",
+     "kana": "むかし",
+     "traducao": "antigamente",
+     "exemplo": "彼は昔、やさしい人だった。",
+     "exemplo_traducao": "Antigamente ele era um cara gentil.",
+     "frequencia": 269
+    },
+    {
+     "escrita": "幸せ",
+     "kana": "しあわせ",
+     "traducao": "feliz; felicidade",
+     "exemplo": "エミは幸せそうに見えます。",
+     "exemplo_traducao": "Emi parece feliz.",
+     "frequencia": 269
+    },
+    {
+     "escrita": "金持ち",
+     "kana": "かねもち",
+     "traducao": "rico",
+     "exemplo": "彼女は金持ちです。",
+     "exemplo_traducao": "Ela é rica.",
+     "frequencia": 268
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 40 - Lembranças",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "聞こえる",
+     "kana": "きこえる",
+     "traducao": "ouvir-se; ser ouvido",
+     "exemplo": "外で足音が聞こえる。",
+     "exemplo_traducao": "Escuto passos lá fora.",
+     "frequencia": 268
+    },
+    {
+     "escrita": "驚く",
+     "kana": "おどろく",
+     "traducao": "surpreender-se",
+     "exemplo": "私はその知らせを聞いて大変驚いた。",
+     "exemplo_traducao": "Fiquei surpreso ao ouvir essas notícias.",
+     "frequencia": 268
+    },
+    {
+     "escrita": "公園",
+     "kana": "こうえん",
+     "traducao": "parque",
+     "exemplo": "昨日は公園に行きました。",
+     "exemplo_traducao": "Ontem eu fui ao parque.",
+     "frequencia": 267
+    },
+    {
+     "escrita": "約束",
+     "kana": "やくそく",
+     "traducao": "promessa",
+     "exemplo": "彼はいつも約束の時間を守る。",
+     "exemplo_traducao": "Ele sempre cumpre seus compromissos pontualmente.",
+     "frequencia": 266
+    },
+    {
+     "escrita": "父親",
+     "kana": "ちちおや",
+     "traducao": "pai",
+     "exemplo": "その少年は父親に似ている。",
+     "exemplo_traducao": "O menino puxou ao pai.",
+     "frequencia": 264
+    },
+    {
+     "escrita": "思い出す",
+     "kana": "おもいだす",
+     "traducao": "lembrar-se",
+     "exemplo": "彼が言ったことを思い出す。",
+     "exemplo_traducao": "Eu lembro-me do que ele disse.",
+     "frequencia": 263
+    },
+    {
+     "escrita": "そんなに",
+     "kana": "そんなに",
+     "traducao": "tanto assim",
+     "exemplo": "そんなに速く歩くな。",
+     "exemplo_traducao": "Não andes tão depressa.",
+     "frequencia": 262
+    },
+    {
+     "escrita": "他人",
+     "kana": "たにん",
+     "traducao": "outras pessoas; estranho",
+     "exemplo": "他人より身内。",
+     "exemplo_traducao": "Confie no seu taco.",
+     "frequencia": 260
+    },
+    {
+     "escrita": "間違い",
+     "kana": "まちがい",
+     "traducao": "erro",
+     "exemplo": "この本は間違いだらけだ。",
+     "exemplo_traducao": "Este livro está cheio de erros.",
+     "frequencia": 260
+    },
+    {
+     "escrita": "歌う",
+     "kana": "うたう",
+     "traducao": "cantar",
+     "exemplo": "この歌を歌えますか。",
+     "exemplo_traducao": "Você pode cantar esta canção?",
+     "frequencia": 260
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 41 - Tempo e valor",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "正しい",
+     "kana": "ただしい",
+     "traducao": "correto",
+     "exemplo": "彼の言うことは絶対正しい。",
+     "exemplo_traducao": "O que ele diz é absolutamente correto.",
+     "frequencia": 259
+    },
+    {
+     "escrita": "戦争",
+     "kana": "せんそう",
+     "traducao": "guerra",
+     "exemplo": "彼は戦争で負傷した。",
+     "exemplo_traducao": "Ele foi ferido na guerra.",
+     "frequencia": 257
+    },
+    {
+     "escrita": "突然",
+     "kana": "とつぜん",
+     "traducao": "de repente",
+     "exemplo": "突然爆発が起こった。",
+     "exemplo_traducao": "De repente houve uma explosão.",
+     "frequencia": 257
+    },
+    {
+     "escrita": "時々",
+     "kana": "ときどき",
+     "traducao": "às vezes",
+     "exemplo": "私は時々よかにつりをする。",
+     "exemplo_traducao": "Às vezes eu gozo do meu tempo livre pescando.",
+     "frequencia": 256
+    },
+    {
+     "escrita": "一週間",
+     "kana": "いっしゅうかん",
+     "traducao": "uma semana",
+     "exemplo": "１週間滞在します。",
+     "exemplo_traducao": "Eu ficarei por uma semana.",
+     "frequencia": 255
+    },
+    {
+     "escrita": "者",
+     "kana": "もの",
+     "traducao": "pessoa",
+     "exemplo": "手ぶらで来ない者は歓迎される。",
+     "exemplo_traducao": "Será bem-vindo quem não vier de mãos abanando.",
+     "frequencia": 255
+    },
+    {
+     "escrita": "意味",
+     "kana": "いみ",
+     "traducao": "significado",
+     "exemplo": "この文の意味は曖昧だ。",
+     "exemplo_traducao": "O significado desta sentença é ambíguo.",
+     "frequencia": 254
+    },
+    {
+     "escrita": "価値",
+     "kana": "かち",
+     "traducao": "valor",
+     "exemplo": "これ以上は読む価値がない。",
+     "exemplo_traducao": "Não vale a pena ler mais do que isto.",
+     "frequencia": 253
+    },
+    {
+     "escrita": "到着",
+     "kana": "とうちゃく",
+     "traducao": "chegada",
+     "exemplo": "列車は１０番ホームに到着します。",
+     "exemplo_traducao": "O trem vai chegar na plataforma 10.",
+     "frequencia": 252
+    },
+    {
+     "escrita": "かなり",
+     "kana": "かなり",
+     "traducao": "bastante",
+     "exemplo": "かなり寒い。",
+     "exemplo_traducao": "Está bem frio.",
+     "frequencia": 252
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 42 - Passeios e livros",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "なんでも",
+     "kana": "なんでも",
+     "traducao": "qualquer coisa; tudo",
+     "exemplo": "彼は何でも大げさに言う傾向がある。",
+     "exemplo_traducao": "Ele tem uma tendência ao exagero.",
+     "frequencia": 251
+    },
+    {
+     "escrita": "上る",
+     "kana": "のぼる",
+     "traducao": "subir",
+     "exemplo": "そのとき太陽がのぼるところだった。",
+     "exemplo_traducao": "O Sol estava, então, prestes a raiar.",
+     "frequencia": 251
+    },
+    {
+     "escrita": "正直",
+     "kana": "しょうじき",
+     "traducao": "honesto",
+     "exemplo": "正直な人は決してお金を盗まない。",
+     "exemplo_traducao": "Um homem honesto nunca rouba dinheiro.",
+     "frequencia": 248
+    },
+    {
+     "escrita": "過ごす",
+     "kana": "すごす",
+     "traducao": "passar (o tempo)",
+     "exemplo": "私は週末を金沢で過ごします。",
+     "exemplo_traducao": "Vou passar o final de semana em Kanazawa.",
+     "frequencia": 248
+    },
+    {
+     "escrita": "散歩",
+     "kana": "さんぽ",
+     "traducao": "passeio; caminhada",
+     "exemplo": "ちょっとそこまで散歩に出よう。",
+     "exemplo_traducao": "Vamos sair pra caminhar um pouco.",
+     "frequencia": 247
+    },
+    {
+     "escrita": "尋ねる",
+     "kana": "たずねる",
+     "traducao": "perguntar",
+     "exemplo": "母は手紙をくれ、私の健康を尋ねた。",
+     "exemplo_traducao": "Minha mãe escreveu e me perguntou como é a minha saúde.",
+     "frequencia": 247
+    },
+    {
+     "escrita": "小説",
+     "kana": "しょうせつ",
+     "traducao": "romance (livro)",
+     "exemplo": "彼は小説を読むために腰を下ろした。",
+     "exemplo_traducao": "Ele se sentou para ler um romance.",
+     "frequencia": 246
+    },
+    {
+     "escrita": "心",
+     "kana": "こころ",
+     "traducao": "coração; mente",
+     "exemplo": "雨の音を聞くと心が落ち着く。",
+     "exemplo_traducao": "Me acalmo quando escuto o som da chuva.",
+     "frequencia": 245
+    },
+    {
+     "escrita": "太陽",
+     "kana": "たいよう",
+     "traducao": "sol",
+     "exemplo": "太陽は明るく照っている。",
+     "exemplo_traducao": "O sol está brilhando intensamente.",
+     "frequencia": 244
+    },
+    {
+     "escrita": "払う",
+     "kana": "はらう",
+     "traducao": "pagar",
+     "exemplo": "倍付けで払いますよ。",
+     "exemplo_traducao": "Pagarei o dobro.",
+     "frequencia": 244
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 43 - Vida e mudanças",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "生まれる",
+     "kana": "うまれる",
+     "traducao": "nascer",
+     "exemplo": "彼はアフリカで生まれた。",
+     "exemplo_traducao": "Ele nasceu na África.",
+     "frequencia": 244
+    },
+    {
+     "escrita": "老人",
+     "kana": "ろうじん",
+     "traducao": "idoso",
+     "exemplo": "その老人は時々独り言を言う。",
+     "exemplo_traducao": "O velho homem às vezes fala consigo mesmo.",
+     "frequencia": 243
+    },
+    {
+     "escrita": "学ぶ",
+     "kana": "まなぶ",
+     "traducao": "aprender",
+     "exemplo": "人は経験から学ぶ。",
+     "exemplo_traducao": "As pessoas aprendem por experiência.",
+     "frequencia": 242
+    },
+    {
+     "escrita": "初めて",
+     "kana": "はじめて",
+     "traducao": "pela primeira vez",
+     "exemplo": "私は初めて日本料理を食べた。",
+     "exemplo_traducao": "Comi comida japonesa pela primeira vez.",
+     "frequencia": 242
+    },
+    {
+     "escrita": "賛成",
+     "kana": "さんせい",
+     "traducao": "aprovação; ser a favor",
+     "exemplo": "彼らの政策に賛成か。",
+     "exemplo_traducao": "Você é a favor da política deles?",
+     "frequencia": 241
+    },
+    {
+     "escrita": "変わる",
+     "kana": "かわる",
+     "traducao": "mudar",
+     "exemplo": "雨は雪に変わった。",
+     "exemplo_traducao": "A chuva se transformou em neve.",
+     "frequencia": 240
+    },
+    {
+     "escrita": "満足",
+     "kana": "まんぞく",
+     "traducao": "satisfação",
+     "exemplo": "満足です。",
+     "exemplo_traducao": "Estou satisfeito.",
+     "frequencia": 240
+    },
+    {
+     "escrita": "頼む",
+     "kana": "たのむ",
+     "traducao": "pedir",
+     "exemplo": "彼女は彼にかばんを運んでほしいと頼んだ。",
+     "exemplo_traducao": "Ela pediu a ele para levar sua bolsa.",
+     "frequencia": 239
+    },
+    {
+     "escrita": "つける",
+     "kana": "つける",
+     "traducao": "colocar; ligar",
+     "exemplo": "警官はその男をつけた。",
+     "exemplo_traducao": "O policial seguiu o homem.",
+     "frequencia": 239
+    },
+    {
+     "escrita": "利用",
+     "kana": "りよう",
+     "traducao": "uso; aproveitar",
+     "exemplo": "休暇をできるだけ上手く利用しなさい。",
+     "exemplo_traducao": "Aproveite ao máximo as suas férias.",
+     "frequencia": 238
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 44 - Planos e prazos",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "まもなく",
+     "kana": "まもなく",
+     "traducao": "em breve",
+     "exemplo": "まもなく、春がくる。",
+     "exemplo_traducao": "A primavera está chegando.",
+     "frequencia": 238
+    },
+    {
+     "escrita": "愛する",
+     "kana": "あいする",
+     "traducao": "amar",
+     "exemplo": "私はあなたを愛しています。",
+     "exemplo_traducao": "Te amo.",
+     "frequencia": 238
+    },
+    {
+     "escrita": "楽しむ",
+     "kana": "たのしむ",
+     "traducao": "divertir-se",
+     "exemplo": "存分に楽しもう。",
+     "exemplo_traducao": "Vamos nos divertir o quanto quisermos.",
+     "frequencia": 238
+    },
+    {
+     "escrita": "間に合う",
+     "kana": "まにあう",
+     "traducao": "chegar a tempo",
+     "exemplo": "彼は８時３０分の電車に間に合わなかった。",
+     "exemplo_traducao": "Ele perdeu o trem das oito e meia.",
+     "frequencia": 238
+    },
+    {
+     "escrita": "ころ",
+     "kana": "ころ",
+     "traducao": "época; por volta de",
+     "exemplo": "少年のころ、彼の家庭環境はよかった。",
+     "exemplo_traducao": "Quando ele era criança, seu ambiente familiar era bom.",
+     "frequencia": 238
+    },
+    {
+     "escrita": "予定",
+     "kana": "よてい",
+     "traducao": "plano; programação",
+     "exemplo": "予定より進んでいる。",
+     "exemplo_traducao": "Está mais avançado do que o que foi planejado.",
+     "frequencia": 236
+    },
+    {
+     "escrita": "会議",
+     "kana": "かいぎ",
+     "traducao": "reunião",
+     "exemplo": "会議に彼は現れましたか。",
+     "exemplo_traducao": "Ele apareceu na reunião?",
+     "frequencia": 235
+    },
+    {
+     "escrita": "慣れる",
+     "kana": "なれる",
+     "traducao": "acostumar-se",
+     "exemplo": "彼は重労働に慣れている。",
+     "exemplo_traducao": "Ele está acostumado ao trabalho duro.",
+     "frequencia": 235
+    },
+    {
+     "escrita": "綺麗",
+     "kana": "きれい",
+     "traducao": "bonito; limpo",
+     "exemplo": "夜の空は、とても綺麗なものだ。",
+     "exemplo_traducao": "O céu a noite é uma coisa linda.",
+     "frequencia": 234
+    },
+    {
+     "escrita": "足",
+     "kana": "あし",
+     "traducao": "pé; perna",
+     "exemplo": "足が汚れているよ。",
+     "exemplo_traducao": "Seus pés estão sujos.",
+     "frequencia": 233
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 45 - Vozes e notícias",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "ニュース",
+     "kana": "ニュース",
+     "traducao": "notícia",
+     "exemplo": "そのニュースに彼はびっくり仰天した。",
+     "exemplo_traducao": "A notícia o deixou espantado.",
+     "frequencia": 233
+    },
+    {
+     "escrita": "声",
+     "kana": "こえ",
+     "traducao": "voz",
+     "exemplo": "彼女の声は私の神経にさわった。",
+     "exemplo_traducao": "A voz dela me irrita.",
+     "frequencia": 232
+    },
+    {
+     "escrita": "歌",
+     "kana": "うた",
+     "traducao": "canção",
+     "exemplo": "この歌を歌えますか。",
+     "exemplo_traducao": "Você pode cantar esta canção?",
+     "frequencia": 232
+    },
+    {
+     "escrita": "夕食",
+     "kana": "ゆうしょく",
+     "traducao": "jantar",
+     "exemplo": "父は夕食前に入浴する。",
+     "exemplo_traducao": "Meu pai toma banho antes do jantar.",
+     "frequencia": 232
+    },
+    {
+     "escrita": "答える",
+     "kana": "こたえる",
+     "traducao": "responder",
+     "exemplo": "彼は答える前にためらった。",
+     "exemplo_traducao": "Ele hesitou antes de responder.",
+     "frequencia": 232
+    },
+    {
+     "escrita": "泣く",
+     "kana": "なく",
+     "traducao": "chorar",
+     "exemplo": "彼らは泣いてばかりいる。",
+     "exemplo_traducao": "Ele só chora.",
+     "frequencia": 232
+    },
+    {
+     "escrita": "研究",
+     "kana": "けんきゅう",
+     "traducao": "pesquisa",
+     "exemplo": "彼は更に十年間研究を続けた。",
+     "exemplo_traducao": "Ele continuou a pesquisa dele por mais dez anos.",
+     "frequencia": 231
+    },
+    {
+     "escrita": "落ちる",
+     "kana": "おちる",
+     "traducao": "cair",
+     "exemplo": "彼は綱から手を放して川に落ちた。",
+     "exemplo_traducao": "Ele soltou a corda e caiu no rio.",
+     "frequencia": 230
+    },
+    {
+     "escrita": "今度",
+     "kana": "こんど",
+     "traducao": "desta vez; da próxima vez",
+     "exemplo": "今度の祭日は日曜日と重なります。",
+     "exemplo_traducao": "O próximo feriado cai num domingo.",
+     "frequencia": 229
+    },
+    {
+     "escrita": "くださる",
+     "kana": "くださる",
+     "traducao": "dar (respeitoso)",
+     "exemplo": "質問に対しては親切に答えて下さった。",
+     "exemplo_traducao": "Ele gentilmente respondeu as questões.",
+     "frequencia": 229
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 46 - Esportes e lazer",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "始まる",
+     "kana": "はじまる",
+     "traducao": "começar",
+     "exemplo": "話は遠い昔に始まる。",
+     "exemplo_traducao": "A história começa num passado muito distante.",
+     "frequencia": 229
+    },
+    {
+     "escrita": "貸す",
+     "kana": "かす",
+     "traducao": "emprestar",
+     "exemplo": "あなたの辞書を貸して下さい。",
+     "exemplo_traducao": "Por favor, empreste-me o teu dicionário.",
+     "frequencia": 229
+    },
+    {
+     "escrita": "場所",
+     "kana": "ばしょ",
+     "traducao": "lugar",
+     "exemplo": "その場所は泳ぐのに便利だ。",
+     "exemplo_traducao": "Esse lugar é conveniente para nadar.",
+     "frequencia": 228
+    },
+    {
+     "escrita": "野球",
+     "kana": "やきゅう",
+     "traducao": "beisebol",
+     "exemplo": "あなたは昨日野球をしましたか。",
+     "exemplo_traducao": "Você jogou basebol ontem?",
+     "frequencia": 228
+    },
+    {
+     "escrita": "認める",
+     "kana": "みとめる",
+     "traducao": "reconhecer; admitir",
+     "exemplo": "民主主義は自由を積極的に認める。",
+     "exemplo_traducao": "A democracia encoraja a liberdade.",
+     "frequencia": 228
+    },
+    {
+     "escrita": "チーム",
+     "kana": "チーム",
+     "traducao": "time; equipe",
+     "exemplo": "彼はチームの主将だ。",
+     "exemplo_traducao": "Ele é o capitão do time.",
+     "frequencia": 228
+    },
+    {
+     "escrita": "外出",
+     "kana": "がいしゅつ",
+     "traducao": "sair (de casa)",
+     "exemplo": "ヒーターをつけたまま外出した。",
+     "exemplo_traducao": "Saí com o aquecedor ligado.",
+     "frequencia": 227
+    },
+    {
+     "escrita": "ピアノ",
+     "kana": "ピアノ",
+     "traducao": "piano",
+     "exemplo": "古いピアノだよ。",
+     "exemplo_traducao": "É um piano velho.",
+     "frequencia": 227
+    },
+    {
+     "escrita": "ちょうど",
+     "kana": "ちょうど",
+     "traducao": "exatamente",
+     "exemplo": "父は今ちょうど帰宅したところだ。",
+     "exemplo_traducao": "O papai está justamente agora voltando para casa.",
+     "frequencia": 227
+    },
+    {
+     "escrita": "きっと",
+     "kana": "きっと",
+     "traducao": "com certeza",
+     "exemplo": "彼の政権はきっと崩壊する。",
+     "exemplo_traducao": "Seu regime está na beira do colapso.",
+     "frequencia": 225
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 47 - Família e visitas",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "お父さん",
+     "kana": "おとうさん",
+     "traducao": "papai; pai",
+     "exemplo": "お父さんのそばに座りなさい。",
+     "exemplo_traducao": "Sente-se ao lado de seu pai.",
+     "frequencia": 224
+    },
+    {
+     "escrita": "似る",
+     "kana": "にる",
+     "traducao": "parecer-se",
+     "exemplo": "彼女は母親似です。",
+     "exemplo_traducao": "Ela puxou para a mãe.",
+     "frequencia": 224
+    },
+    {
+     "escrita": "気づく",
+     "kana": "きづく",
+     "traducao": "perceber",
+     "exemplo": "彼女の文才に気づいた人はいなかった。",
+     "exemplo_traducao": "Ninguém atentou para seus talentos literários.",
+     "frequencia": 224
+    },
+    {
+     "escrita": "テーブル",
+     "kana": "テーブル",
+     "traducao": "mesa",
+     "exemplo": "テーブルの上に本を置くな。",
+     "exemplo_traducao": "Não ponha o livro sobre a mesa.",
+     "frequencia": 224
+    },
+    {
+     "escrita": "訪ねる",
+     "kana": "たずねる",
+     "traducao": "visitar",
+     "exemplo": "彼女は次の火曜日に母を訪ねるつもりです。",
+     "exemplo_traducao": "Ela planeja visitar sua mãe na próxima terça-feira.",
+     "frequencia": 223
+    },
+    {
+     "escrita": "今朝",
+     "kana": "けさ",
+     "traducao": "hoje de manhã",
+     "exemplo": "彼は今朝早く起きた。",
+     "exemplo_traducao": "Ele acordou cedo esta manhã.",
+     "frequencia": 222
+    },
+    {
+     "escrita": "進む",
+     "kana": "すすむ",
+     "traducao": "avançar",
+     "exemplo": "彼は他の学生よりずっと進んでいる。",
+     "exemplo_traducao": "Ele está mais avançado que os outros estudantes.",
+     "frequencia": 222
+    },
+    {
+     "escrita": "まま",
+     "kana": "まま",
+     "traducao": "do jeito que está",
+     "exemplo": "彼女は赤ん坊を泣かせたままにしておいた。",
+     "exemplo_traducao": "Ela deixou o bebê chorando.",
+     "frequencia": 222
+    },
+    {
+     "escrita": "関係",
+     "kana": "かんけい",
+     "traducao": "relação",
+     "exemplo": "私はこのことには関係ありません。",
+     "exemplo_traducao": "Eu não tenho nada a ver com isso.",
+     "frequencia": 221
+    },
+    {
+     "escrita": "赤ん坊",
+     "kana": "あかんぼう",
+     "traducao": "bebê",
+     "exemplo": "赤ん坊は口を開けた。",
+     "exemplo_traducao": "O bebê abriu a boca.",
+     "frequencia": 221
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 48 - Ir e voltar",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "叔父",
+     "kana": "おじ",
+     "traducao": "tio",
+     "exemplo": "彼はおじに育てられた。",
+     "exemplo_traducao": "Ele foi criado pelo seu tio.",
+     "frequencia": 221
+    },
+    {
+     "escrita": "どのくらい",
+     "kana": "どのくらい",
+     "traducao": "quanto; quanto tempo",
+     "exemplo": "池の直径はどのくらいですか。",
+     "exemplo_traducao": "Qual o diâmetro do lago?",
+     "frequencia": 221
+    },
+    {
+     "escrita": "借りる",
+     "kana": "かりる",
+     "traducao": "pegar emprestado",
+     "exemplo": "このペンをお借りしていいですか。",
+     "exemplo_traducao": "Posso pegar esta caneta emprestada?",
+     "frequencia": 220
+    },
+    {
+     "escrita": "遅い",
+     "kana": "おそい",
+     "traducao": "lento; atrasado",
+     "exemplo": "昨日彼は遅く帰ってきた。",
+     "exemplo_traducao": "Ontem ele voltou tarde.",
+     "frequencia": 219
+    },
+    {
+     "escrita": "訪れる",
+     "kana": "おとずれる",
+     "traducao": "visitar; chegar",
+     "exemplo": "毎年、多くの外国人が日本を訪れます。",
+     "exemplo_traducao": "Muitos estrangeiros visitam o Japão todo ano.",
+     "frequencia": 219
+    },
+    {
+     "escrita": "調べる",
+     "kana": "しらべる",
+     "traducao": "investigar; pesquisar",
+     "exemplo": "彼らは地図で近道を調べた。",
+     "exemplo_traducao": "Eles procuraram um atalho no mapa.",
+     "frequencia": 218
+    },
+    {
+     "escrita": "戻る",
+     "kana": "もどる",
+     "traducao": "voltar",
+     "exemplo": "すぐに戻ります。",
+     "exemplo_traducao": "Voltarei em breve.",
+     "frequencia": 218
+    },
+    {
+     "escrita": "薬",
+     "kana": "くすり",
+     "traducao": "remédio",
+     "exemplo": "母は私に薬を飲ませた。",
+     "exemplo_traducao": "Minha mãe me fez tomar os remédios.",
+     "frequencia": 217
+    },
+    {
+     "escrita": "失う",
+     "kana": "うしなう",
+     "traducao": "perder",
+     "exemplo": "彼は記憶を失った。",
+     "exemplo_traducao": "Ele perdeu sua memória.",
+     "frequencia": 217
+    },
+    {
+     "escrita": "庭",
+     "kana": "にわ",
+     "traducao": "jardim; quintal",
+     "exemplo": "私たちの庭には２本の桜の木があります。",
+     "exemplo_traducao": "Nosso jardim tem duas cerejeiras.",
+     "frequencia": 215
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 49 - Coisas e métodos",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "ついに",
+     "kana": "ついに",
+     "traducao": "finalmente",
+     "exemplo": "彼はついに現れた。",
+     "exemplo_traducao": "Ele finalmente apareceu.",
+     "frequencia": 214
+    },
+    {
+     "escrita": "外国",
+     "kana": "がいこく",
+     "traducao": "país estrangeiro",
+     "exemplo": "あなたは外国の本を持っていますか。",
+     "exemplo_traducao": "Você tem livros estrangeiros?",
+     "frequencia": 213
+    },
+    {
+     "escrita": "机",
+     "kana": "つくえ",
+     "traducao": "escrivaninha",
+     "exemplo": "彼は机に向かっている。",
+     "exemplo_traducao": "Ele está em sua mesa. (Estudando, lendo)",
+     "frequencia": 213
+    },
+    {
+     "escrita": "箱",
+     "kana": "はこ",
+     "traducao": "caixa",
+     "exemplo": "私は箱を持っていません。",
+     "exemplo_traducao": "Eu não tenho uma caixa.",
+     "frequencia": 213
+    },
+    {
+     "escrita": "コンピュータ",
+     "kana": "コンピュータ",
+     "traducao": "computador",
+     "exemplo": "コンピューターは複雑な機械だ。",
+     "exemplo_traducao": "O computador é uma máquina complicada.",
+     "frequencia": 213
+    },
+    {
+     "escrita": "方法",
+     "kana": "ほうほう",
+     "traducao": "método; maneira",
+     "exemplo": "科学は２１世紀に備える方法だ。",
+     "exemplo_traducao": "A ciência é o meio pelo qual devemos nos preparar para o século 21.",
+     "frequencia": 212
+    },
+    {
+     "escrita": "今年",
+     "kana": "ことし",
+     "traducao": "este ano",
+     "exemplo": "今年の冬は暖かい。",
+     "exemplo_traducao": "Este inverno está quente.",
+     "frequencia": 211
+    },
+    {
+     "escrita": "音",
+     "kana": "おと",
+     "traducao": "som",
+     "exemplo": "雨の音を聞くと心が落ち着く。",
+     "exemplo_traducao": "Me acalmo quando escuto o som da chuva.",
+     "frequencia": 211
+    },
+    {
+     "escrita": "弟",
+     "kana": "おとうと",
+     "traducao": "irmão mais novo",
+     "exemplo": "弟のです。",
+     "exemplo_traducao": "É do meu irmão mais novo.",
+     "frequencia": 211
+    },
+    {
+     "escrita": "幸福",
+     "kana": "こうふく",
+     "traducao": "felicidade",
+     "exemplo": "金で幸福は買えない。",
+     "exemplo_traducao": "Dinheiro não compra felicidade.",
+     "frequencia": 210
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 50 - Mar e céu",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "小さい",
+     "kana": "ちいさい",
+     "traducao": "pequeno",
+     "exemplo": "小さすぎるわ。",
+     "exemplo_traducao": "É pequeno demais.",
+     "frequencia": 210
+    },
+    {
+     "escrita": "援助",
+     "kana": "えんじょ",
+     "traducao": "ajuda; apoio",
+     "exemplo": "彼女は私達の援助の申し出を断った。",
+     "exemplo_traducao": "Ela recusou a nossa ajuda.",
+     "frequencia": 209
+    },
+    {
+     "escrita": "海",
+     "kana": "うみ",
+     "traducao": "mar",
+     "exemplo": "僕の家は海に面している。",
+     "exemplo_traducao": "Minha casa tem vista para o mar.",
+     "frequencia": 209
+    },
+    {
+     "escrita": "魚",
+     "kana": "さかな",
+     "traducao": "peixe",
+     "exemplo": "あの雲は魚の形をしている。",
+     "exemplo_traducao": "Aquela nuvem tem a forma de um peixe.",
+     "frequencia": 209
+    },
+    {
+     "escrita": "いくつか",
+     "kana": "いくつか",
+     "traducao": "alguns",
+     "exemplo": "いくつか質問してもいいですか。",
+     "exemplo_traducao": "Quantas perguntas eu posso fazer?",
+     "frequencia": 209
+    },
+    {
+     "escrita": "月",
+     "kana": "つき",
+     "traducao": "lua; mês",
+     "exemplo": "月が明るく輝いている。",
+     "exemplo_traducao": "A lua brilha vividamente.",
+     "frequencia": 209
+    },
+    {
+     "escrita": "弾く",
+     "kana": "ひく",
+     "traducao": "tocar (instrumento)",
+     "exemplo": "私はピアノを弾きます。",
+     "exemplo_traducao": "Eu toco piano.",
+     "frequencia": 209
+    },
+    {
+     "escrita": "暑い",
+     "kana": "あつい",
+     "traducao": "quente (clima)",
+     "exemplo": "今日は大変暑い。",
+     "exemplo_traducao": "Hoje faz muito calor.",
+     "frequencia": 208
+    },
+    {
+     "escrita": "政府",
+     "kana": "せいふ",
+     "traducao": "governo",
+     "exemplo": "その国の政府は安定している。",
+     "exemplo_traducao": "O governo desse país é estável.",
+     "frequencia": 207
+    },
+    {
+     "escrita": "合格",
+     "kana": "ごうかく",
+     "traducao": "aprovação (em exame)",
+     "exemplo": "彼女は試験に合格してうれしかった。",
+     "exemplo_traducao": "Ela ficou feliz em ser aprovada na prova.",
+     "frequencia": 207
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 51 - Responsabilidades",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "ただ",
+     "kana": "ただ",
+     "traducao": "apenas; comum",
+     "exemplo": "私はただの名無しの権兵衛です。",
+     "exemplo_traducao": "Sou apenas um zé-ninguém.",
+     "frequencia": 207
+    },
+    {
+     "escrita": "姉",
+     "kana": "あね",
+     "traducao": "irmã mais velha",
+     "exemplo": "私の姉は婚約した。",
+     "exemplo_traducao": "Minha irmã ficou noiva.",
+     "frequencia": 205
+    },
+    {
+     "escrita": "責任",
+     "kana": "せきにん",
+     "traducao": "responsabilidade",
+     "exemplo": "責任があるのは私です。",
+     "exemplo_traducao": "A responsabilidade é minha.",
+     "frequencia": 204
+    },
+    {
+     "escrita": "男の子",
+     "kana": "おとこのこ",
+     "traducao": "menino",
+     "exemplo": "裸の男の子達が川で泳いでいた。",
+     "exemplo_traducao": "Meninos estavam nadando pelados no rio.",
+     "frequencia": 204
+    },
+    {
+     "escrita": "俺",
+     "kana": "おれ",
+     "traducao": "eu (informal, masculino)",
+     "exemplo": "俺はアームチェアーに戻って本を開いた。",
+     "exemplo_traducao": "Eu voltei a me sentar na poltrona e abri o livro.",
+     "frequencia": 204
+    },
+    {
+     "escrita": "むだ",
+     "kana": "むだ",
+     "traducao": "desperdício; inútil",
+     "exemplo": "急ぐと無駄が出来る。",
+     "exemplo_traducao": "A pressa produz lixo.",
+     "frequencia": 204
+    },
+    {
+     "escrita": "できるだけ",
+     "kana": "できるだけ",
+     "traducao": "o máximo possível",
+     "exemplo": "彼女はできるだけ速く走った。",
+     "exemplo_traducao": "Ele correu o mais rápido que pôde.",
+     "frequencia": 204
+    },
+    {
+     "escrita": "向かう",
+     "kana": "むかう",
+     "traducao": "ir em direção a",
+     "exemplo": "彼は机に向かっている。",
+     "exemplo_traducao": "Ele está em sua mesa. (Estudando, lendo)",
+     "frequencia": 204
+    },
+    {
+     "escrita": "困る",
+     "kana": "こまる",
+     "traducao": "ficar em apuros",
+     "exemplo": "彼は財政的に困っている。",
+     "exemplo_traducao": "Ele está mal financeiramente.",
+     "frequencia": 204
+    },
+    {
+     "escrita": "いただく",
+     "kana": "いただく",
+     "traducao": "receber (humilde)",
+     "exemplo": "そちら様のお電話番号をいただけますか。",
+     "exemplo_traducao": "Eu poderia ter o seu número de telefone?",
+     "frequencia": 204
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 52 - Conselhos e sentimentos",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "写真",
+     "kana": "しゃしん",
+     "traducao": "foto",
+     "exemplo": "あなたに何枚かの写真を見せましょう。",
+     "exemplo_traducao": "Eu vou te mostrar algumas fotos.",
+     "frequencia": 203
+    },
+    {
+     "escrita": "許す",
+     "kana": "ゆるす",
+     "traducao": "perdoar; permitir",
+     "exemplo": "母は彼の過ちを許した。",
+     "exemplo_traducao": "Minha mãe perdoou seu erro.",
+     "frequencia": 203
+    },
+    {
+     "escrita": "変える",
+     "kana": "かえる",
+     "traducao": "mudar (algo)",
+     "exemplo": "いつ住所を変えたのですか。",
+     "exemplo_traducao": "Quando você mudou de endereço?",
+     "frequencia": 202
+    },
+    {
+     "escrita": "気持ち",
+     "kana": "きもち",
+     "traducao": "sentimento",
+     "exemplo": "天にも昇るような気持ちです。",
+     "exemplo_traducao": "Sinto-me como se pudesse sair voando.",
+     "frequencia": 201
+    },
+    {
+     "escrita": "授業",
+     "kana": "じゅぎょう",
+     "traducao": "aula",
+     "exemplo": "急いで授業に行かなくては。",
+     "exemplo_traducao": "Devo me apressar para a aula.",
+     "frequencia": 201
+    },
+    {
+     "escrita": "冬",
+     "kana": "ふゆ",
+     "traducao": "inverno",
+     "exemplo": "冬は去りました。",
+     "exemplo_traducao": "O inverno se foi.",
+     "frequencia": 201
+    },
+    {
+     "escrita": "お母さん",
+     "kana": "おかあさん",
+     "traducao": "mamãe; mãe",
+     "exemplo": "お父さん、お母さんはいつ帰るのですか。",
+     "exemplo_traducao": "Pai, quando a mamãe vai voltar?",
+     "frequencia": 201
+    },
+    {
+     "escrita": "返事",
+     "kana": "へんじ",
+     "traducao": "resposta",
+     "exemplo": "すぐ返事をしてもらいたいと思っています。",
+     "exemplo_traducao": "Espero que você me responda logo.",
+     "frequencia": 201
+    },
+    {
+     "escrita": "お前",
+     "kana": "おまえ",
+     "traducao": "você (informal)",
+     "exemplo": "お前を娘の夫にしよう。",
+     "exemplo_traducao": "Você será o marido da minha filha.",
+     "frequencia": 201
+    },
+    {
+     "escrita": "忠告",
+     "kana": "ちゅうこく",
+     "traducao": "conselho",
+     "exemplo": "私は彼にすぐ帰ってくるように忠告した。",
+     "exemplo_traducao": "Eu o aconselhei a voltar imediatamente.",
+     "frequencia": 201
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 53 - Dia a dia",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "風",
+     "kana": "かぜ",
+     "traducao": "vento",
+     "exemplo": "風は南へ吹く。",
+     "exemplo_traducao": "O vento sopra em direção ao sul.",
+     "frequencia": 201
+    },
+    {
+     "escrita": "しかし",
+     "kana": "しかし",
+     "traducao": "porém",
+     "exemplo": "しかし、なぜ？",
+     "exemplo_traducao": "Mas por quê?",
+     "frequencia": 201
+    },
+    {
+     "escrita": "帰宅",
+     "kana": "きたく",
+     "traducao": "voltar para casa",
+     "exemplo": "父は今ちょうど帰宅したところだ。",
+     "exemplo_traducao": "O papai está justamente agora voltando para casa.",
+     "frequencia": 200
+    },
+    {
+     "escrita": "事件",
+     "kana": "じけん",
+     "traducao": "caso; incidente",
+     "exemplo": "この事件に手を貸してください。",
+     "exemplo_traducao": "Me ajude com este caso.",
+     "frequencia": 199
+    },
+    {
+     "escrita": "会合",
+     "kana": "かいごう",
+     "traducao": "encontro; reunião",
+     "exemplo": "会合は先月あった。",
+     "exemplo_traducao": "A reunião foi no mês passado.",
+     "frequencia": 199
+    },
+    {
+     "escrita": "元気",
+     "kana": "げんき",
+     "traducao": "animado; saudável",
+     "exemplo": "老人だが、彼はまだたいそう元気だ。",
+     "exemplo_traducao": "Ele é velho, mas ainda é cheio de vida.",
+     "frequencia": 199
+    },
+    {
+     "escrita": "遊ぶ",
+     "kana": "あそぶ",
+     "traducao": "brincar; divertir-se",
+     "exemplo": "遊びましょう。",
+     "exemplo_traducao": "Vamos jogar.",
+     "frequencia": 199
+    },
+    {
+     "escrita": "一時間",
+     "kana": "いちじかん",
+     "traducao": "uma hora",
+     "exemplo": "一時間前に雪が降り止みました。",
+     "exemplo_traducao": "Parou de nevar há uma hora.",
+     "frequencia": 199
+    },
+    {
+     "escrita": "簡単",
+     "kana": "かんたん",
+     "traducao": "fácil",
+     "exemplo": "答は簡単でした。",
+     "exemplo_traducao": "A resposta foi fácil.",
+     "frequencia": 198
+    },
+    {
+     "escrita": "経験",
+     "kana": "けいけん",
+     "traducao": "experiência",
+     "exemplo": "人は経験から学ぶ。",
+     "exemplo_traducao": "As pessoas aprendem por experiência.",
+     "frequencia": 198
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 54 - Caminhos e dificuldades",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "守る",
+     "kana": "まもる",
+     "traducao": "proteger; cumprir",
+     "exemplo": "どうか秘密を守って下さい。",
+     "exemplo_traducao": "Por favor mantenha segredo.",
+     "frequencia": 198
+    },
+    {
+     "escrita": "深い",
+     "kana": "ふかい",
+     "traducao": "profundo",
+     "exemplo": "恨みは深いですよ。",
+     "exemplo_traducao": "O rancor é profundo.",
+     "frequencia": 197
+    },
+    {
+     "escrita": "あらゆる",
+     "kana": "あらゆる",
+     "traducao": "todos os; todo tipo de",
+     "exemplo": "彼はあらゆる障害にも関わらず成功した。",
+     "exemplo_traducao": "Ele foi bem sucedido apesar de todas as dificuldades.",
+     "frequencia": 197
+    },
+    {
+     "escrita": "夫",
+     "kana": "おっと",
+     "traducao": "marido",
+     "exemplo": "夫はいつもベッドで本を読む。",
+     "exemplo_traducao": "Meu marido sempre tá lendo na cama.",
+     "frequencia": 196
+    },
+    {
+     "escrita": "途中",
+     "kana": "とちゅう",
+     "traducao": "no caminho",
+     "exemplo": "途中であきらめるな。",
+     "exemplo_traducao": "Não desista no caminho!",
+     "frequencia": 196
+    },
+    {
+     "escrita": "困難",
+     "kana": "こんなん",
+     "traducao": "dificuldade",
+     "exemplo": "２、３日で東京見物をすることは困難です。",
+     "exemplo_traducao": "É difícil visitar Tóquio em alguns dias.",
+     "frequencia": 196
+    },
+    {
+     "escrita": "付く",
+     "kana": "つく",
+     "traducao": "grudar; estar ligado",
+     "exemplo": "テレビがつきません。",
+     "exemplo_traducao": "A TV não liga.",
+     "frequencia": 196
+    },
+    {
+     "escrita": "銀行",
+     "kana": "ぎんこう",
+     "traducao": "banco",
+     "exemplo": "その銀行に取り引きがある。",
+     "exemplo_traducao": "Tenho conta naquele banco.",
+     "frequencia": 195
+    },
+    {
+     "escrita": "ばか",
+     "kana": "ばか",
+     "traducao": "bobo; idiota",
+     "exemplo": "彼はばかだ。",
+     "exemplo_traducao": "Ele é besta.",
+     "frequencia": 195
+    },
+    {
+     "escrita": "そして",
+     "kana": "そして",
+     "traducao": "e então",
+     "exemplo": "１、３そして５は奇数です。",
+     "exemplo_traducao": "Um, três e cinco são números ímpares.",
+     "frequencia": 195
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 55 - Conversas e situações",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "噂",
+     "kana": "うわさ",
+     "traducao": "boato",
+     "exemplo": "お噂は伺っております。",
+     "exemplo_traducao": "Já ouvi falar muito de você.",
+     "frequencia": 194
+    },
+    {
+     "escrita": "日本人",
+     "kana": "にほんじん",
+     "traducao": "japonês (pessoa)",
+     "exemplo": "「私は日本人です」とその少年は答えた。",
+     "exemplo_traducao": "Esse menino respondeu: \"eu sou japonês\".",
+     "frequencia": 193
+    },
+    {
+     "escrita": "何と",
+     "kana": "なんと",
+     "traducao": "que...!; como",
+     "exemplo": "彼は何とばかなのだろう。",
+     "exemplo_traducao": "Que bobo ele é.",
+     "frequencia": 192
+    },
+    {
+     "escrita": "議論",
+     "kana": "ぎろん",
+     "traducao": "discussão",
+     "exemplo": "彼と議論しようとしても無駄だ。",
+     "exemplo_traducao": "Não adianta tentar discutir com ele.",
+     "frequencia": 191
+    },
+    {
+     "escrita": "道路",
+     "kana": "どうろ",
+     "traducao": "estrada",
+     "exemplo": "新しい道路は山間の住民の利益になる。",
+     "exemplo_traducao": "A nova estrada irá beneficiar as pessoas vivendo nas montanhas.",
+     "frequencia": 191
+    },
+    {
+     "escrita": "今まで",
+     "kana": "いままで",
+     "traducao": "até agora",
+     "exemplo": "今まではそれで良かった。",
+     "exemplo_traducao": "Até aqui, tudo bem.",
+     "frequencia": 191
+    },
+    {
+     "escrita": "いろいろ",
+     "kana": "いろいろ",
+     "traducao": "vários",
+     "exemplo": "色々ありがとう。",
+     "exemplo_traducao": "Obrigado por tudo.",
+     "frequencia": 191
+    },
+    {
+     "escrita": "売る",
+     "kana": "うる",
+     "traducao": "vender",
+     "exemplo": "彼女は野菜を売っています。",
+     "exemplo_traducao": "Ela vende verduras.",
+     "frequencia": 190
+    },
+    {
+     "escrita": "場合",
+     "kana": "ばあい",
+     "traducao": "caso; situação",
+     "exemplo": "火事の場合、階段を使いなさい。",
+     "exemplo_traducao": "Em caso de incêndio, use as escadas.",
+     "frequencia": 190
+    },
+    {
+     "escrita": "我慢",
+     "kana": "がまん",
+     "traducao": "paciência; aguentar",
+     "exemplo": "彼は我慢の限界に来ている。",
+     "exemplo_traducao": "Sua paciência chegou ao limite.",
+     "frequencia": 190
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 56 - Comida e costumes",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "帽子",
+     "kana": "ぼうし",
+     "traducao": "chapéu",
+     "exemplo": "僕の帽子をとってきてくれ。",
+     "exemplo_traducao": "Pegue meu chapéu pra mim.",
+     "frequencia": 189
+    },
+    {
+     "escrita": "りんご",
+     "kana": "りんご",
+     "traducao": "maçã",
+     "exemplo": "このりんごは甘い。",
+     "exemplo_traducao": "Esta maçã é doce.",
+     "frequencia": 189
+    },
+    {
+     "escrita": "普通",
+     "kana": "ふつう",
+     "traducao": "normal",
+     "exemplo": "彼女は普通８時間眠ります。",
+     "exemplo_traducao": "Ela normalmente dorme por 8 horas.",
+     "frequencia": 188
+    },
+    {
+     "escrita": "一度",
+     "kana": "いちど",
+     "traducao": "uma vez",
+     "exemplo": "二度聞いて一度物言え。",
+     "exemplo_traducao": "Ouça duas vezes para falar uma vez.",
+     "frequencia": 188
+    },
+    {
+     "escrita": "静か",
+     "kana": "しずか",
+     "traducao": "silencioso",
+     "exemplo": "キャプテンは静かにするように命じた。",
+     "exemplo_traducao": "O capitão mandou fazer silêncio.",
+     "frequencia": 188
+    },
+    {
+     "escrita": "自分で",
+     "kana": "じぶんで",
+     "traducao": "por conta própria",
+     "exemplo": "彼女が自分で彼に謝ることが望ましい。",
+     "exemplo_traducao": "É desejável que ela se desculpe sozinha para ele.",
+     "frequencia": 188
+    },
+    {
+     "escrita": "食べ物",
+     "kana": "たべもの",
+     "traducao": "comida",
+     "exemplo": "私達は彼らに食べ物と衣服を与えた。",
+     "exemplo_traducao": "Demos comidas e roupas para eles.",
+     "frequencia": 187
+    },
+    {
+     "escrita": "決心",
+     "kana": "けっしん",
+     "traducao": "decisão; determinação",
+     "exemplo": "彼は消防士になろうと決心した。",
+     "exemplo_traducao": "Ele decidiu ser um bombeiro.",
+     "frequencia": 187
+    },
+    {
+     "escrita": "しばしば",
+     "kana": "しばしば",
+     "traducao": "frequentemente",
+     "exemplo": "私たちの小道は、しばしば出会いましたね。",
+     "exemplo_traducao": "Por muitas vezes nossos caminhos têm se cruzado.",
+     "frequencia": 187
+    },
+    {
+     "escrita": "要求",
+     "kana": "ようきゅう",
+     "traducao": "exigência",
+     "exemplo": "彼らは給料を上げるように要求した。",
+     "exemplo_traducao": "Eles fizeram um pedido de aumento de salário.",
+     "frequencia": 186
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 57 - Trabalho e descanso",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "日本語",
+     "kana": "にほんご",
+     "traducao": "japonês (língua)",
+     "exemplo": "私の母語は日本語です。",
+     "exemplo_traducao": "Minha língua materna é o japonês.",
+     "frequencia": 186
+    },
+    {
+     "escrita": "盗む",
+     "kana": "ぬすむ",
+     "traducao": "roubar",
+     "exemplo": "正直な人は決してお金を盗まない。",
+     "exemplo_traducao": "Um homem honesto nunca rouba dinheiro.",
+     "frequencia": 186
+    },
+    {
+     "escrita": "下",
+     "kana": "した",
+     "traducao": "embaixo",
+     "exemplo": "ベッドの下に猫がいる。",
+     "exemplo_traducao": "O gato está embaixo da cama.",
+     "frequencia": 186
+    },
+    {
+     "escrita": "うまくいく",
+     "kana": "うまくいく",
+     "traducao": "dar certo",
+     "exemplo": "事業は旨く行っている。",
+     "exemplo_traducao": "Os negócios estão indo bem.",
+     "frequencia": 186
+    },
+    {
+     "escrita": "機械",
+     "kana": "きかい",
+     "traducao": "máquina",
+     "exemplo": "コンピューターは複雑な機械だ。",
+     "exemplo_traducao": "O computador é uma máquina complicada.",
+     "frequencia": 185
+    },
+    {
+     "escrita": "運ぶ",
+     "kana": "はこぶ",
+     "traducao": "carregar; transportar",
+     "exemplo": "一人ではピアノは運べません。",
+     "exemplo_traducao": "Você não consegue carregar o piano sozinho.",
+     "frequencia": 185
+    },
+    {
+     "escrita": "来週",
+     "kana": "らいしゅう",
+     "traducao": "semana que vem",
+     "exemplo": "和平会議が来週始まる。",
+     "exemplo_traducao": "A conferência de paz começará na semana que vem.",
+     "frequencia": 185
+    },
+    {
+     "escrita": "今夜",
+     "kana": "こんや",
+     "traducao": "esta noite",
+     "exemplo": "今夜彼らに会います。",
+     "exemplo_traducao": "Os encontrarei esta noite",
+     "frequencia": 185
+    },
+    {
+     "escrita": "休む",
+     "kana": "やすむ",
+     "traducao": "descansar; faltar",
+     "exemplo": "ここで少し休もう。",
+     "exemplo_traducao": "Vamos descansar um pouco aqui.",
+     "frequencia": 185
+    },
+    {
+     "escrita": "大切",
+     "kana": "たいせつ",
+     "traducao": "precioso; importante",
+     "exemplo": "柔道では力より技のほうが大切である。",
+     "exemplo_traducao": "No judô, a técnica é mais importante que a força.",
+     "frequencia": 184
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 58 - Céu e sonhos",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "朝食",
+     "kana": "ちょうしょく",
+     "traducao": "café da manhã",
+     "exemplo": "栄養のある朝食をとった。",
+     "exemplo_traducao": "Tomei um café da manhã nutritivo.",
+     "frequencia": 184
+    },
+    {
+     "escrita": "習慣",
+     "kana": "しゅうかん",
+     "traducao": "hábito; costume",
+     "exemplo": "そういうのがここの人たちの習慣だ。",
+     "exemplo_traducao": "Os costumes das pessoas daqui são assim.",
+     "frequencia": 183
+    },
+    {
+     "escrita": "だめ",
+     "kana": "だめ",
+     "traducao": "não pode; inútil",
+     "exemplo": "だ、ダメかな？下の名前で呼んじゃ。",
+     "exemplo_traducao": "Está tudo bem? Te chamar pelo primeiro nome.....",
+     "frequencia": 183
+    },
+    {
+     "escrita": "渡る",
+     "kana": "わたる",
+     "traducao": "atravessar",
+     "exemplo": "旅行者たちは、川を船で渡った。",
+     "exemplo_traducao": "Os viajantes cruzaram o rio em um barco.",
+     "frequencia": 183
+    },
+    {
+     "escrita": "空",
+     "kana": "そら",
+     "traducao": "céu",
+     "exemplo": "流れ星が空を駆けた。",
+     "exemplo_traducao": "Uma estrela cadente singrou pelo céu.",
+     "frequencia": 183
+    },
+    {
+     "escrita": "死",
+     "kana": "し",
+     "traducao": "morte",
+     "exemplo": "人間は死をのがれられない。",
+     "exemplo_traducao": "O homem é incapaz de escapar da morte.",
+     "frequencia": 181
+    },
+    {
+     "escrita": "村",
+     "kana": "むら",
+     "traducao": "aldeia",
+     "exemplo": "その台風はその村に大きな被害を与えた。",
+     "exemplo_traducao": "Esse tufão causou muitos danos a essa vila.",
+     "frequencia": 181
+    },
+    {
+     "escrita": "何時",
+     "kana": "なんじ",
+     "traducao": "que horas",
+     "exemplo": "学校は何時に始まりますか。",
+     "exemplo_traducao": "A que horas começa a escola?",
+     "frequencia": 181
+    },
+    {
+     "escrita": "時代",
+     "kana": "じだい",
+     "traducao": "época; era",
+     "exemplo": "我々の大学時代にはしのぎを削った者だ。",
+     "exemplo_traducao": "No tempo da faculdade, competíamos furiosamente.",
+     "frequencia": 180
+    },
+    {
+     "escrita": "夢",
+     "kana": "ゆめ",
+     "traducao": "sonho",
+     "exemplo": "夢は叶った。",
+     "exemplo_traducao": "Sonhos se tornaram realidade.",
+     "frequencia": 180
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 59 - Férias e vida",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "たいてい",
+     "kana": "たいてい",
+     "traducao": "geralmente",
+     "exemplo": "女性はたいていおしゃべりだ。",
+     "exemplo_traducao": "Mulheres geralmente são tagarelas.",
+     "frequencia": 180
+    },
+    {
+     "escrita": "どんなに",
+     "kana": "どんなに",
+     "traducao": "quão; por mais que",
+     "exemplo": "車があればどんなによいだろう。",
+     "exemplo_traducao": "Como seria bom ter um carro.",
+     "frequencia": 180
+    },
+    {
+     "escrita": "結局",
+     "kana": "けっきょく",
+     "traducao": "no fim",
+     "exemplo": "彼女は結局、電話してこなかった。",
+     "exemplo_traducao": "Ela não telefonou no final de contas.",
+     "frequencia": 179
+    },
+    {
+     "escrita": "カメラ",
+     "kana": "カメラ",
+     "traducao": "câmera",
+     "exemplo": "カメラを持っていますか。",
+     "exemplo_traducao": "Você tem uma câmera?",
+     "frequencia": 179
+    },
+    {
+     "escrita": "休暇",
+     "kana": "きゅうか",
+     "traducao": "férias",
+     "exemplo": "来月休暇を取ります。",
+     "exemplo_traducao": "Mês que vem vamos tirar férias.",
+     "frequencia": 178
+    },
+    {
+     "escrita": "大いに",
+     "kana": "おおいに",
+     "traducao": "muito",
+     "exemplo": "私は彼を大いに尊敬しています。",
+     "exemplo_traducao": "Eu o respeito muito.",
+     "frequencia": 178
+    },
+    {
+     "escrita": "激しい",
+     "kana": "はげしい",
+     "traducao": "intenso; violento",
+     "exemplo": "更に悪いことには、雨が激しく降り出した。",
+     "exemplo_traducao": "E para piorar, começou a chover muito.",
+     "frequencia": 177
+    },
+    {
+     "escrita": "暮らす",
+     "kana": "くらす",
+     "traducao": "viver; levar a vida",
+     "exemplo": "最近は暮らしにくい。",
+     "exemplo_traducao": "Está difícil viver nos dias de hoje.",
+     "frequencia": 177
+    },
+    {
+     "escrita": "まるで",
+     "kana": "まるで",
+     "traducao": "como se",
+     "exemplo": "まるで化石みたいな人間だわ。",
+     "exemplo_traducao": "Ele é um fóssil vivo!",
+     "frequencia": 177
+    },
+    {
+     "escrita": "伝える",
+     "kana": "つたえる",
+     "traducao": "transmitir; avisar",
+     "exemplo": "奥様によろしくお伝えください。",
+     "exemplo_traducao": "Mande lembranças à sua esposa.",
+     "frequencia": 177
+    }
+   ]
+  },
+  {
+   "tipo": "licao",
+   "versao_formato": 1,
+   "titulo": "Lição 60 - Cidade e preparação",
+   "idioma": "ja",
+   "palavras": [
+    {
+     "escrita": "助け",
+     "kana": "たすけ",
+     "traducao": "ajuda",
+     "exemplo": "君の助けはいらないよ。",
+     "exemplo_traducao": "Não preciso de tua ajuda.",
+     "frequencia": 176
+    },
+    {
+     "escrita": "起こす",
+     "kana": "おこす",
+     "traducao": "acordar (alguém); causar",
+     "exemplo": "明朝７時に起こしてくれ。",
+     "exemplo_traducao": "Acorda-me amanhã de manhã às 7 horas.",
+     "frequencia": 176
+    },
+    {
+     "escrita": "現在",
+     "kana": "げんざい",
+     "traducao": "atualmente; o presente",
+     "exemplo": "私は現在の地位に満足している。",
+     "exemplo_traducao": "Estou satisfeito com a minha posição atual.",
+     "frequencia": 175
+    },
+    {
+     "escrita": "情報",
+     "kana": "じょうほう",
+     "traducao": "informação",
+     "exemplo": "この情報は正しいか。",
+     "exemplo_traducao": "Esta informação está correta?",
+     "frequencia": 175
+    },
+    {
+     "escrita": "京都",
+     "kana": "きょうと",
+     "traducao": "Quioto",
+     "exemplo": "名古屋は京都の東の方にある。",
+     "exemplo_traducao": "Nagoia fica a leste de Quioto.",
+     "frequencia": 175
+    },
+    {
+     "escrita": "警官",
+     "kana": "けいかん",
+     "traducao": "policial",
+     "exemplo": "警官はその箱を注意深く持ち上げた。",
+     "exemplo_traducao": "O policial levantou a caixa cuidadosamente.",
+     "frequencia": 175
+    },
+    {
+     "escrita": "湖",
+     "kana": "みずうみ",
+     "traducao": "lago",
+     "exemplo": "湖に山の影が映っていた。",
+     "exemplo_traducao": "As sombras da montanha se projetavam sobre o lago.",
+     "frequencia": 175
+    },
+    {
+     "escrita": "受け取る",
+     "kana": "うけとる",
+     "traducao": "receber",
+     "exemplo": "まじめに受け取るな。",
+     "exemplo_traducao": "Não leve a sério.",
+     "frequencia": 175
+    },
+    {
+     "escrita": "準備",
+     "kana": "じゅんび",
+     "traducao": "preparação",
+     "exemplo": "前もって準備しておけよ。",
+     "exemplo_traducao": "Faça os preparativos com antecedência.",
+     "frequencia": 174
+    },
+    {
+     "escrita": "建物",
+     "kana": "たてもの",
+     "traducao": "prédio",
+     "exemplo": "高い建物ですね。",
+     "exemplo_traducao": "É um prédio grande né?",
+     "frequencia": 174
+    }
+   ]
+  }
+ ]
+}

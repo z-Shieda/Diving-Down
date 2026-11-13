@@ -253,13 +253,15 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Asset declarado no `pubspec.yaml`
-- [ ] Teste `test/assets/lesson_pack_v2_test.dart` lendo os assets reais:
+- [x] Asset declarado no `pubspec.yaml`
+- [x] Teste `test/assets/lesson_pack_v2_test.dart` lendo os assets reais:
  - `PACK2-02 pacote 2 tem 30 lições de 10 palavras completas`: títulos "Lição 31 - " a "Lição 60 - " com tema, idioma `ja`, 10 palavras, `kana` só kana, tradução, exemplo e tradução do exemplo não vazios, traduções distintas dentro da lição
  - `PACK2-03 pacote 2 não repete palavra do pacote 1`: nenhum par (escrita, kana) dos 300 do v2 está no v1, e nenhum se repete no v2
  - `PACK2-04 pacote 2 segue a frequência`: `frequencia` de cada palavra (lição por lição, em ordem) nunca é maior que a da anterior, e todas são inteiros > 0
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] Test count: contagem anterior + pelo menos 3 (anotar)
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Test count: contagem anterior + pelo menos 3 (324)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: build

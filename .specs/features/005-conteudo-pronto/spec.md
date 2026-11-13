@@ -161,9 +161,9 @@ Regras que continuam valendo: tema escuro nas telas novas (THEME-05), telas a 36
 | KANJI-03 | P1: Kanji básicos | Phase 1 (T02, T06) | In progress |
 | KANJI-04 | P1: Kanji básicos | Phase 2 (T06) | Implemented |
 | PACK2-01 | P1: Segundo pacote | Phase 1 (T04) | In progress |
-| PACK2-02 | P1: Segundo pacote | Design | Pending |
-| PACK2-03 | P1: Segundo pacote | Phase 2 (T07) | In progress |
-| PACK2-04 | P1: Segundo pacote | Phase 2 (T07) | In progress |
+| PACK2-02 | P1: Segundo pacote | Phase 2 (T08) | Implemented |
+| PACK2-03 | P1: Segundo pacote | Phase 2 (T07, T08) | Implemented |
+| PACK2-04 | P1: Segundo pacote | Phase 2 (T07, T08) | Implemented |
 | PACK2-05 | P1: Segundo pacote | Phase 1 (T04) | In progress |
 | CRED-01 | Edge Cases | Design | Pending |
 | CRED-02 | Edge Cases | Design | Pending |
