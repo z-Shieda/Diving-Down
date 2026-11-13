@@ -83,11 +83,13 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] `schemaVersion` 5; `_migrateTo5` faz só `createTable(kanaQuizAttempts)` numa transação
-- [ ] Teste novo `test/data/migration_v5_test.dart` com banco real no schema 4 (deck do catálogo, cartões, revisões, lição concluída): tudo intacto, tabela nova vazia, `user_version` 5
-- [ ] Testes de migração anteriores passam a esperar `user_version` 5 (nenhuma outra asserção muda)
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter test -r github`
-- [ ] Test count: 339 + pelo menos 1
+- [x] `schemaVersion` 5; `_migrateTo5` faz só `createTable(kanaQuizAttempts)` numa transação
+- [x] Teste novo `test/data/migration_v5_test.dart` com banco real no schema 4 (deck do catálogo, cartões, revisões, lição concluída): tudo intacto, tabela nova vazia, `user_version` 5
+- [x] Testes de migração anteriores passam a esperar `user_version` 5 (nenhuma outra asserção muda)
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter test -r github`
+- [x] Test count: 339 + pelo menos 1 (341)
+
+**Status**: ✅ Complete
 
 **Tests**: integration
 **Gate**: full

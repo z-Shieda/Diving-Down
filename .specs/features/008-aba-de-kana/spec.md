@@ -232,7 +232,7 @@ Pedido
 | QUIZ-04 | P1: Quiz | Tasks | Pending |
 | QUIZ-05 | P1: Quiz | Tasks | Pending |
 | QUIZ-06 | P1: Quiz | Tasks | Pending |
-| QUIZ-07 | P1: Quiz | Tasks | Pending |
+| QUIZ-07 | P1: Quiz | Phase 1 (T01, T05), Phase 4 (T14) | In progress |
 | QUIZ-08 | P1: Quiz | Tasks | Pending |
 | QUIZ-09 | P1: Quiz | Tasks | Pending |
 | QUIZ-10 | Edge | Tasks | Pending |

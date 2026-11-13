@@ -2210,6 +2210,309 @@ class CompletedLessonsCompanion extends UpdateCompanion<CompletedLesson> {
   }
 }
 
+class $KanaQuizAttemptsTable extends KanaQuizAttempts
+    with TableInfo<$KanaQuizAttemptsTable, KanaQuizAttempt> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $KanaQuizAttemptsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _kanaMeta = const VerificationMeta('kana');
+  @override
+  late final GeneratedColumn<String> kana = GeneratedColumn<String>(
+    'kana',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _correctMeta = const VerificationMeta(
+    'correct',
+  );
+  @override
+  late final GeneratedColumn<bool> correct = GeneratedColumn<bool>(
+    'correct',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("correct" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _answeredAtMeta = const VerificationMeta(
+    'answeredAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> answeredAt = GeneratedColumn<DateTime>(
+    'answered_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, kana, correct, answeredAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'kana_quiz_attempts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<KanaQuizAttempt> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('kana')) {
+      context.handle(
+        _kanaMeta,
+        kana.isAcceptableOrUnknown(data['kana']!, _kanaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kanaMeta);
+    }
+    if (data.containsKey('correct')) {
+      context.handle(
+        _correctMeta,
+        correct.isAcceptableOrUnknown(data['correct']!, _correctMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_correctMeta);
+    }
+    if (data.containsKey('answered_at')) {
+      context.handle(
+        _answeredAtMeta,
+        answeredAt.isAcceptableOrUnknown(data['answered_at']!, _answeredAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_answeredAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  KanaQuizAttempt map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return KanaQuizAttempt(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      kana: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kana'],
+      )!,
+      correct: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}correct'],
+      )!,
+      answeredAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}answered_at'],
+      )!,
+    );
+  }
+
+  @override
+  $KanaQuizAttemptsTable createAlias(String alias) {
+    return $KanaQuizAttemptsTable(attachedDatabase, alias);
+  }
+}
+
+class KanaQuizAttempt extends DataClass implements Insertable<KanaQuizAttempt> {
+  final int id;
+  final String kana;
+  final bool correct;
+  final DateTime answeredAt;
+  const KanaQuizAttempt({
+    required this.id,
+    required this.kana,
+    required this.correct,
+    required this.answeredAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['kana'] = Variable<String>(kana);
+    map['correct'] = Variable<bool>(correct);
+    map['answered_at'] = Variable<DateTime>(answeredAt);
+    return map;
+  }
+
+  KanaQuizAttemptsCompanion toCompanion(bool nullToAbsent) {
+    return KanaQuizAttemptsCompanion(
+      id: Value(id),
+      kana: Value(kana),
+      correct: Value(correct),
+      answeredAt: Value(answeredAt),
+    );
+  }
+
+  factory KanaQuizAttempt.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return KanaQuizAttempt(
+      id: serializer.fromJson<int>(json['id']),
+      kana: serializer.fromJson<String>(json['kana']),
+      correct: serializer.fromJson<bool>(json['correct']),
+      answeredAt: serializer.fromJson<DateTime>(json['answeredAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'kana': serializer.toJson<String>(kana),
+      'correct': serializer.toJson<bool>(correct),
+      'answeredAt': serializer.toJson<DateTime>(answeredAt),
+    };
+  }
+
+  KanaQuizAttempt copyWith({
+    int? id,
+    String? kana,
+    bool? correct,
+    DateTime? answeredAt,
+  }) => KanaQuizAttempt(
+    id: id ?? this.id,
+    kana: kana ?? this.kana,
+    correct: correct ?? this.correct,
+    answeredAt: answeredAt ?? this.answeredAt,
+  );
+  KanaQuizAttempt copyWithCompanion(KanaQuizAttemptsCompanion data) {
+    return KanaQuizAttempt(
+      id: data.id.present ? data.id.value : this.id,
+      kana: data.kana.present ? data.kana.value : this.kana,
+      correct: data.correct.present ? data.correct.value : this.correct,
+      answeredAt: data.answeredAt.present
+          ? data.answeredAt.value
+          : this.answeredAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KanaQuizAttempt(')
+          ..write('id: $id, ')
+          ..write('kana: $kana, ')
+          ..write('correct: $correct, ')
+          ..write('answeredAt: $answeredAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, kana, correct, answeredAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is KanaQuizAttempt &&
+          other.id == this.id &&
+          other.kana == this.kana &&
+          other.correct == this.correct &&
+          other.answeredAt == this.answeredAt);
+}
+
+class KanaQuizAttemptsCompanion extends UpdateCompanion<KanaQuizAttempt> {
+  final Value<int> id;
+  final Value<String> kana;
+  final Value<bool> correct;
+  final Value<DateTime> answeredAt;
+  const KanaQuizAttemptsCompanion({
+    this.id = const Value.absent(),
+    this.kana = const Value.absent(),
+    this.correct = const Value.absent(),
+    this.answeredAt = const Value.absent(),
+  });
+  KanaQuizAttemptsCompanion.insert({
+    this.id = const Value.absent(),
+    required String kana,
+    required bool correct,
+    required DateTime answeredAt,
+  }) : kana = Value(kana),
+       correct = Value(correct),
+       answeredAt = Value(answeredAt);
+  static Insertable<KanaQuizAttempt> custom({
+    Expression<int>? id,
+    Expression<String>? kana,
+    Expression<bool>? correct,
+    Expression<DateTime>? answeredAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (kana != null) 'kana': kana,
+      if (correct != null) 'correct': correct,
+      if (answeredAt != null) 'answered_at': answeredAt,
+    });
+  }
+
+  KanaQuizAttemptsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? kana,
+    Value<bool>? correct,
+    Value<DateTime>? answeredAt,
+  }) {
+    return KanaQuizAttemptsCompanion(
+      id: id ?? this.id,
+      kana: kana ?? this.kana,
+      correct: correct ?? this.correct,
+      answeredAt: answeredAt ?? this.answeredAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (kana.present) {
+      map['kana'] = Variable<String>(kana.value);
+    }
+    if (correct.present) {
+      map['correct'] = Variable<bool>(correct.value);
+    }
+    if (answeredAt.present) {
+      map['answered_at'] = Variable<DateTime>(answeredAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('KanaQuizAttemptsCompanion(')
+          ..write('id: $id, ')
+          ..write('kana: $kana, ')
+          ..write('correct: $correct, ')
+          ..write('answeredAt: $answeredAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2219,6 +2522,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $LessonsTable lessons = $LessonsTable(this);
   late final $LessonWordsTable lessonWords = $LessonWordsTable(this);
   late final $CompletedLessonsTable completedLessons = $CompletedLessonsTable(
+    this,
+  );
+  late final $KanaQuizAttemptsTable kanaQuizAttempts = $KanaQuizAttemptsTable(
     this,
   );
   late final Index reviewsCardId = Index(
@@ -2236,6 +2542,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     lessons,
     lessonWords,
     completedLessons,
+    kanaQuizAttempts,
     reviewsCardId,
   ];
 }
@@ -4084,6 +4391,198 @@ typedef $$CompletedLessonsTableProcessedTableManager =
       CompletedLesson,
       PrefetchHooks Function()
     >;
+typedef $$KanaQuizAttemptsTableCreateCompanionBuilder =
+    KanaQuizAttemptsCompanion Function({
+      Value<int> id,
+      required String kana,
+      required bool correct,
+      required DateTime answeredAt,
+    });
+typedef $$KanaQuizAttemptsTableUpdateCompanionBuilder =
+    KanaQuizAttemptsCompanion Function({
+      Value<int> id,
+      Value<String> kana,
+      Value<bool> correct,
+      Value<DateTime> answeredAt,
+    });
+
+class $$KanaQuizAttemptsTableFilterComposer
+    extends Composer<_$AppDatabase, $KanaQuizAttemptsTable> {
+  $$KanaQuizAttemptsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kana => $composableBuilder(
+    column: $table.kana,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get correct => $composableBuilder(
+    column: $table.correct,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get answeredAt => $composableBuilder(
+    column: $table.answeredAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$KanaQuizAttemptsTableOrderingComposer
+    extends Composer<_$AppDatabase, $KanaQuizAttemptsTable> {
+  $$KanaQuizAttemptsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kana => $composableBuilder(
+    column: $table.kana,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get correct => $composableBuilder(
+    column: $table.correct,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get answeredAt => $composableBuilder(
+    column: $table.answeredAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$KanaQuizAttemptsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $KanaQuizAttemptsTable> {
+  $$KanaQuizAttemptsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get kana =>
+      $composableBuilder(column: $table.kana, builder: (column) => column);
+
+  GeneratedColumn<bool> get correct =>
+      $composableBuilder(column: $table.correct, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get answeredAt => $composableBuilder(
+    column: $table.answeredAt,
+    builder: (column) => column,
+  );
+}
+
+class $$KanaQuizAttemptsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $KanaQuizAttemptsTable,
+          KanaQuizAttempt,
+          $$KanaQuizAttemptsTableFilterComposer,
+          $$KanaQuizAttemptsTableOrderingComposer,
+          $$KanaQuizAttemptsTableAnnotationComposer,
+          $$KanaQuizAttemptsTableCreateCompanionBuilder,
+          $$KanaQuizAttemptsTableUpdateCompanionBuilder,
+          (
+            KanaQuizAttempt,
+            BaseReferences<
+              _$AppDatabase,
+              $KanaQuizAttemptsTable,
+              KanaQuizAttempt
+            >,
+          ),
+          KanaQuizAttempt,
+          PrefetchHooks Function()
+        > {
+  $$KanaQuizAttemptsTableTableManager(
+    _$AppDatabase db,
+    $KanaQuizAttemptsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$KanaQuizAttemptsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$KanaQuizAttemptsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$KanaQuizAttemptsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> kana = const Value.absent(),
+                Value<bool> correct = const Value.absent(),
+                Value<DateTime> answeredAt = const Value.absent(),
+              }) => KanaQuizAttemptsCompanion(
+                id: id,
+                kana: kana,
+                correct: correct,
+                answeredAt: answeredAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String kana,
+                required bool correct,
+                required DateTime answeredAt,
+              }) => KanaQuizAttemptsCompanion.insert(
+                id: id,
+                kana: kana,
+                correct: correct,
+                answeredAt: answeredAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$KanaQuizAttemptsTable, KanaQuizAttempt>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $KanaQuizAttemptsTable,
+                    KanaQuizAttempt
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$KanaQuizAttemptsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $KanaQuizAttemptsTable,
+      KanaQuizAttempt,
+      $$KanaQuizAttemptsTableFilterComposer,
+      $$KanaQuizAttemptsTableOrderingComposer,
+      $$KanaQuizAttemptsTableAnnotationComposer,
+      $$KanaQuizAttemptsTableCreateCompanionBuilder,
+      $$KanaQuizAttemptsTableUpdateCompanionBuilder,
+      (
+        KanaQuizAttempt,
+        BaseReferences<_$AppDatabase, $KanaQuizAttemptsTable, KanaQuizAttempt>,
+      ),
+      KanaQuizAttempt,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -4100,4 +4599,6 @@ class $AppDatabaseManager {
       $$LessonWordsTableTableManager(_db, _db.lessonWords);
   $$CompletedLessonsTableTableManager get completedLessons =>
       $$CompletedLessonsTableTableManager(_db, _db.completedLessons);
+  $$KanaQuizAttemptsTableTableManager get kanaQuizAttempts =>
+      $$KanaQuizAttemptsTableTableManager(_db, _db.kanaQuizAttempts);
 }

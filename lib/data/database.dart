@@ -70,14 +70,30 @@ class CompletedLessons extends Table {
   Set<Column<Object>> get primaryKey => {lessonKey};
 }
 
-@DriftDatabase(tables: [Decks, Cards, Reviews, Lessons, LessonWords, CompletedLessons])
+/// Resposta do quiz de kana (QUIZ-07). Não é revisão de deck (QUIZ-10).
+class KanaQuizAttempts extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get kana => text()();
+  BoolColumn get correct => boolean()();
+  DateTimeColumn get answeredAt => dateTime()();
+}
+
+@DriftDatabase(tables: [
+  Decks,
+  Cards,
+  Reviews,
+  Lessons,
+  LessonWords,
+  CompletedLessons,
+  KanaQuizAttempts,
+])
 class AppDatabase extends _$AppDatabase {
   /// Sem [executor], abre o banco do app no aparelho.
   AppDatabase([QueryExecutor? executor])
       : super(executor ?? driftDatabase(name: 'diving_down'));
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -85,6 +101,7 @@ class AppDatabase extends _$AppDatabase {
           if (from < 2) await transaction(() => _migrateTo2(m));
           if (from < 3) await transaction(() => _migrateTo3(m));
           if (from < 4) await transaction(() => _migrateTo4(m));
+          if (from < 5) await transaction(() => _migrateTo5(m));
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
@@ -115,5 +132,10 @@ class AppDatabase extends _$AppDatabase {
   /// 005: só a coluna de origem do catálogo; os decks antigos ficam com nulo.
   Future<void> _migrateTo4(Migrator m) async {
     await m.addColumn(decks, decks.catalogId);
+  }
+
+  /// 008: só a tabela de respostas do quiz de kana; o resto fica como está.
+  Future<void> _migrateTo5(Migrator m) async {
+    await m.createTable(kanaQuizAttempts);
   }
 }
