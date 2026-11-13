@@ -228,13 +228,13 @@ Pedido
 | PROG-06 | P1: Barras | Tasks | Pending |
 | QUIZ-01 | P1: Quiz | Phase 4 (T13) | In progress |
 | QUIZ-02 | P1: Quiz | Phase 4 (T13) | Implemented |
-| QUIZ-03 | P1: Quiz | Phase 1 (T05), Phase 4 (T14) | In progress |
-| QUIZ-04 | P1: Quiz | Phase 1 (T05), Phase 4 (T14) | In progress |
+| QUIZ-03 | P1: Quiz | Phase 1 (T05), Phase 4 (T14) | Implemented |
+| QUIZ-04 | P1: Quiz | Phase 1 (T05), Phase 4 (T14) | Implemented |
 | QUIZ-05 | P1: Quiz | Phase 1 (T05) | Implemented |
-| QUIZ-06 | P1: Quiz | Phase 1 (T05), Phase 4 (T14) | In progress |
-| QUIZ-07 | P1: Quiz | Phase 1 (T01, T05), Phase 4 (T14) | In progress |
-| QUIZ-08 | P1: Quiz | Tasks | Pending |
-| QUIZ-09 | P1: Quiz | Tasks | Pending |
+| QUIZ-06 | P1: Quiz | Phase 1 (T05), Phase 4 (T14) | Implemented |
+| QUIZ-07 | P1: Quiz | Phase 1 (T01, T05), Phase 4 (T14) | Implemented |
+| QUIZ-08 | P1: Quiz | Phase 4 (T14) | Implemented |
+| QUIZ-09 | P1: Quiz | Phase 4 (T14) | Implemented |
 | QUIZ-10 | Edge | Phase 1 (T05) | Implemented |
 | DECK-01 | P2: Decks | Phase 3 (T11) | Implemented |
 | DECK-02 | P2: Decks | Phase 3 (T11) | Implemented |

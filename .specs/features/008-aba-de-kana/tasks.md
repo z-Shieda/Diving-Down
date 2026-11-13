@@ -388,9 +388,11 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Testes em `test/ui/kana_quiz_page_test.dart` com `Random` fixo: 10 perguntas; escolher grava e marca a certa e a escolhida errada e mostra "Continuar"; resultado "Acertou X de 10" com os errados e romaji; "Jogar de novo" recomeça com as mesmas linhas; sair no meio mantém as respostas gravadas sem diálogo
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 5
+- [x] Testes em `test/ui/kana_quiz_page_test.dart` com `Random` fixo: 10 perguntas; escolher grava e marca a certa e a escolhida errada e mostra "Continuar"; resultado "Acertou X de 10" com os errados e romaji; "Jogar de novo" recomeça com as mesmas linhas; sair no meio mantém as respostas gravadas sem diálogo
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 5 (409)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

@@ -58,6 +58,7 @@ Respostas de 2026-11-13 (AskUserQuestion), nas palavras do usuário:
 - T11: "Adicionar deck" mostra o mesmo aviso de sucesso de "Conteúdo pronto" ("Deck adicionado: Hiragana"). O aviso e "Revisar deck" ficam no topo da aba, acima do seletor de fonte. Ao voltar da revisão, a tela relê o progresso.
 - T12: o botão "Kana" usa o ícone `Icons.translate`, logo depois de Lições. O teste de T12 prova a tela sem rede ("NAV-03 tela de kana sem rede"); o teste do check C3, com o quiz, fica em T15, quando o quiz existe.
 - T13: "Marcar todo o grupo" é uma caixa de três estados: marca o grupo todo; com o grupo todo marcado, desmarca. "Começar" fecha a escolha com as linhas marcadas e a tela de kana abre a rodada; assim "Voltar" e sair do quiz levam direto à tela de kana.
+- T14: no resultado, cada kana errado aparece uma vez, mesmo errado duas vezes na rodada; para っ, ッ e ー aparece a palavra perguntada com o romaji dela.
 
 ---
 
