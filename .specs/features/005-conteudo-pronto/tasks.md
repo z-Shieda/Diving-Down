@@ -304,15 +304,17 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Testes de widget em `test/ui/catalog_page_test.dart`, com o asset real:
+- [x] Testes de widget em `test/ui/catalog_page_test.dart`, com o asset real:
  - `CAT-01 catálogo mostra os três decks com cartões e descrição`: "Hiragana", "Katakana", "Kanji básicos" em ordem, "104 cartões", "104 cartões", "100 cartões" e a frase de cada um
  - `CAT-02 adicionar cria o deck com os cartões em ordem e avisa`: toque em "Adicionar" no Kanji básicos; aviso "Deck adicionado: Kanji básicos"; 100 cartões no banco, o 1º e o 2º na ordem do asset
  - `CAT-03 item adicionado mostra Já adicionado sem botão`: "Já adicionado" no item, nenhum "Adicionar" tocável nele, os outros dois ainda com "Adicionar"
  - `CAT-06 nome repetido vira cópia`: com um deck "Hiragana" do usuário, o aviso é "Deck adicionado: Hiragana (cópia)"
  - falha (gatilho SQL) mostra "Não foi possível adicionar o deck." e "Adicionar" volta
-- [ ] A 360 px e no tema escuro sem estouro
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: contagem anterior + pelo menos 6 (anotar)
+- [x] A 360 px e no tema escuro sem estouro
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: contagem anterior + pelo menos 6 (331)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick
