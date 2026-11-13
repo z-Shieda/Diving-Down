@@ -273,9 +273,11 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Testes em `test/ui/kana_board_test.dart`: grupos na ordem; três cores diferentes; rótulo "あ, a, Aprendido"; tocar em し mostra "shi" e o estado; tocar em ー mostra a explicação e コーヒー "koohii"; a 360 px de largura sem overflow nem rolagem horizontal, também no tema escuro
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 6
+- [x] Testes em `test/ui/kana_board_test.dart`: grupos na ordem; três cores diferentes; rótulo "あ, a, Aprendido"; tocar em し mostra "shi" e o estado; tocar em ー mostra a explicação e コーヒー "koohii"; a 360 px de largura sem overflow nem rolagem horizontal, também no tema escuro
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 6 (385)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

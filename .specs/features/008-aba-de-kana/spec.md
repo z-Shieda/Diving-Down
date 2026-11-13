@@ -204,11 +204,11 @@ Pedido
 | NAV-01 | P1: Abrir a tela | Phase 3 (T08) | In progress |
 | NAV-02 | P1: Abrir a tela | Phase 2 (T06), Phase 3 (T12) | In progress |
 | NAV-03 | P1: Abrir a tela | Tasks | Pending |
-| BOARD-01 | P1: Quadro | Phase 1 (T02), Phase 3 (T09) | In progress |
-| BOARD-02 | P1: Quadro | Tasks | Pending |
-| BOARD-03 | P1: Quadro | Phase 1 (T02), Phase 3 (T09) | In progress |
-| BOARD-04 | P1: Quadro | Phase 1 (T02), Phase 3 (T09) | In progress |
-| BOARD-05 | P1: Quadro | Tasks | Pending |
+| BOARD-01 | P1: Quadro | Phase 1 (T02), Phase 3 (T09) | Implemented |
+| BOARD-02 | P1: Quadro | Phase 3 (T09) | Implemented |
+| BOARD-03 | P1: Quadro | Phase 1 (T02), Phase 3 (T09) | Implemented |
+| BOARD-04 | P1: Quadro | Phase 1 (T02), Phase 3 (T09) | Implemented |
+| BOARD-05 | P1: Quadro | Phase 3 (T09) | Implemented |
 | BOARD-06 | P1: Quadro | Phase 3 (T08) | Implemented |
 | STATE-01 | P1: Estado | Phase 1 (T03) | Implemented |
 | STATE-02 | P1: Estado | Phase 1 (T03) | Implemented |

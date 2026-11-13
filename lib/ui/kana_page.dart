@@ -8,14 +8,8 @@ import '../domain/kana/kana_progress.dart';
 import '../domain/kana/kana_status.dart';
 import '../l10n/app_localizations.dart';
 import 'catalog_page.dart';
+import 'kana_board.dart';
 import 'settings_page.dart';
-
-/// Nome do estado na língua do app.
-String kanaStatusName(AppLocalizations l, KanaStatus status) => switch (status) {
-      KanaStatus.newKana => l.kanaStatusNew,
-      KanaStatus.learning => l.kanaStatusLearning,
-      KanaStatus.learned => l.kanaStatusLearned,
-    };
 
 /// Tela de kana: abas Hiragana/Katakana e fonte do progresso (NAV-01, PROG-03, PROG-05).
 class KanaPage extends StatefulWidget {
@@ -100,23 +94,9 @@ class _KanaPageState extends State<KanaPage> with SingleTickerProviderStateMixin
                   onSelectionChanged: (s) => setState(() => _source = s.single),
                 ),
                 const SizedBox(height: 16),
-                Wrap(
-                  spacing: 4,
-                  runSpacing: 4,
-                  children: [for (final item in progress.chart.items) _cell(l, progress, item)],
-                ),
+                KanaBoard(progress: progress, source: _source),
               ],
             ),
-    );
-  }
-
-  Widget _cell(AppLocalizations l, KanaProgress progress, KanaItem item) {
-    final status = kanaStatusName(l, progress.statusOf(item.kana, _source));
-    return Semantics(
-      container: true,
-      label: [item.kana, if (item.romaji.isNotEmpty) item.romaji, status].join(', '),
-      excludeSemantics: true,
-      child: SizedBox(width: 56, height: 48, child: Center(child: Text(item.kana))),
     );
   }
 }
