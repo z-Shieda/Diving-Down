@@ -173,10 +173,12 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Script roda com `py -3 -I`, baixa `kanjidic2.xml.gz` só se faltar, recusa `--data` e `--out` dentro do repositório (como `build_pack.py`)
-- [ ] Rascunho com `hiragana` (104, ordem do design), `katakana` (os mesmos convertidos), e 100 kanji `freq` 1.100 com `significado` (duas primeiras acepções pt, primeira letra minúscula), `on`, `kun` normalizados pela regra do design, e `exemplo` (`escrita`, `kana`, significados em inglês)
-- [ ] README de `tool/lesson_pack/` com fontes (KANJIDIC2 + licença), comando e regras
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Script roda com `py -3 -I`, baixa `kanjidic2.xml.gz` só se faltar, recusa `--data` e `--out` dentro do repositório (como `build_pack.py`)
+- [x] Rascunho com `hiragana` (104, ordem do design), `katakana` (os mesmos convertidos), e 100 kanji `freq` 1.100 com `significado` (duas primeiras acepções pt, primeira letra minúscula), `on`, `kun` normalizados pela regra do design, e `exemplo` (`escrita`, `kana`, significados em inglês)
+- [x] README de `tool/lesson_pack/` com fontes (KANJIDIC2 + licença), comando e regras
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+
+**Status**: ✅ Complete
 
 **Tests**: none
 **Gate**: build

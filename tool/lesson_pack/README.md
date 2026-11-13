@@ -1,6 +1,7 @@
-# Pacote de lições (japonês)
+# Pacote de lições e catálogo (japonês)
 
 `build_pack.py` monta o rascunho do pacote `assets/lessons/pack_ja_v1.json` a partir de fontes abertas.
+`build_catalog.py` monta o rascunho do catálogo `assets/catalog/catalog_ja_v1.json` (kana e kanji básicos).
 
 ## Fontes
 
@@ -10,6 +11,7 @@
 | Tatoeba: frases em japonês, português e inglês | `https://downloads.tatoeba.org/exports/per_language/{jpn,por,eng}/<idioma>_sentences.tsv.bz2` | CC BY 2.0 FR — https://tatoeba.org |
 | Tatoeba: ligações entre frases | `https://downloads.tatoeba.org/exports/links.tar.bz2` | CC BY 2.0 FR |
 | Tatoeba: índices japoneses (palavra do JMdict em cada frase) | `https://downloads.tatoeba.org/exports/jpn_indices.tar.bz2` | CC BY 2.0 FR |
+| KANJIDIC2 (EDRDG) — só o catálogo | `http://ftp.edrdg.org/pub/Nihongo/kanjidic2.xml.gz` | CC BY-SA 4.0 — https://www.edrdg.org/edrdg/licence.html |
 
 O pacote é derivado do JMdict e fica sob CC BY-SA 4.0, com atribuição ao EDRDG e ao Tatoeba. Não use a lista Routledge nem o Kanshudo.
 
@@ -46,3 +48,21 @@ Na montagem do pacote:
 - Tradução para o português escrita a partir dos significados em inglês: curta, natural, a acepção mais comum.
 - Frase do Tatoeba com tradução em português quando houver; senão, a frase japonesa com tradução escrita na montagem.
 - `fontes` na raiz, com nome, licença e site de cada fonte usada.
+
+## Catálogo de conteúdo pronto
+
+```powershell
+cd $env:TEMP
+py -3 -I "<repo>\tool\lesson_pack\build_catalog.py" --data "<pasta-dos-downloads>" --out "<pasta>\rascunho_catalogo.json"
+```
+
+Usa a mesma pasta de downloads (baixa o `kanjidic2.xml.gz` se faltar) e as mesmas recusas de `--data` e `--out` dentro do repositório.
+
+- **Kana:** quadro fixo no script. 46 básicos na ordem do quadro (あいうえお… わを ん), 25 com ゛゜ (が行 a ぱ行), 33 combinações (き, し, ち, に, ひ, み, り, ぎ, じ, び, ぴ com ゃゅょ). Sem ゐ, ゑ, ゔ e ぢゃ. Katakana é o mesmo quadro convertido. O romaji não vai no asset: o app calcula com `Romaji.fromKana`.
+- **Kanji:** os de `<freq>` 1 a 100 do KANJIDIC2, nessa ordem.
+  - `significado`: as duas primeiras acepções `m_lang="pt"`, separadas por "; ", com a primeira letra minúscula ("País" → "país"); sigla fica como está ("EUA").
+  - `on`: as leituras `ja_on` (katakana), sem repetir.
+  - `kun`: as leituras `ja_kun` sem hífen ("-か" → "か"), com o okurigana junto ("ひと.つ" → "ひとつ"), sem repetir e sem a forma com rendaku quando a forma sem ela também está ("び" sai porque há "ひ").
+  - `exemplo`: entre as entradas aceitas por `candidate()` de `build_pack.py`, a de 2 ou mais caracteres, só com kanji e kana (sem algarismos, como "１０００円"), que contém o kanji e aparece em mais frases do Tatoeba. O rascunho traz `significados` em inglês.
+
+Na montagem do catálogo: `exemplo.traducao` em português escrita a partir dos significados em inglês (curta, a acepção mais comum); significado em português que faltar no KANJIDIC escrito do mesmo jeito; erro de digitação evidente do KANJIDIC corrigido ("exist6encia" → "existência", "vis-um-vis" → "vis-à-vis", "-vêzes" → "-vezes", "biro" → "repartição"); `fontes` com KANJIDIC (EDRDG) e JMdict (EDRDG), nome, licença e site. O teste `test/assets/catalog_test.dart` confere o asset.
