@@ -38,3 +38,13 @@ Conteúdo de japonês pronto, embutido no app e offline: decks de kana, deck de 
 ## Deferred Ideas
 
 - Conteúdo de inglês.
+
+---
+
+## Decisões durante a execução (2026-11-12)
+
+Aprovadas em bloco.
+- Pacote 2: a frequência é crescente dentro do pacote 2; as palavras frequentes que o pacote 1 tinha descartado (ex. 良い) abrem o pacote 2 (ajusta PACK2-04).
+- Leituras on estrangeiras do KANJIDIC (立 リットル, 米 メエトル, 法 フラン, 力 リイ) ficam.
+- As 10 traduções incertas do pacote 2 ficam como estão.
+- Escolhas do Lote 2: ícone `library_add` entre "Importar" e "Configurações"; "Ready-made content"; "Basic kanji"; frases dos decks; "Já adicionado" como texto; erro "Não foi possível adicionar o deck."; créditos com a introdução atual.
