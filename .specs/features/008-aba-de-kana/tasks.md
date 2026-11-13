@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/008-aba-de-kana/design.md`
-**Status**: Approved
+**Status**: Done
 **Approved**: 2026-11-13 -
 **Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build windows --debug; flutter build apk --debug`
 **Run unit**: `flutter test -r github`
