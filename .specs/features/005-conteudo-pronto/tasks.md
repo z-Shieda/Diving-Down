@@ -197,8 +197,8 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Asset declarado no `pubspec.yaml`; `fontes` com KANJIDIC (EDRDG) e JMdict (EDRDG), nome, licença e site
-- [ ] Teste `test/assets/catalog_test.dart` lendo o asset real por `rootBundle`:
+- [x] Asset declarado no `pubspec.yaml`; `fontes` com KANJIDIC (EDRDG) e JMdict (EDRDG), nome, licença e site
+- [x] Teste `test/assets/catalog_test.dart` lendo o asset real por `rootBundle`:
  - `KANA-01 Hiragana tem os 104 kana do quadro`: lista exata escrita no teste (46 + 25 + 33)
  - `KANA-02 Katakana tem os 104 equivalentes`: 104, e cada item = o hiragana da mesma posição convertido para katakana
  - `KANA-03 verso do kana é o romaji de digitação`: cartões do asset com し "shi", ち "chi", つ "tsu", ふ "fu", を "wo", ん "n", しゃ "sha", じゃ "ja", e os mesmos em katakana
@@ -207,8 +207,10 @@ T09 → T10 → T11 → T12 → T13 → T14
  - `KANJI-02 frente do kanji é só o kanji`: todo cartão com frente de um caractere kanji e leitura nula
  - `KANJI-03 verso do kanji tem significado, leituras e exemplo`: 日 com as três primeiras linhas `dia; sol`, `ニチ、ジツ`, `ひ、か` e a última no formato `<escrita com 日> (<kana>) <tradução>`; em todo cartão, on só katakana, kun só hiragana, exemplo contém o kanji
  - `KANJI-04 todo kanji tem significado e leitura`: significado não vazio e pelo menos uma leitura nos 100
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] Test count: contagem anterior + pelo menos 8 (anotar)
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Test count: contagem anterior + pelo menos 8 (321)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: build

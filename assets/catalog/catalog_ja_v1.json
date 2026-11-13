@@ -1,0 +1,2108 @@
+{
+ "tipo": "catalogo",
+ "versao_formato": 1,
+ "idioma": "ja",
+ "fontes": [
+  {
+   "nome": "KANJIDIC (EDRDG)",
+   "licenca": "CC BY-SA 4.0",
+   "site": "https://www.edrdg.org/wiki/index.php/KANJIDIC_Project"
+  },
+  {
+   "nome": "JMdict (EDRDG)",
+   "licenca": "CC BY-SA 4.0",
+   "site": "https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project"
+  }
+ ],
+ "decks": [
+  {
+   "id": "hiragana",
+   "tipo": "kana",
+   "itens": [
+    "あ",
+    "い",
+    "う",
+    "え",
+    "お",
+    "か",
+    "き",
+    "く",
+    "け",
+    "こ",
+    "さ",
+    "し",
+    "す",
+    "せ",
+    "そ",
+    "た",
+    "ち",
+    "つ",
+    "て",
+    "と",
+    "な",
+    "に",
+    "ぬ",
+    "ね",
+    "の",
+    "は",
+    "ひ",
+    "ふ",
+    "へ",
+    "ほ",
+    "ま",
+    "み",
+    "む",
+    "め",
+    "も",
+    "や",
+    "ゆ",
+    "よ",
+    "ら",
+    "り",
+    "る",
+    "れ",
+    "ろ",
+    "わ",
+    "を",
+    "ん",
+    "が",
+    "ぎ",
+    "ぐ",
+    "げ",
+    "ご",
+    "ざ",
+    "じ",
+    "ず",
+    "ぜ",
+    "ぞ",
+    "だ",
+    "ぢ",
+    "づ",
+    "で",
+    "ど",
+    "ば",
+    "び",
+    "ぶ",
+    "べ",
+    "ぼ",
+    "ぱ",
+    "ぴ",
+    "ぷ",
+    "ぺ",
+    "ぽ",
+    "きゃ",
+    "きゅ",
+    "きょ",
+    "しゃ",
+    "しゅ",
+    "しょ",
+    "ちゃ",
+    "ちゅ",
+    "ちょ",
+    "にゃ",
+    "にゅ",
+    "にょ",
+    "ひゃ",
+    "ひゅ",
+    "ひょ",
+    "みゃ",
+    "みゅ",
+    "みょ",
+    "りゃ",
+    "りゅ",
+    "りょ",
+    "ぎゃ",
+    "ぎゅ",
+    "ぎょ",
+    "じゃ",
+    "じゅ",
+    "じょ",
+    "びゃ",
+    "びゅ",
+    "びょ",
+    "ぴゃ",
+    "ぴゅ",
+    "ぴょ"
+   ]
+  },
+  {
+   "id": "katakana",
+   "tipo": "kana",
+   "itens": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ",
+    "オ",
+    "カ",
+    "キ",
+    "ク",
+    "ケ",
+    "コ",
+    "サ",
+    "シ",
+    "ス",
+    "セ",
+    "ソ",
+    "タ",
+    "チ",
+    "ツ",
+    "テ",
+    "ト",
+    "ナ",
+    "ニ",
+    "ヌ",
+    "ネ",
+    "ノ",
+    "ハ",
+    "ヒ",
+    "フ",
+    "ヘ",
+    "ホ",
+    "マ",
+    "ミ",
+    "ム",
+    "メ",
+    "モ",
+    "ヤ",
+    "ユ",
+    "ヨ",
+    "ラ",
+    "リ",
+    "ル",
+    "レ",
+    "ロ",
+    "ワ",
+    "ヲ",
+    "ン",
+    "ガ",
+    "ギ",
+    "グ",
+    "ゲ",
+    "ゴ",
+    "ザ",
+    "ジ",
+    "ズ",
+    "ゼ",
+    "ゾ",
+    "ダ",
+    "ヂ",
+    "ヅ",
+    "デ",
+    "ド",
+    "バ",
+    "ビ",
+    "ブ",
+    "ベ",
+    "ボ",
+    "パ",
+    "ピ",
+    "プ",
+    "ペ",
+    "ポ",
+    "キャ",
+    "キュ",
+    "キョ",
+    "シャ",
+    "シュ",
+    "ショ",
+    "チャ",
+    "チュ",
+    "チョ",
+    "ニャ",
+    "ニュ",
+    "ニョ",
+    "ヒャ",
+    "ヒュ",
+    "ヒョ",
+    "ミャ",
+    "ミュ",
+    "ミョ",
+    "リャ",
+    "リュ",
+    "リョ",
+    "ギャ",
+    "ギュ",
+    "ギョ",
+    "ジャ",
+    "ジュ",
+    "ジョ",
+    "ビャ",
+    "ビュ",
+    "ビョ",
+    "ピャ",
+    "ピュ",
+    "ピョ"
+   ]
+  },
+  {
+   "id": "kanji-basicos",
+   "tipo": "kanji",
+   "itens": [
+    {
+     "kanji": "日",
+     "frequencia": 1,
+     "significado": "dia; sol",
+     "on": [
+      "ニチ",
+      "ジツ"
+     ],
+     "kun": [
+      "ひ",
+      "か"
+     ],
+     "exemplo": {
+      "escrita": "今日",
+      "kana": "きょう",
+      "traducao": "hoje"
+     }
+    },
+    {
+     "kanji": "一",
+     "frequencia": 2,
+     "significado": "um",
+     "on": [
+      "イチ",
+      "イツ"
+     ],
+     "kun": [
+      "ひと",
+      "ひとつ"
+     ],
+     "exemplo": {
+      "escrita": "一番",
+      "kana": "いちばん",
+      "traducao": "o primeiro; o mais"
+     }
+    },
+    {
+     "kanji": "国",
+     "frequencia": 3,
+     "significado": "país; terra",
+     "on": [
+      "コク"
+     ],
+     "kun": [
+      "くに"
+     ],
+     "exemplo": {
+      "escrita": "外国",
+      "kana": "がいこく",
+      "traducao": "país estrangeiro"
+     }
+    },
+    {
+     "kanji": "会",
+     "frequencia": 4,
+     "significado": "encontro; reunião",
+     "on": [
+      "カイ",
+      "エ"
+     ],
+     "kun": [
+      "あう",
+      "あわせる",
+      "あつまる"
+     ],
+     "exemplo": {
+      "escrita": "会う",
+      "kana": "あう",
+      "traducao": "encontrar"
+     }
+    },
+    {
+     "kanji": "人",
+     "frequencia": 5,
+     "significado": "pessoa",
+     "on": [
+      "ジン",
+      "ニン"
+     ],
+     "kun": [
+      "ひと",
+      "り",
+      "と"
+     ],
+     "exemplo": {
+      "escrita": "人々",
+      "kana": "ひとびと",
+      "traducao": "pessoas"
+     }
+    },
+    {
+     "kanji": "年",
+     "frequencia": 6,
+     "significado": "ano",
+     "on": [
+      "ネン"
+     ],
+     "kun": [
+      "とし"
+     ],
+     "exemplo": {
+      "escrita": "少年",
+      "kana": "しょうねん",
+      "traducao": "menino"
+     }
+    },
+    {
+     "kanji": "大",
+     "frequencia": 7,
+     "significado": "grande; enorme",
+     "on": [
+      "ダイ",
+      "タイ"
+     ],
+     "kun": [
+      "おお",
+      "おおきい",
+      "おおいに"
+     ],
+     "exemplo": {
+      "escrita": "大変",
+      "kana": "たいへん",
+      "traducao": "muito; difícil"
+     }
+    },
+    {
+     "kanji": "十",
+     "frequencia": 8,
+     "significado": "dez",
+     "on": [
+      "ジュウ",
+      "ジッ",
+      "ジュッ"
+     ],
+     "kun": [
+      "とお",
+      "と",
+      "そ"
+     ],
+     "exemplo": {
+      "escrita": "十分",
+      "kana": "じゅうぶん",
+      "traducao": "suficiente"
+     }
+    },
+    {
+     "kanji": "二",
+     "frequencia": 9,
+     "significado": "dois",
+     "on": [
+      "ニ",
+      "ジ"
+     ],
+     "kun": [
+      "ふた",
+      "ふたつ",
+      "ふたたび"
+     ],
+     "exemplo": {
+      "escrita": "二人",
+      "kana": "ふたり",
+      "traducao": "duas pessoas"
+     }
+    },
+    {
+     "kanji": "本",
+     "frequencia": 10,
+     "significado": "livro; presente",
+     "on": [
+      "ホン"
+     ],
+     "kun": [
+      "もと"
+     ],
+     "exemplo": {
+      "escrita": "日本",
+      "kana": "にほん",
+      "traducao": "Japão"
+     }
+    },
+    {
+     "kanji": "中",
+     "frequencia": 11,
+     "significado": "em; interior",
+     "on": [
+      "チュウ"
+     ],
+     "kun": [
+      "なか",
+      "うち",
+      "あたる"
+     ],
+     "exemplo": {
+      "escrita": "途中",
+      "kana": "とちゅう",
+      "traducao": "no caminho"
+     }
+    },
+    {
+     "kanji": "長",
+     "frequencia": 12,
+     "significado": "longo; ambicionar",
+     "on": [
+      "チョウ"
+     ],
+     "kun": [
+      "ながい",
+      "おさ"
+     ],
+     "exemplo": {
+      "escrita": "長い",
+      "kana": "ながい",
+      "traducao": "longo"
+     }
+    },
+    {
+     "kanji": "出",
+     "frequencia": 13,
+     "significado": "saída; deixa",
+     "on": [
+      "シュツ",
+      "スイ"
+     ],
+     "kun": [
+      "でる",
+      "で",
+      "だす",
+      "いでる",
+      "いだす"
+     ],
+     "exemplo": {
+      "escrita": "出る",
+      "kana": "でる",
+      "traducao": "sair"
+     }
+    },
+    {
+     "kanji": "三",
+     "frequencia": 14,
+     "significado": "três",
+     "on": [
+      "サン",
+      "ゾウ"
+     ],
+     "kun": [
+      "み",
+      "みつ",
+      "みっつ"
+     ],
+     "exemplo": {
+      "escrita": "三人",
+      "kana": "さんにん",
+      "traducao": "três pessoas"
+     }
+    },
+    {
+     "kanji": "同",
+     "frequencia": 15,
+     "significado": "mesmo; concorda",
+     "on": [
+      "ドウ"
+     ],
+     "kun": [
+      "おなじ"
+     ],
+     "exemplo": {
+      "escrita": "同じ",
+      "kana": "おなじ",
+      "traducao": "igual"
+     }
+    },
+    {
+     "kanji": "時",
+     "frequencia": 16,
+     "significado": "tempo; hora",
+     "on": [
+      "ジ"
+     ],
+     "kun": [
+      "とき"
+     ],
+     "exemplo": {
+      "escrita": "時間",
+      "kana": "じかん",
+      "traducao": "tempo; hora"
+     }
+    },
+    {
+     "kanji": "政",
+     "frequencia": 17,
+     "significado": "política; governo",
+     "on": [
+      "セイ",
+      "ショウ"
+     ],
+     "kun": [
+      "まつりごと",
+      "まん"
+     ],
+     "exemplo": {
+      "escrita": "政府",
+      "kana": "せいふ",
+      "traducao": "governo"
+     }
+    },
+    {
+     "kanji": "事",
+     "frequencia": 18,
+     "significado": "matéria; coisa",
+     "on": [
+      "ジ",
+      "ズ"
+     ],
+     "kun": [
+      "こと",
+      "つかう",
+      "つかえる"
+     ],
+     "exemplo": {
+      "escrita": "仕事",
+      "kana": "しごと",
+      "traducao": "trabalho"
+     }
+    },
+    {
+     "kanji": "自",
+     "frequencia": 19,
+     "significado": "a si próprio",
+     "on": [
+      "ジ",
+      "シ"
+     ],
+     "kun": [
+      "みずから",
+      "おのずから",
+      "おのずと"
+     ],
+     "exemplo": {
+      "escrita": "自分",
+      "kana": "じぶん",
+      "traducao": "a si mesmo"
+     }
+    },
+    {
+     "kanji": "行",
+     "frequencia": 20,
+     "significado": "ir; viagem",
+     "on": [
+      "コウ",
+      "ギョウ",
+      "アン"
+     ],
+     "kun": [
+      "いく",
+      "ゆく",
+      "ゆき",
+      "いき",
+      "おこなう"
+     ],
+     "exemplo": {
+      "escrita": "行く",
+      "kana": "いく",
+      "traducao": "ir"
+     }
+    },
+    {
+     "kanji": "社",
+     "frequencia": 21,
+     "significado": "companhia; firme",
+     "on": [
+      "シャ"
+     ],
+     "kun": [
+      "やしろ"
+     ],
+     "exemplo": {
+      "escrita": "会社",
+      "kana": "かいしゃ",
+      "traducao": "empresa"
+     }
+    },
+    {
+     "kanji": "見",
+     "frequencia": 22,
+     "significado": "ver; esperanças",
+     "on": [
+      "ケン"
+     ],
+     "kun": [
+      "みる",
+      "みえる",
+      "みせる"
+     ],
+     "exemplo": {
+      "escrita": "見る",
+      "kana": "みる",
+      "traducao": "ver"
+     }
+    },
+    {
+     "kanji": "月",
+     "frequencia": 23,
+     "significado": "mês; lua",
+     "on": [
+      "ゲツ",
+      "ガツ"
+     ],
+     "kun": [
+      "つき"
+     ],
+     "exemplo": {
+      "escrita": "先月",
+      "kana": "せんげつ",
+      "traducao": "mês passado"
+     }
+    },
+    {
+     "kanji": "分",
+     "frequencia": 24,
+     "significado": "parte; minuto",
+     "on": [
+      "ブン",
+      "フン",
+      "ブ"
+     ],
+     "kun": [
+      "わける",
+      "わけ",
+      "わかれる",
+      "わかる",
+      "わかつ"
+     ],
+     "exemplo": {
+      "escrita": "自分",
+      "kana": "じぶん",
+      "traducao": "a si mesmo"
+     }
+    },
+    {
+     "kanji": "議",
+     "frequencia": 25,
+     "significado": "deliberação; consulta",
+     "on": [
+      "ギ"
+     ],
+     "kun": [],
+     "exemplo": {
+      "escrita": "会議",
+      "kana": "かいぎ",
+      "traducao": "reunião"
+     }
+    },
+    {
+     "kanji": "後",
+     "frequencia": 26,
+     "significado": "atrás; costas",
+     "on": [
+      "ゴ",
+      "コウ"
+     ],
+     "kun": [
+      "のち",
+      "うしろ",
+      "あと",
+      "おくれる"
+     ],
+     "exemplo": {
+      "escrita": "午後",
+      "kana": "ごご",
+      "traducao": "tarde (período)"
+     }
+    },
+    {
+     "kanji": "前",
+     "frequencia": 27,
+     "significado": "em frente; antes",
+     "on": [
+      "ゼン"
+     ],
+     "kun": [
+      "まえ"
+     ],
+     "exemplo": {
+      "escrita": "名前",
+      "kana": "なまえ",
+      "traducao": "nome"
+     }
+    },
+    {
+     "kanji": "民",
+     "frequencia": 28,
+     "significado": "pessoas; nação",
+     "on": [
+      "ミン"
+     ],
+     "kun": [
+      "たみ"
+     ],
+     "exemplo": {
+      "escrita": "国民",
+      "kana": "こくみん",
+      "traducao": "povo; cidadão"
+     }
+    },
+    {
+     "kanji": "生",
+     "frequencia": 29,
+     "significado": "vida; genuína",
+     "on": [
+      "セイ",
+      "ショウ"
+     ],
+     "kun": [
+      "いきる",
+      "いかす",
+      "いける",
+      "うまれる",
+      "うまれ",
+      "うむ",
+      "おう",
+      "はえる",
+      "はやす",
+      "き",
+      "なま",
+      "なる",
+      "なす",
+      "むす",
+      "う"
+     ],
+     "exemplo": {
+      "escrita": "先生",
+      "kana": "せんせい",
+      "traducao": "professor"
+     }
+    },
+    {
+     "kanji": "連",
+     "frequencia": 30,
+     "significado": "levar pelo caminho; primazia",
+     "on": [
+      "レン"
+     ],
+     "kun": [
+      "つらなる",
+      "つらねる",
+      "つれる",
+      "づれ"
+     ],
+     "exemplo": {
+      "escrita": "連れて行く",
+      "kana": "つれていく",
+      "traducao": "levar junto"
+     }
+    },
+    {
+     "kanji": "五",
+     "frequencia": 31,
+     "significado": "cinco",
+     "on": [
+      "ゴ"
+     ],
+     "kun": [
+      "いつ",
+      "いつつ"
+     ],
+     "exemplo": {
+      "escrita": "五つ",
+      "kana": "いつつ",
+      "traducao": "cinco"
+     }
+    },
+    {
+     "kanji": "発",
+     "frequencia": 32,
+     "significado": "liberar; partida",
+     "on": [
+      "ハツ",
+      "ホツ"
+     ],
+     "kun": [
+      "たつ",
+      "あばく",
+      "おこる",
+      "つかわす",
+      "はなつ"
+     ],
+     "exemplo": {
+      "escrita": "出発",
+      "kana": "しゅっぱつ",
+      "traducao": "partida"
+     }
+    },
+    {
+     "kanji": "間",
+     "frequencia": 33,
+     "significado": "intervalo; espaço",
+     "on": [
+      "カン",
+      "ケン"
+     ],
+     "kun": [
+      "あいだ",
+      "ま",
+      "あい"
+     ],
+     "exemplo": {
+      "escrita": "時間",
+      "kana": "じかん",
+      "traducao": "tempo; hora"
+     }
+    },
+    {
+     "kanji": "対",
+     "frequencia": 34,
+     "significado": "vis-à-vis; contrário",
+     "on": [
+      "タイ",
+      "ツイ"
+     ],
+     "kun": [
+      "あいて",
+      "こたえる",
+      "そろい",
+      "つれあい",
+      "ならぶ",
+      "むかう"
+     ],
+     "exemplo": {
+      "escrita": "反対",
+      "kana": "はんたい",
+      "traducao": "oposição"
+     }
+    },
+    {
+     "kanji": "上",
+     "frequencia": 35,
+     "significado": "acima; para cima",
+     "on": [
+      "ジョウ",
+      "ショウ",
+      "シャン"
+     ],
+     "kun": [
+      "うえ",
+      "うわ",
+      "かみ",
+      "あげる",
+      "あがる",
+      "あがり",
+      "のぼる",
+      "のぼり",
+      "のぼせる",
+      "のぼす",
+      "たてまつる"
+     ],
+     "exemplo": {
+      "escrita": "上げる",
+      "kana": "あげる",
+      "traducao": "levantar; erguer"
+     }
+    },
+    {
+     "kanji": "部",
+     "frequencia": 36,
+     "significado": "seção; repartição",
+     "on": [
+      "ブ"
+     ],
+     "kun": [
+      "べ"
+     ],
+     "exemplo": {
+      "escrita": "部屋",
+      "kana": "へや",
+      "traducao": "quarto"
+     }
+    },
+    {
+     "kanji": "東",
+     "frequencia": 37,
+     "significado": "oriente",
+     "on": [
+      "トウ"
+     ],
+     "kun": [
+      "ひがし"
+     ],
+     "exemplo": {
+      "escrita": "東京",
+      "kana": "とうきょう",
+      "traducao": "Tóquio"
+     }
+    },
+    {
+     "kanji": "者",
+     "frequencia": 38,
+     "significado": "alguém; pessoa",
+     "on": [
+      "シャ"
+     ],
+     "kun": [
+      "もの"
+     ],
+     "exemplo": {
+      "escrita": "医者",
+      "kana": "いしゃ",
+      "traducao": "médico"
+     }
+    },
+    {
+     "kanji": "党",
+     "frequencia": 39,
+     "significado": "partido; facção",
+     "on": [
+      "トウ"
+     ],
+     "kun": [
+      "なかま",
+      "むら"
+     ],
+     "exemplo": {
+      "escrita": "民主党",
+      "kana": "みんしゅとう",
+      "traducao": "Partido Democrata"
+     }
+    },
+    {
+     "kanji": "地",
+     "frequencia": 40,
+     "significado": "terra; chão",
+     "on": [
+      "チ",
+      "ジ"
+     ],
+     "kun": [],
+     "exemplo": {
+      "escrita": "地球",
+      "kana": "ちきゅう",
+      "traducao": "Terra"
+     }
+    },
+    {
+     "kanji": "合",
+     "frequencia": 41,
+     "significado": "encaixe; unir",
+     "on": [
+      "ゴウ",
+      "ガッ",
+      "カッ"
+     ],
+     "kun": [
+      "あう",
+      "あい",
+      "あわす",
+      "あわせる"
+     ],
+     "exemplo": {
+      "escrita": "合う",
+      "kana": "あう",
+      "traducao": "combinar; juntar-se"
+     }
+    },
+    {
+     "kanji": "市",
+     "frequencia": 42,
+     "significado": "mercado; cidade",
+     "on": [
+      "シ"
+     ],
+     "kun": [
+      "いち"
+     ],
+     "exemplo": {
+      "escrita": "都市",
+      "kana": "とし",
+      "traducao": "cidade"
+     }
+    },
+    {
+     "kanji": "業",
+     "frequencia": 43,
+     "significado": "negócios; vocação",
+     "on": [
+      "ギョウ",
+      "ゴウ"
+     ],
+     "kun": [
+      "わざ"
+     ],
+     "exemplo": {
+      "escrita": "授業",
+      "kana": "じゅぎょう",
+      "traducao": "aula"
+     }
+    },
+    {
+     "kanji": "内",
+     "frequencia": 44,
+     "significado": "interior; dentro",
+     "on": [
+      "ナイ",
+      "ダイ"
+     ],
+     "kun": [
+      "うち"
+     ],
+     "exemplo": {
+      "escrita": "案内",
+      "kana": "あんない",
+      "traducao": "guia; orientação"
+     }
+    },
+    {
+     "kanji": "相",
+     "frequencia": 45,
+     "significado": "inter-; mútuo",
+     "on": [
+      "ソウ",
+      "ショウ"
+     ],
+     "kun": [
+      "あい"
+     ],
+     "exemplo": {
+      "escrita": "相手",
+      "kana": "あいて",
+      "traducao": "parceiro; o outro"
+     }
+    },
+    {
+     "kanji": "方",
+     "frequencia": 46,
+     "significado": "direção; pessoa",
+     "on": [
+      "ホウ"
+     ],
+     "kun": [
+      "かた"
+     ],
+     "exemplo": {
+      "escrita": "方がいい",
+      "kana": "ほうがいい",
+      "traducao": "é melhor"
+     }
+    },
+    {
+     "kanji": "四",
+     "frequencia": 47,
+     "significado": "quatro",
+     "on": [
+      "シ"
+     ],
+     "kun": [
+      "よ",
+      "よつ",
+      "よっつ",
+      "よん"
+     ],
+     "exemplo": {
+      "escrita": "四つ",
+      "kana": "よっつ",
+      "traducao": "quatro"
+     }
+    },
+    {
+     "kanji": "定",
+     "frequencia": 48,
+     "significado": "determinar; fixar",
+     "on": [
+      "テイ",
+      "ジョウ"
+     ],
+     "kun": [
+      "さだめる",
+      "さだまる",
+      "さだか"
+     ],
+     "exemplo": {
+      "escrita": "予定",
+      "kana": "よてい",
+      "traducao": "plano; agenda"
+     }
+    },
+    {
+     "kanji": "今",
+     "frequencia": 49,
+     "significado": "agora",
+     "on": [
+      "コン",
+      "キン"
+     ],
+     "kun": [
+      "いま"
+     ],
+     "exemplo": {
+      "escrita": "今日",
+      "kana": "きょう",
+      "traducao": "hoje"
+     }
+    },
+    {
+     "kanji": "回",
+     "frequencia": 50,
+     "significado": "-vezes; redondo",
+     "on": [
+      "カイ",
+      "エ"
+     ],
+     "kun": [
+      "まわる",
+      "まわり",
+      "まわす",
+      "まわし",
+      "もとおる",
+      "かえる"
+     ],
+     "exemplo": {
+      "escrita": "回復",
+      "kana": "かいふく",
+      "traducao": "recuperação"
+     }
+    },
+    {
+     "kanji": "新",
+     "frequencia": 51,
+     "significado": "novo",
+     "on": [
+      "シン"
+     ],
+     "kun": [
+      "あたらしい",
+      "あらた",
+      "あら",
+      "にい"
+     ],
+     "exemplo": {
+      "escrita": "新しい",
+      "kana": "あたらしい",
+      "traducao": "novo"
+     }
+    },
+    {
+     "kanji": "場",
+     "frequencia": 52,
+     "significado": "localização; lugar",
+     "on": [
+      "ジョウ",
+      "チョウ"
+     ],
+     "kun": [
+      "ば"
+     ],
+     "exemplo": {
+      "escrita": "場所",
+      "kana": "ばしょ",
+      "traducao": "lugar"
+     }
+    },
+    {
+     "kanji": "金",
+     "frequencia": 53,
+     "significado": "ouro",
+     "on": [
+      "キン",
+      "コン",
+      "ゴン"
+     ],
+     "kun": [
+      "かね",
+      "かな"
+     ],
+     "exemplo": {
+      "escrita": "お金",
+      "kana": "おかね",
+      "traducao": "dinheiro"
+     }
+    },
+    {
+     "kanji": "員",
+     "frequencia": 54,
+     "significado": "empregado; membro",
+     "on": [
+      "イン"
+     ],
+     "kun": [],
+     "exemplo": {
+      "escrita": "全員",
+      "kana": "ぜんいん",
+      "traducao": "todos os membros"
+     }
+    },
+    {
+     "kanji": "九",
+     "frequencia": 55,
+     "significado": "nove",
+     "on": [
+      "キュウ",
+      "ク"
+     ],
+     "kun": [
+      "ここの",
+      "ここのつ"
+     ],
+     "exemplo": {
+      "escrita": "九州",
+      "kana": "きゅうしゅう",
+      "traducao": "Kyushu"
+     }
+    },
+    {
+     "kanji": "入",
+     "frequencia": 56,
+     "significado": "entrar; inserir",
+     "on": [
+      "ニュウ",
+      "ジュ"
+     ],
+     "kun": [
+      "いる",
+      "いり",
+      "いれる",
+      "いれ",
+      "はいる"
+     ],
+     "exemplo": {
+      "escrita": "入る",
+      "kana": "はいる",
+      "traducao": "entrar"
+     }
+    },
+    {
+     "kanji": "選",
+     "frequencia": 57,
+     "significado": "eleger; selecionar",
+     "on": [
+      "セン"
+     ],
+     "kun": [
+      "えらぶ",
+      "える",
+      "よる"
+     ],
+     "exemplo": {
+      "escrita": "選ぶ",
+      "kana": "えらぶ",
+      "traducao": "escolher"
+     }
+    },
+    {
+     "kanji": "立",
+     "frequencia": 58,
+     "significado": "ficar de pé; levantar-se",
+     "on": [
+      "リツ",
+      "リュウ",
+      "リットル"
+     ],
+     "kun": [
+      "たつ",
+      "たち",
+      "たてる",
+      "たて"
+     ],
+     "exemplo": {
+      "escrita": "立つ",
+      "kana": "たつ",
+      "traducao": "ficar de pé"
+     }
+    },
+    {
+     "kanji": "開",
+     "frequencia": 59,
+     "significado": "abrir; desdobrar",
+     "on": [
+      "カイ"
+     ],
+     "kun": [
+      "ひらく",
+      "ひらき",
+      "ひらける",
+      "あく",
+      "あける"
+     ],
+     "exemplo": {
+      "escrita": "開ける",
+      "kana": "あける",
+      "traducao": "abrir"
+     }
+    },
+    {
+     "kanji": "手",
+     "frequencia": 60,
+     "significado": "mão",
+     "on": [
+      "シュ",
+      "ズ"
+     ],
+     "kun": [
+      "て",
+      "た"
+     ],
+     "exemplo": {
+      "escrita": "手紙",
+      "kana": "てがみ",
+      "traducao": "carta"
+     }
+    },
+    {
+     "kanji": "米",
+     "frequencia": 61,
+     "significado": "arroz; EUA",
+     "on": [
+      "ベイ",
+      "マイ",
+      "メエトル"
+     ],
+     "kun": [
+      "こめ",
+      "よね"
+     ],
+     "exemplo": {
+      "escrita": "米国",
+      "kana": "べいこく",
+      "traducao": "Estados Unidos"
+     }
+    },
+    {
+     "kanji": "力",
+     "frequencia": 62,
+     "significado": "força; forte",
+     "on": [
+      "リョク",
+      "リキ",
+      "リイ"
+     ],
+     "kun": [
+      "ちから"
+     ],
+     "exemplo": {
+      "escrita": "努力",
+      "kana": "どりょく",
+      "traducao": "esforço"
+     }
+    },
+    {
+     "kanji": "学",
+     "frequencia": 63,
+     "significado": "estudo; aprendizagem",
+     "on": [
+      "ガク"
+     ],
+     "kun": [
+      "まなぶ"
+     ],
+     "exemplo": {
+      "escrita": "学校",
+      "kana": "がっこう",
+      "traducao": "escola"
+     }
+    },
+    {
+     "kanji": "問",
+     "frequencia": 64,
+     "significado": "perguntar; pergunta",
+     "on": [
+      "モン"
+     ],
+     "kun": [
+      "とう",
+      "とい",
+      "とん"
+     ],
+     "exemplo": {
+      "escrita": "問題",
+      "kana": "もんだい",
+      "traducao": "problema; questão"
+     }
+    },
+    {
+     "kanji": "高",
+     "frequencia": 65,
+     "significado": "caro; alto",
+     "on": [
+      "コウ"
+     ],
+     "kun": [
+      "たかい",
+      "たか",
+      "たかまる",
+      "たかめる"
+     ],
+     "exemplo": {
+      "escrita": "高い",
+      "kana": "たかい",
+      "traducao": "alto; caro"
+     }
+    },
+    {
+     "kanji": "代",
+     "frequencia": 66,
+     "significado": "substituto; mudança",
+     "on": [
+      "ダイ",
+      "タイ"
+     ],
+     "kun": [
+      "かわる",
+      "かわり",
+      "かえる",
+      "よ",
+      "しろ"
+     ],
+     "exemplo": {
+      "escrita": "時代",
+      "kana": "じだい",
+      "traducao": "época; era"
+     }
+    },
+    {
+     "kanji": "明",
+     "frequencia": 67,
+     "significado": "brilhante; luz",
+     "on": [
+      "メイ",
+      "ミョウ",
+      "ミン"
+     ],
+     "kun": [
+      "あかり",
+      "あかるい",
+      "あかるむ",
+      "あからむ",
+      "あきらか",
+      "あける",
+      "あけ",
+      "あく",
+      "あくる",
+      "あかす"
+     ],
+     "exemplo": {
+      "escrita": "明日",
+      "kana": "あした",
+      "traducao": "amanhã"
+     }
+    },
+    {
+     "kanji": "実",
+     "frequencia": 68,
+     "significado": "realidade; verdade",
+     "on": [
+      "ジツ",
+      "シツ"
+     ],
+     "kun": [
+      "み",
+      "みのる",
+      "まこと",
+      "みの",
+      "みちる"
+     ],
+     "exemplo": {
+      "escrita": "事実",
+      "kana": "じじつ",
+      "traducao": "fato"
+     }
+    },
+    {
+     "kanji": "円",
+     "frequencia": 69,
+     "significado": "círculo; iene",
+     "on": [
+      "エン"
+     ],
+     "kun": [
+      "まるい",
+      "まる",
+      "まど",
+      "まどか",
+      "まろやか"
+     ],
+     "exemplo": {
+      "escrita": "円高",
+      "kana": "えんだか",
+      "traducao": "iene forte"
+     }
+    },
+    {
+     "kanji": "関",
+     "frequencia": 70,
+     "significado": "conexão; obstáculo",
+     "on": [
+      "カン"
+     ],
+     "kun": [
+      "せき",
+      "かかわる",
+      "からくり",
+      "かんぬき"
+     ],
+     "exemplo": {
+      "escrita": "関係",
+      "kana": "かんけい",
+      "traducao": "relação"
+     }
+    },
+    {
+     "kanji": "決",
+     "frequencia": 71,
+     "significado": "decida; fixar",
+     "on": [
+      "ケツ"
+     ],
+     "kun": [
+      "きめる",
+      "ぎめ",
+      "きまる",
+      "さく"
+     ],
+     "exemplo": {
+      "escrita": "決して",
+      "kana": "けっして",
+      "traducao": "nunca; de jeito nenhum"
+     }
+    },
+    {
+     "kanji": "子",
+     "frequencia": 72,
+     "significado": "criança",
+     "on": [
+      "シ",
+      "ス",
+      "ツ"
+     ],
+     "kun": [
+      "こ",
+      "ね"
+     ],
+     "exemplo": {
+      "escrita": "子供",
+      "kana": "こども",
+      "traducao": "criança"
+     }
+    },
+    {
+     "kanji": "動",
+     "frequencia": 73,
+     "significado": "mover; movimento",
+     "on": [
+      "ドウ"
+     ],
+     "kun": [
+      "うごく",
+      "うごかす"
+     ],
+     "exemplo": {
+      "escrita": "動物",
+      "kana": "どうぶつ",
+      "traducao": "animal"
+     }
+    },
+    {
+     "kanji": "京",
+     "frequencia": 74,
+     "significado": "capital; 10 elevado a 16",
+     "on": [
+      "キョウ",
+      "ケイ",
+      "キン"
+     ],
+     "kun": [
+      "みやこ"
+     ],
+     "exemplo": {
+      "escrita": "東京",
+      "kana": "とうきょう",
+      "traducao": "Tóquio"
+     }
+    },
+    {
+     "kanji": "全",
+     "frequencia": 75,
+     "significado": "inteiro; todo",
+     "on": [
+      "ゼン"
+     ],
+     "kun": [
+      "まったく",
+      "すべて"
+     ],
+     "exemplo": {
+      "escrita": "全く",
+      "kana": "まったく",
+      "traducao": "totalmente; realmente"
+     }
+    },
+    {
+     "kanji": "目",
+     "frequencia": 76,
+     "significado": "olho; classe",
+     "on": [
+      "モク",
+      "ボク"
+     ],
+     "kun": [
+      "め",
+      "ま"
+     ],
+     "exemplo": {
+      "escrita": "目的",
+      "kana": "もくてき",
+      "traducao": "objetivo"
+     }
+    },
+    {
+     "kanji": "表",
+     "frequencia": 77,
+     "significado": "superfície; tabela",
+     "on": [
+      "ヒョウ"
+     ],
+     "kun": [
+      "おもて",
+      "あらわす",
+      "あらわれる"
+     ],
+     "exemplo": {
+      "escrita": "表す",
+      "kana": "あらわす",
+      "traducao": "representar; expressar"
+     }
+    },
+    {
+     "kanji": "戦",
+     "frequencia": 78,
+     "significado": "guerra; batalha",
+     "on": [
+      "セン"
+     ],
+     "kun": [
+      "いくさ",
+      "たたかう",
+      "おののく",
+      "そよぐ",
+      "わななく"
+     ],
+     "exemplo": {
+      "escrita": "戦争",
+      "kana": "せんそう",
+      "traducao": "guerra"
+     }
+    },
+    {
+     "kanji": "経",
+     "frequencia": 79,
+     "significado": "sutra; longitude",
+     "on": [
+      "ケイ",
+      "キョウ",
+      "キン"
+     ],
+     "kun": [
+      "へる",
+      "たつ",
+      "たていと",
+      "はかる",
+      "のり"
+     ],
+     "exemplo": {
+      "escrita": "経験",
+      "kana": "けいけん",
+      "traducao": "experiência"
+     }
+    },
+    {
+     "kanji": "通",
+     "frequencia": 80,
+     "significado": "tráfego; passar através de",
+     "on": [
+      "ツウ",
+      "ツ"
+     ],
+     "kun": [
+      "とおる",
+      "とおり",
+      "とおす",
+      "とおし",
+      "かよう"
+     ],
+     "exemplo": {
+      "escrita": "通り",
+      "kana": "とおり",
+      "traducao": "rua; avenida"
+     }
+    },
+    {
+     "kanji": "外",
+     "frequencia": 81,
+     "significado": "exterior",
+     "on": [
+      "ガイ",
+      "ゲ"
+     ],
+     "kun": [
+      "そと",
+      "ほか",
+      "はずす",
+      "はずれる",
+      "と"
+     ],
+     "exemplo": {
+      "escrita": "外出",
+      "kana": "がいしゅつ",
+      "traducao": "saída; sair de casa"
+     }
+    },
+    {
+     "kanji": "最",
+     "frequencia": 82,
+     "significado": "capacidade máxima; maior",
+     "on": [
+      "サイ",
+      "シュ"
+     ],
+     "kun": [
+      "もっとも",
+      "つま"
+     ],
+     "exemplo": {
+      "escrita": "最も",
+      "kana": "もっとも",
+      "traducao": "o mais"
+     }
+    },
+    {
+     "kanji": "言",
+     "frequencia": 83,
+     "significado": "dizer; palavras",
+     "on": [
+      "ゲン",
+      "ゴン"
+     ],
+     "kun": [
+      "いう",
+      "こと"
+     ],
+     "exemplo": {
+      "escrita": "言う",
+      "kana": "いう",
+      "traducao": "dizer"
+     }
+    },
+    {
+     "kanji": "氏",
+     "frequencia": 84,
+     "significado": "nome de família; sobrenome",
+     "on": [
+      "シ"
+     ],
+     "kun": [
+      "うじ"
+     ],
+     "exemplo": {
+      "escrita": "彼氏",
+      "kana": "かれし",
+      "traducao": "namorado"
+     }
+    },
+    {
+     "kanji": "現",
+     "frequencia": 85,
+     "significado": "presente; existência",
+     "on": [
+      "ゲン"
+     ],
+     "kun": [
+      "あらわれる",
+      "あらわす",
+      "うつつ"
+     ],
+     "exemplo": {
+      "escrita": "現在",
+      "kana": "げんざい",
+      "traducao": "o presente; agora"
+     }
+    },
+    {
+     "kanji": "理",
+     "frequencia": 86,
+     "significado": "lógica; arranjo",
+     "on": [
+      "リ"
+     ],
+     "kun": [
+      "ことわり"
+     ],
+     "exemplo": {
+      "escrita": "理解",
+      "kana": "りかい",
+      "traducao": "compreensão"
+     }
+    },
+    {
+     "kanji": "調",
+     "frequencia": 87,
+     "significado": "canção; tom",
+     "on": [
+      "チョウ"
+     ],
+     "kun": [
+      "しらべる",
+      "しらべ",
+      "ととのう",
+      "ととのえる"
+     ],
+     "exemplo": {
+      "escrita": "調べる",
+      "kana": "しらべる",
+      "traducao": "investigar; pesquisar"
+     }
+    },
+    {
+     "kanji": "体",
+     "frequencia": 88,
+     "significado": "corpo; substância",
+     "on": [
+      "タイ",
+      "テイ"
+     ],
+     "kun": [
+      "からだ",
+      "かたち"
+     ],
+     "exemplo": {
+      "escrita": "一体",
+      "kana": "いったい",
+      "traducao": "afinal (de contas)"
+     }
+    },
+    {
+     "kanji": "化",
+     "frequencia": 89,
+     "significado": "mudança; tomar a forma de",
+     "on": [
+      "カ",
+      "ケ"
+     ],
+     "kun": [
+      "ばける",
+      "ばかす",
+      "ふける",
+      "けする"
+     ],
+     "exemplo": {
+      "escrita": "変化",
+      "kana": "へんか",
+      "traducao": "mudança"
+     }
+    },
+    {
+     "kanji": "田",
+     "frequencia": 90,
+     "significado": "campo de arroz; arroz sem beneficiar",
+     "on": [
+      "デン"
+     ],
+     "kun": [
+      "た"
+     ],
+     "exemplo": {
+      "escrita": "田舎",
+      "kana": "いなか",
+      "traducao": "interior; campo"
+     }
+    },
+    {
+     "kanji": "当",
+     "frequencia": 91,
+     "significado": "golpear; direita",
+     "on": [
+      "トウ"
+     ],
+     "kun": [
+      "あたる",
+      "あたり",
+      "あてる",
+      "あて",
+      "まさに",
+      "まさにべし"
+     ],
+     "exemplo": {
+      "escrita": "本当",
+      "kana": "ほんとう",
+      "traducao": "verdade"
+     }
+    },
+    {
+     "kanji": "八",
+     "frequencia": 92,
+     "significado": "oito",
+     "on": [
+      "ハチ",
+      "ハツ"
+     ],
+     "kun": [
+      "や",
+      "やつ",
+      "やっつ",
+      "よう"
+     ],
+     "exemplo": {
+      "escrita": "八つ",
+      "kana": "やっつ",
+      "traducao": "oito"
+     }
+    },
+    {
+     "kanji": "六",
+     "frequencia": 93,
+     "significado": "seis",
+     "on": [
+      "ロク",
+      "リク"
+     ],
+     "kun": [
+      "む",
+      "むつ",
+      "むっつ",
+      "むい"
+     ],
+     "exemplo": {
+      "escrita": "六つ",
+      "kana": "むっつ",
+      "traducao": "seis"
+     }
+    },
+    {
+     "kanji": "約",
+     "frequencia": 94,
+     "significado": "promessa; aproximadamente",
+     "on": [
+      "ヤク"
+     ],
+     "kun": [
+      "つづまる",
+      "つづめる",
+      "つづまやか"
+     ],
+     "exemplo": {
+      "escrita": "約束",
+      "kana": "やくそく",
+      "traducao": "promessa"
+     }
+    },
+    {
+     "kanji": "主",
+     "frequencia": 95,
+     "significado": "senhor; chefe",
+     "on": [
+      "シュ",
+      "ス",
+      "シュウ"
+     ],
+     "kun": [
+      "ぬし",
+      "おも",
+      "あるじ"
+     ],
+     "exemplo": {
+      "escrita": "主張",
+      "kana": "しゅちょう",
+      "traducao": "afirmação; opinião"
+     }
+    },
+    {
+     "kanji": "題",
+     "frequencia": 96,
+     "significado": "tópico; assunto",
+     "on": [
+      "ダイ"
+     ],
+     "kun": [],
+     "exemplo": {
+      "escrita": "問題",
+      "kana": "もんだい",
+      "traducao": "problema; questão"
+     }
+    },
+    {
+     "kanji": "下",
+     "frequencia": 97,
+     "significado": "baixo; abaixo",
+     "on": [
+      "カ",
+      "ゲ"
+     ],
+     "kun": [
+      "した",
+      "しも",
+      "もと",
+      "さげる",
+      "さがる",
+      "くだる",
+      "くだり",
+      "くだす",
+      "くださる",
+      "おろす",
+      "おりる"
+     ],
+     "exemplo": {
+      "escrita": "下がる",
+      "kana": "さがる",
+      "traducao": "descer; baixar"
+     }
+    },
+    {
+     "kanji": "首",
+     "frequencia": 98,
+     "significado": "pescoço",
+     "on": [
+      "シュ"
+     ],
+     "kun": [
+      "くび"
+     ],
+     "exemplo": {
+      "escrita": "首相",
+      "kana": "しゅしょう",
+      "traducao": "primeiro-ministro"
+     }
+    },
+    {
+     "kanji": "意",
+     "frequencia": 99,
+     "significado": "idéia; mente",
+     "on": [
+      "イ"
+     ],
+     "kun": [],
+     "exemplo": {
+      "escrita": "意見",
+      "kana": "いけん",
+      "traducao": "opinião"
+     }
+    },
+    {
+     "kanji": "法",
+     "frequencia": 100,
+     "significado": "método; lei",
+     "on": [
+      "ホウ",
+      "ハッ",
+      "ホッ",
+      "フラン"
+     ],
+     "kun": [
+      "のり"
+     ],
+     "exemplo": {
+      "escrita": "方法",
+      "kana": "ほうほう",
+      "traducao": "método"
+     }
+    }
+   ]
+  }
+ ]
+}

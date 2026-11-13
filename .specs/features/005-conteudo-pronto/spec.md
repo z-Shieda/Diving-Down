@@ -151,15 +151,15 @@ Regras que continuam valendo: tema escuro nas telas novas (THEME-05), telas a 36
 | CAT-07 | P1: Catálogo | Phase 1 (T03) | In progress |
 | CAT-08 | P1: Catálogo | Phase 1 (T03) | Implemented |
 | CAT-09 | P1: Catálogo | Design | Pending |
-| KANA-01 | P1: Decks de kana | Design | Pending |
-| KANA-02 | P1: Decks de kana | Design | Pending |
-| KANA-03 | P1: Decks de kana | Phase 1 (T02) | In progress |
-| KANA-04 | P1: Decks de kana | Design | Pending |
+| KANA-01 | P1: Decks de kana | Phase 2 (T06) | Implemented |
+| KANA-02 | P1: Decks de kana | Phase 2 (T06) | Implemented |
+| KANA-03 | P1: Decks de kana | Phase 1 (T02, T06) | Implemented |
+| KANA-04 | P1: Decks de kana | Phase 2 (T06) | Implemented |
 | KANA-05 | P1: Decks de kana | Phase 1 (T02) | In progress |
-| KANJI-01 | P1: Kanji básicos | Design | Pending |
-| KANJI-02 | P1: Kanji básicos | Phase 1 (T02) | In progress |
-| KANJI-03 | P1: Kanji básicos | Phase 1 (T02) | In progress |
-| KANJI-04 | P1: Kanji básicos | Design | Pending |
+| KANJI-01 | P1: Kanji básicos | Phase 2 (T06) | Implemented |
+| KANJI-02 | P1: Kanji básicos | Phase 1 (T02, T06) | Implemented |
+| KANJI-03 | P1: Kanji básicos | Phase 1 (T02, T06) | In progress |
+| KANJI-04 | P1: Kanji básicos | Phase 2 (T06) | Implemented |
 | PACK2-01 | P1: Segundo pacote | Phase 1 (T04) | In progress |
 | PACK2-02 | P1: Segundo pacote | Design | Pending |
 | PACK2-03 | P1: Segundo pacote | Design | Pending |
