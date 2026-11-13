@@ -28,6 +28,18 @@ const combined = [
   'じゃ', 'じゅ', 'じょ', 'びゃ', 'びゅ', 'びょ', 'ぴゃ', 'ぴゅ', 'ぴょ',
 ];
 
+/// Romaji de digitação de cada kana, escrito à mão na ordem de basic, voiced e combined (KANA-03).
+const typingRomaji = [
+  'a', 'i', 'u', 'e', 'o', 'ka', 'ki', 'ku', 'ke', 'ko', 'sa', 'shi', 'su', 'se', 'so', //
+  'ta', 'chi', 'tsu', 'te', 'to', 'na', 'ni', 'nu', 'ne', 'no', 'ha', 'hi', 'fu', 'he', 'ho', //
+  'ma', 'mi', 'mu', 'me', 'mo', 'ya', 'yu', 'yo', 'ra', 'ri', 'ru', 're', 'ro', 'wa', 'wo', 'n', //
+  'ga', 'gi', 'gu', 'ge', 'go', 'za', 'ji', 'zu', 'ze', 'zo', 'da', 'di', 'du', 'de', 'do', //
+  'ba', 'bi', 'bu', 'be', 'bo', 'pa', 'pi', 'pu', 'pe', 'po', //
+  'kya', 'kyu', 'kyo', 'sha', 'shu', 'sho', 'cha', 'chu', 'cho', 'nya', 'nyu', 'nyo', //
+  'hya', 'hyu', 'hyo', 'mya', 'myu', 'myo', 'rya', 'ryu', 'ryo', 'gya', 'gyu', 'gyo', //
+  'ja', 'ju', 'jo', 'bya', 'byu', 'byo', 'pya', 'pyu', 'pyo',
+];
+
 /// Os 100 kanji de frequência 1 a 100 do KANJIDIC, nessa ordem, escritos à mão (KANJI-01).
 const top100 = '日一国会人年大十二本中長出三同時政事自行社見月分議後前民生連五発間対上部東者党地合市業内相方四定今回新場金員九'
     '入選立開手米力学問高代明実円関決子動京全目表戦経通外最言氏現理調体化田当八六約主題下首意法';
@@ -74,6 +86,18 @@ void main() {
       for (final MapEntry(key: kana, value: romaji) in expected.entries) {
         final front = id == 'hiragana' ? kana : toKatakana(kana);
         expect(backs[front], romaji, reason: '$id $front');
+      }
+    }
+
+    final board = [...basic, ...voiced, ...combined];
+    expect(typingRomaji, hasLength(104));
+    for (final id in ['hiragana', 'katakana']) {
+      final cards = (await deck(id)).cards();
+      expect(cards, hasLength(104), reason: id);
+      for (var i = 0; i < 104; i++) {
+        final front = id == 'hiragana' ? board[i] : toKatakana(board[i]);
+        expect(cards[i].front, front, reason: '$id posição ${i + 1}');
+        expect(cards[i].back, typingRomaji[i], reason: '$id $front');
       }
     }
   });
