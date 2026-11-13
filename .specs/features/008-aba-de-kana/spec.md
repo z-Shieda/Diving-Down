@@ -201,9 +201,9 @@ Pedido
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| NAV-01 | P1: Abrir a tela | Phase 3 (T08) | In progress |
-| NAV-02 | P1: Abrir a tela | Phase 2 (T06), Phase 3 (T12) | In progress |
-| NAV-03 | P1: Abrir a tela | Tasks | Pending |
+| NAV-01 | P1: Abrir a tela | Phase 3 (T08), Phase 3 (T12) | Implemented |
+| NAV-02 | P1: Abrir a tela | Phase 2 (T06), Phase 3 (T12) | Implemented |
+| NAV-03 | P1: Abrir a tela | Phase 3 (T12) | In progress |
 | BOARD-01 | P1: Quadro | Phase 1 (T02), Phase 3 (T09) | Implemented |
 | BOARD-02 | P1: Quadro | Phase 3 (T09) | Implemented |
 | BOARD-03 | P1: Quadro | Phase 1 (T02), Phase 3 (T09) | Implemented |

@@ -56,6 +56,7 @@ Respostas de 2026-11-13 (AskUserQuestion), nas palavras do usuário:
 - T09: no rótulo de acessibilidade de っ, ッ e ー (sem romaji próprio) o romaji fica de fora: "っ, Novo". O detalhe desses sinais também mostra o estado. Cores: Novo = `surfaceContainerHighest`, Aprendendo = `tertiaryContainer`, Aprendido = `primary` do tema.
 - T10: as barras ficam juntas no topo da aba (Geral, Básicos, ゛゜, Combinações, Extras), acima do quadro; o quadro repete os nomes dos grupos como títulos.
 - T11: "Adicionar deck" mostra o mesmo aviso de sucesso de "Conteúdo pronto" ("Deck adicionado: Hiragana"). O aviso e "Revisar deck" ficam no topo da aba, acima do seletor de fonte. Ao voltar da revisão, a tela relê o progresso.
+- T12: o botão "Kana" usa o ícone `Icons.translate`, logo depois de Lições. O teste de T12 prova a tela sem rede ("NAV-03 tela de kana sem rede"); o teste do check C3, com o quiz, fica em T15, quando o quiz existe.
 
 ---
 

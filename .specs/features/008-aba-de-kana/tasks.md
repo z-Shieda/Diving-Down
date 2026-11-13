@@ -342,9 +342,11 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Testes em `test/ui/kana_nav_test.dart`: tocar em "Kana" na lista abre a tela com Hiragana e Katakana; em inglês os textos da tela vêm do arquivo en; tudo funciona sem rede (nenhum acesso de rede no harness)
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] Test count: anterior + pelo menos 3
+- [x] Testes em `test/ui/kana_nav_test.dart`: tocar em "Kana" na lista abre a tela com Hiragana e Katakana; em inglês os textos da tela vêm do arquivo en; tudo funciona sem rede (nenhum acesso de rede no harness)
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Test count: anterior + pelo menos 3 (398)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: build

@@ -23,6 +23,7 @@ import '../l10n/rule_messages.dart';
 import 'anki_import_page.dart';
 import 'cards_page.dart';
 import 'catalog_page.dart';
+import 'kana_page.dart';
 import 'lessons_page.dart';
 import 'settings_page.dart';
 
@@ -340,6 +341,20 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
     await _controller.load();
   }
 
+  /// NAV-01: a tela de kana. Ao voltar, a lista mostra o deck adicionado por ela.
+  Future<void> _openKana() async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => KanaPage(
+        db: widget.db,
+        reading: widget.reading,
+        loadCatalog: widget.loadCatalog,
+        now: widget.now,
+        random: widget.random,
+      ),
+    ));
+    await _controller.load();
+  }
+
   /// CAT-01: o catálogo. Ao voltar, a lista mostra os decks adicionados.
   Future<void> _openCatalog() async {
     await Navigator.of(context).push(MaterialPageRoute<void>(
@@ -378,6 +393,11 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
             icon: const Icon(Icons.school),
             tooltip: l.lessonsTitle,
             onPressed: _openLessons,
+          ),
+          IconButton(
+            icon: const Icon(Icons.translate),
+            tooltip: l.kanaTitle,
+            onPressed: _openKana,
           ),
           IconButton(
             icon: const Icon(Icons.file_open),
