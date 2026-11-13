@@ -62,6 +62,17 @@ class $DecksTable extends Decks with TableInfo<$DecksTable, Deck> {
     requiredDuringInsert: false,
     defaultValue: const Constant(20),
   );
+  static const VerificationMeta _catalogIdMeta = const VerificationMeta(
+    'catalogId',
+  );
+  @override
+  late final GeneratedColumn<String> catalogId = GeneratedColumn<String>(
+    'catalog_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -69,6 +80,7 @@ class $DecksTable extends Decks with TableInfo<$DecksTable, Deck> {
     language,
     createdAt,
     newCardsPerDay,
+    catalogId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -110,6 +122,12 @@ class $DecksTable extends Decks with TableInfo<$DecksTable, Deck> {
         ),
       );
     }
+    if (data.containsKey('catalog_id')) {
+      context.handle(
+        _catalogIdMeta,
+        catalogId.isAcceptableOrUnknown(data['catalog_id']!, _catalogIdMeta),
+      );
+    }
     return context;
   }
 
@@ -141,6 +159,10 @@ class $DecksTable extends Decks with TableInfo<$DecksTable, Deck> {
         DriftSqlType.int,
         data['${effectivePrefix}new_cards_per_day'],
       )!,
+      catalogId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}catalog_id'],
+      ),
     );
   }
 
@@ -159,12 +181,16 @@ class Deck extends DataClass implements Insertable<Deck> {
   final DeckLanguage language;
   final DateTime createdAt;
   final int newCardsPerDay;
+
+  /// Item do catálogo de onde o deck veio (005); nulo nos outros decks.
+  final String? catalogId;
   const Deck({
     required this.id,
     required this.name,
     required this.language,
     required this.createdAt,
     required this.newCardsPerDay,
+    this.catalogId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -178,6 +204,9 @@ class Deck extends DataClass implements Insertable<Deck> {
     }
     map['created_at'] = Variable<DateTime>(createdAt);
     map['new_cards_per_day'] = Variable<int>(newCardsPerDay);
+    if (!nullToAbsent || catalogId != null) {
+      map['catalog_id'] = Variable<String>(catalogId);
+    }
     return map;
   }
 
@@ -188,6 +217,9 @@ class Deck extends DataClass implements Insertable<Deck> {
       language: Value(language),
       createdAt: Value(createdAt),
       newCardsPerDay: Value(newCardsPerDay),
+      catalogId: catalogId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(catalogId),
     );
   }
 
@@ -204,6 +236,7 @@ class Deck extends DataClass implements Insertable<Deck> {
       ),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       newCardsPerDay: serializer.fromJson<int>(json['newCardsPerDay']),
+      catalogId: serializer.fromJson<String?>(json['catalogId']),
     );
   }
   @override
@@ -217,6 +250,7 @@ class Deck extends DataClass implements Insertable<Deck> {
       ),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'newCardsPerDay': serializer.toJson<int>(newCardsPerDay),
+      'catalogId': serializer.toJson<String?>(catalogId),
     };
   }
 
@@ -226,12 +260,14 @@ class Deck extends DataClass implements Insertable<Deck> {
     DeckLanguage? language,
     DateTime? createdAt,
     int? newCardsPerDay,
+    Value<String?> catalogId = const Value.absent(),
   }) => Deck(
     id: id ?? this.id,
     name: name ?? this.name,
     language: language ?? this.language,
     createdAt: createdAt ?? this.createdAt,
     newCardsPerDay: newCardsPerDay ?? this.newCardsPerDay,
+    catalogId: catalogId.present ? catalogId.value : this.catalogId,
   );
   Deck copyWithCompanion(DecksCompanion data) {
     return Deck(
@@ -242,6 +278,7 @@ class Deck extends DataClass implements Insertable<Deck> {
       newCardsPerDay: data.newCardsPerDay.present
           ? data.newCardsPerDay.value
           : this.newCardsPerDay,
+      catalogId: data.catalogId.present ? data.catalogId.value : this.catalogId,
     );
   }
 
@@ -252,14 +289,15 @@ class Deck extends DataClass implements Insertable<Deck> {
           ..write('name: $name, ')
           ..write('language: $language, ')
           ..write('createdAt: $createdAt, ')
-          ..write('newCardsPerDay: $newCardsPerDay')
+          ..write('newCardsPerDay: $newCardsPerDay, ')
+          ..write('catalogId: $catalogId')
           ..write(')'))
         .toString();
   }
 
   @override
   int get hashCode =>
-      Object.hash(id, name, language, createdAt, newCardsPerDay);
+      Object.hash(id, name, language, createdAt, newCardsPerDay, catalogId);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -268,7 +306,8 @@ class Deck extends DataClass implements Insertable<Deck> {
           other.name == this.name &&
           other.language == this.language &&
           other.createdAt == this.createdAt &&
-          other.newCardsPerDay == this.newCardsPerDay);
+          other.newCardsPerDay == this.newCardsPerDay &&
+          other.catalogId == this.catalogId);
 }
 
 class DecksCompanion extends UpdateCompanion<Deck> {
@@ -277,12 +316,14 @@ class DecksCompanion extends UpdateCompanion<Deck> {
   final Value<DeckLanguage> language;
   final Value<DateTime> createdAt;
   final Value<int> newCardsPerDay;
+  final Value<String?> catalogId;
   const DecksCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.language = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.newCardsPerDay = const Value.absent(),
+    this.catalogId = const Value.absent(),
   });
   DecksCompanion.insert({
     this.id = const Value.absent(),
@@ -290,6 +331,7 @@ class DecksCompanion extends UpdateCompanion<Deck> {
     required DeckLanguage language,
     required DateTime createdAt,
     this.newCardsPerDay = const Value.absent(),
+    this.catalogId = const Value.absent(),
   }) : name = Value(name),
        language = Value(language),
        createdAt = Value(createdAt);
@@ -299,6 +341,7 @@ class DecksCompanion extends UpdateCompanion<Deck> {
     Expression<String>? language,
     Expression<DateTime>? createdAt,
     Expression<int>? newCardsPerDay,
+    Expression<String>? catalogId,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -306,6 +349,7 @@ class DecksCompanion extends UpdateCompanion<Deck> {
       if (language != null) 'language': language,
       if (createdAt != null) 'created_at': createdAt,
       if (newCardsPerDay != null) 'new_cards_per_day': newCardsPerDay,
+      if (catalogId != null) 'catalog_id': catalogId,
     });
   }
 
@@ -315,6 +359,7 @@ class DecksCompanion extends UpdateCompanion<Deck> {
     Value<DeckLanguage>? language,
     Value<DateTime>? createdAt,
     Value<int>? newCardsPerDay,
+    Value<String?>? catalogId,
   }) {
     return DecksCompanion(
       id: id ?? this.id,
@@ -322,6 +367,7 @@ class DecksCompanion extends UpdateCompanion<Deck> {
       language: language ?? this.language,
       createdAt: createdAt ?? this.createdAt,
       newCardsPerDay: newCardsPerDay ?? this.newCardsPerDay,
+      catalogId: catalogId ?? this.catalogId,
     );
   }
 
@@ -345,6 +391,9 @@ class DecksCompanion extends UpdateCompanion<Deck> {
     if (newCardsPerDay.present) {
       map['new_cards_per_day'] = Variable<int>(newCardsPerDay.value);
     }
+    if (catalogId.present) {
+      map['catalog_id'] = Variable<String>(catalogId.value);
+    }
     return map;
   }
 
@@ -355,7 +404,8 @@ class DecksCompanion extends UpdateCompanion<Deck> {
           ..write('name: $name, ')
           ..write('language: $language, ')
           ..write('createdAt: $createdAt, ')
-          ..write('newCardsPerDay: $newCardsPerDay')
+          ..write('newCardsPerDay: $newCardsPerDay, ')
+          ..write('catalogId: $catalogId')
           ..write(')'))
         .toString();
   }
@@ -2196,6 +2246,7 @@ typedef $$DecksTableCreateCompanionBuilder = DecksCompanion Function({
   required DeckLanguage language,
   required DateTime createdAt,
   Value<int> newCardsPerDay,
+  Value<String?> catalogId,
 });
 typedef $$DecksTableUpdateCompanionBuilder = DecksCompanion Function({
   Value<int> id,
@@ -2203,6 +2254,7 @@ typedef $$DecksTableUpdateCompanionBuilder = DecksCompanion Function({
   Value<DeckLanguage> language,
   Value<DateTime> createdAt,
   Value<int> newCardsPerDay,
+  Value<String?> catalogId,
 });
 
 final class $$DecksTableReferences
@@ -2260,6 +2312,11 @@ class $$DecksTableFilterComposer extends Composer<_$AppDatabase, $DecksTable> {
 
   ColumnFilters<int> get newCardsPerDay => $composableBuilder(
     column: $table.newCardsPerDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get catalogId => $composableBuilder(
+    column: $table.catalogId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2322,6 +2379,11 @@ class $$DecksTableOrderingComposer
     column: $table.newCardsPerDay,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get catalogId => $composableBuilder(
+    column: $table.catalogId,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$DecksTableAnnotationComposer
@@ -2349,6 +2411,9 @@ class $$DecksTableAnnotationComposer
     column: $table.newCardsPerDay,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get catalogId =>
+      $composableBuilder(column: $table.catalogId, builder: (column) => column);
 
   Expression<T> cardsRefs<T extends Object>(
     Expression<T> Function($$CardsTableAnnotationComposer a) f,
@@ -2409,12 +2474,14 @@ class $$DecksTableTableManager
                 Value<DeckLanguage> language = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<int> newCardsPerDay = const Value.absent(),
+                Value<String?> catalogId = const Value.absent(),
               }) => DecksCompanion(
                 id: id,
                 name: name,
                 language: language,
                 createdAt: createdAt,
                 newCardsPerDay: newCardsPerDay,
+                catalogId: catalogId,
               ),
           createCompanionCallback:
               ({
@@ -2423,12 +2490,14 @@ class $$DecksTableTableManager
                 required DeckLanguage language,
                 required DateTime createdAt,
                 Value<int> newCardsPerDay = const Value.absent(),
+                Value<String?> catalogId = const Value.absent(),
               }) => DecksCompanion.insert(
                 id: id,
                 name: name,
                 language: language,
                 createdAt: createdAt,
                 newCardsPerDay: newCardsPerDay,
+                catalogId: catalogId,
               ),
           withReferenceMapper: (p0) => p0
               .map(

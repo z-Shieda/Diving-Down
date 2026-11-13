@@ -15,6 +15,9 @@ class Decks extends Table {
   TextColumn get language => textEnum<DeckLanguage>()();
   DateTimeColumn get createdAt => dateTime()();
   IntColumn get newCardsPerDay => integer().withDefault(const Constant(20))();
+
+  /// Item do catálogo de onde o deck veio (005); nulo nos outros decks.
+  TextColumn get catalogId => text().nullable()();
 }
 
 class Cards extends Table {
@@ -74,13 +77,14 @@ class AppDatabase extends _$AppDatabase {
       : super(executor ?? driftDatabase(name: 'diving_down'));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onUpgrade: (m, from, to) async {
           if (from < 2) await transaction(() => _migrateTo2(m));
           if (from < 3) await transaction(() => _migrateTo3(m));
+          if (from < 4) await transaction(() => _migrateTo4(m));
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
@@ -106,5 +110,10 @@ class AppDatabase extends _$AppDatabase {
     await m.createTable(lessons);
     await m.createTable(lessonWords);
     await m.createTable(completedLessons);
+  }
+
+  /// 005: só a coluna de origem do catálogo; os decks antigos ficam com nulo.
+  Future<void> _migrateTo4(Migrator m) async {
+    await m.addColumn(decks, decks.catalogId);
   }
 }

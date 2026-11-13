@@ -93,7 +93,7 @@ void main() {
     expect(await db.select(db.completedLessons).get(), isEmpty);
 
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 3);
+    expect(version.read<int>('user_version'), 4);
   });
 
   test('LES-03 tabelas novas do schema 3 gravam lição, palavras e conclusão', () async {

@@ -144,9 +144,9 @@ Regras que continuam valendo: tema escuro nas telas novas (THEME-05), telas a 36
 | -------------- | ----- | ----- | ------ |
 | CAT-01 | P1: Catálogo | Design | Pending |
 | CAT-02 | P1: Catálogo | Design | Pending |
-| CAT-03 | P1: Catálogo | Design | Pending |
-| CAT-04 | P1: Catálogo | Design | Pending |
-| CAT-05 | P1: Catálogo | Design | Pending |
+| CAT-03 | P1: Catálogo | Phase 1 (T01) | In progress |
+| CAT-04 | P1: Catálogo | Phase 1 (T01) | In progress |
+| CAT-05 | P1: Catálogo | Phase 1 (T01) | In progress |
 | CAT-06 | P1: Catálogo | Design | Pending |
 | CAT-07 | P1: Catálogo | Design | Pending |
 | CAT-08 | P1: Catálogo | Design | Pending |

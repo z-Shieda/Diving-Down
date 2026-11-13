@@ -77,11 +77,13 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] `schemaVersion` 4; `_migrateTo4` faz só `addColumn(decks, decks.catalogId)` numa transação
-- [ ] Teste novo `test/data/migration_v4_test.dart` com banco real no schema 3 (deck, cartões, revisões, lição importada, `pack:1` concluída): tudo intacto, `catalog_id` nulo em todo deck, `user_version` 4
-- [ ] `migration_test.dart` e `migration_v3_test.dart` passam a esperar `user_version` 4 (migram até a versão atual; nenhuma outra asserção muda)
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter test -r github`
-- [ ] Test count: contagem anterior + pelo menos 1 (anotar)
+- [x] `schemaVersion` 4; `_migrateTo4` faz só `addColumn(decks, decks.catalogId)` numa transação
+- [x] Teste novo `test/data/migration_v4_test.dart` com banco real no schema 3 (deck, cartões, revisões, lição importada, `pack:1` concluída): tudo intacto, `catalog_id` nulo em todo deck, `user_version` 4
+- [x] `migration_test.dart` e `migration_v3_test.dart` passam a esperar `user_version` 4 (migram até a versão atual; nenhuma outra asserção muda)
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter test -r github`
+- [x] Test count: contagem anterior + pelo menos 1 (294)
+
+**Status**: ✅ Complete
 
 **Tests**: integration
 **Gate**: full
