@@ -250,9 +250,11 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Testes em `test/ui/kana_page_test.dart`: abre com Hiragana selecionada e Somados escolhido; indicador de carregamento enquanto o progresso não chega; trocar a fonte recolore (kana Aprendido no quiz e Novo na revisão muda de estado ao trocar)
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 3
+- [x] Testes em `test/ui/kana_page_test.dart`: abre com Hiragana selecionada e Somados escolhido; indicador de carregamento enquanto o progresso não chega; trocar a fonte recolore (kana Aprendido no quiz e Novo na revisão muda de estado ao trocar)
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 3 (379)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

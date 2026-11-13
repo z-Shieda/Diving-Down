@@ -201,7 +201,7 @@ Pedido
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| NAV-01 | P1: Abrir a tela | Tasks | Pending |
+| NAV-01 | P1: Abrir a tela | Phase 3 (T08) | In progress |
 | NAV-02 | P1: Abrir a tela | Phase 2 (T06), Phase 3 (T12) | In progress |
 | NAV-03 | P1: Abrir a tela | Tasks | Pending |
 | BOARD-01 | P1: Quadro | Phase 1 (T02), Phase 3 (T09) | In progress |
@@ -209,7 +209,7 @@ Pedido
 | BOARD-03 | P1: Quadro | Phase 1 (T02), Phase 3 (T09) | In progress |
 | BOARD-04 | P1: Quadro | Phase 1 (T02), Phase 3 (T09) | In progress |
 | BOARD-05 | P1: Quadro | Tasks | Pending |
-| BOARD-06 | P1: Quadro | Tasks | Pending |
+| BOARD-06 | P1: Quadro | Phase 3 (T08) | Implemented |
 | STATE-01 | P1: Estado | Phase 1 (T03) | Implemented |
 | STATE-02 | P1: Estado | Phase 1 (T03) | Implemented |
 | STATE-03 | P1: Estado | Phase 1 (T03) | Implemented |
@@ -222,9 +222,9 @@ Pedido
 | STATE-10 | Edge | Phase 1 (T04), Phase 3 (T11) | In progress |
 | PROG-01 | P1: Barras | Phase 1 (T04), Phase 3 (T10) | In progress |
 | PROG-02 | P1: Barras | Phase 1 (T04), Phase 3 (T10) | In progress |
-| PROG-03 | P1: Barras | Tasks | Pending |
+| PROG-03 | P1: Barras | Phase 3 (T08) | Implemented |
 | PROG-04 | P1: Barras | Phase 1 (T04), Phase 3 (T10) | In progress |
-| PROG-05 | P1: Barras | Tasks | Pending |
+| PROG-05 | P1: Barras | Phase 3 (T08) | Implemented |
 | PROG-06 | P1: Barras | Tasks | Pending |
 | QUIZ-01 | P1: Quiz | Tasks | Pending |
 | QUIZ-02 | P1: Quiz | Tasks | Pending |
