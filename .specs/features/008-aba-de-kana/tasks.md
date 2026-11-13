@@ -411,9 +411,11 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Testes em `test/ui/kana_flow_test.dart`: "Quiz" abre a escolha do alfabeto da aba; depois de uma rodada com acerto em あ, a tela mostra あ como Aprendendo e a barra muda; depois de revisar o deck, o estado da revisão aparece
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] Test count: anterior + pelo menos 2
+- [x] Testes em `test/ui/kana_flow_test.dart`: "Quiz" abre a escolha do alfabeto da aba; depois de uma rodada com acerto em あ, a tela mostra あ como Aprendendo e a barra muda; depois de revisar o deck, o estado da revisão aparece
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Test count: anterior + pelo menos 2 (413)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: build

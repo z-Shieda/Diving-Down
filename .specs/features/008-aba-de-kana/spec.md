@@ -203,7 +203,7 @@ Pedido
 | -------------- | ----- | ----- | ------ |
 | NAV-01 | P1: Abrir a tela | Phase 3 (T08), Phase 3 (T12) | Implemented |
 | NAV-02 | P1: Abrir a tela | Phase 2 (T06), Phase 3 (T12) | Implemented |
-| NAV-03 | P1: Abrir a tela | Phase 3 (T12) | In progress |
+| NAV-03 | P1: Abrir a tela | Phase 3 (T12), Phase 4 (T15) | Implemented |
 | BOARD-01 | P1: Quadro | Phase 1 (T02), Phase 3 (T09) | Implemented |
 | BOARD-02 | P1: Quadro | Phase 3 (T09) | Implemented |
 | BOARD-03 | P1: Quadro | Phase 1 (T02), Phase 3 (T09) | Implemented |
@@ -225,8 +225,8 @@ Pedido
 | PROG-03 | P1: Barras | Phase 3 (T08) | Implemented |
 | PROG-04 | P1: Barras | Phase 1 (T04), Phase 3 (T10) | Implemented |
 | PROG-05 | P1: Barras | Phase 3 (T08) | Implemented |
-| PROG-06 | P1: Barras | Tasks | Pending |
-| QUIZ-01 | P1: Quiz | Phase 4 (T13) | In progress |
+| PROG-06 | P1: Barras | Phase 4 (T15) | Implemented |
+| QUIZ-01 | P1: Quiz | Phase 4 (T13), Phase 4 (T15) | Implemented |
 | QUIZ-02 | P1: Quiz | Phase 4 (T13) | Implemented |
 | QUIZ-03 | P1: Quiz | Phase 1 (T05), Phase 4 (T14) | Implemented |
 | QUIZ-04 | P1: Quiz | Phase 1 (T05), Phase 4 (T14) | Implemented |

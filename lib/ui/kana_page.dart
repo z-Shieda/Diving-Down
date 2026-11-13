@@ -12,6 +12,8 @@ import 'catalog_page.dart';
 import 'kana_board.dart';
 import 'kana_deck_banner.dart';
 import 'kana_progress_bar.dart';
+import 'kana_quiz_page.dart';
+import 'kana_quiz_setup_page.dart';
 import 'settings_page.dart';
 
 /// Tela de kana: abas Hiragana/Katakana e fonte do progresso (NAV-01, PROG-03, PROG-05).
@@ -55,6 +57,26 @@ class _KanaPageState extends State<KanaPage> with SingleTickerProviderStateMixin
   void dispose() {
     _tabs.dispose();
     super.dispose();
+  }
+
+  /// QUIZ-01: a escolha do alfabeto da aba e, com linhas marcadas, a rodada.
+  /// PROG-06: ao voltar, relê o progresso.
+  Future<void> _openQuiz(KanaProgress progress) async {
+    final navigator = Navigator.of(context);
+    final rowIds = await navigator.push<Set<String>>(
+      MaterialPageRoute(builder: (_) => KanaQuizSetupPage(chart: progress.chart)),
+    );
+    if (rowIds == null || !mounted) return;
+    await navigator.push(MaterialPageRoute<void>(
+      builder: (_) => KanaQuizPage(
+        db: widget.db,
+        chart: progress.chart,
+        rowIds: rowIds,
+        now: widget.now,
+        random: widget.random,
+      ),
+    ));
+    await _load();
   }
 
   Future<void> _load() async {
@@ -107,6 +129,15 @@ class _KanaPageState extends State<KanaPage> with SingleTickerProviderStateMixin
                     onChanged: _load,
                     now: widget.now,
                     random: widget.random,
+                  ),
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: FilledButton.icon(
+                      icon: const Icon(Icons.quiz),
+                      label: Text(l.kanaQuiz),
+                      onPressed: () => _openQuiz(progress),
+                    ),
                   ),
                   const SizedBox(height: 16),
                   SegmentedButton<KanaSource>(
