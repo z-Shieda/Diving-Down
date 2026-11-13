@@ -52,6 +52,9 @@ Respostas de 2026-11-13 (AskUserQuestion), nas palavras do usuário:
 - T05: nas perguntas de っ, ッ e ー as alternativas vêm só das palavras de exemplo do mesmo alfabeto (QUIZ-05): no hiragana são as 4 de っ; no katakana, as 8 de ッ e ー. O design falava das 12 palavras, mas misturar alfabetos feriria QUIZ-05.
 - T05: os kana da rodada saem do conjunto marcado embaralhado e repetido até 10, então com menos de 10 kana cada um aparece o mesmo número de vezes (±1).
 - T06: as abas usam `catalogHiraganaName`/`catalogKatakanaName` e a falha de adição usa `catalogAddFailed` ("Não foi possível adicionar o deck."), que já existiam na 005. "Kana", "Quiz" e "Extras" são iguais em pt e en e entraram na lista de nomes iguais do teste UI-01. Textos não ditados pela spec (escolhidos pelo agente): "Geral" (barra do alfabeto), "Com ゛ e ゜", "Exemplos", "Escolha o que treinar", "Pergunta N de 10", "Certo!", "Errado", "Errados".
+- T08/T09: as abas não usam `TabBarView`; só a aba escolhida é desenhada, para a tela não ter rolagem horizontal (BOARD-05). O seletor de fonte vale para as duas abas.
+- T09: no rótulo de acessibilidade de っ, ッ e ー (sem romaji próprio) o romaji fica de fora: "っ, Novo". O detalhe desses sinais também mostra o estado. Cores: Novo = `surfaceContainerHighest`, Aprendendo = `tertiaryContainer`, Aprendido = `primary` do tema.
+- T10: as barras ficam juntas no topo da aba (Geral, Básicos, ゛゜, Combinações, Extras), acima do quadro; o quadro repete os nomes dos grupos como títulos.
 
 ---
 

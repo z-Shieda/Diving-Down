@@ -9,6 +9,7 @@ import '../domain/kana/kana_status.dart';
 import '../l10n/app_localizations.dart';
 import 'catalog_page.dart';
 import 'kana_board.dart';
+import 'kana_progress_bar.dart';
 import 'settings_page.dart';
 
 /// Tela de kana: abas Hiragana/Katakana e fonte do progresso (NAV-01, PROG-03, PROG-05).
@@ -94,6 +95,7 @@ class _KanaPageState extends State<KanaPage> with SingleTickerProviderStateMixin
                   onSelectionChanged: (s) => setState(() => _source = s.single),
                 ),
                 const SizedBox(height: 16),
+                KanaProgressBars(progress: progress, source: _source),
                 KanaBoard(progress: progress, source: _source),
               ],
             ),

@@ -296,9 +296,11 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] Testes em `test/ui/kana_progress_bar_test.dart`: "2 aprendidos · 3 aprendendo · de 46" nos básicos; trechos proporcionais; total "de 105" no hiragana somado; na visão Revisão sem barra de extras e total "de 104"
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 4
+- [x] Testes em `test/ui/kana_progress_bar_test.dart`: "2 aprendidos · 3 aprendendo · de 46" nos básicos; trechos proporcionais; total "de 105" no hiragana somado; na visão Revisão sem barra de extras e total "de 104"
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 4 (389)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick
