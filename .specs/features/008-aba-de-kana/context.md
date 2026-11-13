@@ -1,0 +1,63 @@
+# 008 Aba de kana Context
+
+**Gathered:** 2026-11-13
+**Spec:** `.specs/features/008-aba-de-kana/spec.md`
+**Status:** Ready for design
+
+---
+
+## Feature Boundary
+
+Uma tela "Kana", aberta por um botão no topo da lista de decks, com Hiragana e Katakana: quadro de kana colorido pelo estado de cada um, barras de progresso (geral e por grupo) e um quiz de múltipla escolha. O progresso soma a revisão dos decks Hiragana/Katakana da 005 e o quiz da aba, com opção de ver cada fonte separada.
+
+Pedido original (2026-11-12)
+
+---
+
+## Implementation Decisions
+
+Respostas de 2026-11-13 (AskUserQuestion), nas palavras do usuário:
+
+### Onde fica
+- Botão no topo da lista de decks, ao lado de Lições; abre uma tela com Hiragana | Katakana.
+
+### De onde vem o progresso
+- Revisão dos decks da 005 e quiz da aba somados, com opção de ver cada fonte.
+- No modo somado o kana mostra o estado mais avançado das duas fontes; um seletor Somados | Revisão | Quiz troca a visão.
+
+### Estados
+- 3 estados: Novo / Aprendendo / Aprendido. Revisão: Aprendendo = já revisado; Aprendido = intervalo de revisão ≥ 7 dias. Barra com dois trechos (aprendendo e aprendido).
+- Quiz: Aprendendo após o 1º acerto; Aprendido após 3 acertos seguidos em dias diferentes; um erro zera a sequência (fica Aprendendo).
+
+### Tela
+- Quadro de kana com cada kana colorido pelo estado; barra geral e barras por grupo (básicos, ゛゜, combinações, extras); tocar no kana mostra o romaji.
+
+### Quiz
+- Múltipla escolha por grupo: escolhe o que treinar (linhas do quadro ou grupo); kana → 4 romaji e romaji → 4 kana; rodada de 10.
+
+### Extras ("outras coisas semelhantes")
+- Entram っ pequeno, ー (katakana) e katakana estendido.
+- Os extras ficam só no quadro e no quiz; os decks da 005 continuam com 104 cartões.
+
+### Deck não adicionado
+- Quadro e quiz funcionam; a parte de revisão mostra "Adicionar deck".
+
+### Autonomia e publicação
+- O usuário saiu e autorizou seguir: — à pergunta "Posso considerar aprovadas [spec e tasks] se seguirem exatamente estas respostas?". Decisão de produto nova durante a execução: escolher a recomendada e anotar aqui para revisão.
+- Push, tag e Release a cada lote; APK release anexado no fim.
+
+### Agent's Discretion
+- Detalhes não perguntados: escolhidos pelo agente pela opção recomendada (delegado na resposta de autonomia) e listados na spec como assunções.
+
+---
+
+## Specific References
+
+- Decks Hiragana/Katakana da 005 (`assets/catalog/catalog_ja_v1.json`), romaji no estilo de digitação (KANA-03).
+
+---
+
+## Deferred Ideas
+
+- Digitar o romaji no quiz → 013 (digitar a leitura).
+- Ouvir o som do kana → 009.
