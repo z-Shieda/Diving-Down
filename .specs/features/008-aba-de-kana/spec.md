@@ -238,7 +238,7 @@ Pedido
 | QUIZ-10 | Edge | Phase 1 (T05) | Implemented |
 | DECK-01 | P2: Decks | Tasks | Pending |
 | DECK-02 | P2: Decks | Tasks | Pending |
-| DECK-03 | P2: Decks | Tasks | Pending |
+| DECK-03 | P2: Decks | Phase 2 (T07), Phase 3 (T11) | In progress |
 | DECK-04 | P2: Decks | Tasks | Pending |
 
 **Coverage:** 39 total, 0 mapped to tasks, 39 unmapped ⚠️ (mapeados na fase Tasks)

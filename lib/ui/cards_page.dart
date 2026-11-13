@@ -4,12 +4,10 @@ import 'package:flutter/material.dart' hide Card;
 
 import '../data/database.dart';
 import '../domain/card_service.dart';
-import '../domain/daily_queue_service.dart';
-import '../domain/review_session.dart';
 import '../domain/rule_error.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
-import 'review_page.dart';
+import 'deck_review_launcher.dart';
 import 'settings_page.dart';
 
 /// Estado da lista de cartões de um deck. As regras ficam na [CardService].
@@ -91,54 +89,14 @@ class _CardsPageState extends State<CardsPage> {
         ),
       );
 
-  /// DAY-01: revisa a fila do dia. Com a fila vazia, oferece o treino livre com
-  /// todos os cartões (DAY-04, DAY-05). REV-01: sem cartões a [ReviewSession]
-  /// recusa e a tela mostra o motivo.
-  Future<void> _startReview() async {
-    final l = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    final deckId = widget.deck.id;
-    final queue = await DailyQueueService(widget.db, now: widget.now).queueFor(deckId);
-    final practice = queue.isEmpty;
-    final ReviewSession session;
-    try {
-      session = ReviewSession(
-        practice ? await CardService(widget.db).listByDeck(deckId) : queue,
+  Future<void> _startReview() => startDeckReview(
+        context,
+        db: widget.db,
+        deckId: widget.deck.id,
+        reading: widget.reading,
+        now: widget.now,
         random: widget.random,
       );
-    } on RuleError catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(ruleMessage(l, e))));
-      return;
-    }
-    if (!mounted) return;
-    if (practice && !await _confirmPractice()) return;
-    if (!mounted) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) =>
-            ReviewPage(db: widget.db, session: session, reading: widget.reading, practice: practice, now: widget.now),
-      ),
-    );
-  }
-
-  /// DAY-04: avisa que não há nada para hoje e oferece o treino livre.
-  Future<bool> _confirmPractice() async {
-    final l = AppLocalizations.of(context);
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        content: Text(l.nothingToReviewToday),
-        actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(l.cancel)),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l.reviewEverything),
-          ),
-        ],
-      ),
-    );
-    return confirmed ?? false;
-  }
 
   /// EDIT-02: só apaga depois da confirmação.
   Future<void> _deleteCard(Card card) async {

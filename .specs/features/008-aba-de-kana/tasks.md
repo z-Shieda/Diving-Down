@@ -226,10 +226,12 @@ T13 → T14 → T15
 
 **Done when**:
 
-- [ ] `CardsPage` chama `startDeckReview`; os testes de revisão existentes (`cards_page_test.dart`, `review_page_test.dart`, `catalog_review_test.dart`) passam sem mudança
-- [ ] Teste novo em `test/ui/deck_review_launcher_test.dart`: deck com cartões para hoje abre a revisão; deck sem nada para hoje pede confirmação do treino livre
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
-- [ ] Test count: anterior + pelo menos 2
+- [x] `CardsPage` chama `startDeckReview`; os testes de revisão existentes (`cards_page_test.dart`, `review_page_test.dart`, `catalog_review_test.dart`) passam sem mudança
+- [x] Teste novo em `test/ui/deck_review_launcher_test.dart`: deck com cartões para hoje abre a revisão; deck sem nada para hoje pede confirmação do treino livre
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
+- [x] Test count: anterior + pelo menos 2 (376)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: build
