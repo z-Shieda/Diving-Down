@@ -1,0 +1,84 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+
+import '../domain/speech/speaker.dart';
+import '../l10n/app_localizations.dart';
+import 'speech_scope.dart';
+
+/// Botões "Ouvir" e "Ouvir devagar" de um texto em japonês.
+class ListenButtons extends StatefulWidget {
+  const ListenButtons({super.key, required this.text, this.platform});
+
+  final String text;
+
+  /// Sistema cujos passos o aviso mostra; padrão `defaultTargetPlatform`.
+  final TargetPlatform? platform;
+
+  @override
+  State<ListenButtons> createState() => _ListenButtonsState();
+}
+
+class _ListenButtonsState extends State<ListenButtons> {
+  late Speaker _speaker;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _speaker = SpeechScope.of(context);
+  }
+
+  Future<void> _listen({required bool slow}) async {
+    final result = await _speaker.speak(widget.text, slow: slow, owner: this);
+    if (result == SpeakResult.spoken || !mounted) return;
+    await _showNoVoice();
+  }
+
+  Future<void> _showNoVoice() {
+    final l10n = AppLocalizations.of(context);
+    final platform = widget.platform ?? defaultTargetPlatform;
+    final steps =
+        platform == TargetPlatform.windows ? l10n.speechStepsWindows : l10n.speechStepsAndroid;
+    return showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.speechNoVoiceTitle),
+        content: Text(steps),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(MaterialLocalizations.of(context).okButtonLabel),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    // VOZ-14: sair para só a fala destes botões.
+    _speaker.stopIfOwner(this);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        IconButton(
+          key: const Key('listen-normal'),
+          icon: const Icon(Icons.volume_up),
+          tooltip: l10n.listen,
+          onPressed: () => _listen(slow: false),
+        ),
+        IconButton(
+          key: const Key('listen-slow'),
+          icon: const Icon(Icons.slow_motion_video),
+          tooltip: l10n.listenSlow,
+          onPressed: () => _listen(slow: true),
+        ),
+      ],
+    );
+  }
+}

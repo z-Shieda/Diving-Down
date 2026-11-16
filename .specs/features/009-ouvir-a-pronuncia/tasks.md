@@ -285,9 +285,11 @@ T11 → T12 → T13 → T14 → T15 → T16
 
 **Done when**:
 
-- [ ] Testes em `test/ui/listen_buttons_test.dart`: "Ouvir" → `speak(texto, slow: false)`; "Ouvir devagar" → `slow: true`; montar sem tocar não fala; `noJapaneseVoice` → aviso com título exato e passos do Android (plataforma Android) e do Windows (plataforma Windows); `failed` → mesmo aviso e, fechado, os botões seguem tocáveis; dois toques → duas chamadas, cada uma pedindo parada da anterior (via `FakeSpeaker`); retirar o widget → `stopIfOwner` com o dono dele; tooltips em pt e en
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 8
+- [x] Testes em `test/ui/listen_buttons_test.dart`: "Ouvir" → `speak(texto, slow: false)`; "Ouvir devagar" → `slow: true`; montar sem tocar não fala; `noJapaneseVoice` → aviso com título exato e passos do Android (plataforma Android) e do Windows (plataforma Windows); `failed` → mesmo aviso e, fechado, os botões seguem tocáveis; dois toques → duas chamadas, cada uma pedindo parada da anterior (via `FakeSpeaker`); retirar o widget → `stopIfOwner` com o dono dele; tooltips em pt e en
+- [x] Gate check passes: `flutter test -r github` (e o Build, fim da fase)
+- [x] Test count: anterior + pelo menos 8 (444)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick
