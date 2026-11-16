@@ -76,10 +76,12 @@ T11 → T12 → T13 → T14 → T15 → T16
 
 **Done when**:
 
-- [ ] `flutter pub get` sem erro; `pubspec.lock` atualizado
-- [ ] Nome do canal e velocidade normal no Android e no Windows anotados em `design.md`, com o arquivo do plugin de onde vieram
-- [ ] Gate check passes: Build
-- [ ] Test count: 413 (nenhum muda)
+- [x] `flutter pub get` sem erro; `pubspec.lock` atualizado
+- [x] Nome do canal e velocidade normal no Android e no Windows anotados em `design.md`, com o arquivo do plugin de onde vieram
+- [x] Gate check passes: Build
+- [x] Test count: 413 (nenhum muda) (413)
+
+**Status**: ✅ Complete
 
 **Tests**: none
 **Gate**: build
