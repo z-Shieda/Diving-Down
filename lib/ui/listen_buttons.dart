@@ -19,16 +19,17 @@ class ListenButtons extends StatefulWidget {
 }
 
 class _ListenButtonsState extends State<ListenButtons> {
-  late Speaker _speaker;
+  /// Nulo fora de um [SpeechScope] (telas montadas sozinhas): sem botões.
+  Speaker? _speaker;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _speaker = SpeechScope.of(context);
+    _speaker = SpeechScope.maybeOf(context);
   }
 
-  Future<void> _listen({required bool slow}) async {
-    final result = await _speaker.speak(widget.text, slow: slow, owner: this);
+  Future<void> _listen(Speaker speaker, {required bool slow}) async {
+    final result = await speaker.speak(widget.text, slow: slow, owner: this);
     if (result == SpeakResult.spoken || !mounted) return;
     await _showNoVoice();
   }
@@ -56,12 +57,14 @@ class _ListenButtonsState extends State<ListenButtons> {
   @override
   void dispose() {
     // VOZ-14: sair para só a fala destes botões.
-    _speaker.stopIfOwner(this);
+    _speaker?.stopIfOwner(this);
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final speaker = _speaker;
+    if (speaker == null) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context);
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -70,13 +73,13 @@ class _ListenButtonsState extends State<ListenButtons> {
           key: const Key('listen-normal'),
           icon: const Icon(Icons.volume_up),
           tooltip: l10n.listen,
-          onPressed: () => _listen(slow: false),
+          onPressed: () => _listen(speaker, slow: false),
         ),
         IconButton(
           key: const Key('listen-slow'),
           icon: const Icon(Icons.slow_motion_video),
           tooltip: l10n.listenSlow,
-          onPressed: () => _listen(slow: true),
+          onPressed: () => _listen(speaker, slow: true),
         ),
       ],
     );

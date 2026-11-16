@@ -354,9 +354,11 @@ T11 → T12 → T13 → T14 → T15 → T16
 
 **Done when**:
 
-- [ ] Testes em `test/ui/lesson_listen_test.dart`: primeira palavra fala o kana dela; depois de "Próxima", fala o kana da segunda
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 1
+- [x] Testes em `test/ui/lesson_listen_test.dart`: primeira palavra fala o kana dela; depois de "Próxima", fala o kana da segunda
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 1 (456)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

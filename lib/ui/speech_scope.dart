@@ -14,6 +14,10 @@ class SpeechScope extends InheritedWidget {
     return scope!.speaker;
   }
 
+  /// O [Speaker] do escopo, ou `null` fora dele.
+  static Speaker? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<SpeechScope>()?.speaker;
+
   @override
   bool updateShouldNotify(SpeechScope oldWidget) => speaker != oldWidget.speaker;
 }

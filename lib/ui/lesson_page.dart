@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../domain/lessons/lesson_file.dart';
 import '../domain/lessons/romaji.dart';
 import '../l10n/app_localizations.dart';
+import 'listen_buttons.dart';
 import 'settings_page.dart';
 
 /// Apresentação das palavras, uma por vez: WORD-01 a WORD-04, READ-01 a READ-03.
@@ -74,6 +75,8 @@ class _LessonPageState extends State<LessonPage> {
                   ],
                 ),
               ),
+              // VOZ-16: ouvir o kana da palavra mostrada.
+              Center(child: ListenButtons(key: ValueKey(_index), text: word.kana)),
               const SizedBox(height: 16),
               Text(word.translation, style: text.headlineSmall, textAlign: TextAlign.center),
               if (example != null) ...[
