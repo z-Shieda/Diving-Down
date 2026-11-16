@@ -192,9 +192,11 @@ T11 → T12 → T13 → T14 → T15 → T16
 
 **Done when**:
 
-- [ ] Testes em `test/data/tts_speaker_test.dart` com o canal simulado: vozes com `ja-JP` → `setVoice` com essa voz e `speak` com o texto, resultado `spoken`; `ja_JP` também vale; sem voz `ja` → `noJapaneseVoice` e nenhum `speak`; `getVoices` lança → `noJapaneseVoice`; `speak` devolve 0 ou lança → `failed`; cada fala chama `stop` antes de `speak`; `slow` usa metade da velocidade normal; nenhum arquivo em `lib/domain/speech/` e `lib/data/tts_speaker.dart` importa `http`, `dart:io` HttpClient ou pacote de rede
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 7
+- [x] Testes em `test/data/tts_speaker_test.dart` com o canal simulado: vozes com `ja-JP` → `setVoice` com essa voz e `speak` com o texto, resultado `spoken`; `ja_JP` também vale; sem voz `ja` → `noJapaneseVoice` e nenhum `speak`; `getVoices` lança → `noJapaneseVoice`; `speak` devolve 0 ou lança → `failed`; cada fala chama `stop` antes de `speak`; `slow` usa metade da velocidade normal; nenhum arquivo em `lib/domain/speech/` e `lib/data/tts_speaker.dart` importa `http`, `dart:io` HttpClient ou pacote de rede
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 7 (432)
+
+**Status**: ✅ Complete
 
 **Tests**: integration
 **Gate**: full
