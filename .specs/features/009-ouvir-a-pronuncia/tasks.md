@@ -423,9 +423,11 @@ T11 → T12 → T13 → T14 → T15 → T16
 
 **Done when**:
 
-- [ ] Testes em `test/ui/kana_quiz_listen_test.dart`: antes de responder, sem botões; depois, falam o kana da pergunta; pergunta de っ fala a palavra (ex.: きって)
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 2
+- [x] Testes em `test/ui/kana_quiz_listen_test.dart`: antes de responder, sem botões; depois, falam o kana da pergunta; pergunta de っ fala a palavra (ex.: きって)
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 2 (465)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

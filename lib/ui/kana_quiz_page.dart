@@ -6,6 +6,7 @@ import '../data/database.dart';
 import '../domain/kana/kana_chart.dart';
 import '../domain/kana/kana_quiz.dart';
 import '../l10n/app_localizations.dart';
+import 'listen_buttons.dart';
 
 /// Rodada de 10 perguntas do quiz de kana (QUIZ-03, QUIZ-04, QUIZ-06 a QUIZ-09).
 /// Cada resposta é gravada na hora; sair no meio não pede confirmação.
@@ -125,7 +126,13 @@ class _KanaQuizPageState extends State<KanaQuizPage> {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
-          FilledButton(onPressed: _continue, child: Text(l.kanaQuizContinue)),
+          // VOZ-21, VOZ-22: ouvir o kana ou a palavra só depois de responder, até "Continuar".
+          Row(
+            children: [
+              Expanded(child: FilledButton(onPressed: _continue, child: Text(l.kanaQuizContinue))),
+              ListenButtons(key: ObjectKey(q), text: _pair(q).$1),
+            ],
+          ),
         ],
       ],
     );
