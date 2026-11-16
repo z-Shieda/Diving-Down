@@ -1,7 +1,7 @@
 # 009 Ouvir a pronúncia Design
 
 **Spec**: `.specs/features/009-ouvir-a-pronuncia/spec.md`
-**Status**: Draft
+**Status**: Approved (2026-11-16 -)
 
 Abordagem escolhida (2026-11-16) — pacote `flutter_tts`, que usa a voz japonesa do Android (TextToSpeech) e do Windows (WinRT `SpeechSynthesizer`). Rejeitada: voz embutida (sherpa-onnx + modelo japonês, ~100 MB no APK).
 
