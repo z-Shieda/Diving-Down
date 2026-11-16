@@ -4,10 +4,14 @@ import 'package:flutter/material.dart' hide Card;
 
 import '../data/database.dart';
 import '../domain/card_service.dart';
+import '../domain/catalog/catalog.dart';
 import '../domain/rule_error.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
+import 'catalog_page.dart';
 import 'deck_review_launcher.dart';
+import 'listen_buttons.dart';
+import 'review_page.dart';
 import 'settings_page.dart';
 
 /// Estado da lista de cartões de um deck. As regras ficam na [CardService].
@@ -55,6 +59,7 @@ class CardsPage extends StatefulWidget {
     required this.reading,
     this.now = DateTime.now,
     this.random,
+    this.loadCatalog = loadBundledCatalog,
   });
 
   final AppDatabase db;
@@ -63,12 +68,32 @@ class CardsPage extends StatefulWidget {
   final DateTime Function() now;
   final Random? random;
 
+  /// Catálogo para a fala dos kanji do catálogo (VOZ-06).
+  final CatalogLoader loadCatalog;
+
   @override
   State<CardsPage> createState() => _CardsPageState();
 }
 
 class _CardsPageState extends State<CardsPage> {
   late final _controller = CardsController(CardService(widget.db), widget.deck.id)..load();
+
+  /// Kanji do catálogo para a fala; nulo até a leitura terminar.
+  Map<String, KanjiEntry>? _kanji;
+
+  @override
+  void initState() {
+    super.initState();
+    catalogKanjiOf(widget.deck, widget.loadCatalog).then((kanji) {
+      if (mounted) setState(() => _kanji = kanji);
+    });
+  }
+
+  /// VOZ-23, VOZ-24: texto falado da linha, ou `null` sem botões.
+  String? _speech(Card card) {
+    final kanji = _kanji;
+    return kanji == null ? null : cardSpeech(widget.deck, card, kanji);
+  }
 
   @override
   void dispose() {
@@ -146,10 +171,16 @@ class _CardsPageState extends State<CardsPage> {
                   title: Text(card.front),
                   subtitle: Text([?card.reading, card.back].join(' · ')),
                   onTap: () => _editCard(card),
-                  trailing: IconButton(
-                    icon: const Icon(Icons.delete_outline),
-                    tooltip: l.delete,
-                    onPressed: () => _deleteCard(card),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (_speech(card) case final speech?) ListenButtons(text: speech),
+                      IconButton(
+                        icon: const Icon(Icons.delete_outline),
+                        tooltip: l.delete,
+                        onPressed: () => _deleteCard(card),
+                      ),
+                    ],
                   ),
                 ),
             ],

@@ -331,9 +331,11 @@ T11 → T12 → T13 → T14 → T15 → T16
 
 **Done when**:
 
-- [ ] Testes em `test/ui/cards_listen_test.dart`: deck `ja` com 2 cartões → botões nas 2 linhas, cada uma falando o seu texto; 日 do Kanji básicos fala as leituras e o exemplo; linha "dog" sem botões; deck `pt` sem botões
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 3
+- [x] Testes em `test/ui/cards_listen_test.dart`: deck `ja` com 2 cartões → botões nas 2 linhas, cada uma falando o seu texto; 日 do Kanji básicos fala as leituras e o exemplo; linha "dog" sem botões; deck `pt` sem botões
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 3 (454)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick
