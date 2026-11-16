@@ -377,9 +377,11 @@ T11 → T12 → T13 → T14 → T15 → T16
 
 **Done when**:
 
-- [ ] Testes em `test/ui/exercise_listen_test.dart`: antes de responder, sem botões; depois, botões falam o kana da palavra da pergunta; depois de "Continuar", sem botões na pergunta nova
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 2
+- [x] Testes em `test/ui/exercise_listen_test.dart`: antes de responder, sem botões; depois, botões falam o kana da palavra da pergunta; depois de "Continuar", sem botões na pergunta nova
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 2 (459)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

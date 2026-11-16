@@ -5,6 +5,7 @@ import '../domain/lessons/lesson_completion_service.dart';
 import '../domain/lessons/lesson_file.dart';
 import '../domain/lessons/romaji.dart';
 import '../l10n/app_localizations.dart';
+import 'listen_buttons.dart';
 import 'settings_page.dart';
 
 /// Exercício de escolher a tradução e conclusão da lição:
@@ -115,7 +116,13 @@ class _ExercisePageState extends State<ExercisePage> {
             ),
           if (answer != null) ...[
             const SizedBox(height: 16),
-            FilledButton(onPressed: _continue, child: Text(l.exerciseContinue)),
+            // VOZ-17, VOZ-18: ouvir só depois de responder, até "Continuar".
+            Row(
+              children: [
+                Expanded(child: FilledButton(onPressed: _continue, child: Text(l.exerciseContinue))),
+                ListenButtons(key: ObjectKey(_question), text: word.kana),
+              ],
+            ),
           ],
         ],
       ),
