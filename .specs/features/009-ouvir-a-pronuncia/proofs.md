@@ -1,6 +1,6 @@
 # 009-ouvir-a-pronuncia proofs
 
-**HEAD**: 7780336
+**HEAD**: 2b713c7
 **Tree**: clean
 **Shell**: C:/Program Files/Git\bin\bash.exe
 **Result**: 31 pass, 0 fail
@@ -44,17 +44,17 @@
 `Run unit` - exit 0
 
 ```
-✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-03 escolher Escuro muda na hora
+✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-02 tocar Errei manda o cartão para o fim
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-03 tocar Difícil, Bom ou Fácil tira da fila
-✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-04 cada toque grava a resposta
 ✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-04 tema fica guardado ao reabrir
-✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-05 placar conta as quatro respostas
+✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-04 cada toque grava a resposta
 ✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-05 aviso de rodapé usa fundo escuro
+✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: ANS-05 placar conta as quatro respostas
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-01 tela revisa só os cartões do dia
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-04 tela mostra nada para revisar e o botão
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-05 revisar tudo abre todos os cartões
-✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-05 treino livre tem todos os cartões em ordem aleatória
 ✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-05 telas usam fundo escuro
+✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-05 treino livre tem todos os cartões em ordem aleatória
 ✅ G:/Claude/Diving Down languages/test/ui/review_page_test.dart: DAY-06 resposta no treino grava a marca
 ::endgroup::
 
