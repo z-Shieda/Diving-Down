@@ -308,9 +308,11 @@ T11 → T12 → T13 → T14 → T15 → T16
 
 **Done when**:
 
-- [ ] Testes em `test/ui/review_listen_test.dart`: antes de mostrar a resposta, sem botões; depois, os dois botões; cartão com leitura fala a leitura; sem leitura fala a frente; deck Kanji básicos fala `にち、じつ。ひ、か。きょう` no 日; deck `en` sem botões; cartão `ja` com frente "dog" sem leitura sem botões
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 6
+- [x] Testes em `test/ui/review_listen_test.dart`: antes de mostrar a resposta, sem botões; depois, os dois botões; cartão com leitura fala a leitura; sem leitura fala a frente; deck Kanji básicos fala `にち、じつ。ひ、か。きょう` no 日; deck `en` sem botões; cartão `ja` com frente "dog" sem leitura sem botões
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 6 (450)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick
