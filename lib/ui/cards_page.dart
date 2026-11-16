@@ -165,6 +165,9 @@ class _CardsPageState extends State<CardsPage> {
           if (cards == null) return const Center(child: CircularProgressIndicator());
           if (cards.isEmpty) return Center(child: Text(l.noCardsYet));
           return ListView(
+            // VOZ-27: espaço do "Adicionar cartão" (56 + margens) no fim, para
+            // ele não cobrir os botões da última linha.
+            padding: const EdgeInsets.only(bottom: 88),
             children: [
               for (final card in cards)
                 ListTile(

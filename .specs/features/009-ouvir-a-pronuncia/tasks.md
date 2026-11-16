@@ -499,9 +499,11 @@ T17 → T18 → T19
 
 **Done when**:
 
-- [ ] Teste `VOZ-27 última linha da lista fica tocável`: deck com cartões suficientes para rolar, rola até o fim, toca "Ouvir" do último cartão (sem `warnIfMissed` desligado) e o `FakeSpeaker` recebe o texto dele
-- [ ] Gate check passes: Build
-- [ ] Test count: anterior + pelo menos 1
+- [x] Teste `VOZ-27 última linha da lista fica tocável`: deck com cartões suficientes para rolar, rola até o fim, toca "Ouvir" do último cartão (sem `warnIfMissed` desligado) e o `FakeSpeaker` recebe o texto dele
+- [x] Gate check passes: Build
+- [x] Test count: anterior + pelo menos 1 (468)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: build

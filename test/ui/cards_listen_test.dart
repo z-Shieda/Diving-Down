@@ -94,4 +94,17 @@ void main() {
     expect(find.byKey(listenSlow), findsNothing);
     expect(speaker.calls, isEmpty);
   });
+  testWidgets('VOZ-27 última linha da lista fica tocável', (tester) async {
+    const kana = 'あいうえおかきくけこさしすせそたちつてと';
+    final speaker = await openCards(tester, [for (final k in kana.split('')) (k, null)]);
+    expect(find.text('と'), findsNothing, reason: 'a lista precisa rolar');
+
+    await tester.drag(find.byType(ListView), const Offset(0, -5000));
+    await tester.pumpAndSettle();
+    expect(find.text('と'), findsOneWidget);
+
+    // Sem desligar o warnIfMissed: o toque tem de cair no botão, não no "Adicionar cartão".
+    await tapListen(tester, inRow('と', listenNormal));
+    expect(speaker.calls.map((c) => c.text), ['と']);
+  });
 }
