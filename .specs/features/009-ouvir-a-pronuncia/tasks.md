@@ -146,9 +146,11 @@ T11 → T12 → T13 → T14 → T15 → T16
 
 **Done when**:
 
-- [ ] Testes em `test/domain/speech/speech_text_test.dart`: cartão com leitura → leitura; sem leitura → frente; leitura vazia → frente; deck `en` e `pt` → null; texto só com latim/números → null; 日 do catálogo real → `にち、じつ。ひ、か。きょう`; kanji sem kun do catálogo real → sem o trecho kun (sem `。。`); っ, ッ, ー sem som; あ, ファ, きゃ com som
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 6
+- [x] Testes em `test/domain/speech/speech_text_test.dart`: cartão com leitura → leitura; sem leitura → frente; leitura vazia → frente; deck `en` e `pt` → null; texto só com latim/números → null; 日 do catálogo real → `にち、じつ。ひ、か。きょう`; kanji sem kun do catálogo real → sem o trecho kun (sem `。。`); っ, ッ, ー sem som; あ, ファ, きゃ com som
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 6 (420)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
