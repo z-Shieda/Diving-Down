@@ -1057,6 +1057,36 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Voltar'**
   String get kanaQuizBack;
+
+  /// No description provided for @listen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir'**
+  String get listen;
+
+  /// No description provided for @listenSlow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir devagar'**
+  String get listenSlow;
+
+  /// No description provided for @speechNoVoiceTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'A voz em japonês não está instalada neste aparelho.'**
+  String get speechNoVoiceTitle;
+
+  /// No description provided for @speechStepsAndroid.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações > Sistema > Idiomas e entrada > Saída de texto para voz > ⚙ do mecanismo > Instalar dados de voz > Japonês'**
+  String get speechStepsAndroid;
+
+  /// No description provided for @speechStepsWindows.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações > Hora e idioma > Fala > Gerenciar vozes > Adicionar vozes > Japonês'**
+  String get speechStepsWindows;
 }
 
 class _AppLocalizationsDelegate

@@ -159,5 +159,10 @@
   "kanaQuizScore": "You got {correct} of {total} right",
   "kanaQuizMistakes": "Missed",
   "kanaQuizPlayAgain": "Play again",
-  "kanaQuizBack": "Back"
+  "kanaQuizBack": "Back",
+  "listen": "Listen",
+  "listenSlow": "Listen slowly",
+  "speechNoVoiceTitle": "The Japanese voice is not installed on this device.",
+  "speechStepsAndroid": "Settings > System > Languages & input > Text-to-speech output > engine ⚙ > Install voice data > Japanese",
+  "speechStepsWindows": "Settings > Time & language > Speech > Manage voices > Add voices > Japanese"
 }

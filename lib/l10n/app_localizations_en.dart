@@ -584,4 +584,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kanaQuizBack => 'Back';
+
+  @override
+  String get listen => 'Listen';
+
+  @override
+  String get listenSlow => 'Listen slowly';
+
+  @override
+  String get speechNoVoiceTitle =>
+      'The Japanese voice is not installed on this device.';
+
+  @override
+  String get speechStepsAndroid =>
+      'Settings > System > Languages & input > Text-to-speech output > engine ⚙ > Install voice data > Japanese';
+
+  @override
+  String get speechStepsWindows =>
+      'Settings > Time & language > Speech > Manage voices > Add voices > Japanese';
 }

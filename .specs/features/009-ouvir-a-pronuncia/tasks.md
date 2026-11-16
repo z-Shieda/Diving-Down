@@ -215,9 +215,11 @@ T11 → T12 → T13 → T14 → T15 → T16
 
 **Done when**:
 
-- [ ] Teste em `test/l10n/speech_l10n_test.dart` compara cada valor novo em pt e en
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 1
+- [x] Teste em `test/l10n/speech_l10n_test.dart` compara cada valor novo em pt e en
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 1 (433)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

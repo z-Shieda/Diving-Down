@@ -328,5 +328,10 @@
   },
   "kanaQuizMistakes": "Errados",
   "kanaQuizPlayAgain": "Jogar de novo",
-  "kanaQuizBack": "Voltar"
+  "kanaQuizBack": "Voltar",
+  "listen": "Ouvir",
+  "listenSlow": "Ouvir devagar",
+  "speechNoVoiceTitle": "A voz em japonês não está instalada neste aparelho.",
+  "speechStepsAndroid": "Configurações > Sistema > Idiomas e entrada > Saída de texto para voz > ⚙ do mecanismo > Instalar dados de voz > Japonês",
+  "speechStepsWindows": "Configurações > Hora e idioma > Fala > Gerenciar vozes > Adicionar vozes > Japonês"
 }
