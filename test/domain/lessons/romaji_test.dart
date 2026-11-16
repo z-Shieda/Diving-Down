@@ -74,4 +74,11 @@ void main() {
     expect(Romaji.fromKana('Tシャツ'), 'Tshatsu');
     expect(Romaji.fromKana(''), '');
   });
+
+  test('VOZ-06 katakana vira hiragana para as leituras on', () {
+    expect(Romaji.toHiragana('ニチ'), 'にち');
+    expect(Romaji.toHiragana('ジツ'), 'じつ');
+    expect(Romaji.toHiragana('ひ'), 'ひ');
+    expect(Romaji.toHiragana('ー'), 'ー');
+  });
 }

@@ -10,7 +10,7 @@ class Romaji {
   static bool isKana(String text) => RegExp(r'^[ぁ-ゟァ-ヿ]+$').hasMatch(text);
 
   static String fromKana(String kana) {
-    final chars = _toHiragana(kana).split('');
+    final chars = toHiragana(kana).split('');
     final syllables = <String>[];
     for (var i = 0; i < chars.length; i++) {
       final pair = i + 1 < chars.length ? chars[i] + chars[i + 1] : null;
@@ -51,8 +51,8 @@ class Romaji {
 
   static const _vowels = {'a', 'i', 'u', 'e', 'o'};
 
-  /// Katakana (ァ a ヶ) vira hiragana; o resto fica.
-  static String _toHiragana(String s) => String.fromCharCodes(s.runes.map(
+  /// Katakana (ァ a ヶ) vira hiragana; o resto fica (VOZ-06: ニチ → にち).
+  static String toHiragana(String s) => String.fromCharCodes(s.runes.map(
         (r) => r >= 0x30A1 && r <= 0x30F6 ? r - 0x60 : r,
       ));
 

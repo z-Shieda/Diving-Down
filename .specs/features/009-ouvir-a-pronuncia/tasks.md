@@ -123,9 +123,11 @@ T11 → T12 → T13 → T14 → T15 → T16
 
 **Done when**:
 
-- [ ] Teste em `test/domain/lessons/romaji_test.dart`: ニチ → にち, ジツ → じつ, ひ fica ひ, ー fica ー
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: 413 + pelo menos 1
+- [x] Teste em `test/domain/lessons/romaji_test.dart`: ニチ → にち, ジツ → じつ, ひ fica ひ, ー fica ー
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 413 + pelo menos 1 (414)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
