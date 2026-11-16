@@ -475,10 +475,12 @@ T17 → T18 → T19
 
 **Done when**:
 
-- [ ] Teste `VOZ-26 erro de síntese depois do início mostra aviso`: com o canal simulado, `speak` aceita e o mecanismo informa erro em seguida → o resultado que chega à tela é `failed` e o aviso aparece (teste no nível que o design permitir: TtsSpeaker + ListenButtons, ou TtsSpeaker devolvendo `failed`)
-- [ ] VOZ-13 e VOZ-14 seguem verdes (tocar de novo e sair da tela não viram aviso)
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 1
+- [x] Teste `VOZ-26 erro de síntese depois do início mostra aviso`: com o canal simulado, `speak` aceita e o mecanismo informa erro em seguida → o resultado que chega à tela é `failed` e o aviso aparece (teste no nível que o design permitir: TtsSpeaker + ListenButtons, ou TtsSpeaker devolvendo `failed`)
+- [x] VOZ-13 e VOZ-14 seguem verdes (tocar de novo e sair da tela não viram aviso)
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 1 (467)
+
+**Status**: ✅ Complete
 
 **Tests**: integration
 **Gate**: full

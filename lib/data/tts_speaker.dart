@@ -47,11 +47,14 @@ Map<String, String>? findJapaneseVoice(List<Object?>? voices) {
 /// `awaitSpeakCompletion` fica desligado: `speak` responde assim que a fala
 /// começa, e o botão volta a responder na hora. Uma fala nova para a anterior
 /// com `stop` antes de `speak` (VOZ-13); sem isso o plugin devolve 0 enquanto
-/// ainda fala.
+/// ainda fala. Erro que o mecanismo informa depois (`speak.onError`, ex.: voz
+/// sem dados) chega a quem pediu a fala por [reportFailure] (VOZ-26).
 class TtsSpeaker with SpeechOwnership {
   TtsSpeaker({FlutterTts? tts, SpeechRates? rates})
       : _tts = tts ?? FlutterTts(),
-        _rates = rates ?? SpeechRates.forPlatform(defaultTargetPlatform);
+        _rates = rates ?? SpeechRates.forPlatform(defaultTargetPlatform) {
+    _tts.setErrorHandler((_) => reportFailure());
+  }
 
   final FlutterTts _tts;
   final SpeechRates _rates;

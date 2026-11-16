@@ -29,7 +29,15 @@ class _ListenButtonsState extends State<ListenButtons> {
   }
 
   Future<void> _listen(Speaker speaker, {required bool slow}) async {
-    final result = await speaker.speak(widget.text, slow: slow, owner: this);
+    final result = await speaker.speak(
+      widget.text,
+      slow: slow,
+      owner: this,
+      // VOZ-26: erro que o mecanismo informa depois de começar a fala.
+      onFailure: () {
+        if (mounted) _showNoVoice();
+      },
+    );
     if (result == SpeakResult.spoken || !mounted) return;
     await _showNoVoice();
   }

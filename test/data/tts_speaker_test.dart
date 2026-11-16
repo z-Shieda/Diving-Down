@@ -2,6 +2,10 @@ import 'dart:io';
 
 import 'package:diving_down/data/tts_speaker.dart';
 import 'package:diving_down/domain/speech/speaker.dart';
+import 'package:diving_down/l10n/app_localizations.dart';
+import 'package:diving_down/ui/listen_buttons.dart';
+import 'package:diving_down/ui/speech_scope.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -39,6 +43,15 @@ class NativeTts {
 
   List<Object?> argsOf(String method) => [for (final c in calls) if (c.method == method) c.arguments];
 }
+
+/// O lado nativo avisa o Dart pelo mesmo canal, como `invokeMethod` do plugin
+/// (`FlutterTtsPlugin.kt:196`: `speak.onError` quando a síntese falha).
+Future<void> nativeEvent(String method, [Object? arguments]) =>
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.handlePlatformMessage(
+      channel.name,
+      channel.codec.encodeMethodCall(MethodCall(method, arguments)),
+      (_) {},
+    );
 
 /// Velocidade efetiva do sistema para um valor de `setSpeechRate`, como o
 /// plugin converte: Android `rate * 2` (`FlutterTtsPlugin.kt:394`), Windows
@@ -160,6 +173,50 @@ void main() {
       'features': 'networkTimeoutMs\tnetworkRetriesCount',
     };
     expect(findJapaneseVoice([missing, installed]), {'name': 'ja-jp-x-htm-local', 'locale': 'ja-JP'});
+  });
+
+  testWidgets('VOZ-26 erro de síntese depois do início mostra aviso', (tester) async {
+    const title = 'A voz em japonês não está instalada neste aparelho.';
+    final native = NativeTts();
+    final speaker = TtsSpeaker(rates: SpeechRates.android);
+    await tester.pumpWidget(SpeechScope(
+      speaker: speaker,
+      child: MaterialApp(
+        locale: const Locale('pt'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Scaffold(body: ListenButtons(text: 'にち', platform: TargetPlatform.android)),
+      ),
+    ));
+    final listen = find.byKey(const Key('listen-normal'));
+
+    // `speak` aceita (devolve 1) e só depois o mecanismo informa o erro.
+    await tester.tap(listen);
+    await tester.pumpAndSettle();
+    expect(native.argsOf('speak'), ['にち']);
+    expect(find.text(title), findsNothing);
+
+    await nativeEvent('speak.onError', 'Error from TextToSpeech (speak) - -4');
+    await tester.pumpAndSettle();
+    expect(find.text(title), findsOneWidget);
+
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+
+    // Fala parada (sair da tela, VOZ-14) não vira aviso, nem se um erro chegar depois.
+    await tester.tap(listen);
+    await tester.pumpAndSettle();
+    await speaker.stopIfOwner(tester.state(find.byType(ListenButtons)));
+    await nativeEvent('speak.onError', 'Error from TextToSpeech (speak) - -4');
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+
+    // Um toque novo (VOZ-13) fala de novo, sem aviso.
+    await tester.tap(listen);
+    await tester.pumpAndSettle();
+    expect(native.argsOf('speak'), ['にち', 'にち', 'にち']);
+    expect(find.byType(AlertDialog), findsNothing);
   });
 
   test('VOZ-10 fala sem pedido à internet', () {

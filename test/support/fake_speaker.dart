@@ -14,9 +14,14 @@ class FakeSpeaker with SpeechOwnership {
   int stops = 0;
 
   @override
-  Future<SpeakResult> speak(String text, {required bool slow, Object? owner}) {
+  Future<SpeakResult> speak(
+    String text, {
+    required bool slow,
+    Object? owner,
+    void Function()? onFailure,
+  }) {
     calls.add((text: text, slow: slow, owner: owner));
-    return super.speak(text, slow: slow, owner: owner);
+    return super.speak(text, slow: slow, owner: owner, onFailure: onFailure);
   }
 
   @override
