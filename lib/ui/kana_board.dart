@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../domain/kana/kana_chart.dart';
 import '../domain/kana/kana_progress.dart';
 import '../domain/kana/kana_status.dart';
+import '../domain/speech/speech_text.dart';
 import '../l10n/app_localizations.dart';
+import 'listen_buttons.dart';
 
 /// Nome do estado na língua do app.
 String kanaStatusName(AppLocalizations l, KanaStatus status) => switch (status) {
@@ -107,6 +109,8 @@ class KanaBoard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(item.kana, style: text.displayMedium),
+              // VOZ-19, VOZ-20: ouvir o kana; っ, ッ e ー não têm som próprio.
+              if (SpeechText.kanaHasSound(item.kana)) ListenButtons(text: item.kana),
               if (sign == null) ...[
                 Text(item.romaji, style: text.headlineSmall),
                 const SizedBox(height: 8),

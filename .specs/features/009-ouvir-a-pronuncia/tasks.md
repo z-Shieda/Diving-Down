@@ -400,9 +400,11 @@ T11 → T12 → T13 → T14 → T15 → T16
 
 **Done when**:
 
-- [ ] Testes em `test/ui/kana_board_listen_test.dart`: tocar あ → detalhe com botões que falam "あ"; ファ no Katakana fala "ファ"; っ e ー sem botões
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 2
+- [x] Testes em `test/ui/kana_board_listen_test.dart`: tocar あ → detalhe com botões que falam "あ"; ファ no Katakana fala "ファ"; っ e ー sem botões
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 2 (462)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick
