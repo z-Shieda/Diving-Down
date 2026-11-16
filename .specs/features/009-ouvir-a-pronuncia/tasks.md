@@ -238,9 +238,11 @@ T11 → T12 → T13 → T14 → T15 → T16
 
 **Done when**:
 
-- [ ] Teste em `test/ui/speech_scope_test.dart`: `SpeechScope.of` devolve o speaker dado
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 1
+- [x] Teste em `test/ui/speech_scope_test.dart`: `SpeechScope.of` devolve o speaker dado
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 1 (434)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick
