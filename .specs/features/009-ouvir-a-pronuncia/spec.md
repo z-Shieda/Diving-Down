@@ -1,6 +1,6 @@
 # 009 Ouvir a pronúncia Specification
 
-**Approved**: [escrito quando o usuário aprovar]
+**Approved**: 2026-11-16 -
 
 ## Problem Statement
 
