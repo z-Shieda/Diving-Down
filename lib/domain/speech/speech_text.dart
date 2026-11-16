@@ -17,7 +17,8 @@ class SpeechText {
   }) {
     if (language != DeckLanguage.ja) return null;
     if (kanji != null) return forKanji(kanji);
-    final text = reading != null && reading.isNotEmpty ? reading : front;
+    // Leitura só com espaços conta como sem leitura: o import e o cadastro gravam ' '.
+    final text = reading != null && reading.trim().isNotEmpty ? reading : front;
     return hasJapanese(text) ? text : null;
   }
 
@@ -29,8 +30,9 @@ class SpeechText {
         k.example.kana,
       ].join('。');
 
-  /// Tem hiragana, katakana ou kanji.
-  static bool hasJapanese(String s) => RegExp('[぀-ヿ㐀-䶿一-鿿豈-﫿]').hasMatch(s);
+  /// Tem hiragana, katakana (inclusive de meia largura, comum em decks Anki) ou kanji.
+  static bool hasJapanese(String s) =>
+      RegExp('[぀-ヿｦ-ﾟ㐀-䶿一-鿿豈-﫿]').hasMatch(s);
 
   /// Falso para っ, ッ pequeno e ー, que não têm som próprio (VOZ-20).
   static bool kanaHasSound(String kana) => !const {'っ', 'ッ', 'ー'}.contains(kana);

@@ -20,6 +20,9 @@ void main() {
     expect(SpeechText.forCard(language: DeckLanguage.ja, front: '先生'), '先生');
     // Leitura vazia conta como sem leitura.
     expect(SpeechText.forCard(language: DeckLanguage.ja, front: '先生', reading: ''), '先生');
+    // Leitura só com espaços também: a frente japonesa mantém os botões.
+    expect(SpeechText.forCard(language: DeckLanguage.ja, front: '水', reading: ' '), '水');
+    expect(SpeechText.forCard(language: DeckLanguage.ja, front: '水', reading: ' \t'), '水');
   });
 
   test('VOZ-06 kanji fala on, kun e exemplo', () async {
@@ -56,6 +59,13 @@ void main() {
     expect(SpeechText.hasJapanese('コーヒー'), isTrue);
     expect(SpeechText.hasJapanese('日'), isTrue);
     expect(SpeechText.hasJapanese('Tシャツ'), isTrue);
+    // Katakana de meia largura também é japonês e tem botões.
+    expect(SpeechText.hasJapanese('ﾈｺ'), isTrue);
+    expect(SpeechText.hasJapanese('ｦ'), isTrue);
+    expect(SpeechText.hasJapanese('ﾟ'), isTrue);
+    expect(SpeechText.forCard(language: DeckLanguage.ja, front: 'ﾈｺ'), 'ﾈｺ');
+    // Letras e números de largura total não são kana.
+    expect(SpeechText.hasJapanese('ＡＢＣ１２３'), isFalse);
   });
 
   test('VOZ-20 っ, ッ e ー não têm som; あ, ファ e きゃ têm', () {
