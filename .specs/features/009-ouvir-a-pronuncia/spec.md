@@ -148,6 +148,22 @@ Pedido no roteiro (2026-11-12); fila aprovada: "009 ouvir a pronúncia (voz sint
 
 ---
 
+### P1: Falhas achadas no walk ⭐ MVP
+
+**User Story**: Como estudante, quero que o aviso apareça também quando o aparelho diz ter a voz japonesa mas não tem os dados dela, e quero alcançar os botões do último cartão da lista.
+
+**Why P1**: O walk de 2026-11-16 no emulador achou os dois casos; no Android sem a voz baixada o botão parecia quebrado.
+
+**Acceptance Criteria**:
+
+1. IF a única voz japonesa listada pelo aparelho está marcada como sem dados instalados (Android: `features` contém `notInstalled`) THEN the system SHALL tratar como sem voz japonesa e mostrar o aviso de VOZ-11 (VOZ-25)
+2. IF o mecanismo de voz informa erro de síntese depois que a fala começou THEN the system SHALL mostrar o aviso de VOZ-11 (VOZ-26)
+3. WHEN a lista de cartões é rolada até o fim THEN the system SHALL deixar os botões de ouvir do último cartão tocáveis, sem o botão "Adicionar cartão" por cima (VOZ-27)
+
+**Independent Test**: No emulador sem dados de voz japonesa, em modo avião, tocar "Ouvir" no 日 e ver o aviso; rolar a lista do Kanji básicos até o fim e tocar "Ouvir" no último cartão.
+
+---
+
 ## Edge Cases
 
 - IF o aparelho não tem voz japonesa THEN the system SHALL mostrar o aviso de VOZ-11 (coberto por VOZ-11)
@@ -186,8 +202,11 @@ Dimensões implícitas: falha de dependência externa (mecanismo de voz) → VOZ
 | VOZ-22 | P2: Ouvir na aba Kana | Design | Pending |
 | VOZ-23 | P2: Ouvir na lista de cartões | Design | Pending |
 | VOZ-24 | P2: Ouvir na lista de cartões | Design | Pending |
+| VOZ-25 | P1: Falhas achadas no walk | Tasks | Pending |
+| VOZ-26 | P1: Falhas achadas no walk | Tasks | Pending |
+| VOZ-27 | P1: Falhas achadas no walk | Tasks | Pending |
 
-**Coverage:** 24 total, 0 mapped to tasks, 24 unmapped (Tasks ainda não feita)
+**Coverage:** 27 total (VOZ-25 a VOZ-27 vieram do walk de 2026-11-16), 27 mapped to tasks, 0 unmapped
 
 ---
 

@@ -62,6 +62,12 @@ T07 → T08 → T09 → T10
 T11 → T12 → T13 → T14 → T15 → T16
 ```
 
+### Phase 4: Correções do walk
+
+```
+T17 → T18 → T19
+```
+
 ---
 
 ## Task Breakdown
@@ -436,6 +442,70 @@ T11 → T12 → T13 → T14 → T15 → T16
 
 ---
 
+### T17: Voz sem dados conta como sem voz
+
+**What**: `findJapaneseVoice` ignora voz cujos `features` contêm `notInstalled`.
+**Where**: `lib/data/tts_speaker.dart`
+**Depends on**: None
+**Reuses**: `findJapaneseVoice` e o canal simulado de `test/data/tts_speaker_test.dart`
+**Requirement**: VOZ-25
+
+**Done when**:
+
+- [ ] Teste `VOZ-25 voz japonesa sem dados instalados conta como sem voz`: vozes com só `ja-jp-x-jad-local` com `features` ".notInstalled." → `noJapaneseVoice` e nenhum `speak`; com outra voz `ja` instalada, essa é escolhida
+- [ ] Gate check passes: `flutter test -r github`
+- [ ] Test count: 465 + pelo menos 1
+
+**Tests**: integration
+**Gate**: full
+
+**Commit**: `fix(data): voz japonesa sem dados conta como sem voz (T17)`
+
+---
+
+### T18: Erro de síntese depois do início mostra o aviso
+
+**What**: Erro informado pelo mecanismo depois de `speak` (Android: `speak.onError`/`setErrorHandler`, ou `speak` aguardado com `awaitSpeakCompletion` devolvendo falha) chega ao `ListenButtons` como `failed`, que mostra o aviso.
+**Where**: `lib/data/tts_speaker.dart`
+**Depends on**: T17
+**Reuses**: Código do plugin no pub cache (confirmar como o erro chega); `ListenButtons`
+**Requirement**: VOZ-26
+
+**Done when**:
+
+- [ ] Teste `VOZ-26 erro de síntese depois do início mostra aviso`: com o canal simulado, `speak` aceita e o mecanismo informa erro em seguida → o resultado que chega à tela é `failed` e o aviso aparece (teste no nível que o design permitir: TtsSpeaker + ListenButtons, ou TtsSpeaker devolvendo `failed`)
+- [ ] VOZ-13 e VOZ-14 seguem verdes (tocar de novo e sair da tela não viram aviso)
+- [ ] Gate check passes: `flutter test -r github`
+- [ ] Test count: anterior + pelo menos 1
+
+**Tests**: integration
+**Gate**: full
+
+**Commit**: `fix(data): erro de síntese mostra o aviso de sem voz (T18)`
+
+---
+
+### T19: Última linha da lista alcançável
+
+**What**: Espaço no fim da lista de cartões para o botão flutuante "Adicionar cartão" não cobrir a última linha.
+**Where**: `lib/ui/cards_page.dart`
+**Depends on**: T18
+**Reuses**: `test/ui/cards_listen_test.dart`
+**Requirement**: VOZ-27
+
+**Done when**:
+
+- [ ] Teste `VOZ-27 última linha da lista fica tocável`: deck com cartões suficientes para rolar, rola até o fim, toca "Ouvir" do último cartão (sem `warnIfMissed` desligado) e o `FakeSpeaker` recebe o texto dele
+- [ ] Gate check passes: Build
+- [ ] Test count: anterior + pelo menos 1
+
+**Tests**: widget
+**Gate**: build
+
+**Commit**: `fix(ui): última linha da lista de cartões alcançável (T19)`
+
+---
+
 ## Checks
 
 **C1** - Com a resposta à mostra num deck `ja`, a revisão mostra "Ouvir" e "Ouvir devagar" (VOZ-01, AC 1)
@@ -510,16 +580,27 @@ Proof: run unit | ✅ VOZ-23 lista fala o texto de cada cartão
 **C24** - Lista de deck que não é `ja`, sem botões (VOZ-24, AC 2)
 Proof: run unit | ✅ VOZ-24 lista de deck não japonês sem botões
 
+
+**C25** - Voz japonesa listada sem dados instalados conta como sem voz (VOZ-25, AC 1)
+Proof: run unit | ✅ VOZ-25 voz japonesa sem dados instalados conta como sem voz
+
+**C26** - Erro de síntese depois do início mostra o aviso (VOZ-26, AC 2)
+Proof: run unit | ✅ VOZ-26 erro de síntese depois do início mostra aviso
+
+**C27** - O último cartão da lista fica tocável com o botão "Adicionar cartão" (VOZ-27, AC 3)
+Proof: run unit | ✅ VOZ-27 última linha da lista fica tocável
+
 ---
 
 ## Phase Execution Map
 
 ```
-Phase 1 → Phase 2 → Phase 3
+Phase 1 → Phase 2 → Phase 3 → Phase 4
 
 Phase 1: T01 → T02 → T03 → T04 → T05 → T06
 Phase 2: T07 → T08 → T09 → T10
 Phase 3: T11 → T12 → T13 → T14 → T15 → T16
+Phase 4: T17 → T18 → T19
 ```
 
-Lotes (~7 tarefas, fases inteiras): Lote 1 = Fase 1 (6), Lote 2 = Fase 2 (4), Lote 3 = Fase 3 (6).
+Lotes (~7 tarefas, fases inteiras): Lote 1 = Fase 1 (6), Lote 2 = Fase 2 (4), Lote 3 = Fase 3 (6), Lote 4 = Fase 4 (3, correções do walk).
