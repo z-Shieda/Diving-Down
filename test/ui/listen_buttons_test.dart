@@ -44,7 +44,7 @@ Future<void> _pump(
 Object _ownerOf(WidgetTester tester) => tester.state(find.byType(ListenButtons));
 
 void main() {
-  testWidgets('VOZ-03 ouvir fala com a voz japonesa na velocidade normal', (tester) async {
+  testWidgets('VOZ-03 botão ouvir pede a fala normal do texto', (tester) async {
     final speaker = FakeSpeaker();
     await _pump(tester, speaker, text: 'ねこ');
 
@@ -75,7 +75,7 @@ void main() {
     expect(speaker.owner, isNull);
   });
 
-  testWidgets('VOZ-11 sem voz japonesa mostra aviso com passos', (tester) async {
+  testWidgets('VOZ-11 aviso mostra os passos do sistema certo', (tester) async {
     final speaker = FakeSpeaker()..result = SpeakResult.noJapaneseVoice;
 
     await _pump(tester, speaker, platform: TargetPlatform.android);
