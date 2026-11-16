@@ -128,6 +128,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: T11 lib/ui/kana_page.dart (ListView lazy) (ui)
 - last seen: 2026-11-13T23:28:19Z
 
+### L-020 - Treat a whitespace-only optional field as empty wherever its presence changes behaviour
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `lib/domain` · harmful: 0
+- features: 009-ouvir-a-pronuncia
+- evidence: lib/domain/speech/speech_text.dart:20 (verification.md F1) (lib/domain)
+- last seen: 2026-11-16T23:53:46Z
+
+### L-021 - A script-detection rule for Japanese must cover halfwidth katakana U+FF66-FF9F
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `lib/domain` · harmful: 0
+- features: 009-ouvir-a-pronuncia
+- evidence: lib/domain/speech/speech_text.dart:34 (verification.md F2) (lib/domain)
+- last seen: 2026-11-16T23:53:46Z
+
+### L-022 - The test a proof names must hold the whole criterion on its own; when the halves live in separate tests, merge them into one end-to-end test under the proof name
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `test` · harmful: 0
+- features: 009-ouvir-a-pronuncia
+- evidence: C3, C10, C11 (verification.md F3) (test)
+- last seen: 2026-11-16T23:53:46Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

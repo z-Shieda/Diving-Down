@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 20,
+  "next_id": 23,
   "lessons": [
     {
       "id": "L-001",
@@ -346,6 +346,60 @@
       ],
       "created": "2026-11-13T23:28:19Z",
       "last_seen": "2026-11-13T23:28:19Z"
+    },
+    {
+      "id": "L-020",
+      "key": "ac_gap::treat a whitespace only optional field as empty wherever its presence changes behaviour",
+      "text": "Treat a whitespace-only optional field as empty wherever its presence changes behaviour",
+      "signal": "ac_gap",
+      "scope": "lib/domain",
+      "status": "candidate",
+      "features": [
+        "009-ouvir-a-pronuncia"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "lib/domain/speech/speech_text.dart:20 (verification.md F1) (lib/domain)"
+      ],
+      "created": "2026-11-16T23:53:46Z",
+      "last_seen": "2026-11-16T23:53:46Z"
+    },
+    {
+      "id": "L-021",
+      "key": "ac_gap::a script detection rule for japanese must cover halfwidth katakana u ff66 ff9f",
+      "text": "A script-detection rule for Japanese must cover halfwidth katakana U+FF66-FF9F",
+      "signal": "ac_gap",
+      "scope": "lib/domain",
+      "status": "candidate",
+      "features": [
+        "009-ouvir-a-pronuncia"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "lib/domain/speech/speech_text.dart:34 (verification.md F2) (lib/domain)"
+      ],
+      "created": "2026-11-16T23:53:46Z",
+      "last_seen": "2026-11-16T23:53:46Z"
+    },
+    {
+      "id": "L-022",
+      "key": "weak_test::the test a proof names must hold the whole criterion on its own when the halves live in separate tests merge them into one end to end test under the proof name",
+      "text": "The test a proof names must hold the whole criterion on its own; when the halves live in separate tests, merge them into one end-to-end test under the proof name",
+      "signal": "weak_test",
+      "scope": "test",
+      "status": "candidate",
+      "features": [
+        "009-ouvir-a-pronuncia"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C3, C10, C11 (verification.md F3) (test)"
+      ],
+      "created": "2026-11-16T23:53:46Z",
+      "last_seen": "2026-11-16T23:53:46Z"
     }
   ]
 }
