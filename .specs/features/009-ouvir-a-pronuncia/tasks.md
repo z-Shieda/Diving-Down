@@ -169,9 +169,11 @@ T11 → T12 → T13 → T14 → T15 → T16
 
 **Done when**:
 
-- [ ] Testes em `test/domain/speech/speaker_test.dart`: `stopIfOwner` do dono da última fala para; de outro dono não para; depois de `stop`, nenhum dono
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 2
+- [x] Testes em `test/domain/speech/speaker_test.dart`: `stopIfOwner` do dono da última fala para; de outro dono não para; depois de `stop`, nenhum dono
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 2 (423)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
