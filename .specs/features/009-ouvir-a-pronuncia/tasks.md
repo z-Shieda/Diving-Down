@@ -100,9 +100,11 @@ T11 → T12 → T13 → T14 → T15 → T16
 
 **Done when**:
 
-- [ ] Manifesto com a ação `TTS_SERVICE` em `<queries>`
-- [ ] Gate check passes: Build (`flutter build apk --debug`)
-- [ ] Test count: 413
+- [x] Manifesto com a ação `TTS_SERVICE` em `<queries>`
+- [x] Gate check passes: Build (`flutter build apk --debug`)
+- [x] Test count: 413
+
+**Status**: ✅ Complete
 
 **Tests**: none
 **Gate**: build
