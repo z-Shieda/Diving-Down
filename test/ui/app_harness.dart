@@ -14,6 +14,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../support/fake_speaker.dart';
+
 /// Banco em memória, fechado no fim do teste.
 AppDatabase openDb() {
   final db = AppDatabase(NativeDatabase.memory());
@@ -36,6 +38,7 @@ Future<void> pumpApp(
   DateTime Function() now = DateTime.now,
   Random? random,
   UrlOpener openUrl = openExternalUrl,
+  FakeSpeaker? speaker,
 }) async {
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(DivingDownApp(
@@ -50,6 +53,7 @@ Future<void> pumpApp(
     now: now,
     random: random,
     openUrl: openUrl,
+    speaker: speaker ?? FakeSpeaker(),
   ));
   await tester.pumpAndSettle();
 }

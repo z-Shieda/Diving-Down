@@ -3,16 +3,19 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../data/database.dart';
+import '../data/tts_speaker.dart';
 import '../domain/anki/anki_import_service.dart';
 import '../domain/anki/apkg_reader.dart';
+import '../domain/speech/speaker.dart';
 import '../l10n/app_localizations.dart';
 import 'decks_page.dart';
 import 'lessons_page.dart';
 import 'settings_page.dart';
+import 'speech_scope.dart';
 
 /// Raiz do app: abre na lista de decks, na língua escolhida.
 class DivingDownApp extends StatelessWidget {
-  const DivingDownApp({
+  DivingDownApp({
     super.key,
     required this.db,
     required this.locale,
@@ -25,7 +28,8 @@ class DivingDownApp extends StatelessWidget {
     this.now = DateTime.now,
     this.random,
     this.openUrl = openExternalUrl,
-  });
+    Speaker? speaker,
+  }) : speaker = speaker ?? TtsSpeaker();
 
   final AppDatabase db;
   final LocaleController locale;
@@ -38,6 +42,9 @@ class DivingDownApp extends StatelessWidget {
   final DateTime Function() now;
   final Random? random;
   final UrlOpener openUrl;
+
+  /// Fala em japonês (009); os testes passam um falso.
+  final Speaker speaker;
 
   /// THEME-05: o Material inverte a cor do aviso de rodapé; aqui ele fica escuro.
   static ThemeData _darkTheme() {
@@ -55,26 +62,29 @@ class DivingDownApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: Listenable.merge([locale, theme]),
-      builder: (context, _) => MaterialApp(
-        onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-        theme: ThemeData(colorSchemeSeed: Colors.indigo),
-        darkTheme: _darkTheme(),
-        themeMode: theme.mode,
-        locale: locale.locale,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: DecksPage(
-          db: db,
-          locale: locale,
-          theme: theme,
-          reading: reading,
-          loadLessonPack: loadLessonPack,
-          files: files,
-          readApkg: readApkg,
-          ankiImport: ankiImport,
-          now: now,
-          random: random,
-          openUrl: openUrl,
+      builder: (context, _) => SpeechScope(
+        speaker: speaker,
+        child: MaterialApp(
+          onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+          theme: ThemeData(colorSchemeSeed: Colors.indigo),
+          darkTheme: _darkTheme(),
+          themeMode: theme.mode,
+          locale: locale.locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: DecksPage(
+            db: db,
+            locale: locale,
+            theme: theme,
+            reading: reading,
+            loadLessonPack: loadLessonPack,
+            files: files,
+            readApkg: readApkg,
+            ankiImport: ankiImport,
+            now: now,
+            random: random,
+            openUrl: openUrl,
+          ),
         ),
       ),
     );

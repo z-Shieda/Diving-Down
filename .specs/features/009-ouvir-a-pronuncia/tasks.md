@@ -261,10 +261,12 @@ T11 → T12 → T13 → T14 → T15 → T16
 
 **Done when**:
 
-- [ ] Teste em `test/ui/speech_scope_test.dart`: dentro do `App` do harness, `SpeechScope.of` é o `FakeSpeaker`
-- [ ] Todos os testes anteriores passam sem mudança de asserção
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 1
+- [x] Teste em `test/ui/speech_scope_test.dart`: dentro do `App` do harness, `SpeechScope.of` é o `FakeSpeaker`
+- [x] Todos os testes anteriores passam sem mudança de asserção
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 1 (435)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick
