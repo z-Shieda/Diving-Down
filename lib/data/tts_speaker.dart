@@ -25,7 +25,8 @@ class SpeechRates {
 /// A primeira voz japonesa instalada de [voices] (resposta de `getVoices`),
 /// como `{name, locale}` para `setVoice`; `null` se não há. O `locale` vale com
 /// `-` ou `_` e qualquer caixa (`ja-JP`, `ja_JP`). Voz que exige rede fica de
-/// fora (VOZ-10).
+/// fora (VOZ-10), e também a listada sem os dados: no Android, `features` (unido
+/// por tab) com `notInstalled` (VOZ-25).
 Map<String, String>? findJapaneseVoice(List<Object?>? voices) {
   for (final v in voices ?? const []) {
     if (v is! Map) continue;
@@ -33,6 +34,8 @@ Map<String, String>? findJapaneseVoice(List<Object?>? voices) {
     final locale = v['locale'];
     if (name is! String || locale is! String) continue;
     if (v['network_required'] == '1') continue;
+    final features = v['features'];
+    if (features is String && features.split('\t').contains('notInstalled')) continue;
     final tag = locale.toLowerCase().replaceAll('_', '-');
     if (tag == 'ja' || tag.startsWith('ja-')) return {'name': name, 'locale': locale};
   }

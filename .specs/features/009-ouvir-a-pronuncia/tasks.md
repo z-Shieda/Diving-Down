@@ -452,9 +452,11 @@ T17 → T18 → T19
 
 **Done when**:
 
-- [ ] Teste `VOZ-25 voz japonesa sem dados instalados conta como sem voz`: vozes com só `ja-jp-x-jad-local` com `features` ".notInstalled." → `noJapaneseVoice` e nenhum `speak`; com outra voz `ja` instalada, essa é escolhida
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: 465 + pelo menos 1
+- [x] Teste `VOZ-25 voz japonesa sem dados instalados conta como sem voz`: vozes com só `ja-jp-x-jad-local` com `features` ".notInstalled." → `noJapaneseVoice` e nenhum `speak`; com outra voz `ja` instalada, essa é escolhida
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 465 + pelo menos 1 (466)
+
+**Status**: ✅ Complete
 
 **Tests**: integration
 **Gate**: full

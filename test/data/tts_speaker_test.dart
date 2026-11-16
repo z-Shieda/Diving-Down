@@ -139,6 +139,29 @@ void main() {
     expect(native.methods, isNot(contains('speak')));
   });
 
+  test('VOZ-25 voz japonesa sem dados instalados conta como sem voz', () async {
+    // Android: `features` é o conjunto do `Voice` unido por tab (FlutterTtsPlugin.kt:624);
+    // sem os dados, ele tem `notInstalled` (TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED).
+    const missing = {
+      'name': 'ja-jp-x-jad-local',
+      'locale': 'ja-JP',
+      'network_required': '0',
+      'features': 'networkTimeoutMs\tnotInstalled\tnetworkRetriesCount',
+    };
+    final native = NativeTts(voices: [english, missing]);
+    expect(await TtsSpeaker(rates: SpeechRates.android).speak('ねこ', slow: false), SpeakResult.noJapaneseVoice);
+    expect(native.methods, isNot(contains('speak')));
+    expect(native.methods, isNot(contains('setVoice')));
+
+    const installed = {
+      'name': 'ja-jp-x-htm-local',
+      'locale': 'ja-JP',
+      'network_required': '0',
+      'features': 'networkTimeoutMs\tnetworkRetriesCount',
+    };
+    expect(findJapaneseVoice([missing, installed]), {'name': 'ja-jp-x-htm-local', 'locale': 'ja-JP'});
+  });
+
   test('VOZ-10 fala sem pedido à internet', () {
     final files = [
       ...Directory('lib/domain/speech').listSync().whereType<File>().where((f) => f.path.endsWith('.dart')),
