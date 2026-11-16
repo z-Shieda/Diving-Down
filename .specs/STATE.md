@@ -66,3 +66,11 @@
 - **Date**: 2026-11-10
 - **Status**: active
 
+### AD-009
+- **Decision**: A voz sintetizada usa a voz do sistema via `flutter_tts` (Android TextToSpeech, Windows WinRT), atrás da interface `Speaker`.
+- **Reason**: Offline, sem aumentar o app, mesmo código nos dois sistemas.
+- **Trade-off**: A voz japonesa precisa estar instalada no aparelho (o app avisa). Voz embutida (sherpa-onnx, ~100 MB) rejeitada.
+- **Scope**: 009, 011 e features que falem japonês.
+- **Date**: 2026-11-16
+- **Status**: active
+
