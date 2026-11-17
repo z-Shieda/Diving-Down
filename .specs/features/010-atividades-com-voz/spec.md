@@ -1,5 +1,7 @@
 # 010 Atividades com voz Specification
 
+**Approved**: 2026-11-16 -
+
 ## Problem Statement
 
 O usuário estuda japonês sozinha e não tem quem diga se a pronúncia dela está certa. A 009 deixou ouvir a pronúncia; falta o caminho inverso: falar a palavra e ver quanto o aparelho entendeu. Pedido
@@ -34,15 +36,15 @@ O usuário estuda japonês sozinha e não tem quem diga se a pronúncia dela est
 | Tentativas | Até 3 por palavra; vale a melhor % | | y |
 | Depois de falar | Mostra o texto reconhecido e os botões Ouvir/Ouvir devagar da 009 | | y |
 | Palavra mostrada | Frente e leitura conforme as opções de leitura; tradução oculta | | y |
-| Cálculo da % | Normaliza os dois textos (NFKC, katakana → hiragana, sem espaços e pontuação), compara cada alternativa reconhecida com cada texto-alvo e fica com a maior semelhança: `round(100 × (1 − distância de Levenshtein / maior comprimento))` | Regra determinística e testável; a "semelhança" do roteiro precisa de valor exato | n |
-| Textos-alvo de um cartão | A frente e a leitura (quando há); num cartão do Kanji básicos, a frente e cada leitura on (em hiragana) e kun do catálogo | O reconhecedor devolve kanji ou kana; um kanji solto tem várias leituras certas | n |
-| Cartões elegíveis | Cartões revisados pelo menos uma vez cujo texto da 009 (`SpeechText.forCard`) não é nulo | Só entra o que tem japonês para falar (mesma regra dos botões de ouvir) | n |
-| Menos de 10 elegíveis | A rodada usa todos os que houver | Deck pequeno ainda dá para treinar | n |
-| Faixas de cor | 80-100 verde, 50-79 amarelo, 0-49 vermelho | Leitura rápida do resultado | n |
-| Nada ouvido | Mostra "Não ouvi nada. Tente de novo." e não gasta tentativa | Silêncio não é pronúncia errada | n |
-| Palavra pulada sem tentativa | Aparece com "—" no resultado e fica fora da média | 0% puniria pular | n |
-| Sair no meio da rodada | Sai sem confirmação | Nada é salvo, não há o que perder | n |
-| Windows | Reconhecimento pelo sistema (pacote de fala em japonês); a viabilidade do plugin é confirmada no Design, e se não houver caminho o usuário decide | O roteiro deixou o Windows "a pesquisar" | n |
+| Cálculo da % | Normaliza os dois textos (NFKC, katakana → hiragana, sem espaços e pontuação), compara cada alternativa reconhecida com cada texto-alvo e fica com a maior semelhança: `round(100 × (1 − distância de Levenshtein / maior comprimento))` | Regra determinística e testável; a "semelhança" do roteiro precisa de valor exato | y - aprovada com a spec |
+| Textos-alvo de um cartão | A frente e a leitura (quando há); num cartão do Kanji básicos, a frente e cada leitura on (em hiragana) e kun do catálogo | O reconhecedor devolve kanji ou kana; um kanji solto tem várias leituras certas | y - aprovada com a spec |
+| Cartões elegíveis | Cartões revisados pelo menos uma vez cujo texto da 009 (`SpeechText.forCard`) não é nulo | Só entra o que tem japonês para falar (mesma regra dos botões de ouvir) | y - aprovada com a spec |
+| Menos de 10 elegíveis | A rodada usa todos os que houver | Deck pequeno ainda dá para treinar | y - aprovada com a spec |
+| Faixas de cor | 80-100 verde, 50-79 amarelo, 0-49 vermelho | Leitura rápida do resultado | y - aprovada com a spec |
+| Nada ouvido | Mostra "Não ouvi nada. Tente de novo." e não gasta tentativa | Silêncio não é pronúncia errada | y - aprovada com a spec |
+| Palavra pulada sem tentativa | Aparece com "—" no resultado e fica fora da média | 0% puniria pular | y - aprovada com a spec |
+| Sair no meio da rodada | Sai sem confirmação | Nada é salvo, não há o que perder | y - aprovada com a spec |
+| Windows | Reconhecimento pelo sistema (pacote de fala em japonês); a viabilidade do plugin é confirmada no Design, e se não houver caminho o usuário decide | O roteiro deixou o Windows "a pesquisar" | y - aprovada com a spec |
 
 **Open questions:** none - all resolved or logged above (required before the spec is confirmed).
 

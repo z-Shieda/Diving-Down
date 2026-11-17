@@ -74,3 +74,11 @@
 - **Date**: 2026-11-16
 - **Status**: active
 
+### AD-010
+- **Decision**: A rodada de fala (010) prefere o reconhecimento offline e, sem ele, usa o reconhecimento online do sistema, avisando que precisa de internet. O resto do app segue o AD-002.
+- **Reason**: Nem todo aparelho tem o modelo offline de japonês.
+- **Trade-off**: A atividade de fala pode não funcionar sem internet.
+- **Scope**: 010.
+- **Date**: 2026-11-16
+- **Status**: active
+
