@@ -26,8 +26,10 @@ class SttHearer implements Hearer {
   /// (`SpeechToTextPlugin.kt:778-781`, `:790-797`).
   final Duration doneGrace;
 
-  /// Id do japonês em `locales()` (ex.: `ja_JP`); procurado uma vez.
-  String? _localeId;
+  /// Japonês do Android. Não se consulta `locales()`: no Android 13+ ela só
+  /// lista os idiomas offline (e pode nem responder), então um japonês só
+  /// online seria dado como indisponível (Verifier F1/F2; FALA-22, FALA-23).
+  static const _localeId = 'ja_JP';
 
   Completer<HearResult>? _pending;
   Timer? _graceTimer;
@@ -45,20 +47,6 @@ class SttHearer implements Hearer {
     }
     if (!ready) return const HearFailure(HearFailureKind.permissionDenied);
 
-    if (_localeId == null) {
-      final List<LocaleName> locales;
-      try {
-        locales = await _stt.locales();
-      } catch (_) {
-        return const HearFailure(HearFailureKind.failed);
-      }
-      // Lista vazia é "o aparelho não disse" (o plugin devolve vazio quando
-      // não consegue ler os detalhes); só uma lista sem japonês é a FALA-22.
-      final ja = [for (final l in locales) if (_isJapanese(l.localeId)) l.localeId];
-      if (locales.isNotEmpty && ja.isEmpty) return const HearFailure(HearFailureKind.unavailable);
-      _localeId = ja.isEmpty ? 'ja_JP' : ja.first;
-    }
-
     final offline = await _listen(onDevice: !onlineOnly);
     if (offline is! _LanguageMissing) return offline as HearResult;
     if (onlineOnly) return const HearFailure(HearFailureKind.unavailable);
@@ -66,11 +54,6 @@ class SttHearer implements Hearer {
     if (online is _LanguageMissing) return const HearFailure(HearFailureKind.unavailable);
     if (online is Heard) onlineOnly = true;
     return online as HearResult;
-  }
-
-  static bool _isJapanese(String id) {
-    final tag = id.toLowerCase().replaceAll('_', '-');
-    return tag == 'ja' || tag.startsWith('ja-');
   }
 
   /// Uma escuta; devolve um [HearResult] ou [_LanguageMissing].

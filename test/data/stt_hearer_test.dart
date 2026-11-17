@@ -141,11 +141,6 @@ void main() {
     expect([for (final a in native.listenArgs) a['onDevice']], [true, false]);
     expect(h.onlineOnly, false);
 
-    // `ja` fora de `locales()`: nem chega a ouvir.
-    native = NativeStt(locales: const ['en_US:English (United States)', 'pt_BR:Português (Brasil)']);
-    expect(kindOf(await hearer().hear()), HearFailureKind.unavailable);
-    expect(native.methods, isNot(contains('listen')));
-
     // Aparelho sem reconhecedor (`SpeechToTextPlugin.kt:537`).
     native = NativeStt(initializeError: 'recognizerNotAvailable');
     expect(kindOf(await hearer().hear()), HearFailureKind.unavailable);
@@ -170,6 +165,22 @@ void main() {
     // Daí em diante vai direto ao online.
     expect((await h.hear() as Heard).alternatives, ['ねこ']);
     expect([for (final a in native.listenArgs) a['onDevice']], [true, false, false]);
+
+    // Android 13+ pt-BR sem japonês offline: `locales()` lista só os idiomas
+    // offline, sem `ja` (`SpeechToTextPlugin.kt:373-386`). Mesmo assim cai
+    // para o online e ouve, sem consultar a lista.
+    final ptBr = NativeStt(
+      locales: const ['pt_BR:Português (Brasil)'],
+      listens: [
+        [error('error_language_unavailable')],
+        [finalResult(['せんせい'])],
+      ],
+    );
+    final h2 = hearer();
+    expect((await h2.hear() as Heard).alternatives, ['せんせい']);
+    expect([for (final a in ptBr.listenArgs) a['onDevice']], [true, false]);
+    expect(h2.onlineOnly, true);
+    expect(ptBr.methods, isNot(contains('locales')));
   });
 
   test('FALA-24 erro de rede vira sem internet', () async {
