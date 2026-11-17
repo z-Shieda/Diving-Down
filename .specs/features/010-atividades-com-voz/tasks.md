@@ -397,10 +397,12 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] Teste `FALA-06 palavra mostra frente leitura e contador sem o verso`: 先生/せんせい com kana ligado e desligado; "Palavra 1 de 10"; verso ausente
-- [ ] Teste `FALA-07 microfone mostra Ouvindo até o fim`: `FakeHearer` com `Completer`; "Ouvindo…" visível antes de completar e ausente depois
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 2
+- [x] Teste `FALA-06 palavra mostra frente leitura e contador sem o verso`: 先生/せんせい com kana ligado e desligado; "Palavra 1 de 10"; verso ausente
+- [x] Teste `FALA-07 microfone mostra Ouvindo até o fim`: `FakeHearer` com `Completer`; "Ouvindo…" visível antes de completar e ausente depois
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 2 (501)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick
