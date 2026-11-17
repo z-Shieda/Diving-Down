@@ -447,14 +447,16 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] Teste `FALA-20 tela mostra não ouvi nada e não gasta tentativa`: texto exato; depois de 3 `noSpeech` ainda dá para tentar
-- [ ] Teste `FALA-21 tela mostra o aviso do microfone`: texto exato, passos Android e Windows, rodada segue aberta
-- [ ] Teste `FALA-22 tela mostra reconhecimento indisponível`: texto exato e passos por plataforma
-- [ ] Teste `FALA-23 tela avisa o reconhecimento online`: com `onlineOnly` verdadeiro, texto exato; com falso, ausente
-- [ ] Teste `FALA-24 tela mostra sem internet e não gasta tentativa`: texto exato
-- [ ] Teste `FALA-25 sair da rodada para de ouvir`: sair com `hear` pendente → `stop` chamado
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 6
+- [x] Teste `FALA-20 tela mostra não ouvi nada e não gasta tentativa`: texto exato; depois de 3 `noSpeech` ainda dá para tentar
+- [x] Teste `FALA-21 tela mostra o aviso do microfone`: texto exato, passos Android e Windows, rodada segue aberta
+- [x] Teste `FALA-22 tela mostra reconhecimento indisponível`: texto exato e passos por plataforma
+- [x] Teste `FALA-23 tela avisa o reconhecimento online`: com `onlineOnly` verdadeiro, texto exato; com falso, ausente
+- [x] Teste `FALA-24 tela mostra sem internet e não gasta tentativa`: texto exato
+- [x] Teste `FALA-25 sair da rodada para de ouvir`: sair com `hear` pendente → `stop` chamado
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 6 (511)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

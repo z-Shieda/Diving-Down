@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' hide Card;
 
 import '../data/database.dart';
@@ -30,6 +31,7 @@ class SpeakingPage extends StatefulWidget {
     required this.round,
     required this.reading,
     this.kanji = const {},
+    this.platform,
   });
 
   final Deck deck;
@@ -38,6 +40,9 @@ class SpeakingPage extends StatefulWidget {
 
   /// Kanji do catálogo pelo caractere, para o texto dos botões de ouvir.
   final Map<String, KanjiEntry> kanji;
+
+  /// Sistema cujos passos os avisos mostram; padrão `defaultTargetPlatform`.
+  final TargetPlatform? platform;
 
   @override
   State<SpeakingPage> createState() => _SpeakingPageState();
@@ -56,6 +61,9 @@ class _SpeakingPageState extends State<SpeakingPage> {
   int? _percent;
   String? _heard;
 
+  /// FALA-20, FALA-24: por que a última escuta não trouxe texto.
+  HearFailureKind? _failure;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -63,16 +71,57 @@ class _SpeakingPageState extends State<SpeakingPage> {
   }
 
   Future<void> _hear() async {
-    setState(() => _listening = true);
+    setState(() {
+      _listening = true;
+      _failure = null;
+    });
     final result = await _hearer.hear();
     if (!mounted) return;
     setState(() {
       _listening = false;
-      if (result case Heard(:final alternatives) when alternatives.isNotEmpty) {
-        _percent = widget.round.recordAttempt(alternatives);
-        _heard = alternatives.first;
+      switch (result) {
+        case Heard(:final alternatives) when alternatives.isNotEmpty:
+          _percent = widget.round.recordAttempt(alternatives);
+          _heard = alternatives.first;
+        case Heard():
+          _failure = HearFailureKind.noSpeech;
+        // FALA-20 a 24: nenhuma falha gasta tentativa.
+        case HearFailure(:final kind):
+          _failure = kind;
       }
     });
+    final l = AppLocalizations.of(context);
+    final windows = (widget.platform ?? defaultTargetPlatform) == TargetPlatform.windows;
+    switch (_failure) {
+      case HearFailureKind.permissionDenied:
+        await _warn(l.speakMicTitle, windows ? l.speakMicStepsWindows : l.speakMicStepsAndroid);
+      case HearFailureKind.unavailable:
+        await _warn(l.speakUnavailableTitle,
+            windows ? l.speakRecognizerStepsWindows : l.speakRecognizerStepsAndroid);
+      default:
+    }
+  }
+
+  /// FALA-21, FALA-22: aviso com os passos do sistema; a rodada continua aberta.
+  Future<void> _warn(String title, String steps) => showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(title),
+          content: Text(steps),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(MaterialLocalizations.of(context).okButtonLabel),
+            ),
+          ],
+        ),
+      );
+
+  @override
+  void dispose() {
+    // FALA-25: sair da rodada para a escuta.
+    if (_listening) _hearer.stop();
+    super.dispose();
   }
 
   @override
@@ -83,11 +132,21 @@ class _SpeakingPageState extends State<SpeakingPage> {
     final card = round.current;
     final percent = _percent, heard = _heard, best = round.best;
     final speech = cardSpeech(widget.deck, card, widget.kanji);
+    final failure = switch (_failure) {
+      HearFailureKind.noSpeech || HearFailureKind.failed => l.speakNoSpeech,
+      HearFailureKind.noInternet => l.speakNoInternet,
+      _ => null,
+    };
     return Scaffold(
       appBar: AppBar(title: Text(l.speak)),
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
+          // FALA-23: o reconhecimento de japonês só existe online.
+          if (_hearer.onlineOnly) ...[
+            Text(l.speakOnline, style: text.bodyMedium, textAlign: TextAlign.center),
+            const SizedBox(height: 8),
+          ],
           Text(l.speakWordCounter(round.index + 1, round.cards.length),
               style: text.labelLarge, textAlign: TextAlign.center),
           const SizedBox(height: 24),
@@ -122,6 +181,7 @@ class _SpeakingPageState extends State<SpeakingPage> {
             ),
           ),
           if (_listening) Text(l.speakListening, style: text.titleMedium, textAlign: TextAlign.center),
+          if (failure != null) Text(failure, style: text.titleMedium, textAlign: TextAlign.center),
         ],
       ),
     );

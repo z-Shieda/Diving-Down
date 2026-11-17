@@ -64,6 +64,7 @@ Future<void> pumpSpeaking(
   FakeHearer hearer, {
   bool showKana = true,
   FakeSpeaker? speaker,
+  TargetPlatform platform = TargetPlatform.android,
 }) async {
   SharedPreferences.setMockInitialValues({'reading_show_kana': showKana});
   final reading = ReadingSettings(await SharedPreferences.getInstance());
@@ -79,6 +80,7 @@ Future<void> pumpSpeaking(
           deck: deck,
           round: SpeakingRound.start(cards, random: KeepOrder()),
           reading: reading,
+          platform: platform,
         ),
       ),
     ),
@@ -207,5 +209,149 @@ void main() {
       expect(find.text(attempt), findsOneWidget);
       expect(find.text(best), findsOneWidget);
     }
+  });
+
+  testWidgets('FALA-20 tela mostra não ouvi nada e não gasta tentativa', (tester) async {
+    final (deck, cards) = await japaneseDeck(openDb(), tenWords);
+    const silence = HearFailure(HearFailureKind.noSpeech);
+    await pumpSpeaking(tester, deck, cards,
+        FakeHearer([silence, silence, silence, const Heard(['せんせい'])]));
+
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(mic);
+      await tester.pumpAndSettle();
+      expect(find.text('Não ouvi nada. Tente de novo.'), findsOneWidget);
+      expect(find.byKey(const Key('speak-percent')), findsNothing);
+    }
+    // Três silêncios não gastaram nenhuma das 3 tentativas.
+    expect(tester.widget<IconButton>(mic).onPressed, isNotNull);
+    await tester.tap(mic);
+    await tester.pumpAndSettle();
+    expect(find.text('100%'), findsOneWidget);
+    expect(find.text('Não ouvi nada. Tente de novo.'), findsNothing);
+    expect(tester.widget<IconButton>(mic).onPressed, isNotNull);
+  });
+
+  testWidgets('FALA-21 tela mostra o aviso do microfone', (tester) async {
+    final (deck, cards) = await japaneseDeck(openDb(), tenWords);
+    const denied = HearFailure(HearFailureKind.permissionDenied);
+    for (final (platform, steps) in [
+      (TargetPlatform.android, 'Configurações > Apps > Diving Down > Permissões > Microfone'),
+      (TargetPlatform.windows, 'Configurações > Privacidade e segurança > Microfone'),
+    ]) {
+      await pumpSpeaking(tester, deck, cards, FakeHearer([denied]), platform: platform);
+      await tester.tap(mic);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AlertDialog), findsOneWidget, reason: '$platform');
+      expect(find.text('O app precisa do microfone para ouvir você.'), findsOneWidget);
+      expect(find.text(steps), findsOneWidget, reason: '$platform');
+
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(find.byType(SpeakingPage), findsOneWidget);
+      expect(find.text('Palavra 1 de 10'), findsOneWidget);
+      expect(tester.widget<IconButton>(mic).onPressed, isNotNull);
+    }
+  });
+
+  testWidgets('FALA-22 tela mostra reconhecimento indisponível', (tester) async {
+    final (deck, cards) = await japaneseDeck(openDb(), tenWords);
+    const unavailable = HearFailure(HearFailureKind.unavailable);
+    for (final (platform, steps) in [
+      (
+        TargetPlatform.android,
+        'Configurações > Sistema > Idiomas e entrada > Reconhecimento de fala no dispositivo > Japonês',
+      ),
+      (
+        TargetPlatform.windows,
+        'Configurações > Hora e idioma > Idioma e região > Japonês > Opções de idioma > '
+            'Reconhecimento de fala',
+      ),
+    ]) {
+      await pumpSpeaking(tester, deck, cards, FakeHearer([unavailable]), platform: platform);
+      await tester.tap(mic);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AlertDialog), findsOneWidget, reason: '$platform');
+      expect(find.text('O reconhecimento de fala em japonês não está disponível neste aparelho.'),
+          findsOneWidget);
+      expect(find.text(steps), findsOneWidget, reason: '$platform');
+
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(find.byType(SpeakingPage), findsOneWidget);
+    }
+  });
+
+  testWidgets('FALA-23 tela avisa o reconhecimento online', (tester) async {
+    final (deck, cards) = await japaneseDeck(openDb(), tenWords);
+    const online = 'Usando o reconhecimento online: precisa de internet.';
+
+    await pumpSpeaking(tester, deck, cards, FakeHearer()..onlineOnly = true);
+    expect(find.text(online), findsOneWidget);
+
+    await pumpSpeaking(tester, deck, cards, FakeHearer());
+    expect(find.text(online), findsNothing);
+  });
+
+  testWidgets('FALA-24 tela mostra sem internet e não gasta tentativa', (tester) async {
+    final (deck, cards) = await japaneseDeck(openDb(), tenWords);
+    const offline = HearFailure(HearFailureKind.noInternet);
+    await pumpSpeaking(tester, deck, cards, FakeHearer([offline]));
+
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(mic);
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Sem internet. O reconhecimento de japonês deste aparelho precisa de conexão.'),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('speak-percent')), findsNothing);
+    }
+    expect(tester.widget<IconButton>(mic).onPressed, isNotNull);
+  });
+
+  testWidgets('FALA-25 sair da rodada para de ouvir', (tester) async {
+    final (deck, cards) = await japaneseDeck(openDb(), tenWords);
+    final hearer = FakeHearer()..pending = Completer<HearResult>();
+    SharedPreferences.setMockInitialValues({});
+    final reading = ReadingSettings(await SharedPreferences.getInstance());
+    await tester.pumpWidget(SpeechScope(
+      speaker: FakeSpeaker(),
+      child: HearerScope(
+        hearer: hearer,
+        child: MaterialApp(
+          locale: const Locale('pt'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => SpeakingPage(
+                  deck: deck,
+                  round: SpeakingRound.start(cards, random: KeepOrder()),
+                  reading: reading,
+                ),
+              )),
+              child: const Text('abrir'),
+            ),
+          ),
+        ),
+      ),
+    ));
+    await tester.tap(find.text('abrir'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(mic);
+    await tester.pump();
+    expect(find.text('Ouvindo…'), findsOneWidget);
+    expect(hearer.stops, 0);
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(SpeakingPage), findsNothing);
+    expect(hearer.stops, 1);
   });
 }
