@@ -196,14 +196,16 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] Teste `FALA-12 permite até 3 tentativas por palavra`: depois de 1 e 2, `canTry` verdadeiro
-- [ ] Teste `FALA-13 terceira tentativa encerra a palavra`: depois de 3, `canTry` falso e `recordAttempt` devolve `null`
-- [ ] Teste `FALA-14 vale a maior porcentagem da palavra`: 40, 90, 60 → 90
-- [ ] Teste `FALA-15 próxima segue com ou sem tentativa`
-- [ ] Teste `FALA-16 média das palavras com tentativa`: [90, —, 75] → resultados [90, null, 75], média 83 (82,5 arredondado)
-- [ ] Teste `FALA-17 todas puladas sem média`: média `null`
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 6
+- [x] Teste `FALA-12 permite até 3 tentativas por palavra`: depois de 1 e 2, `canTry` verdadeiro
+- [x] Teste `FALA-13 terceira tentativa encerra a palavra`: depois de 3, `canTry` falso e `recordAttempt` devolve `null`
+- [x] Teste `FALA-14 vale a maior porcentagem da palavra`: 40, 90, 60 → 90
+- [x] Teste `FALA-15 próxima segue com ou sem tentativa`
+- [x] Teste `FALA-16 média das palavras com tentativa`: [90, —, 75] → resultados [90, null, 75], média 83 (82,5 arredondado)
+- [x] Teste `FALA-17 todas puladas sem média`: média `null`
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 6 (481)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
