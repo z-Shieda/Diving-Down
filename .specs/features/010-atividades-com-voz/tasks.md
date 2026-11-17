@@ -224,9 +224,11 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] Teste `FALA-05 elegível é revisado e tem japonês`: cartão sem revisão fora; com revisão de prática dentro; com revisão mas só romaji fora; cartão de outro deck fora
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 1
+- [x] Teste `FALA-05 elegível é revisado e tem japonês`: cartão sem revisão fora; com revisão de prática dentro; com revisão mas só romaji fora; cartão de outro deck fora
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 1 (482)
+
+**Status**: ✅ Complete
 
 **Tests**: integration
 **Gate**: full

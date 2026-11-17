@@ -117,4 +117,22 @@ void main() {
     final deckRows = await db.select(db.decks).get();
     expect(deckRows.map((d) => d.id), [deck.id]);
   });
+
+  test('FALA-05 elegível é revisado e tem japonês', () async {
+    final reviews = ReviewService(db);
+    final notReviewed = await cards.add(deck.id, '猫', 'gato', 'ねこ');
+    final practiced = await cards.add(deck.id, '先生', 'professor', 'せんせい');
+    await reviews.record(practiced.id, Grade.good, practice: true);
+    final reviewed = await cards.add(deck.id, '水', 'água', null);
+    await reviews.record(reviewed.id, Grade.again);
+    final romajiOnly = await cards.add(deck.id, 'inu', 'cachorro', 'inu');
+    await reviews.record(romajiOnly.id, Grade.good);
+    final other = await DeckService(db).create('Outro', DeckLanguage.ja);
+    final otherCard = await cards.add(other.id, '本', 'livro', 'ほん');
+    await reviews.record(otherCard.id, Grade.good);
+
+    final speakable = await cards.speakableCards(deck.id);
+    expect(speakable.map((c) => c.id), [practiced.id, reviewed.id]);
+    expect(speakable.map((c) => c.id), isNot(contains(notReviewed.id)));
+  });
 }
