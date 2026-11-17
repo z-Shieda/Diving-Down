@@ -103,9 +103,11 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] Teste `FALA-09 normaliza o texto antes de comparar`: センセイ → せんせい; ｾﾝｾｲ → せんせい; ｶﾞｯｺｳ → がっこう; ﾊﾟﾝ → ぱん; `せん せい。` → せんせい; `ＡＢＣ` → `abc` ou `ABC` fixo pelo teste; ー mantido
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: 470 + pelo menos 1
+- [x] Teste `FALA-09 normaliza o texto antes de comparar`: センセイ → せんせい; ｾﾝｾｲ → せんせい; ｶﾞｯｺｳ → がっこう; ﾊﾟﾝ → ぱん; `せん せい。` → せんせい; `ＡＢＣ` → `abc` ou `ABC` fixo pelo teste; ー mantido (`ABC`, o resultado do NFKC)
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: 470 + pelo menos 1 (471)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
