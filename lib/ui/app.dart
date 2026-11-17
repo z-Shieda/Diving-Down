@@ -1,14 +1,19 @@
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../data/database.dart';
+import '../data/stt_hearer.dart';
 import '../data/tts_speaker.dart';
+import '../data/win_hearer.dart';
 import '../domain/anki/anki_import_service.dart';
 import '../domain/anki/apkg_reader.dart';
+import '../domain/speech/hearer.dart';
 import '../domain/speech/speaker.dart';
 import '../l10n/app_localizations.dart';
 import 'decks_page.dart';
+import 'hearer_scope.dart';
 import 'lessons_page.dart';
 import 'settings_page.dart';
 import 'speech_scope.dart';
@@ -29,7 +34,10 @@ class DivingDownApp extends StatelessWidget {
     this.random,
     this.openUrl = openExternalUrl,
     Speaker? speaker,
-  }) : speaker = speaker ?? TtsSpeaker();
+    Hearer? hearer,
+  })  : speaker = speaker ?? TtsSpeaker(),
+        hearer = hearer ??
+            (defaultTargetPlatform == TargetPlatform.windows ? WinHearer() : SttHearer());
 
   final AppDatabase db;
   final LocaleController locale;
@@ -45,6 +53,10 @@ class DivingDownApp extends StatelessWidget {
 
   /// Fala em japonês (009); os testes passam um falso.
   final Speaker speaker;
+
+  /// Ouve em japonês (010): canal próprio no Windows, `speech_to_text` no
+  /// Android; os testes passam um falso.
+  final Hearer hearer;
 
   /// THEME-05: o Material inverte a cor do aviso de rodapé; aqui ele fica escuro.
   static ThemeData _darkTheme() {
@@ -64,26 +76,29 @@ class DivingDownApp extends StatelessWidget {
       listenable: Listenable.merge([locale, theme]),
       builder: (context, _) => SpeechScope(
         speaker: speaker,
-        child: MaterialApp(
-          onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-          theme: ThemeData(colorSchemeSeed: Colors.indigo),
-          darkTheme: _darkTheme(),
-          themeMode: theme.mode,
-          locale: locale.locale,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: DecksPage(
-            db: db,
-            locale: locale,
-            theme: theme,
-            reading: reading,
-            loadLessonPack: loadLessonPack,
-            files: files,
-            readApkg: readApkg,
-            ankiImport: ankiImport,
-            now: now,
-            random: random,
-            openUrl: openUrl,
+        child: HearerScope(
+          hearer: hearer,
+          child: MaterialApp(
+            onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+            theme: ThemeData(colorSchemeSeed: Colors.indigo),
+            darkTheme: _darkTheme(),
+            themeMode: theme.mode,
+            locale: locale.locale,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: DecksPage(
+              db: db,
+              locale: locale,
+              theme: theme,
+              reading: reading,
+              loadLessonPack: loadLessonPack,
+              files: files,
+              readApkg: readApkg,
+              ankiImport: ankiImport,
+              now: now,
+              random: random,
+              openUrl: openUrl,
+            ),
           ),
         ),
       ),

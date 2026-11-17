@@ -372,11 +372,13 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] Teste `FALA-01 deck japonês mostra Falar`
-- [ ] Teste `FALA-02 deck que não é japonês sem Falar`: decks `en` e `pt`
-- [ ] Teste `FALA-05 sem cartão elegível mostra a mensagem`: texto exato e nenhuma rodada aberta
-- [ ] Gate check passes: Build (toca `app.dart`)
-- [ ] Test count: anterior + pelo menos 3
+- [x] Teste `FALA-01 deck japonês mostra Falar`
+- [x] Teste `FALA-02 deck que não é japonês sem Falar`: decks `en` e `pt`
+- [x] Teste `FALA-05 sem cartão elegível mostra a mensagem`: texto exato e nenhuma rodada aberta
+- [x] Gate check passes: Build (toca `app.dart`) (`flutter build windows --debug` numa cópia da árvore em `%TEMP%`, porque o `diving_down.exe` do repo estava aberto)
+- [x] Test count: anterior + pelo menos 3 (499)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: build

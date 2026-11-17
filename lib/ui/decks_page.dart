@@ -11,6 +11,7 @@ import '../data/database.dart';
 import '../domain/anki/anki_collection.dart';
 import '../domain/anki/anki_import_service.dart';
 import '../domain/anki/apkg_reader.dart';
+import '../domain/card_service.dart';
 import '../domain/daily_queue_service.dart';
 import '../domain/deck_service.dart';
 import '../domain/export_service.dart';
@@ -18,6 +19,7 @@ import '../domain/import_service.dart';
 import '../domain/lessons/lesson_file.dart';
 import '../domain/lessons/lesson_import_service.dart';
 import '../domain/rule_error.dart';
+import '../domain/speech/speaking_round.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
 import 'anki_import_page.dart';
@@ -25,7 +27,9 @@ import 'cards_page.dart';
 import 'catalog_page.dart';
 import 'kana_page.dart';
 import 'lessons_page.dart';
+import 'review_page.dart';
 import 'settings_page.dart';
+import 'speaking_page.dart';
 
 /// Nome do idioma do deck na língua da interface.
 String languageLabel(AppLocalizations l, DeckLanguage language) => switch (language) {
@@ -363,6 +367,29 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
     await _controller.load();
   }
 
+  /// FALA-03 a FALA-05: a rodada de fala com os cartões elegíveis, ou o aviso
+  /// quando não há nenhum.
+  Future<void> _speak(Deck deck) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    final eligible = await CardService(widget.db).speakableCards(deck.id);
+    if (eligible.isEmpty) {
+      messenger.showSnackBar(SnackBar(content: Text(l.speakNoEligible)));
+      return;
+    }
+    final kanji = await catalogKanjiOf(deck, widget.loadCatalog);
+    if (!mounted) return;
+    await navigator.push(MaterialPageRoute<void>(
+      builder: (_) => SpeakingPage(
+        deck: deck,
+        round: SpeakingRound.start(eligible, random: widget.random, kanji: kanji),
+        reading: widget.reading,
+        kanji: kanji,
+      ),
+    ));
+  }
+
   /// EDIT-05: só apaga depois da confirmação.
   Future<void> _deleteDeck(Deck deck) async {
     final l = AppLocalizations.of(context);
@@ -450,21 +477,33 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
                     ],
                   ),
                   onTap: () => _openDeck(deck),
-                  trailing: PopupMenuButton<_DeckAction>(
-                    onSelected: (action) => switch (action) {
-                      _DeckAction.rename => _renameDeck(deck),
-                      _DeckAction.newCardsLimit => _editNewCardsLimit(deck),
-                      _DeckAction.export => _exportDeck(deck),
-                      _DeckAction.delete => _deleteDeck(deck),
-                    },
-                    itemBuilder: (_) => [
-                      PopupMenuItem(value: _DeckAction.rename, child: Text(l.rename)),
-                      PopupMenuItem(
-                        value: _DeckAction.newCardsLimit,
-                        child: Text(l.newCardsPerDay),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // FALA-01, FALA-02: só decks em japonês.
+                      if (deck.language == DeckLanguage.ja)
+                        IconButton(
+                          icon: const Icon(Icons.mic),
+                          tooltip: l.speak,
+                          onPressed: () => _speak(deck),
+                        ),
+                      PopupMenuButton<_DeckAction>(
+                        onSelected: (action) => switch (action) {
+                          _DeckAction.rename => _renameDeck(deck),
+                          _DeckAction.newCardsLimit => _editNewCardsLimit(deck),
+                          _DeckAction.export => _exportDeck(deck),
+                          _DeckAction.delete => _deleteDeck(deck),
+                        },
+                        itemBuilder: (_) => [
+                          PopupMenuItem(value: _DeckAction.rename, child: Text(l.rename)),
+                          PopupMenuItem(
+                            value: _DeckAction.newCardsLimit,
+                            child: Text(l.newCardsPerDay),
+                          ),
+                          PopupMenuItem(value: _DeckAction.export, child: Text(l.exportDeck)),
+                          PopupMenuItem(value: _DeckAction.delete, child: Text(l.delete)),
+                        ],
                       ),
-                      PopupMenuItem(value: _DeckAction.export, child: Text(l.exportDeck)),
-                      PopupMenuItem(value: _DeckAction.delete, child: Text(l.delete)),
                     ],
                   ),
                 ),
