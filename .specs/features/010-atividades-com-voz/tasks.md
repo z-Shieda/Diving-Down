@@ -421,12 +421,14 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] Teste `FALA-08 tentativa mostra porcentagem texto ouvido e botões de ouvir`: ouvido せんせい → "100%", "せんせい" e as chaves `listen-normal`/`listen-slow`
-- [ ] Teste `FALA-11 cor da porcentagem por faixa`: 100, 80 verde; 79, 50 amarelo; 49, 0 vermelho (cores do tema fixadas no teste)
-- [ ] Teste `FALA-13 microfone desativado depois da terceira tentativa` (tela)
-- [ ] Teste `FALA-14 tela mostra a melhor porcentagem da palavra`: 40, 90, 60 → "90%" como melhor
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 4
+- [x] Teste `FALA-08 tentativa mostra porcentagem texto ouvido e botões de ouvir`: ouvido せんせい → "100%", "せんせい" e as chaves `listen-normal`/`listen-slow`
+- [x] Teste `FALA-11 cor da porcentagem por faixa`: 100, 80 verde; 79, 50 amarelo; 49, 0 vermelho (cores do tema fixadas no teste)
+- [x] Teste `FALA-13 microfone desativado depois da terceira tentativa` (tela)
+- [x] Teste `FALA-14 tela mostra a melhor porcentagem da palavra`: 40, 90, 60 → "90%" como melhor
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 4 (505)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: quick

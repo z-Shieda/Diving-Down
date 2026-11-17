@@ -7,7 +7,20 @@ import '../domain/speech/hearer.dart';
 import '../domain/speech/speaking_round.dart';
 import '../l10n/app_localizations.dart';
 import 'hearer_scope.dart';
+import 'listen_buttons.dart';
+import 'review_page.dart';
 import 'settings_page.dart';
+
+/// FALA-11: cor da % por faixa; tons que se leem no tema claro e no escuro.
+const speakGreen = Color(0xFF388E3C);
+const speakAmber = Color(0xFFB26A00);
+const speakRed = Color(0xFFE53935);
+
+Color speakPercentColor(int percent) => percent >= 80
+    ? speakGreen
+    : percent >= 50
+        ? speakAmber
+        : speakRed;
 
 /// Rodada de fala de um deck: uma palavra por vez, o microfone e o resultado.
 class SpeakingPage extends StatefulWidget {
@@ -39,6 +52,10 @@ class _SpeakingPageState extends State<SpeakingPage> {
   /// READ-03: a leitura escondida aparece depois de tocar.
   bool _readingRevealed = false;
 
+  /// FALA-08: a % e o texto da última tentativa desta palavra.
+  int? _percent;
+  String? _heard;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -47,9 +64,15 @@ class _SpeakingPageState extends State<SpeakingPage> {
 
   Future<void> _hear() async {
     setState(() => _listening = true);
-    await _hearer.hear();
+    final result = await _hearer.hear();
     if (!mounted) return;
-    setState(() => _listening = false);
+    setState(() {
+      _listening = false;
+      if (result case Heard(:final alternatives) when alternatives.isNotEmpty) {
+        _percent = widget.round.recordAttempt(alternatives);
+        _heard = alternatives.first;
+      }
+    });
   }
 
   @override
@@ -58,6 +81,8 @@ class _SpeakingPageState extends State<SpeakingPage> {
     final text = Theme.of(context).textTheme;
     final round = widget.round;
     final card = round.current;
+    final percent = _percent, heard = _heard, best = round.best;
+    final speech = cardSpeech(widget.deck, card, widget.kanji);
     return Scaffold(
       appBar: AppBar(title: Text(l.speak)),
       body: ListView(
@@ -69,6 +94,22 @@ class _SpeakingPageState extends State<SpeakingPage> {
           // FALA-06: frente e leitura, sem o verso.
           Text(card.front, style: text.displayMedium, textAlign: TextAlign.center),
           if (card.reading case final reading?) _reading(l, text, reading),
+          // FALA-08: a % da tentativa, o que foi ouvido e os botões de ouvir.
+          if (percent != null && heard != null) ...[
+            const SizedBox(height: 24),
+            Text('$percent%',
+                key: const Key('speak-percent'),
+                style: text.displaySmall?.copyWith(color: speakPercentColor(percent)),
+                textAlign: TextAlign.center),
+            Text(l.speakHeard, style: text.bodyMedium, textAlign: TextAlign.center),
+            Text(heard,
+                key: const Key('speak-heard'), style: text.titleLarge, textAlign: TextAlign.center),
+            if (speech != null) Center(child: ListenButtons(key: ValueKey(card.id), text: speech)),
+          ],
+          // FALA-14: vale a melhor tentativa da palavra.
+          if (best != null)
+            Text(l.speakBest(best),
+                key: const Key('speak-best'), style: text.titleMedium, textAlign: TextAlign.center),
           const SizedBox(height: 32),
           Center(
             child: IconButton.filled(
@@ -76,7 +117,8 @@ class _SpeakingPageState extends State<SpeakingPage> {
               iconSize: 40,
               icon: const Icon(Icons.mic),
               tooltip: l.speakMicrophone,
-              onPressed: _listening ? null : _hear,
+              // FALA-13: sem microfone depois da terceira tentativa.
+              onPressed: _listening || !round.canTry ? null : _hear,
             ),
           ),
           if (_listening) Text(l.speakListening, style: text.titleMedium, textAlign: TextAlign.center),

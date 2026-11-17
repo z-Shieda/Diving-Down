@@ -131,4 +131,81 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Ouvindo…'), findsNothing);
   });
+
+  testWidgets('FALA-08 tentativa mostra porcentagem texto ouvido e botões de ouvir', (tester) async {
+    final (deck, cards) = await japaneseDeck(openDb(), tenWords);
+    await pumpSpeaking(tester, deck, cards, FakeHearer([const Heard(['せんせい'])]));
+    expect(find.byKey(const Key('listen-normal')), findsNothing);
+
+    await tester.tap(mic);
+    await tester.pumpAndSettle();
+
+    expect(find.text('100%'), findsOneWidget);
+    expect(find.text('Ouvido:'), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(const Key('speak-heard'))).data, 'せんせい');
+    expect(find.byKey(const Key('listen-normal')), findsOneWidget);
+    expect(find.byKey(const Key('listen-slow')), findsOneWidget);
+  });
+
+  testWidgets('FALA-11 cor da porcentagem por faixa', (tester) async {
+    expect(speakGreen, const Color(0xFF388E3C));
+    expect(speakAmber, const Color(0xFFB26A00));
+    expect(speakRed, const Color(0xFFE53935));
+    expect([for (final p in [100, 80, 79, 50, 49, 0]) speakPercentColor(p)],
+        [speakGreen, speakGreen, speakAmber, speakAmber, speakRed, speakRed]);
+
+    // Na tela: せんせい dá 100 (verde); ねこ dá 0 (vermelho).
+    final (deck, cards) = await japaneseDeck(openDb(), tenWords);
+    await pumpSpeaking(tester, deck, cards,
+        FakeHearer([const Heard(['せんせい']), const Heard(['ねこ'])]));
+    Color? shown() => tester.widget<Text>(find.byKey(const Key('speak-percent'))).style?.color;
+
+    await tester.tap(mic);
+    await tester.pumpAndSettle();
+    expect(find.text('100%'), findsOneWidget);
+    expect(shown(), speakGreen);
+
+    await tester.tap(mic);
+    await tester.pumpAndSettle();
+    expect(find.text('0%'), findsOneWidget);
+    expect(shown(), speakRed);
+  });
+
+  testWidgets('FALA-13 microfone desativado depois da terceira tentativa', (tester) async {
+    final (deck, cards) = await japaneseDeck(openDb(), tenWords);
+    final hearer = FakeHearer([const Heard(['ねこ'])]);
+    await pumpSpeaking(tester, deck, cards, hearer);
+    bool micEnabled() => tester.widget<IconButton>(mic).onPressed != null;
+
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(mic);
+      await tester.pumpAndSettle();
+      expect(micEnabled(), isTrue, reason: 'tentativa ${i + 1}');
+    }
+    await tester.tap(mic);
+    await tester.pumpAndSettle();
+    expect(micEnabled(), isFalse);
+
+    await tester.tap(mic);
+    await tester.pumpAndSettle();
+    expect(hearer.hears, 3);
+  });
+
+  testWidgets('FALA-14 tela mostra a melhor porcentagem da palavra', (tester) async {
+    // Alvo de 10 kana: 4, 9 e 6 iguais dão 40, 90 e 60.
+    final (deck, cards) = await japaneseDeck(openDb(), [('あいうえおかきくけこ', 'dez kana', null)]);
+    await pumpSpeaking(tester, deck, cards, FakeHearer([
+      const Heard(['あいうえさしすせそた']),
+      const Heard(['あいうえおかきくけさ']),
+      const Heard(['あいうえおかさしすせ']),
+    ]));
+
+    final expected = [('40%', 'Melhor: 40%'), ('90%', 'Melhor: 90%'), ('60%', 'Melhor: 90%')];
+    for (final (attempt, best) in expected) {
+      await tester.tap(mic);
+      await tester.pumpAndSettle();
+      expect(find.text(attempt), findsOneWidget);
+      expect(find.text(best), findsOneWidget);
+    }
+  });
 }
