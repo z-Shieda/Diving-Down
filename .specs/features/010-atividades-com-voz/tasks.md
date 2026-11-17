@@ -247,10 +247,12 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `HearerScope` em `lib/ui/hearer_scope.dart` e `FakeHearer` em `test/support/fake_hearer.dart`
-- [ ] Teste `FALA-19 nada escuta sem toque`: montar um widget sob `HearerScope` com `FakeHearer` e conferir zero chamadas a `hear`
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 1
+- [x] `HearerScope` em `lib/ui/hearer_scope.dart` e `FakeHearer` em `test/support/fake_hearer.dart`
+- [x] Teste `FALA-19 nada escuta sem toque`: montar um widget sob `HearerScope` com `FakeHearer` e conferir zero chamadas a `hear`
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 1 (483)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
