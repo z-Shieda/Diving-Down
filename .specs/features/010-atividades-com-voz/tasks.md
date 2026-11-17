@@ -324,10 +324,12 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] Registrado em `flutter_window.cpp` e no `CMakeLists.txt` do runner
-- [ ] Sem reconhecedor 411 → erro `unavailable`
-- [ ] Gate check passes: Build (fim de fase)
-- [ ] Test count: igual ao anterior (código nativo; prova pelo walk C32)
+- [x] Registrado em `flutter_window.cpp` e no `CMakeLists.txt` do runner
+- [x] Sem reconhecedor 411 → erro `unavailable` (conferido num build de rascunho com o filtro trocado para `Language=999`: `unavailable` em 107 ms)
+- [x] Gate check passes: Build (fim de fase) (`flutter build windows --debug` numa cópia da árvore em `%TEMP%`, porque o `diving_down.exe` do repo estava aberto: LNK1168. Teste de fumaça sem falar, num app de rascunho no Windows chamando o canal: `hear` em silêncio → `no_speech` em 10,6 s; `hear` + `stop` depois de 2 s → `noSpeech` em 2,0 s; um segundo `hear` → `noSpeech` em 10,5 s. A fala de verdade fica para o walk C32)
+- [x] Test count: igual ao anterior (código nativo; prova pelo walk C32) (495)
+
+**Status**: ✅ Complete
 
 **Tests**: none
 **Gate**: build

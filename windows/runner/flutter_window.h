@@ -6,6 +6,7 @@
 
 #include <memory>
 
+#include "speech_recognition_channel.h"
 #include "win32_window.h"
 
 // A window that does nothing but host a Flutter view.
@@ -28,6 +29,9 @@ class FlutterWindow : public Win32Window {
 
   // The Flutter instance hosted by this window.
   std::unique_ptr<flutter::FlutterViewController> flutter_controller_;
+
+  // Reconhecedor japonês do sistema (canal diving_down/speech_recognition).
+  std::unique_ptr<SpeechRecognitionChannel> speech_recognition_;
 };
 
 #endif  // RUNNER_FLUTTER_WINDOW_H_
