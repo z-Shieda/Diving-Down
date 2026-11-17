@@ -149,9 +149,11 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] Teste `FALA-10 alvos incluem frente leitura e leituras do kanji`: 先生/せんせい → [先生, せんせい]; leitura ' ' → só a frente; 日 do catálogo real → ひ dá 100 e にち dá 100
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 1
+- [x] Teste `FALA-10 alvos incluem frente leitura e leituras do kanji`: 先生/せんせい → [先生, せんせい]; leitura ' ' → só a frente; 日 do catálogo real → ひ dá 100 e にち dá 100
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 1 (473)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick

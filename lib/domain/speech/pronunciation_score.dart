@@ -1,3 +1,5 @@
+import '../../data/database.dart';
+import '../catalog/catalog.dart';
 import '../lessons/romaji.dart';
 
 /// A % de uma tentativa de fala (FALA-09).
@@ -22,6 +24,15 @@ class PronunciationScore {
     }
     return Romaji.toHiragana(String.fromCharCodes(out)).replaceAll(_ignored, '');
   }
+
+  /// Textos certos de um cartão (FALA-10): a frente, a leitura quando não está
+  /// em branco e, num kanji do catálogo, cada on em hiragana e cada kun.
+  static List<String> targetsFor(Card card, KanjiEntry? kanji) => [
+        card.front,
+        if (card.reading != null && card.reading!.trim().isNotEmpty) card.reading!,
+        if (kanji != null) ...kanji.on.map(Romaji.toHiragana),
+        if (kanji != null) ...kanji.kun,
+      ];
 
   /// A maior `round(100 × (1 − d / n))` entre cada alternativa ouvida e cada
   /// alvo, normalizados; `d` é a distância de Levenshtein e `n` o maior

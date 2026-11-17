@@ -1,7 +1,15 @@
+import 'package:diving_down/data/database.dart';
 import 'package:diving_down/domain/speech/pronunciation_score.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'speech_text_test.dart' show catalogKanji;
+
+Card card(String front, String? reading) =>
+    Card(id: 1, deckId: 1, front: front, back: 'x', reading: reading, createdAt: DateTime(2026));
+
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('FALA-09 normaliza o texto antes de comparar', () {
     // Katakana vira hiragana.
     expect(PronunciationScore.normalize('センセイ'), 'せんせい');
@@ -35,5 +43,18 @@ void main() {
     expect(PronunciationScore.score([''], ['せんせい']), 0);
     expect(PronunciationScore.score(['せんせい'], ['']), 0);
     expect(PronunciationScore.score(['。'], ['せんせい']), 0);
+  });
+
+  test('FALA-10 alvos incluem frente leitura e leituras do kanji', () async {
+    expect(PronunciationScore.targetsFor(card('先生', 'せんせい'), null), ['先生', 'せんせい']);
+    // Leitura em branco não entra.
+    expect(PronunciationScore.targetsFor(card('先生', ' '), null), ['先生']);
+    expect(PronunciationScore.targetsFor(card('先生', null), null), ['先生']);
+    // Kanji do catálogo real: on em hiragana e kun.
+    final nichi = (await catalogKanji()).singleWhere((k) => k.kanji == '日');
+    final targets = PronunciationScore.targetsFor(card('日', null), nichi);
+    expect(targets, ['日', 'にち', 'じつ', 'ひ', 'か']);
+    expect(PronunciationScore.score(['ひ'], targets), 100);
+    expect(PronunciationScore.score(['にち'], targets), 100);
   });
 }
