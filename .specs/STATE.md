@@ -82,3 +82,11 @@
 - **Date**: 2026-11-16
 - **Status**: active
 
+### AD-011
+- **Decision**: No Windows, o reconhecimento de fala usa um canal próprio no runner (C++, SAPI com o reconhecedor japonês do sistema), não o `speech_to_text_windows`.
+- **Reason**: O `speech_to_text_windows` 1.0.1 só aceita inglês.
+- **Trade-off**: Código nativo nosso para manter; testado pelo walk, não por teste automático.
+- **Scope**: 010 e features que ouçam japonês no Windows.
+- **Date**: 2026-11-16
+- **Status**: active
+

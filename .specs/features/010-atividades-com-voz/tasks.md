@@ -24,9 +24,10 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 | ---------- | ------------------ | -------------------- | ---------------- | ----------- |
 | Regras (`lib/domain/speech/`) | unit | Todos os ramos; 1:1 com os critérios; todo exemplo da FALA-09/10 com o valor exato; bordas (vazio, alternativas, arredondamento); catálogo real lido do asset para o kanji | `test/domain/speech/*_test.dart` | `flutter test -r github` |
 | Consulta de cartões (`lib/domain/card_service.dart`) | integration | Banco drift em memória: com/sem revisão, prática, sem japonês, outro deck | `test/domain/card_service*_test.dart` | `flutter test -r github` |
-| Reconhecimento real (`lib/data/stt_hearer.dart`) | integration | Canal do `speech_to_text` simulado: offline, queda para online, cada erro mapeado, sem permissão, parar | `test/data/stt_hearer_test.dart` | `flutter test -r github` |
+| Reconhecimento real (`lib/data/stt_hearer.dart`, `lib/data/win_hearer.dart`) | integration | Canal do `speech_to_text` simulado: offline, queda para online, cada erro mapeado, sem permissão, parar | `test/data/stt_hearer_test.dart` | `flutter test -r github` |
 | Telas (`lib/ui/`) | widget | Cada gesto: caminho feliz + cada falha + texto exato; `FakeHearer` com resultados roteirizados; `Random` com semente | `test/ui/*_test.dart` | `flutter test -r github` |
 | Traduções (`lib/l10n/`) | unit | Chaves novas em pt e en, valor a valor | `test/l10n/*_test.dart` | `flutter test -r github` |
+| Código nativo do Windows (`windows/runner/`) | none | build gate + walk (C32) | - | Build |
 | Config (`pubspec.yaml`, `AndroidManifest.xml`) | none | build gate only | - | Build |
 
 Todo teste tem no nome o ID do requisito que prova, e o nome é exatamente o da linha de prova em `## Checks`. Teste que prova uma % confere o número exato.
@@ -54,13 +55,13 @@ T01 → T02 → T03 → T04 → T05 → T06 → T07
 ### Phase 2: Ouvir
 
 ```
-T08 → T09
+T08 → T09 → T10 → T11
 ```
 
 ### Phase 3: Telas
 
 ```
-T10 → T11 → T12 → T13 → T14 → T15
+T12 → T13 → T14 → T15 → T16 → T17
 ```
 
 ---
@@ -273,7 +274,51 @@ T10 → T11 → T12 → T13 → T14 → T15
 
 ---
 
-### T10: Textos da rodada em pt e en
+### T10: WinHearer sobre um canal próprio
+
+**What**: `WinHearer` (Windows) sobre o canal `diving_down/speech_recognition` (`hear` → `{alternatives: [.]}` ou erro com código `no_speech`, `unavailable`, `permission`, `failed`; `stop`), devolvendo `HearResult`; `onlineOnly` sempre falso.
+**Where**: `lib/data/win_hearer.dart`
+**Depends on**: T09
+**Reuses**: padrão do teste com canal simulado de `stt_hearer_test.dart`
+**Requirement**: FALA-07, FALA-20, FALA-21, FALA-22, FALA-25
+
+**Done when**:
+
+- [ ] Teste `FALA-07 Windows ouve em japonês e devolve as alternativas`: canal simulado devolve duas alternativas → `Heard` com as duas, na ordem
+- [ ] Teste `FALA-20 Windows silêncio vira sem fala`, `FALA-21 Windows sem microfone vira aviso`, `FALA-22 Windows sem reconhecedor japonês vira indisponível`, `FALA-25 Windows parar interrompe a escuta`
+- [ ] Gate check passes: `flutter test -r github`
+- [ ] Test count: anterior + pelo menos 5
+
+**Tests**: integration
+**Gate**: full
+
+**Commit**: `feat(data): reconhecimento no Windows pelo canal próprio (T10)`
+
+---
+
+### T11: Reconhecedor japonês SAPI no runner do Windows
+
+**What**: Handler C++ do canal `diving_down/speech_recognition` no runner do Windows: SAPI in-process com o reconhecedor de idioma 411 (japonês, ex.: MS-1041-80-DESK), gramática de ditado, uma frase por `hear` com alternativas, erros nos códigos da T10, `stop` cancela; fora da thread da UI.
+**Where**: `windows/runner/speech_recognition_channel.cpp`
+**Depends on**: T10
+**Reuses**: `windows/runner/flutter_window.cpp` (registro do canal), `CMakeLists.txt` do runner
+**Requirement**: FALA-07, FALA-22
+
+**Done when**:
+
+- [ ] Registrado em `flutter_window.cpp` e no `CMakeLists.txt` do runner
+- [ ] Sem reconhecedor 411 → erro `unavailable`
+- [ ] Gate check passes: Build (fim de fase)
+- [ ] Test count: igual ao anterior (código nativo; prova pelo walk C32)
+
+**Tests**: none
+**Gate**: build
+
+**Commit**: `feat(windows): reconhecedor japonês SAPI no runner (T11)`
+
+---
+
+### T12: Textos da rodada em pt e en
 
 **What**: Todas as chaves novas da rodada de fala em `app_pt.arb` e `app_en.arb` (botão, contador, Ouvindo, mensagens das FALA-05 e 20-24, resultado, Próxima).
 **Where**: `lib/l10n/app_pt.arb`
@@ -291,15 +336,15 @@ T10 → T11 → T12 → T13 → T14 → T15
 **Tests**: unit
 **Gate**: quick
 
-**Commit**: `feat(l10n): textos da rodada de fala (T10)`
+**Commit**: `feat(l10n): textos da rodada de fala (T12)`
 
 ---
 
-### T11: Botão Falar na lista de decks
+### T13: Botão Falar na lista de decks
 
-**What**: Botão "Falar" na linha de cada deck `ja`, que abre a rodada com os elegíveis ou mostra a mensagem da FALA-05; `HearerScope` com `SttHearer` no `app.dart`.
+**What**: Botão "Falar" na linha de cada deck `ja`, que abre a rodada com os elegíveis ou mostra a mensagem da FALA-05; `HearerScope` com `SttHearer` no Android e `WinHearer` no Windows, no `app.dart`.
 **Where**: `lib/ui/decks_page.dart`
-**Depends on**: T10
+**Depends on**: T12
 **Reuses**: botões de linha existentes, `CardService.speakableCards`
 **Requirement**: FALA-01, FALA-02, FALA-05
 
@@ -314,15 +359,15 @@ T10 → T11 → T12 → T13 → T14 → T15
 **Tests**: widget
 **Gate**: build
 
-**Commit**: `feat(ui): botão Falar nos decks japoneses (T11)`
+**Commit**: `feat(ui): botão Falar nos decks japoneses (T13)`
 
 ---
 
-### T12: Tela da palavra e do microfone
+### T14: Tela da palavra e do microfone
 
 **What**: `SpeakingPage` mostrando frente, leitura conforme `ReadingSettings`, "Palavra N de M", sem o verso, e o microfone que mostra "Ouvindo…" enquanto `hear` não volta.
 **Where**: `lib/ui/speaking_page.dart`
-**Depends on**: T11
+**Depends on**: T13
 **Reuses**: layout de palavra de `lesson_page.dart`, `ReadingSettings`
 **Requirement**: FALA-06, FALA-07
 
@@ -336,15 +381,15 @@ T10 → T11 → T12 → T13 → T14 → T15
 **Tests**: widget
 **Gate**: quick
 
-**Commit**: `feat(ui): tela da rodada de fala (T12)`
+**Commit**: `feat(ui): tela da rodada de fala (T14)`
 
 ---
 
-### T13: Resultado da tentativa
+### T15: Resultado da tentativa
 
 **What**: Depois de `Heard`: a % com a cor da faixa, o texto reconhecido, `ListenButtons` da palavra e o microfone desativado após a terceira tentativa.
 **Where**: `lib/ui/speaking_page.dart`
-**Depends on**: T12
+**Depends on**: T14
 **Reuses**: `ListenButtons`, `SpeakingRound`
 **Requirement**: FALA-08, FALA-11, FALA-13, FALA-14
 
@@ -360,15 +405,15 @@ T10 → T11 → T12 → T13 → T14 → T15
 **Tests**: widget
 **Gate**: quick
 
-**Commit**: `feat(ui): resultado de cada tentativa (T13)`
+**Commit**: `feat(ui): resultado de cada tentativa (T15)`
 
 ---
 
-### T14: Falhas na tela
+### T16: Falhas na tela
 
 **What**: Mensagens e avisos de `HearFailure` (FALA-20 a 24), linha de reconhecimento online e `stop` ao sair.
 **Where**: `lib/ui/speaking_page.dart`
-**Depends on**: T13
+**Depends on**: T15
 **Reuses**: diálogo com passos por plataforma de `listen_buttons.dart`
 **Requirement**: FALA-20, FALA-21, FALA-22, FALA-23, FALA-24, FALA-25
 
@@ -386,15 +431,15 @@ T10 → T11 → T12 → T13 → T14 → T15
 **Tests**: widget
 **Gate**: quick
 
-**Commit**: `feat(ui): falhas do reconhecimento na rodada (T14)`
+**Commit**: `feat(ui): falhas do reconhecimento na rodada (T16)`
 
 ---
 
-### T15: Próxima e resultado final
+### T17: Próxima e resultado final
 
 **What**: "Próxima" avança com ou sem tentativa; depois da última, a tela de resultado com cada palavra, sua % ou "—", e a média; nada gravado no banco.
 **Where**: `lib/ui/speaking_page.dart`
-**Depends on**: T14
+**Depends on**: T16
 **Reuses**: `SpeakingRound.results/average`
 **Requirement**: FALA-15, FALA-16, FALA-17, FALA-18
 
@@ -410,7 +455,7 @@ T10 → T11 → T12 → T13 → T14 → T15
 **Tests**: widget
 **Gate**: build
 
-**Commit**: `feat(ui): próxima palavra e resultado da rodada (T15)`
+**Commit**: `feat(ui): próxima palavra e resultado da rodada (T17)`
 
 ---
 
@@ -506,6 +551,9 @@ Proof: run unit | ✅ FALA-25 sair da rodada para de ouvir
 **C30** - Todos os textos da rodada em pt e en (FALA-26, P3 AC 1)
 Proof: run unit | ✅ FALA-26 textos da fala em pt e en
 
+**C32** - No Windows, o reconhecedor japonês do sistema ouve sem internet: falar せんせい na rodada dá 80% ou mais (FALA-07, AC 7)
+Proof: walk - no Windows com o reconhecedor MS-1041, "Falar" num deck com 先生 revisado, falar せんせい e ver a % verde, com o Wi-Fi desligado
+
 **C31** - Uma rodada de verdade no Android e no Windows: falar せんせい dá 80% ou mais (Success Criteria)
 Proof: walk - no emulador/aparelho Android e no Windows, "Falar" num deck com 先生 revisado, falar せんせい e ver a % verde
 
@@ -517,8 +565,8 @@ Proof: walk - no emulador/aparelho Android e no Windows, "Falar" num deck com �
 Phase 1 → Phase 2 → Phase 3
 
 Phase 1: T01 → T02 → T03 → T04 → T05 → T06 → T07
-Phase 2: T08 → T09
-Phase 3: T10 → T11 → T12 → T13 → T14 → T15
+Phase 2: T08 → T09 → T10 → T11
+Phase 3: T12 → T13 → T14 → T15 → T16 → T17
 ```
 
 Execution is strictly sequential - there is no intra-phase parallelism.

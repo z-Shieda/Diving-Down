@@ -41,6 +41,16 @@ Alternativas consideradas:
 
 A interface `Hearer` deixa trocar A por B só no Windows se a T01 mostrar que o beta não serve.
 
+**Mudança depois da T01 (2026-11-16)**: o `speech_to_text_windows` 1.0.1 usa SAPI, devolve só en-GB/en-US em `locales` e ignora `localeId` (`speech_to_text_windows_plugin.cpp:369-377`). No Windows o app usa a **abordagem B**: um canal próprio `diving_down/speech_recognition` no runner (C++, SAPI in-process com o reconhecedor japonês do sistema, idioma 411, offline) e o `WinHearer` em Dart. O Android segue com o `speech_to_text`. AD-011.
+
+### WinHearer + canal nativo (Windows)
+
+- **Purpose**: `Hearer` do Windows sobre o reconhecedor SAPI japonês, sem internet.
+- **Location**: `lib/data/win_hearer.dart`; `windows/runner/speech_recognition_channel.cpp`
+- **Interfaces**: canal `diving_down/speech_recognition`: `hear` → `{alternatives: List<String>}` ou `PlatformException` com código `no_speech`, `unavailable`, `permission`, `failed`; `stop`
+- **Dependencies**: SAPI (`sapi.h`, `ole32`), reconhecedor de idioma 411 instalado
+- **Reuses**: registro de canal em `flutter_window.cpp`
+
 ---
 
 ## Code Reuse Analysis
