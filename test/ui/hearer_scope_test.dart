@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../support/fake_hearer.dart';
 
 void main() {
-  testWidgets('FALA-19 nada escuta sem toque', (tester) async {
+  testWidgets('FALA-19 HearerScope entrega o hearer sem ouvir', (tester) async {
     final hearer = FakeHearer([const Heard(['せんせい'])]);
     Hearer? found;
     await tester.pumpWidget(HearerScope(

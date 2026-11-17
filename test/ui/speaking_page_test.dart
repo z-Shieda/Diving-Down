@@ -134,6 +134,27 @@ void main() {
     expect(find.text('professor'), findsNothing);
   });
 
+  testWidgets('FALA-19 nada escuta sem toque', (tester) async {
+    final (deck, cards) = await japaneseDeck(openDb(), tenWords);
+    final hearer = FakeHearer([const Heard(['みず'])]);
+    await pumpSpeaking(tester, deck, cards, hearer, showKana: false);
+
+    // Abrir a rodada, esperar, revelar a leitura e passar de palavra não escuta.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.tap(find.text('Toque para ver a leitura'));
+    await tester.pumpAndSettle();
+    await tapNext(tester);
+    expect(find.text('Palavra 2 de 10'), findsOneWidget);
+    expect(hearer.hears, 0);
+    expect(find.text('Ouvindo…'), findsNothing);
+    expect(find.textContaining('%'), findsNothing);
+
+    // Só o toque no microfone escuta, uma vez.
+    await tester.tap(mic);
+    await tester.pumpAndSettle();
+    expect(hearer.hears, 1);
+  });
+
   testWidgets('FALA-07 microfone mostra Ouvindo até o fim', (tester) async {
     final (deck, cards) = await japaneseDeck(openDb(), tenWords);
     final hearer = FakeHearer();
