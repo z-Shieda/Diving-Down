@@ -300,10 +300,12 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] Teste `FALA-07 Windows ouve em japonês e devolve as alternativas`: canal simulado devolve duas alternativas → `Heard` com as duas, na ordem
-- [ ] Teste `FALA-20 Windows silêncio vira sem fala`, `FALA-21 Windows sem microfone vira aviso`, `FALA-22 Windows sem reconhecedor japonês vira indisponível`, `FALA-25 Windows parar interrompe a escuta`
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 5
+- [x] Teste `FALA-07 Windows ouve em japonês e devolve as alternativas`: canal simulado devolve duas alternativas → `Heard` com as duas, na ordem
+- [x] Teste `FALA-20 Windows silêncio vira sem fala`, `FALA-21 Windows sem microfone vira aviso`, `FALA-22 Windows sem reconhecedor japonês vira indisponível`, `FALA-25 Windows parar interrompe a escuta`
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 5 (495)
+
+**Status**: ✅ Complete
 
 **Tests**: integration
 **Gate**: full
