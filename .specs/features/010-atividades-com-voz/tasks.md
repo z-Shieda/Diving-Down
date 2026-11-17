@@ -77,11 +77,13 @@ T10 → T11 → T12 → T13 → T14 → T15
 
 **Done when**:
 
-- [ ] `flutter pub get` sem erro; `pubspec.lock` atualizado
-- [ ] Canal, métodos e strings de erro anotados em `design.md`, com o arquivo do plugin de onde vieram
-- [ ] Windows: resultado de `initialize` e de `locales` anotado; se o japonês não aparecer, PARAR e perguntar ao usuário (abordagem B ou Windows depois)
-- [ ] Gate check passes: Build
-- [ ] Test count: 470 (nenhum muda)
+- [x] `flutter pub get` sem erro; `pubspec.lock` atualizado
+- [x] Canal, métodos e strings de erro anotados em `design.md`, com o arquivo do plugin de onde vieram
+- [x] Windows: resultado de `initialize` e de `locales` anotado; se o japonês não aparecer, PARAR e perguntar ao usuário (abordagem B ou Windows depois) (`initialize` verdadeiro; `locales` só en-US e en-GB, sem `ja`: execução parada, decisão do usuário pendente)
+- [x] Gate check passes: Build (o `flutter build windows --debug` rodou numa cópia da árvore em `%TEMP%`, porque o `diving_down.exe` do repo estava aberto e travado)
+- [x] Test count: 470 (nenhum muda) (470)
+
+**Status**: ✅ Complete
 
 **Tests**: none
 **Gate**: build

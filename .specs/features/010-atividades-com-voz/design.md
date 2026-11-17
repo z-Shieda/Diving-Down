@@ -165,3 +165,49 @@ enum HearFailureKind { noSpeech, permissionDenied, unavailable, noInternet, fail
 | Exceção ao AD-002 | AD-010: a rodada de fala pode usar o reconhecimento online do sistema | |
 | Normalização | Tabela própria em vez de pacote NFKC | Só meia largura e largura total importam aqui |
 | Cartão estudado | Qualquer linha em `Reviews`, inclusive `isPractice` | "Revisado pelo menos uma vez" sem distinguir prática |
+
+### T01: o plugin por dentro (pub cache, versões travadas no `pubspec.lock`)
+
+Versões: `speech_to_text` 7.5.0, `speech_to_text_platform_interface` 2.5.0, `speech_to_text_windows` 1.0.1. Caminhos relativos a `%LOCALAPPDATA%\Pub\Cache\hosted\pub.dev\`.
+
+**Canal e métodos (Android; o canal que a T09 simula)**
+
+| Item | Valor | Fonte |
+| --- | --- | --- |
+| Canal | `plugin.csdcorp.com/speech_to_text` | `speech_to_text_platform_interface-2.5.0/lib/method_channel_speech_to_text.dart:8-9` |
+| `initialize` | `invokeMethod<bool>('initialize', {'debugLogging': bool, .opções})`; devolve `true` só com a permissão `RECORD_AUDIO`; sem reconhecedor no aparelho dá `PlatformException` `recognizerNotAvailable` | idem `:47-57`; `speech_to_text-7.5.0/android/src/main/kotlin/com/csdcorp/speech_to_text/SpeechToTextPlugin.kt:523-568` (erro em `:537` e `:547`) |
+| `listen` | `invokeMethod<bool>('listen', {partialResults, onDevice, listenMode, sampleRate, enableHaptics, autoPunctuation, pauseFor, listenFor, localeId?})`; `PlatformException` vira `ListenFailedException` | `method_channel_speech_to_text.dart:115-139`; `speech_to_text-7.5.0/lib/speech_to_text.dart:498-506` |
+| `onDevice` | Argumento `onDevice` do `listen`. `true` no Android 12+ usa `createOnDeviceSpeechRecognizer`, e põe `RecognizerIntent.EXTRA_PREFER_OFFLINE` | `SpeechToTextPlugin.kt:208-220`, `:623-626`, `:687-688` |
+| `stop` / `cancel` | `invokeMethod('stop')` / `invokeMethod('cancel')`, sem argumentos | `method_channel_speech_to_text.dart:73`, `:88` |
+| `locales` | `invokeMethod<List>('locales')`; cada item `"<id>:<nome>"`; no Android o id é `língua_PAÍS` (ex.: `ja_JP`), da lista do reconhecedor do aparelho | `method_channel_speech_to_text.dart:146`; `SpeechToTextPlugin.kt:866-868`; `speech_to_text.dart:611-619` |
+| Nativo → Dart | `textRecognition` (JSON), `notifyError` (JSON), `notifyStatus` (string), `soundLevelChange` (double) | `method_channel_speech_to_text.dart:13-16` |
+| Alternativas | JSON `{"resultType": 0/1/2, "alternates": [{"recognizedWords": ".", "confidence": x}, .]}`, uma entrada por hipótese do Android | `SpeechToTextPlugin.kt:449-476` |
+| Erro | JSON `{"errorMsg": "<código>", "permanent": true}` | `SpeechToTextPlugin.kt:790-797` |
+
+**Strings de erro do Android** (`SpeechToTextPlugin.kt:761-776`): `error_audio_error`, `error_client`, `error_permission`, `error_network`, `error_network_timeout`, `error_no_match`, `error_busy`, `error_server`, `error_speech_timeout`, `error_language_not_supported`, `error_language_unavailable`, `error_server_disconnected`, `error_too_many_requests`, `error_unknown (<código>)`. `error_no_match` com volume abaixo do limite vira `error_speech_timeout` (`:757-759`).
+
+**Windows (`speech_to_text_windows` 1.0.1)**
+
+| Item | Valor | Fonte |
+| --- | --- | --- |
+| Canal | `speech_to_text_windows` (outro canal; o plugin troca `SpeechToTextPlatform.instance`) | `speech_to_text_windows-1.0.1/lib/speech_to_text_windows.dart:11-14` |
+| Motor | SAPI 5 (`CLSID_SpInprocRecognizer` + `LoadDictation`), não o UWP `SpeechRecognizer` que o design supôs; usa o reconhecedor padrão do sistema, sem escolher idioma | `speech_to_text_windows-1.0.1/windows/speech_to_text_windows_plugin.cpp:165`, `:207` |
+| `listen` | Envia `localeId` e `onDevice`; o C++ ignora os dois | `speech_to_text_windows.dart:79-87`; `speech_to_text_windows_plugin.cpp:224-343` |
+| `locales` | Lista fixa: `en-US:English (United States)`, `en-GB:English (United Kingdom)` | `speech_to_text_windows_plugin.cpp:369-377` |
+| Alternativas | Sempre uma, com `confidence` 0.85 | `speech_to_text_windows_plugin.cpp:379-388` |
+| Erros | `SendError` existe e nunca é chamado; falhas de `initialize`/`listen` voltam como `false` e as exceções são engolidas no Dart | `speech_to_text_windows_plugin.cpp:399`; `speech_to_text_windows.dart` (`try/catch` de cada método) |
+| Estado | Changelog: "first draft . not yet working properly" | `speech_to_text-7.5.0/CHANGELOG.md:21-23` |
+
+**Teste real no Windows (2026-11-16)**: app de rascunho em `%TEMP%\stt_probe` (fora do repo; `flutter create` + `speech_to_text` 7.5.0; `flutter build windows --debug`), chamando `SpeechToText.initialize` e `locales`:
+
+```
+SAPI speech recognition initialized successfully!
+PROBE initialize=true
+PROBE locales=[en-GB|English (United Kingdom), en-US|English (United States)]
+PROBE hasJa=false
+PROBE systemLocale=en-US
+```
+
+Esta máquina tem o reconhecedor SAPI japonês instalado (`HKLM\SOFTWARE\Microsoft\Speech\Recognizers\Tokens\MS-1041-80-DESK`, "Microsoft Speech Recognizer 8.0 for Windows (Japanese - Japan)"), mas o plugin não o lista nem o seleciona.
+
+**Resultado**: `initialize` = verdadeiro; nenhum `ja` em `locales`. Pela regra da T01, a abordagem A não ouve japonês no Windows. A execução parou depois da T01 para o usuário decidir entre B (canal próprio no Windows) e deixar o Windows para depois. No Android nada muda: canal, `onDevice` e erros acima valem.
