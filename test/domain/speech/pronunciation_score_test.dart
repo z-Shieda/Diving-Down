@@ -16,4 +16,24 @@ void main() {
     // O ー fica.
     expect(PronunciationScore.normalize('コーヒー'), 'こーひー');
   });
+
+  test('FALA-09 calcula a porcentagem pela distância de edição', () {
+    expect(PronunciationScore.score(['せんせい'], ['せんせい']), 100);
+    expect(PronunciationScore.score(['せんせ'], ['せんせい']), 75);
+    expect(PronunciationScore.score(['センセイ'], ['せんせい']), 100);
+    expect(PronunciationScore.score(['先生'], ['先生']), 100);
+    expect(PronunciationScore.score(['ねこ'], ['せんせい']), 0);
+    // Arredondamento: 2 de 3 certos = 66,7 → 67.
+    expect(PronunciationScore.score(['せん'], ['せんせ']), 67);
+    // Várias alternativas: vale a maior.
+    expect(PronunciationScore.score(['ねこ', 'せんせい'], ['せんせい']), 100);
+    // Vários alvos: vale o mais parecido.
+    expect(PronunciationScore.score(['せんせい'], ['先生', 'せんせい']), 100);
+    // Lista vazia ou texto vazio → 0.
+    expect(PronunciationScore.score([], ['せんせい']), 0);
+    expect(PronunciationScore.score(['せんせい'], []), 0);
+    expect(PronunciationScore.score([''], ['せんせい']), 0);
+    expect(PronunciationScore.score(['せんせい'], ['']), 0);
+    expect(PronunciationScore.score(['。'], ['せんせい']), 0);
+  });
 }

@@ -23,6 +23,37 @@ class PronunciationScore {
     return Romaji.toHiragana(String.fromCharCodes(out)).replaceAll(_ignored, '');
   }
 
+  /// A maior `round(100 × (1 − d / n))` entre cada alternativa ouvida e cada
+  /// alvo, normalizados; `d` é a distância de Levenshtein e `n` o maior
+  /// comprimento. Par com um lado vazio vale 0 (FALA-09).
+  static int score(List<String> heard, List<String> targets) {
+    var best = 0;
+    for (final h in heard.map(normalize)) {
+      for (final t in targets.map(normalize)) {
+        if (h.isEmpty || t.isEmpty) continue;
+        final a = h.runes.toList();
+        final b = t.runes.toList();
+        final n = a.length > b.length ? a.length : b.length;
+        final pct = (100 * (1 - _levenshtein(a, b) / n)).round();
+        if (pct > best) best = pct;
+      }
+    }
+    return best;
+  }
+
+  static int _levenshtein(List<int> a, List<int> b) {
+    var prev = List<int>.generate(b.length + 1, (j) => j);
+    for (var i = 1; i <= a.length; i++) {
+      final cur = List<int>.filled(b.length + 1, 0)..[0] = i;
+      for (var j = 1; j <= b.length; j++) {
+        final cost = a[i - 1] == b[j - 1] ? 0 : 1;
+        cur[j] = [prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost].reduce((x, y) => x < y ? x : y);
+      }
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+
   /// ﾞ e ﾟ juntam com o kana anterior quando a forma composta existe; senão
   /// ficam como a marca combinante, como no NFKC.
   static void _addMark(List<int> out, {required bool voiced}) {

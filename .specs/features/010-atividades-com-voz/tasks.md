@@ -126,9 +126,11 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] Teste `FALA-09 calcula a porcentagem pela distância de edição`: せんせい→100; せんせ→75; センセイ→100; 先生 com alvo 先生→100; ねこ com alvo せんせい→0; arredondamento (ex.: 2 de 3 → 67); alternativas [ねこ, せんせい] → 100; lista vazia ou texto vazio → 0
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 1
+- [x] Teste `FALA-09 calcula a porcentagem pela distância de edição`: せんせい→100; せんせ→75; センセイ→100; 先生 com alvo 先生→100; ねこ com alvo せんせい→0; arredondamento (ex.: 2 de 3 → 67); alternativas [ねこ, せんせい] → 100; lista vazia ou texto vazio → 0
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 1 (472)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
