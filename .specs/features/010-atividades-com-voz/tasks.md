@@ -172,10 +172,12 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] Teste `FALA-03 rodada sorteia 10 cartões distintos`: 25 elegíveis, semente fixa → ordem exata esperada, 10 distintos, todos do conjunto
-- [ ] Teste `FALA-04 rodada com menos de 10 usa todos`: 1 e 9 elegíveis → 1 e 9 cartões, todos presentes
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 2
+- [x] Teste `FALA-03 rodada sorteia 10 cartões distintos`: 25 elegíveis, semente fixa → ordem exata esperada, 10 distintos, todos do conjunto
+- [x] Teste `FALA-04 rodada com menos de 10 usa todos`: 1 e 9 elegíveis → 1 e 9 cartões, todos presentes
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 2 (475)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
