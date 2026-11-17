@@ -333,5 +333,35 @@
   "listenSlow": "Ouvir devagar",
   "speechNoVoiceTitle": "A voz em japonês não está instalada neste aparelho.",
   "speechStepsAndroid": "Configurações > Sistema > Idiomas e entrada > Saída de texto para voz > ⚙ do mecanismo > Instalar dados de voz > Japonês",
-  "speechStepsWindows": "Configurações > Hora e idioma > Fala > Gerenciar vozes > Adicionar vozes > Japonês"
+  "speechStepsWindows": "Configurações > Hora e idioma > Fala > Gerenciar vozes > Adicionar vozes > Japonês",
+  "speak": "Falar",
+  "speakNoEligible": "Revise alguns cartões com japonês deste deck antes de praticar a fala.",
+  "speakWordCounter": "Palavra {current} de {total}",
+  "@speakWordCounter": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "speakMicrophone": "Microfone",
+  "speakListening": "Ouvindo…",
+  "speakHeard": "Ouvido:",
+  "speakBest": "Melhor: {percent}%",
+  "@speakBest": {
+    "placeholders": {
+      "percent": {"type": "int"}
+    }
+  },
+  "speakNoSpeech": "Não ouvi nada. Tente de novo.",
+  "speakMicTitle": "O app precisa do microfone para ouvir você.",
+  "speakMicStepsAndroid": "Configurações > Apps > Diving Down > Permissões > Microfone",
+  "speakMicStepsWindows": "Configurações > Privacidade e segurança > Microfone",
+  "speakUnavailableTitle": "O reconhecimento de fala em japonês não está disponível neste aparelho.",
+  "speakRecognizerStepsAndroid": "Configurações > Sistema > Idiomas e entrada > Reconhecimento de fala no dispositivo > Japonês",
+  "speakRecognizerStepsWindows": "Configurações > Hora e idioma > Idioma e região > Japonês > Opções de idioma > Reconhecimento de fala",
+  "speakOnline": "Usando o reconhecimento online: precisa de internet.",
+  "speakNoInternet": "Sem internet. O reconhecimento de japonês deste aparelho precisa de conexão.",
+  "speakNext": "Próxima",
+  "speakResult": "Resultado",
+  "speakAverage": "Média"
 }

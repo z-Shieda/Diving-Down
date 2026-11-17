@@ -602,4 +602,73 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get speechStepsWindows =>
       'Configurações > Hora e idioma > Fala > Gerenciar vozes > Adicionar vozes > Japonês';
+
+  @override
+  String get speak => 'Falar';
+
+  @override
+  String get speakNoEligible =>
+      'Revise alguns cartões com japonês deste deck antes de praticar a fala.';
+
+  @override
+  String speakWordCounter(int current, int total) {
+    return 'Palavra $current de $total';
+  }
+
+  @override
+  String get speakMicrophone => 'Microfone';
+
+  @override
+  String get speakListening => 'Ouvindo…';
+
+  @override
+  String get speakHeard => 'Ouvido:';
+
+  @override
+  String speakBest(int percent) {
+    return 'Melhor: $percent%';
+  }
+
+  @override
+  String get speakNoSpeech => 'Não ouvi nada. Tente de novo.';
+
+  @override
+  String get speakMicTitle => 'O app precisa do microfone para ouvir você.';
+
+  @override
+  String get speakMicStepsAndroid =>
+      'Configurações > Apps > Diving Down > Permissões > Microfone';
+
+  @override
+  String get speakMicStepsWindows =>
+      'Configurações > Privacidade e segurança > Microfone';
+
+  @override
+  String get speakUnavailableTitle =>
+      'O reconhecimento de fala em japonês não está disponível neste aparelho.';
+
+  @override
+  String get speakRecognizerStepsAndroid =>
+      'Configurações > Sistema > Idiomas e entrada > Reconhecimento de fala no dispositivo > Japonês';
+
+  @override
+  String get speakRecognizerStepsWindows =>
+      'Configurações > Hora e idioma > Idioma e região > Japonês > Opções de idioma > Reconhecimento de fala';
+
+  @override
+  String get speakOnline =>
+      'Usando o reconhecimento online: precisa de internet.';
+
+  @override
+  String get speakNoInternet =>
+      'Sem internet. O reconhecimento de japonês deste aparelho precisa de conexão.';
+
+  @override
+  String get speakNext => 'Próxima';
+
+  @override
+  String get speakResult => 'Resultado';
+
+  @override
+  String get speakAverage => 'Média';
 }

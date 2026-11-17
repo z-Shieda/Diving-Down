@@ -1087,6 +1087,120 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Configurações > Hora e idioma > Fala > Gerenciar vozes > Adicionar vozes > Japonês'**
   String get speechStepsWindows;
+
+  /// No description provided for @speak.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falar'**
+  String get speak;
+
+  /// No description provided for @speakNoEligible.
+  ///
+  /// In pt, this message translates to:
+  /// **'Revise alguns cartões com japonês deste deck antes de praticar a fala.'**
+  String get speakNoEligible;
+
+  /// No description provided for @speakWordCounter.
+  ///
+  /// In pt, this message translates to:
+  /// **'Palavra {current} de {total}'**
+  String speakWordCounter(int current, int total);
+
+  /// No description provided for @speakMicrophone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Microfone'**
+  String get speakMicrophone;
+
+  /// No description provided for @speakListening.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvindo…'**
+  String get speakListening;
+
+  /// No description provided for @speakHeard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvido:'**
+  String get speakHeard;
+
+  /// No description provided for @speakBest.
+  ///
+  /// In pt, this message translates to:
+  /// **'Melhor: {percent}%'**
+  String speakBest(int percent);
+
+  /// No description provided for @speakNoSpeech.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não ouvi nada. Tente de novo.'**
+  String get speakNoSpeech;
+
+  /// No description provided for @speakMicTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'O app precisa do microfone para ouvir você.'**
+  String get speakMicTitle;
+
+  /// No description provided for @speakMicStepsAndroid.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações > Apps > Diving Down > Permissões > Microfone'**
+  String get speakMicStepsAndroid;
+
+  /// No description provided for @speakMicStepsWindows.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações > Privacidade e segurança > Microfone'**
+  String get speakMicStepsWindows;
+
+  /// No description provided for @speakUnavailableTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'O reconhecimento de fala em japonês não está disponível neste aparelho.'**
+  String get speakUnavailableTitle;
+
+  /// No description provided for @speakRecognizerStepsAndroid.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações > Sistema > Idiomas e entrada > Reconhecimento de fala no dispositivo > Japonês'**
+  String get speakRecognizerStepsAndroid;
+
+  /// No description provided for @speakRecognizerStepsWindows.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações > Hora e idioma > Idioma e região > Japonês > Opções de idioma > Reconhecimento de fala'**
+  String get speakRecognizerStepsWindows;
+
+  /// No description provided for @speakOnline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usando o reconhecimento online: precisa de internet.'**
+  String get speakOnline;
+
+  /// No description provided for @speakNoInternet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem internet. O reconhecimento de japonês deste aparelho precisa de conexão.'**
+  String get speakNoInternet;
+
+  /// No description provided for @speakNext.
+  ///
+  /// In pt, this message translates to:
+  /// **'Próxima'**
+  String get speakNext;
+
+  /// No description provided for @speakResult.
+  ///
+  /// In pt, this message translates to:
+  /// **'Resultado'**
+  String get speakResult;
+
+  /// No description provided for @speakAverage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Média'**
+  String get speakAverage;
 }
 
 class _AppLocalizationsDelegate

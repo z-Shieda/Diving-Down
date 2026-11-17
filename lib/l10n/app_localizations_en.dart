@@ -602,4 +602,72 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get speechStepsWindows =>
       'Settings > Time & language > Speech > Manage voices > Add voices > Japanese';
+
+  @override
+  String get speak => 'Speak';
+
+  @override
+  String get speakNoEligible =>
+      'Review some cards with Japanese in this deck before practicing speaking.';
+
+  @override
+  String speakWordCounter(int current, int total) {
+    return 'Word $current of $total';
+  }
+
+  @override
+  String get speakMicrophone => 'Microphone';
+
+  @override
+  String get speakListening => 'Listening…';
+
+  @override
+  String get speakHeard => 'Heard:';
+
+  @override
+  String speakBest(int percent) {
+    return 'Best: $percent%';
+  }
+
+  @override
+  String get speakNoSpeech => 'I didn\'t hear anything. Try again.';
+
+  @override
+  String get speakMicTitle => 'The app needs the microphone to hear you.';
+
+  @override
+  String get speakMicStepsAndroid =>
+      'Settings > Apps > Diving Down > Permissions > Microphone';
+
+  @override
+  String get speakMicStepsWindows =>
+      'Settings > Privacy & security > Microphone';
+
+  @override
+  String get speakUnavailableTitle =>
+      'Japanese speech recognition is not available on this device.';
+
+  @override
+  String get speakRecognizerStepsAndroid =>
+      'Settings > System > Languages & input > On-device speech recognition > Japanese';
+
+  @override
+  String get speakRecognizerStepsWindows =>
+      'Settings > Time & language > Language & region > Japanese > Language options > Speech recognition';
+
+  @override
+  String get speakOnline => 'Using online recognition: needs internet.';
+
+  @override
+  String get speakNoInternet =>
+      'No internet. This device needs a connection to recognize Japanese.';
+
+  @override
+  String get speakNext => 'Next';
+
+  @override
+  String get speakResult => 'Result';
+
+  @override
+  String get speakAverage => 'Average';
 }

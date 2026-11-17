@@ -348,10 +348,12 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] `app_en.arb` com as mesmas chaves traduzidas
-- [ ] Teste `FALA-26 textos da fala em pt e en`: cada chave nova existe nas duas línguas, valores diferentes entre si e iguais aos textos da spec em pt
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 1
+- [x] `app_en.arb` com as mesmas chaves traduzidas (19 chaves)
+- [x] Teste `FALA-26 textos da fala em pt e en`: cada chave nova existe nas duas línguas, valores diferentes entre si e iguais aos textos da spec em pt
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 1 (496)
+
+**Status**: ✅ Complete
 
 **Tests**: unit
 **Gate**: quick
