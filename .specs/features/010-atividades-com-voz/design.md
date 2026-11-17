@@ -1,7 +1,7 @@
 # 010 Atividades com voz Design
 
 **Spec**: `.specs/features/010-atividades-com-voz/spec.md`
-**Status**: Draft
+**Status**: Approved - 2026-11-16 - (abordagem A)
 
 ---
 
