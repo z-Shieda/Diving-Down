@@ -271,15 +271,17 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] Teste `FALA-07 ouve em japonês e devolve as alternativas`: `listen` com `localeId` ja-JP e `onDevice` verdadeiro; resultado final com alternates → `Heard` com todas
-- [ ] Teste `FALA-20 silêncio vira sem fala`: `error_no_match`, `error_speech_timeout` e texto vazio → `noSpeech`
-- [ ] Teste `FALA-21 sem permissão vira aviso do microfone`: `initialize` falso por permissão → `permissionDenied`
-- [ ] Teste `FALA-22 sem japonês vira indisponível`: erro de idioma offline e online, ou `ja` fora de `locales` → `unavailable`
-- [ ] Teste `FALA-23 sem modelo offline usa o online`: erro de idioma com `onDevice` verdadeiro, sucesso com falso → `Heard` e `onlineOnly` verdadeiro
-- [ ] Teste `FALA-24 erro de rede vira sem internet`: `error_network`, `error_network_timeout`, `error_server_disconnected` → `noInternet`
-- [ ] Teste `FALA-25 parar interrompe a escuta`: `stop` chama o método de parar do plugin
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: anterior + pelo menos 7
+- [x] Teste `FALA-07 ouve em japonês e devolve as alternativas`: `listen` com `localeId` ja-JP e `onDevice` verdadeiro; resultado final com alternates → `Heard` com todas
+- [x] Teste `FALA-20 silêncio vira sem fala`: `error_no_match`, `error_speech_timeout` e texto vazio → `noSpeech`
+- [x] Teste `FALA-21 sem permissão vira aviso do microfone`: `initialize` falso por permissão → `permissionDenied`
+- [x] Teste `FALA-22 sem japonês vira indisponível`: erro de idioma offline e online, ou `ja` fora de `locales` → `unavailable`
+- [x] Teste `FALA-23 sem modelo offline usa o online`: erro de idioma com `onDevice` verdadeiro, sucesso com falso → `Heard` e `onlineOnly` verdadeiro
+- [x] Teste `FALA-24 erro de rede vira sem internet`: `error_network`, `error_network_timeout`, `error_server_disconnected` → `noInternet`
+- [x] Teste `FALA-25 parar interrompe a escuta`: `stop` chama o método de parar do plugin
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: anterior + pelo menos 7 (490)
+
+**Status**: ✅ Complete
 
 **Tests**: integration
 **Gate**: full
