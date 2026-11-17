@@ -117,6 +117,15 @@ class _SpeakingPageState extends State<SpeakingPage> {
         ),
       );
 
+  /// FALA-15: a palavra seguinte, com ou sem tentativa; depois da última, o resultado.
+  void _next() => setState(() {
+        widget.round.next();
+        _percent = null;
+        _heard = null;
+        _failure = null;
+        _readingRevealed = false;
+      });
+
   @override
   void dispose() {
     // FALA-25: sair da rodada para a escuta.
@@ -129,6 +138,7 @@ class _SpeakingPageState extends State<SpeakingPage> {
     final l = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final round = widget.round;
+    if (round.finished) return _result(l, text);
     final card = round.current;
     final percent = _percent, heard = _heard, best = round.best;
     final speech = cardSpeech(widget.deck, card, widget.kanji);
@@ -182,6 +192,37 @@ class _SpeakingPageState extends State<SpeakingPage> {
           ),
           if (_listening) Text(l.speakListening, style: text.titleMedium, textAlign: TextAlign.center),
           if (failure != null) Text(failure, style: text.titleMedium, textAlign: TextAlign.center),
+          const SizedBox(height: 32),
+          FilledButton(onPressed: _listening ? null : _next, child: Text(l.speakNext)),
+        ],
+      ),
+    );
+  }
+
+  /// FALA-16, FALA-17: cada palavra com a sua %, "—" nas puladas, e a média.
+  Widget _result(AppLocalizations l, TextTheme text) {
+    final round = widget.round;
+    String shown(int? percent) => percent == null ? '—' : '$percent%';
+    return Scaffold(
+      appBar: AppBar(title: Text(l.speakResult)),
+      body: ListView(
+        padding: const EdgeInsets.all(24),
+        children: [
+          for (final (i, card) in round.cards.indexed)
+            ListTile(
+              title: Text(card.front, style: text.titleLarge),
+              trailing: Text(shown(round.results[i]),
+                  style: text.titleMedium?.copyWith(
+                      color: round.results[i] == null ? null : speakPercentColor(round.results[i]!))),
+            ),
+          const Divider(),
+          ListTile(
+            title: Text(l.speakAverage, style: text.titleLarge),
+            trailing: Text(shown(round.average),
+                key: const Key('speak-average'), style: text.titleLarge),
+          ),
+          const SizedBox(height: 24),
+          FilledButton(onPressed: () => Navigator.of(context).pop(), child: Text(l.done)),
         ],
       ),
     );

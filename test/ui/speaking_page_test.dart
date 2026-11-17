@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:diving_down/data/database.dart';
 import 'package:diving_down/domain/card_service.dart';
 import 'package:diving_down/domain/deck_service.dart';
+import 'package:diving_down/domain/review_service.dart';
 import 'package:diving_down/domain/speech/hearer.dart';
 import 'package:diving_down/domain/speech/speaking_round.dart';
 import 'package:diving_down/l10n/app_localizations.dart';
@@ -89,6 +90,23 @@ Future<void> pumpSpeaking(
 }
 
 final mic = find.byKey(const Key('speak-mic'));
+
+/// Toca em "Próxima", rolando até ela.
+Future<void> tapNext(WidgetTester tester) async {
+  final next = find.widgetWithText(FilledButton, 'Próxima');
+  await tester.ensureVisible(next);
+  await tester.pumpAndSettle();
+  await tester.tap(next);
+  await tester.pumpAndSettle();
+}
+
+/// Texto do resultado da palavra [front] na tela final.
+String? resultOf(WidgetTester tester, String front) => tester
+    .widget<Text>(find.descendant(
+      of: find.widgetWithText(ListTile, front),
+      matching: find.byWidgetPredicate((w) => w is Text && w.data != front),
+    ))
+    .data;
 
 void main() {
   testWidgets('FALA-06 palavra mostra frente leitura e contador sem o verso', (tester) async {
@@ -353,5 +371,105 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(SpeakingPage), findsNothing);
     expect(hearer.stops, 1);
+  });
+
+  testWidgets('FALA-15 próxima mostra a palavra seguinte', (tester) async {
+    final (deck, cards) = await japaneseDeck(openDb(), tenWords);
+    await pumpSpeaking(tester, deck, cards, FakeHearer([const Heard(['みず'])]));
+
+    // Sem tentativa.
+    await tapNext(tester);
+    expect(find.text('Palavra 2 de 10'), findsOneWidget);
+    expect(find.text('水'), findsOneWidget);
+    expect(find.text('先生'), findsNothing);
+
+    // Com tentativa: a % fica para trás.
+    await tester.tap(mic);
+    await tester.pumpAndSettle();
+    expect(find.text('100%'), findsOneWidget);
+    await tapNext(tester);
+    expect(find.text('Palavra 3 de 10'), findsOneWidget);
+    expect(find.text('火'), findsOneWidget);
+    expect(find.text('水'), findsNothing);
+    expect(find.byKey(const Key('speak-percent')), findsNothing);
+    expect(find.byKey(const Key('speak-best')), findsNothing);
+  });
+
+  testWidgets('FALA-16 resultado mostra cada palavra e a média', (tester) async {
+    final (deck, cards) = await japaneseDeck(openDb(), [
+      ('あいうえおかきくけこ', 'dez kana', null),
+      ('水', 'água', 'みず'),
+      ('先生', 'professor', 'せんせい'),
+    ]);
+    await pumpSpeaking(tester, deck, cards, FakeHearer([
+      const Heard(['あいうえおかきくけさ']),
+      const Heard(['せんせ']),
+    ]));
+
+    await tester.tap(mic); // 90
+    await tester.pumpAndSettle();
+    await tapNext(tester);
+    await tapNext(tester); // 水 pulada
+    await tester.tap(mic); // 75
+    await tester.pumpAndSettle();
+    await tapNext(tester);
+
+    expect(find.text('Resultado'), findsOneWidget);
+    expect(resultOf(tester, 'あいうえおかきくけこ'), '90%');
+    expect(resultOf(tester, '水'), '—');
+    expect(resultOf(tester, '先生'), '75%');
+    expect(find.text('Média'), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(const Key('speak-average'))).data, '83%');
+  });
+
+  testWidgets('FALA-17 resultado sem média quando tudo foi pulado', (tester) async {
+    final (deck, cards) = await japaneseDeck(openDb(), [
+      ('水', 'água', 'みず'),
+      ('先生', 'professor', 'せんせい'),
+    ]);
+    await pumpSpeaking(tester, deck, cards, FakeHearer());
+
+    await tapNext(tester);
+    await tapNext(tester);
+
+    expect(find.text('Resultado'), findsOneWidget);
+    expect(resultOf(tester, '水'), '—');
+    expect(resultOf(tester, '先生'), '—');
+    expect(tester.widget<Text>(find.byKey(const Key('speak-average'))).data, '—');
+  });
+
+  testWidgets('FALA-18 rodada não grava nada', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await japaneseDeck(db, [
+      ('先生', 'professor', 'せんせい'),
+      ('水', 'água', 'みず'),
+      ('火', 'fogo', 'ひ'),
+    ]);
+    for (final card in cards) {
+      await ReviewService(db).record(card.id, Grade.good);
+    }
+    final reviewsBefore = await db.select(db.reviews).get();
+    final cardsBefore = await db.select(db.cards).get();
+    final decksBefore = await db.select(db.decks).get();
+
+    await pumpApp(tester, db, hearer: FakeHearer([const Heard(['せんせい'])]));
+    await tester.tap(find.descendant(
+      of: find.widgetWithText(ListTile, deck.name),
+      matching: find.byTooltip('Falar'),
+    ));
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(mic);
+      await tester.pumpAndSettle();
+      await tapNext(tester);
+    }
+    expect(find.text('Resultado'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Concluir'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SpeakingPage), findsNothing);
+
+    expect(await db.select(db.reviews).get(), reviewsBefore);
+    expect(await db.select(db.cards).get(), cardsBefore);
+    expect(await db.select(db.decks).get(), decksBefore);
   });
 }

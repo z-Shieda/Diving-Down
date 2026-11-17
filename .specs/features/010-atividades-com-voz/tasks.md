@@ -475,12 +475,14 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 **Done when**:
 
-- [ ] Teste `FALA-15 próxima mostra a palavra seguinte` (tela, com e sem tentativa)
-- [ ] Teste `FALA-16 resultado mostra cada palavra e a média`: 3 palavras [90, pulada, 75] → "90%", "—", "75%" e média "83%"
-- [ ] Teste `FALA-17 resultado sem média quando tudo foi pulado`: média "—"
-- [ ] Teste `FALA-18 rodada não grava nada`: banco em memória; contagem de `Reviews` e conteúdo de `Cards` iguais antes e depois de uma rodada inteira
-- [ ] Gate check passes: Build (fim de fase)
-- [ ] Test count: anterior + pelo menos 4
+- [x] Teste `FALA-15 próxima mostra a palavra seguinte` (tela, com e sem tentativa)
+- [x] Teste `FALA-16 resultado mostra cada palavra e a média`: 3 palavras [90, pulada, 75] → "90%", "—", "75%" e média "83%"
+- [x] Teste `FALA-17 resultado sem média quando tudo foi pulado`: média "—"
+- [x] Teste `FALA-18 rodada não grava nada`: banco em memória; contagem de `Reviews` e conteúdo de `Cards` iguais antes e depois de uma rodada inteira
+- [x] Gate check passes: Build (fim de fase) (`flutter build windows --debug` numa cópia da árvore em `%TEMP%`, porque o `diving_down.exe` do repo estava aberto)
+- [x] Test count: anterior + pelo menos 4 (515)
+
+**Status**: ✅ Complete
 
 **Tests**: widget
 **Gate**: build
