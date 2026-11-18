@@ -1,5 +1,7 @@
 # 014-pagina-inicial Specification
 
+**Approved**: 2026-11-18 -
+
 ## Problem Statement
 
 O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Catálogo e Configurações são cinco ícones soltos na barra de cima. O usuário sente que a interface "ta muito com cara de teste ainda" e quer uma página inicial ("Main", um lobby) que reúna os decks, as atividades prontas e o que fazer hoje.
@@ -33,17 +35,17 @@ O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Cat�
 | Revisar pelo lobby | Deck com mais cartões para hoje primeiro; ao terminar, oferece o próximo | | y |
 | Continuar | Última lição aberta e não concluída | | y |
 | Kanji do dia | Cartão no lobby; mesmo kanji o dia todo, troca à meia-noite local | | y |
-| De onde vem o kanji do dia | Do deck "kanji-basicos" do catálogo embutido (005), escolhido pela data, sem internet e sem precisar de deck criado | Já está no app, offline (AD-002), tem significado, leituras e exemplo | n |
-| O que o cartão do kanji mostra | Kanji, significado, leituras on e kun, e a palavra de exemplo com tradução e botão de ouvir (009) | Os campos que o catálogo já traz | n |
-| Contagem "para hoje" | A mesma de cada deck na tela de Decks hoje (`dueToday`), somada | Os números do lobby e da lista batem | n |
-| Empate no "deck com mais cartões" | Desempate pelo nome do deck, em ordem alfabética | Ordem previsível e testável | n |
-| Meus decks no lobby | Até 5 decks, ordenados por cartões para hoje (maior primeiro) e depois nome; "Ver todos" abre a aba Decks | Resumo, não a lista inteira | n |
-| Rodada de fala no lobby | Com um deck em japonês, abre direto; com vários, o usuário escolhe o deck; sem nenhum, avisa que precisa de um deck em japonês | A rodada (010) é sempre de um deck | n |
-| Atividades prontas | Lições, Kana, Quiz de kana e Rodada de fala | As atividades que existem hoje | n |
-| Lição "aberta" | Conta como aberta quando o usuário entra na lição; a mais recente vale | Simples e previsível | n |
-| Guardar a última lição aberta | Fica só no aparelho, fora da exportação | Igual ao progresso do quiz de kana (008); não é dado de estudo | n |
-| Voltar no Android | Fora do Início, o voltar leva ao Início; no Início, fecha o app | Padrão de apps com barra inferior | n |
-| Aba ao abrir o app | Sempre Início | Pedido: "Ela sempre começa na aba de decks" | n |
+| De onde vem o kanji do dia | Do deck "kanji-basicos" do catálogo embutido (005), escolhido pela data, sem internet e sem precisar de deck criado | Já está no app, offline (AD-002), tem significado, leituras e exemplo | y - aprovada com a spec |
+| O que o cartão do kanji mostra | Kanji, significado, leituras on e kun, e a palavra de exemplo com tradução e botão de ouvir (009) | Os campos que o catálogo já traz | y - aprovada com a spec |
+| Contagem "para hoje" | A mesma de cada deck na tela de Decks hoje (`dueToday`), somada | Os números do lobby e da lista batem | y - aprovada com a spec |
+| Empate no "deck com mais cartões" | Desempate pelo nome do deck, em ordem alfabética | Ordem previsível e testável | y - aprovada com a spec |
+| Meus decks no lobby | Até 5 decks, ordenados por cartões para hoje (maior primeiro) e depois nome; "Ver todos" abre a aba Decks | Resumo, não a lista inteira | y - aprovada com a spec |
+| Rodada de fala no lobby | Com um deck em japonês, abre direto; com vários, o usuário escolhe o deck; sem nenhum, avisa que precisa de um deck em japonês | A rodada (010) é sempre de um deck | y - aprovada com a spec |
+| Atividades prontas | Lições, Kana, Quiz de kana e Rodada de fala | As atividades que existem hoje | y - aprovada com a spec |
+| Lição "aberta" | Conta como aberta quando o usuário entra na lição; a mais recente vale | Simples e previsível | y - aprovada com a spec |
+| Guardar a última lição aberta | Fica só no aparelho, fora da exportação | Igual ao progresso do quiz de kana (008); não é dado de estudo | y - aprovada com a spec |
+| Voltar no Android | Fora do Início, o voltar leva ao Início; no Início, fecha o app | Padrão de apps com barra inferior | y - aprovada com a spec |
+| Aba ao abrir o app | Sempre Início | Pedido: "Ela sempre começa na aba de decks" | y - aprovada com a spec |
 | Textos | Português e inglês (AD-005) | Decisão do projeto | y |
 
 **Open questions:** none - all resolved or logged above.
