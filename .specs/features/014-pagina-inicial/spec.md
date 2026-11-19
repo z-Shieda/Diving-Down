@@ -32,9 +32,9 @@ O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Cat�
 | --------------------- | -------------- | --------- | ---------- |
 | Navegação | Barra inferior no Android; barra lateral no Windows (AD-012) |; depois | y |
 | Visual | Proposta B laranja, nos temas claro e escuro, sem símbolo na barra lateral | | y |
-| Barra de progresso de hoje | Revisados hoje ÷ (revisados hoje + para hoje), cartões distintos no dia local | A captura desenha a barra; é a leitura mais direta de "quanto do dia já foi" | n |
-| Linha de decks abaixo do total | Decks com cartões para hoje, na ordem de Meus decks, cortada com "…" | A captura desenha a linha; com até 5 decks ela pode não caber | n |
-| Deck sem cartões para hoje | "em dia" | A captura do desktop desenha assim | n |
+| Barra de progresso de hoje | Revisados hoje ÷ (revisados hoje + para hoje), cartões distintos no dia local | A captura desenha a barra; é a leitura mais direta de "quanto do dia já foi" | y - |
+| Linha de decks abaixo do total | Decks com cartões para hoje, na ordem de Meus decks, cortada com "…" | A captura desenha a linha; com até 5 decks ela pode não caber | y - |
+| Deck sem cartões para hoje | "em dia" | A captura do desktop desenha assim | y - |
 | Conteúdo do lobby | Revisão de hoje, Meus decks, Atividades prontas, Continuar e Kanji do dia | + pedido do kanji | y |
 | Ações extras | Engrenagem de Configurações no lobby; Importar e Catálogo na barra de Decks | | y |
 | App sem decks | Boas-vindas com Catálogo, Importar do Anki e Criar deck | | y |
