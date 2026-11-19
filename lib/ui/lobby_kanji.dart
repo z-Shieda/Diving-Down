@@ -87,7 +87,7 @@ class _KanjiCard extends StatelessWidget {
     final kanji = Text(
       entry.kanji,
       key: const ValueKey('lobby-kanji-glyph'),
-      style: kanjiSerif().copyWith(fontSize: wide ? 170 : 110, height: 1.1, color: scheme.onSurface),
+      style: kanjiSerif().copyWith(fontSize: wide ? 170 : 110, height: 1.0, color: scheme.onSurface),
     );
     final meaning = Text(
       entry.meaning,
@@ -112,14 +112,17 @@ class _KanjiCard extends StatelessWidget {
       key: const ValueKey('lobby-kanji'),
       margin: const EdgeInsets.symmetric(vertical: 8),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 12, 12, 16),
+        padding: wide ? const EdgeInsets.fromLTRB(24, 20, 16, 24) : const EdgeInsets.fromLTRB(20, 12, 12, 16),
         child: Column(
           crossAxisAlignment: wide ? CrossAxisAlignment.stretch : CrossAxisAlignment.start,
           children: [
             header,
             if (wide) ...[
+              const SizedBox(height: 16),
               Center(child: kanji),
+              const SizedBox(height: 16),
               meaning,
+              const SizedBox(height: 4),
               Text.rich(
                 TextSpan(children: [
                   if (entry.on.isNotEmpty) ...[
@@ -161,7 +164,7 @@ class _KanjiCard extends StatelessWidget {
               ),
             Padding(
               padding: const EdgeInsets.only(right: 8),
-              child: Divider(height: 24, color: scheme.outlineVariant),
+              child: Divider(height: wide ? 32 : 24, color: scheme.outlineVariant),
             ),
             Padding(padding: const EdgeInsets.only(right: 8), child: exampleLine),
           ],

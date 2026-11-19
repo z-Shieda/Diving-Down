@@ -214,12 +214,16 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                     selectedIndex: _tab.index,
                     onDestinationSelected: (i) => selectTab(HomeTab.values[i]),
                     labelType: NavigationRailLabelType.all,
+                    // Largura e linha da barra lateral como na captura do desktop.
+                    minWidth: 96,
+                    leading: const SizedBox(height: 28),
                     destinations: [
                       for (final (label, icon, selected) in labels.values)
                         NavigationRailDestination(
                           icon: Icon(icon),
                           selectedIcon: Icon(selected),
                           label: Text(label),
+                          padding: const EdgeInsets.symmetric(vertical: 8),
                         ),
                     ],
                     // LOBBY-43: a engrenagem fica no pé da barra lateral.
@@ -246,7 +250,10 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
               child: Column(
                 children: [
                   Expanded(child: MediaQuery.removePadding(context: context, removeBottom: true, child: pages)),
+                  // A linha e a altura da barra inferior como na captura do celular.
+                  const Divider(height: 1),
                   NavigationBar(
+                    height: 72,
                     selectedIndex: _tab.index,
                     onDestinationSelected: (i) => selectTab(HomeTab.values[i]),
                     destinations: [

@@ -17,6 +17,7 @@ import 'anki_import_test.dart' show kana, pick;
 import 'app_harness.dart';
 import 'catalog_page_test.dart' show waitFor;
 import 'home_shell_test.dart' show deckWithCards, on, onBoth;
+import 'lessons_page_test.dart' show loadTestPack;
 
 /// Os três botões das boas-vindas.
 const welcomeButtons = ['Conteúdo pronto', 'Importar do Anki', 'Criar deck'];
@@ -75,6 +76,7 @@ void main() {
     await onBoth(tester, (platform, db) async {
       await pumpApp(tester, db, startTab: null);
 
+      await scrollLobbyTo(tester, welcomeButton('Conteúdo pronto'));
       await tester.tap(welcomeButton('Conteúdo pronto'));
       await tester.pump();
       await waitFor(tester, find.text('Kanji básicos'));
@@ -89,6 +91,7 @@ void main() {
       final files = pick(kana);
       await pumpApp(tester, db, startTab: null, files: files);
 
+      await scrollLobbyTo(tester, welcomeButton('Importar do Anki'));
       await tester.tap(welcomeButton('Importar do Anki'));
       await tester.pumpAndSettle();
 
@@ -189,6 +192,66 @@ void main() {
       await pumpApp(tester, openDb(), startTab: null, now: () => DateTime(2026, 11, 21, 23, 59));
       expect(date(), 'Sábado, 21 de novembro');
       await tester.pumpWidget(const SizedBox());
+    });
+  });
+
+  testWidgets('LOBBY-44 LOBBY-46 disposição do Início como as capturas', (tester) async {
+    await onBoth(tester, (platform, db) async {
+      resetPrefs();
+      SharedPreferences.setMockInitialValues({'lastOpenedLesson': 'pack:3'});
+      final windows = platform == TargetPlatform.windows;
+      tester.view.physicalSize = windows ? const Size(1280, 800) : const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      for (final (name, cards) in [('Kanji básicos', 3), ('Hiragana', 2), ('Lições', 1), ('Katakana', 0)]) {
+        await deckWithCards(db, name, cards);
+      }
+      await pumpApp(tester, db, startTab: null, loadLessonPack: loadTestPack);
+      final kanji = find.byKey(const ValueKey('lobby-kanji'));
+      await waitFor(tester, kanji);
+
+      final today = find.byKey(const ValueKey('lobby-total'));
+      final activities = find.byKey(const ValueKey('lobby-activities'));
+      final continueCard = find.byKey(const ValueKey('lobby-continue'));
+      final decks = find.byKey(const ValueKey('lobby-decks'));
+      for (final f in [kanji, today, activities, continueCard, decks]) {
+        expect(f, findsOneWidget, reason: '$platform: $f');
+      }
+      Rect at(Finder f) => tester.getRect(f);
+
+      if (windows) {
+        // Duas colunas: Hoje, atividades e Meus decks à esquerda; kanji e Continuar à direita.
+        for (final left in [today, activities, decks]) {
+          expect(at(left).right, lessThan(at(kanji).left), reason: 'coluna esquerda: $left');
+        }
+        expect(at(continueCard).left, closeTo(at(kanji).left, 1));
+        expect(at(today).top, lessThan(at(activities).top));
+        expect(at(activities).bottom, lessThanOrEqualTo(at(decks).top));
+        expect(at(continueCard).top, greaterThanOrEqualTo(at(kanji).bottom));
+        // O kanji começa na altura do cartão Hoje e tudo cabe na janela, sem rolar.
+        expect(at(kanji).top, lessThan(at(today).top));
+        for (final f in [kanji, today, activities, continueCard, decks]) {
+          expect(at(f).bottom, lessThanOrEqualTo(800), reason: 'cabe na janela: $f');
+        }
+        // A lista de decks: um embaixo do outro.
+        expect(tester.getTopLeft(find.text('Hiragana').last).dy,
+            greaterThan(tester.getTopLeft(find.text('Kanji básicos').last).dy));
+      } else {
+        // Uma coluna: kanji, Hoje, atividades, Continuar e Meus decks.
+        final order = [kanji, today, activities, continueCard, decks];
+        for (var i = 1; i < order.length; i++) {
+          expect(at(order[i]).top, greaterThan(at(order[i - 1]).top), reason: 'ordem: ${order[i]}');
+        }
+        // Na tela do celular tudo aparece sem rolar, como na captura.
+        expect(at(decks).top, lessThan(844 - 80));
+        // Os decks em cartões lado a lado.
+        final first = tester.getTopLeft(find.descendant(of: decks, matching: find.text('Kanji básicos')));
+        final second = tester.getTopLeft(find.descendant(of: decks, matching: find.text('Hiragana')));
+        expect(second.dy, first.dy);
+        expect(second.dx, greaterThan(first.dx));
+      }
+      await tester.pumpWidget(const SizedBox());
+      tester.view.reset();
     });
   });
 }

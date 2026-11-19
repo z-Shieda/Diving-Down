@@ -96,10 +96,10 @@ class _LobbyContinueState extends State<LobbyContinue> {
             borderRadius: BorderRadius.circular(radius),
             onTap: () => _open(entry),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
               child: Row(
                 children: [
-                  Icon(Icons.play_arrow, size: 20, color: scheme.primary),
+                  Icon(Icons.play_arrow, size: 20, color: scheme.secondary),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text.rich(

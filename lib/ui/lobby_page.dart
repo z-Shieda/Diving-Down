@@ -108,7 +108,7 @@ class _LobbyPageState extends State<LobbyPage> {
                   : const TextStyle(fontWeight: FontWeight.bold),
             ),
             toolbarHeight: usesSideNavigation ? 88 : null,
-            titleSpacing: usesSideNavigation ? 40 : null,
+            titleSpacing: usesSideNavigation ? 40 : 20,
             bottom: _readingApkg
                 ? const PreferredSize(preferredSize: Size.fromHeight(4), child: LinearProgressIndicator())
                 : null,
@@ -132,89 +132,151 @@ class _LobbyPageState extends State<LobbyPage> {
                 ),
             ],
           ),
-          body: ListView(
-            padding: EdgeInsets.symmetric(horizontal: usesSideNavigation ? 40 : 20, vertical: 8),
-            children: [
-              // LOBBY-36, LOBBY-30: o kanji do dia, com ou sem decks.
-              LobbyKanji(loadCatalog: widget.loadCatalog, now: widget.now, wide: usesSideNavigation),
-              // LOBBY-40: carregando, o indicador fica no lugar de Hoje e Meus decks.
-              if (decks == null || summary == null)
-                const Padding(
-                  padding: EdgeInsets.all(24),
-                  child: Center(child: CircularProgressIndicator()),
-                )
-              // LOBBY-26: sem decks, as boas-vindas.
-              else if (decks.isEmpty)
-                _Welcome(
-                  onCatalog: _openCatalog,
-                  onImport: _readingApkg ? null : _import,
-                  onCreate: () => createDeck(context, _controller),
-                )
-              else
-                LobbyToday(
-                  summary: summary,
-                  progress: _progress,
-                  onReview: () => reviewChain(
-                    context,
-                    controller: _controller,
-                    db: widget.db,
-                    reading: widget.reading,
-                    now: widget.now,
-                    random: widget.random,
-                  ),
-                ),
-              // LOBBY-20, LOBBY-30: as atividades aparecem também sem decks.
-              LobbyActivities(
-                onLessons: () => widget.onSelectTab(HomeTab.lessons),
-                onKana: () => widget.onSelectTab(HomeTab.kana),
-                onKanaQuiz: () => openKanaQuiz(
-                  context,
-                  db: widget.db,
-                  loadCatalog: widget.loadCatalog,
-                  now: widget.now,
-                  random: widget.random,
-                ),
-                onSpeak: decks == null
-                    ? null
-                    : () => pickJapaneseDeckAndSpeak(
-                          context,
-                          decks,
-                          db: widget.db,
-                          reading: widget.reading,
-                          loadCatalog: widget.loadCatalog,
-                          random: widget.random,
-                        ),
-              ),
-              // LOBBY-32 a LOBBY-34: a última lição aberta e não concluída.
-              LobbyContinue(
-                db: widget.db,
-                reading: widget.reading,
-                lastLesson: widget.lastLesson,
-                refresh: _controller,
-                loadPack: widget.loadLessonPack,
-                now: widget.now,
-                random: widget.random,
-              ),
-              if (summary != null && summary.topDecks.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                LobbyDecks(
-                  summary: summary,
-                  onOpen: (deck) => openDeck(
-                    context,
-                    deck,
-                    controller: _controller,
-                    db: widget.db,
-                    reading: widget.reading,
-                    now: widget.now,
-                    random: widget.random,
-                  ),
-                  onSeeAll: () => widget.onSelectTab(HomeTab.decks),
-                ),
-              ],
-            ],
-          ),
+          body: _body(context, decks, summary),
         );
       },
+    );
+  }
+
+  /// A ordem das capturas: no celular uma coluna (kanji, Hoje, atividades,
+  /// Continuar, Meus decks); no Windows duas (Hoje, atividades e Meus decks |
+  /// kanji grande e Continuar) (LOBBY-44 a LOBBY-47).
+  Widget _body(BuildContext context, List<Deck>? decks, LobbySummary? summary) {
+    // LOBBY-36, LOBBY-30: o kanji do dia, com ou sem decks.
+    final kanji = LobbyKanji(loadCatalog: widget.loadCatalog, now: widget.now, wide: usesSideNavigation);
+    final Widget today;
+    if (decks == null || summary == null) {
+      // LOBBY-40: carregando, o indicador fica no lugar de Hoje e Meus decks.
+      today = const Padding(
+        padding: EdgeInsets.all(24),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    } else if (decks.isEmpty) {
+      // LOBBY-26: sem decks, as boas-vindas.
+      today = _Welcome(
+        onCatalog: _openCatalog,
+        onImport: _readingApkg ? null : _import,
+        onCreate: () => createDeck(context, _controller),
+      );
+    } else {
+      final section = LobbyToday(
+        summary: summary,
+        progress: _progress,
+        onReview: () => reviewChain(
+          context,
+          controller: _controller,
+          db: widget.db,
+          reading: widget.reading,
+          now: widget.now,
+          random: widget.random,
+        ),
+      );
+      // No Windows, Hoje fica num cartão, como na captura do desktop.
+      today = usesSideNavigation
+          ? Card(
+              margin: const EdgeInsets.symmetric(vertical: 8),
+              child: Padding(padding: const EdgeInsets.fromLTRB(24, 16, 24, 16), child: section),
+            )
+          : section;
+    }
+    // LOBBY-20, LOBBY-30: as atividades aparecem também sem decks.
+    final activities = LobbyActivities(
+      onLessons: () => widget.onSelectTab(HomeTab.lessons),
+      onKana: () => widget.onSelectTab(HomeTab.kana),
+      onKanaQuiz: () => openKanaQuiz(
+        context,
+        db: widget.db,
+        loadCatalog: widget.loadCatalog,
+        now: widget.now,
+        random: widget.random,
+      ),
+      onSpeak: decks == null
+          ? null
+          : () => pickJapaneseDeckAndSpeak(
+                context,
+                decks,
+                db: widget.db,
+                reading: widget.reading,
+                loadCatalog: widget.loadCatalog,
+                random: widget.random,
+              ),
+    );
+    // LOBBY-32 a LOBBY-34: a última lição aberta e não concluída.
+    final continueCard = LobbyContinue(
+      db: widget.db,
+      reading: widget.reading,
+      lastLesson: widget.lastLesson,
+      refresh: _controller,
+      loadPack: widget.loadLessonPack,
+      now: widget.now,
+      random: widget.random,
+    );
+    final myDecks = [
+      if (summary != null && summary.topDecks.isNotEmpty) ...[
+        const SizedBox(height: 8),
+        LobbyDecks(
+          summary: summary,
+          onOpen: (deck) => openDeck(
+            context,
+            deck,
+            controller: _controller,
+            db: widget.db,
+            reading: widget.reading,
+            now: widget.now,
+            random: widget.random,
+          ),
+          onSeeAll: () => widget.onSelectTab(HomeTab.decks),
+        ),
+      ],
+    ];
+
+    final side = usesSideNavigation ? 40.0 : 20.0;
+    final oneColumn = ListView(
+      padding: EdgeInsets.fromLTRB(side, 0, side, 16),
+      children: [kanji, today, activities, continueCard, ...myDecks],
+    );
+    if (!usesSideNavigation) return oneColumn;
+    // Janela estreita no Windows: uma coluna, para Hoje não espremer a linha de decks.
+    return LayoutBuilder(
+      builder: (context, constraints) => constraints.maxWidth < 960
+          ? oneColumn
+          : _twoColumns(today: today, activities: activities, myDecks: myDecks, kanji: kanji, continueCard: continueCard),
+    );
+  }
+
+  /// As duas colunas da captura do desktop: Hoje, atividades e Meus decks |
+  /// kanji e Continuar.
+  Widget _twoColumns({
+    required Widget today,
+    required Widget activities,
+    required List<Widget> myDecks,
+    required Widget kanji,
+    required Widget continueCard,
+  }) {
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(40, 0, 40, 24),
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              flex: 638,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [today, const SizedBox(height: 4), activities, ...myDecks],
+              ),
+            ),
+            const SizedBox(width: 25),
+            Expanded(
+              flex: 440,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [kanji, continueCard],
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

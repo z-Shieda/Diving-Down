@@ -93,12 +93,12 @@ class _Activity extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(usesSideNavigation ? 18 : 14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              IconTheme.merge(data: IconThemeData(color: scheme.primary, size: 24), child: icon),
-              const SizedBox(height: 16),
+              IconTheme.merge(data: IconThemeData(color: scheme.secondary, size: 24), child: icon),
+              SizedBox(height: usesSideNavigation ? 16 : 12),
               Text(label, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
             ],
           ),

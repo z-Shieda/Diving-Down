@@ -28,7 +28,15 @@ class LobbyDecks extends StatelessWidget {
             Expanded(
               child: Text(l.decksTitle, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
             ),
-            if (summary.hasMore) TextButton(onPressed: onSeeAll, child: Text(l.lobbySeeAll)),
+            if (summary.hasMore)
+              TextButton(
+                onPressed: onSeeAll,
+                style: TextButton.styleFrom(
+                  foregroundColor: theme.colorScheme.secondary,
+                  textStyle: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                child: Text(l.lobbySeeAll),
+              ),
           ],
         ),
         const SizedBox(height: 4),
