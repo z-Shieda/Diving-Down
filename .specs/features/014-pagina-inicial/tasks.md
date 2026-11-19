@@ -104,8 +104,8 @@ T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes de C49 passam com banco em memória (sem revisão, ontem, mesmo cartão 2 vezes, vários decks)
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de C49 passam com banco em memória (sem revisão, ontem, mesmo cartão 2 vezes, vários decks)
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: integration
 **Gate**: full
