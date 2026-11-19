@@ -13,6 +13,7 @@ import 'deck_actions.dart';
 import 'decks_page.dart';
 import 'home_shell.dart';
 import 'lessons_page.dart';
+import 'lobby_review.dart';
 import 'lobby_today.dart';
 import 'settings_page.dart';
 
@@ -143,7 +144,14 @@ class _LobbyPageState extends State<LobbyPage> {
                 LobbyToday(
                   summary: LobbySummary(decks, _controller.dueToday),
                   progress: _progress,
-                  onReview: () {},
+                  onReview: () => reviewChain(
+                    context,
+                    controller: _controller,
+                    db: widget.db,
+                    reading: widget.reading,
+                    now: widget.now,
+                    random: widget.random,
+                  ),
                 ),
             ],
           ),

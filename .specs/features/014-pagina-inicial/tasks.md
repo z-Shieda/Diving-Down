@@ -306,8 +306,8 @@ T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes de C11 a C14 passam
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de C11 a C14 passam
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick
