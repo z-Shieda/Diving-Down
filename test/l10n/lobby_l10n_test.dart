@@ -41,7 +41,7 @@ void main() {
       ('lobbyChooseDeck', pt.lobbyChooseDeck, en.lobbyChooseDeck),
       ('lobbyNoJapaneseDeck', pt.lobbyNoJapaneseDeck, en.lobbyNoJapaneseDeck),
       ('settings', pt.settings, en.settings),
-      ('lobbyDate', pt.lobbyDate(wednesday), en.lobbyDate(wednesday)),
+      ('lobbyDate', pt.lobbyDate('${wednesday.weekday}', wednesday), en.lobbyDate('${wednesday.weekday}', wednesday)),
     ];
 
     expect([for (final t in texts) (t.$1, t.$2)], [
@@ -73,7 +73,7 @@ void main() {
       ('lobbyChooseDeck', 'Escolha o deck'),
       ('lobbyNoJapaneseDeck', 'Crie ou importe um deck em japonês para usar a rodada de fala.'),
       ('settings', 'Configurações'),
-      ('lobbyDate', 'quarta-feira, 18 de novembro'),
+      ('lobbyDate', 'Quarta, 18 de novembro'),
     ]);
     expect([for (final t in texts) (t.$1, t.$3)], [
       ('navHome', 'Home'),

@@ -10,12 +10,12 @@ import '../domain/anki/apkg_reader.dart';
 import '../domain/daily_queue_service.dart';
 import '../domain/deck_service.dart';
 import '../domain/import_service.dart';
-import '../domain/lobby_summary.dart';
 import '../l10n/app_localizations.dart';
 import 'catalog_page.dart';
 import 'decks_page.dart';
 import 'kana_page.dart';
 import 'lessons_page.dart';
+import 'lobby_page.dart';
 import 'settings_page.dart';
 
 /// As abas da navegação principal, nesta ordem (LOBBY-02, LOBBY-43).
@@ -134,7 +134,20 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       );
 
   Widget _page(HomeTab tab) => switch (tab) {
-        HomeTab.home => _HomePlaceholder(shell: this),
+        HomeTab.home => LobbyPage(
+            controller: controller,
+            db: widget.db,
+            reading: widget.reading,
+            onSelectTab: selectTab,
+            onOpenSettings: openSettings,
+            loadLessonPack: widget.loadLessonPack,
+            loadCatalog: widget.loadCatalog,
+            files: widget.files,
+            readApkg: widget.readApkg,
+            ankiImport: widget.ankiImport,
+            now: widget.now,
+            random: widget.random,
+          ),
         HomeTab.decks => DecksPage(
             controller: controller,
             db: widget.db,
@@ -239,44 +252,6 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                 ],
               ),
             ),
-    );
-  }
-}
-
-/// Início provisório até a página do lobby: nome do app, engrenagem fora do
-/// Windows e o total de hoje.
-class _HomePlaceholder extends StatelessWidget {
-  const _HomePlaceholder({required this.shell});
-
-  final HomeShellState shell;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l.appTitle),
-        actions: [
-          if (!usesSideNavigation)
-            IconButton(
-              icon: const Icon(Icons.settings_outlined),
-              tooltip: l.settings,
-              onPressed: shell.openSettings,
-            ),
-        ],
-      ),
-      body: ListenableBuilder(
-        listenable: shell.controller,
-        builder: (context, _) {
-          final decks = shell.controller.decks;
-          if (decks == null) return const Center(child: CircularProgressIndicator());
-          final total = LobbySummary(decks, shell.controller.dueToday).totalToday;
-          return ListTile(
-            title: Text(l.lobbyToday),
-            trailing: Text('$total', key: const ValueKey('lobby-total')),
-          );
-        },
-      ),
     );
   }
 }

@@ -740,12 +740,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Create or import a Japanese deck to use the speaking round.';
 
   @override
-  String lobbyDate(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(
-      localeName,
-    );
+  String lobbyDate(String weekday, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    return '$dateString';
+    String _temp0 = intl.Intl.selectLogic(weekday, {
+      '1': 'Monday',
+      '2': 'Tuesday',
+      '3': 'Wednesday',
+      '4': 'Thursday',
+      '5': 'Friday',
+      '6': 'Saturday',
+      'other': 'Sunday',
+    });
+    return '$_temp0, $dateString';
   }
 }

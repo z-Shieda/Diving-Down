@@ -741,12 +741,19 @@ class AppLocalizationsPt extends AppLocalizations {
       'Crie ou importe um deck em japonês para usar a rodada de fala.';
 
   @override
-  String lobbyDate(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(
-      localeName,
-    );
+  String lobbyDate(String weekday, DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    return '$dateString';
+    String _temp0 = intl.Intl.selectLogic(weekday, {
+      '1': 'Segunda',
+      '2': 'Terça',
+      '3': 'Quarta',
+      '4': 'Quinta',
+      '5': 'Sexta',
+      '6': 'Sábado',
+      'other': 'Domingo',
+    });
+    return '$_temp0, $dateString';
   }
 }

@@ -270,8 +270,8 @@ T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes de C7, C26 a C30, C40 e C51 passam
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de C7, C26 a C29, C40 e C51 passam (C30 depende das atividades da T15 e do kanji da T18: o teste nasce na T15 e a T18 acrescenta o kanji)
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick

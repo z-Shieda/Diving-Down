@@ -1304,11 +1304,11 @@ abstract class AppLocalizations {
   /// **'Crie ou importe um deck em japonês para usar a rodada de fala.'**
   String get lobbyNoJapaneseDeck;
 
-  /// No description provided for @lobbyDate.
+  /// Data do cabeçalho no Windows (LOBBY-51). weekday é DateTime.weekday (1 = segunda).
   ///
   /// In pt, this message translates to:
-  /// **'{date}'**
-  String lobbyDate(DateTime date);
+  /// **'{weekday, select, 1{Segunda} 2{Terça} 3{Quarta} 4{Quinta} 5{Sexta} 6{Sábado} other{Domingo}}, {date}'**
+  String lobbyDate(String weekday, DateTime date);
 }
 
 class _AppLocalizationsDelegate

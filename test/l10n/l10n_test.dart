@@ -39,7 +39,6 @@ void main() {
       'kanaQuiz',
       'kanaGroupExtra',
       'navDecks',
-      'lobbyDate',
     };
     final pt = readArb('app_pt.arb');
     final en = readArb('app_en.arb');

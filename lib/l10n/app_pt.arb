@@ -392,10 +392,12 @@
   "lobbyBackToHome": "Voltar ao início",
   "lobbyChooseDeck": "Escolha o deck",
   "lobbyNoJapaneseDeck": "Crie ou importe um deck em japonês para usar a rodada de fala.",
-  "lobbyDate": "{date}",
+  "lobbyDate": "{weekday, select, 1{Segunda} 2{Terça} 3{Quarta} 4{Quinta} 5{Sexta} 6{Sábado} other{Domingo}}, {date}",
   "@lobbyDate": {
+    "description": "Data do cabeçalho no Windows (LOBBY-51). weekday é DateTime.weekday (1 = segunda).",
     "placeholders": {
-      "date": {"type": "DateTime", "format": "MMMMEEEEd"}
+      "weekday": {"type": "String"},
+      "date": {"type": "DateTime", "format": "MMMMd"}
     }
   }
 }
