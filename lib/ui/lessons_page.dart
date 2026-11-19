@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/database.dart';
+import '../data/last_lesson_store.dart';
 import '../domain/lessons/exercise_session.dart';
 import '../domain/lessons/lesson_completion_service.dart';
 import '../domain/lessons/lesson_prompts.dart';
@@ -46,6 +47,42 @@ Future<bool> openExternalUrl(Uri url) async {
 /// O Claude, onde o usuário cola o prompt (GEN-02).
 final claudeUrl = Uri.parse('https://claude.ai/new');
 
+/// Abre a apresentação da lição [lessonKey] e, depois dela, o exercício
+/// (WORD-04). Entrar na lição a grava como a última aberta (LOBBY-31).
+/// Termina quando o usuário volta da lição ou do exercício.
+Future<void> openLesson(
+  BuildContext context, {
+  required AppDatabase db,
+  required LessonPack pack,
+  required String lessonKey,
+  required ReadingSettings reading,
+  required LastLessonStore lastLesson,
+  DateTime Function() now = DateTime.now,
+  Random? random,
+}) async {
+  final navigator = Navigator.of(context);
+  final lesson = await LessonRepository(db, pack).load(lessonKey);
+  await lastLesson.remember(lessonKey);
+  if (!navigator.mounted) return;
+  Future<void>? exercise;
+  await navigator.push(MaterialPageRoute<void>(
+    builder: (context) => LessonPage(
+      lesson: lesson,
+      reading: reading,
+      onStartExercise: () => exercise = navigator.pushReplacement(MaterialPageRoute<void>(
+        builder: (context) => ExercisePage(
+          lessonKey: lessonKey,
+          lesson: lesson,
+          session: ExerciseSession(lesson.words, random: random),
+          completion: LessonCompletionService(db, now: now),
+          reading: reading,
+        ),
+      )),
+    ),
+  ));
+  await exercise;
+}
+
 /// Lista de lições: LES-01 a LES-03. Gerar lição com o Claude: GEN-01, GEN-02, GEN-04, GEN-05.
 class LessonsPage extends StatefulWidget {
   const LessonsPage({
@@ -55,12 +92,16 @@ class LessonsPage extends StatefulWidget {
     this.loadPack = loadBundledLessonPack,
     this.now = DateTime.now,
     this.random,
+    required this.lastLesson,
     this.openUrl = openExternalUrl,
   });
 
   final AppDatabase db;
   final ReadingSettings reading;
   final LessonPackLoader loadPack;
+
+  /// Onde fica a última lição aberta, para o "Continuar" (LOBBY-31).
+  final LastLessonStore lastLesson;
   final DateTime Function() now;
 
   /// Ordem do exercício; os testes passam uma semente.
@@ -86,29 +127,20 @@ class _LessonsPageState extends State<LessonsPage> {
     if (mounted) setState(() => _entries = entries);
   }
 
-  /// Abre a apresentação da lição e, depois dela, o exercício (WORD-04).
   /// Ao voltar, a marca de concluída pode ter mudado (LES-03).
   Future<void> _open(LessonEntry entry) async {
-    final lesson = await LessonRepository(widget.db, await _pack).load(entry.key);
+    final pack = await _pack;
     if (!mounted) return;
-    final navigator = Navigator.of(context);
-    Future<void>? exercise;
-    await navigator.push(MaterialPageRoute<void>(
-      builder: (context) => LessonPage(
-        lesson: lesson,
-        reading: widget.reading,
-        onStartExercise: () => exercise = navigator.pushReplacement(MaterialPageRoute<void>(
-          builder: (context) => ExercisePage(
-            lessonKey: entry.key,
-            lesson: lesson,
-            session: ExerciseSession(lesson.words, random: widget.random),
-            completion: LessonCompletionService(widget.db, now: widget.now),
-            reading: widget.reading,
-          ),
-        )),
-      ),
-    ));
-    await exercise;
+    await openLesson(
+      context,
+      db: widget.db,
+      pack: pack,
+      lessonKey: entry.key,
+      reading: widget.reading,
+      lastLesson: widget.lastLesson,
+      now: widget.now,
+      random: widget.random,
+    );
     await _reload();
   }
 

@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../data/database.dart';
+import '../data/last_lesson_store.dart';
 import '../domain/anki/anki_import_service.dart';
 import '../domain/anki/apkg_reader.dart';
 import '../domain/daily_queue_service.dart';
@@ -33,6 +34,7 @@ class HomeShell extends StatefulWidget {
     required this.locale,
     required this.theme,
     required this.reading,
+    required this.lastLesson,
     this.loadLessonPack = loadBundledLessonPack,
     this.loadCatalog = loadBundledCatalog,
     this.files = const FilePickerDeckFiles(),
@@ -47,6 +49,7 @@ class HomeShell extends StatefulWidget {
   final LocaleController locale;
   final ThemeController theme;
   final ReadingSettings reading;
+  final LastLessonStore lastLesson;
   final LessonPackLoader loadLessonPack;
   final CatalogLoader loadCatalog;
   final DeckFiles files;
@@ -173,6 +176,7 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             db: widget.db,
             reading: widget.reading,
             loadPack: widget.loadLessonPack,
+            lastLesson: widget.lastLesson,
             now: widget.now,
             random: widget.random,
             openUrl: widget.openUrl,

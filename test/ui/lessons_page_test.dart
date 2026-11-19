@@ -2,13 +2,16 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:diving_down/data/database.dart';
+import 'package:diving_down/data/last_lesson_store.dart';
 import 'package:diving_down/domain/lessons/lesson_file.dart';
 import 'package:diving_down/domain/lessons/lesson_import_service.dart';
 import 'package:diving_down/domain/lessons/lesson_repository.dart';
 import 'package:diving_down/ui/home_shell.dart';
+import 'package:diving_down/ui/lesson_page.dart';
 import 'package:diving_down/ui/lessons_page.dart' show loadBundledLessonPack;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/navigation.dart';
 import 'app_harness.dart';
@@ -130,6 +133,27 @@ void main() {
     expect(find.descendant(of: tileOf('Sobre comida'), matching: find.text('Concluída')), findsOneWidget);
     expect(find.descendant(of: tileOf('Lição 1 - Cumprimentos'), matching: find.text('Concluída')), findsNothing);
     expect(find.descendant(of: tileOf('Lição 3 - Tempo'), matching: find.text('Concluída')), findsNothing);
+  });
+
+  testWidgets('LOBBY-31 entrar na lição grava a última aberta', (tester) async {
+    await pumpApp(tester, openDb(), loadLessonPack: loadTestPack);
+    await openLessons(tester);
+    final prefs = await SharedPreferences.getInstance();
+    expect(LastLessonStore(prefs).key, isNull);
+
+    // Entrar na lição 2 a grava.
+    await tester.tap(find.text('Lição 2 - Números'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LessonPage), findsOneWidget);
+    expect(LastLessonStore(prefs).key, 'pack:2');
+
+    // Sair sem terminar e entrar na lição 3 substitui a anterior.
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Lição 3 - Tempo'));
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Lição 3 - Tempo')), findsOneWidget);
+    expect(LastLessonStore(prefs).key, 'pack:3');
   });
 
   testWidgets('LES-01 tela de lições cabe em 360 px no tema escuro', (tester) async {

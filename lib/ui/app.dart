@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../data/database.dart';
+import '../data/last_lesson_store.dart';
 import '../data/stt_hearer.dart';
 import '../data/tts_speaker.dart';
 import '../data/win_hearer.dart';
@@ -27,6 +28,7 @@ class DivingDownApp extends StatelessWidget {
     required this.locale,
     required this.theme,
     required this.reading,
+    required this.lastLesson,
     this.loadLessonPack = loadBundledLessonPack,
     this.files = const FilePickerDeckFiles(),
     this.readApkg = ApkgReader.readInIsolate,
@@ -44,6 +46,9 @@ class DivingDownApp extends StatelessWidget {
   final LocaleController locale;
   final ThemeController theme;
   final ReadingSettings reading;
+
+  /// A última lição aberta, para o "Continuar" do Início (LOBBY-31).
+  final LastLessonStore lastLesson;
   final LessonPackLoader loadLessonPack;
   final DeckFiles files;
   final ApkgRead readApkg;
@@ -92,6 +97,7 @@ class DivingDownApp extends StatelessWidget {
               locale: locale,
               theme: theme,
               reading: reading,
+              lastLesson: lastLesson,
               loadLessonPack: loadLessonPack,
               files: files,
               readApkg: readApkg,

@@ -2,6 +2,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:diving_down/data/database.dart';
+import 'package:diving_down/data/last_lesson_store.dart';
 import 'package:diving_down/domain/anki/anki_collection.dart';
 import 'package:diving_down/domain/anki/anki_import_service.dart';
 import 'package:diving_down/domain/anki/apkg_reader.dart';
@@ -53,6 +54,7 @@ Future<void> pumpApp(
     locale: LocaleController(prefs, system),
     theme: ThemeController(prefs),
     reading: ReadingSettings(prefs),
+    lastLesson: LastLessonStore(prefs),
     loadLessonPack: loadLessonPack,
     files: files,
     readApkg: readApkg,
