@@ -251,9 +251,9 @@ T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Teste de C8 passa
-- [ ] Os ~10 testes ajustados passam sem perder nenhuma asserção
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Teste de C8 passa
+- [x] Os ~10 testes ajustados passam sem perder nenhuma asserção
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick

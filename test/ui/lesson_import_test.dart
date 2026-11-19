@@ -11,6 +11,7 @@ import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'anki_import_test.dart' show FakeApkgFiles, pick, kana;
+import '../support/navigation.dart';
 import 'app_harness.dart';
 import 'import_export_test.dart' show rowCounts, tapImport;
 import 'lessons_page_test.dart' show lessonFile, loadTestPack, openLessons, titlesOnScreen;
@@ -139,8 +140,7 @@ void main() {
     expect(sources, isNotEmpty);
 
     await pumpApp(tester, openDb());
-    await tester.tap(find.byTooltip('Configurações'));
-    await tester.pumpAndSettle();
+    await openSettings(tester);
     await tester.scrollUntilVisible(find.text('Créditos'), 100);
     await tester.tap(find.text('Créditos'));
     await tester.pump();

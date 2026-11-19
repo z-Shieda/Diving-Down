@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/navigation.dart';
 import 'app_harness.dart';
 
 /// O ListTile da fonte [name] na tela de créditos.
@@ -11,8 +12,7 @@ void main() {
 
   testWidgets('CRED-01 créditos listam KANJIDIC, JMdict e Tatoeba', (tester) async {
     await pumpApp(tester, openDb());
-    await tester.tap(find.byTooltip('Configurações'));
-    await tester.pumpAndSettle();
+    await openSettings(tester);
     await tester.scrollUntilVisible(find.text('Créditos'), 100);
     await tester.tap(find.text('Créditos'));
     await tester.pump();

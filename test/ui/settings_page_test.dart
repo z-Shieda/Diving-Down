@@ -1,14 +1,15 @@
+import 'package:diving_down/ui/home_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/navigation.dart';
 import 'app_harness.dart';
 
 void main() {
   setUp(resetPrefs);
 
   Future<void> chooseEnglish(WidgetTester tester) async {
-    await tester.tap(find.byTooltip('Configurações'));
-    await tester.pumpAndSettle();
+    await openSettings(tester);
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
   }
@@ -24,18 +25,19 @@ void main() {
 
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
+    await openTab(tester, HomeTab.decks);
     expect(find.text('My decks'), findsOneWidget);
     expect(find.text('Meus decks'), findsNothing);
 
     // E volta para português.
-    await tester.tap(find.byTooltip('Settings'));
-    await tester.pumpAndSettle();
+    await openSettings(tester, tooltip: 'Settings');
     expect(find.text('Interface language'), findsOneWidget);
     await tester.tap(find.text('Português'));
     await tester.pumpAndSettle();
     expect(find.text('Idioma da interface'), findsOneWidget);
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
+    await openTab(tester, HomeTab.decks);
     expect(find.text('Meus decks'), findsOneWidget);
   });
 

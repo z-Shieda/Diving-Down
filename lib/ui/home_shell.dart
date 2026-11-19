@@ -69,8 +69,8 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
 
   HomeTab _tab = HomeTab.home;
 
-  /// Decks, Kana e Lições recomeçam a cada entrada, como quando eram abertas
-  /// por cima da lista de decks.
+  /// Kana e Lições recomeçam a cada entrada, como quando eram abertas por cima
+  /// da lista de decks.
   final _entries = {for (final tab in HomeTab.values) tab: 0};
   Timer? _midnight;
 
@@ -136,10 +136,8 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   Widget _page(HomeTab tab) => switch (tab) {
         HomeTab.home => _HomePlaceholder(shell: this),
         HomeTab.decks => DecksPage(
-            key: ValueKey((tab, _entries[tab])),
+            controller: controller,
             db: widget.db,
-            locale: widget.locale,
-            theme: widget.theme,
             reading: widget.reading,
             loadLessonPack: widget.loadLessonPack,
             loadCatalog: widget.loadCatalog,
@@ -148,7 +146,6 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             ankiImport: widget.ankiImport,
             now: widget.now,
             random: widget.random,
-            openUrl: widget.openUrl,
           ),
         HomeTab.kana => KanaPage(
             key: ValueKey((tab, _entries[tab])),

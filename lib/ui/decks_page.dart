@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -20,7 +19,6 @@ import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
 import 'deck_actions.dart';
 import 'catalog_page.dart';
-import 'kana_page.dart';
 import 'lessons_page.dart';
 import 'settings_page.dart';
 
@@ -134,13 +132,13 @@ class DecksController extends ChangeNotifier {
 
 enum _DeckAction { rename, newCardsLimit, export, delete }
 
-/// Lista de decks (DECK-01 a DECK-05).
+/// Lista de decks (DECK-01 a DECK-05). Os números vêm do [controller] da
+/// moldura, o mesmo do Início (LOBBY-10, LOBBY-16).
 class DecksPage extends StatefulWidget {
   const DecksPage({
     super.key,
+    required this.controller,
     required this.db,
-    required this.locale,
-    required this.theme,
     required this.reading,
     this.loadLessonPack = loadBundledLessonPack,
     this.loadCatalog = loadBundledCatalog,
@@ -149,12 +147,10 @@ class DecksPage extends StatefulWidget {
     this.ankiImport,
     this.now = DateTime.now,
     this.random,
-    this.openUrl = openExternalUrl,
   });
 
+  final DecksController controller;
   final AppDatabase db;
-  final LocaleController locale;
-  final ThemeController theme;
   final ReadingSettings reading;
   final LessonPackLoader loadLessonPack;
   final CatalogLoader loadCatalog;
@@ -165,56 +161,15 @@ class DecksPage extends StatefulWidget {
   final AnkiImportService? ankiImport;
   final DateTime Function() now;
   final Random? random;
-  final UrlOpener openUrl;
 
   @override
   State<DecksPage> createState() => _DecksPageState();
 }
 
-class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
-  late final _controller = DecksController(
-    DeckService(widget.db),
-    ImportService(widget.db),
-    DailyQueueService(widget.db, now: widget.now),
-  )..load();
+class _DecksPageState extends State<DecksPage> {
+  DecksController get _controller => widget.controller;
 
-  Timer? _midnight;
   bool _readingApkg = false;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-    _scheduleMidnightReload();
-  }
-
-  @override
-  void dispose() {
-    _midnight?.cancel();
-    WidgetsBinding.instance.removeObserver(this);
-    _controller.dispose();
-    super.dispose();
-  }
-
-  /// DAY-08/DAY-09: o app pode ter ficado em segundo plano na virada do dia.
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      _controller.load();
-      _scheduleMidnightReload();
-    }
-  }
-
-  /// DAY-09: com o app aberto, a contagem muda à meia-noite.
-  void _scheduleMidnightReload() {
-    _midnight?.cancel();
-    final now = widget.now();
-    final tomorrow = DateTime(now.year, now.month, now.day + 1);
-    _midnight = Timer(tomorrow.difference(now) + const Duration(seconds: 1), () {
-      _controller.load();
-      _scheduleMidnightReload();
-    });
-  }
 
   Future<void> _createDeck() => createDeck(context, _controller);
 
@@ -266,35 +221,6 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
         },
       );
 
-  /// LES-01: a lista de lições. Ao voltar, a revisão do dia pode ter mudado.
-  Future<void> _openLessons() async {
-    await Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => LessonsPage(
-        db: widget.db,
-        reading: widget.reading,
-        loadPack: widget.loadLessonPack,
-        now: widget.now,
-        random: widget.random,
-        openUrl: widget.openUrl,
-      ),
-    ));
-    await _controller.load();
-  }
-
-  /// NAV-01: a tela de kana. Ao voltar, a lista mostra o deck adicionado por ela.
-  Future<void> _openKana() async {
-    await Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => KanaPage(
-        db: widget.db,
-        reading: widget.reading,
-        loadCatalog: widget.loadCatalog,
-        now: widget.now,
-        random: widget.random,
-      ),
-    ));
-    await _controller.load();
-  }
-
   /// CAT-01: o catálogo. Ao voltar, a lista mostra os decks adicionados.
   Future<void> _openCatalog() async {
     await Navigator.of(context).push(MaterialPageRoute<void>(
@@ -331,17 +257,8 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
         bottom: _readingApkg
             ? const PreferredSize(preferredSize: Size.fromHeight(4), child: LinearProgressIndicator())
             : null,
+        // LOBBY-08: só o que é de decks; Lições, Kana e Configurações ficam na navegação.
         actions: [
-          IconButton(
-            icon: const Icon(Icons.school),
-            tooltip: l.lessonsTitle,
-            onPressed: _openLessons,
-          ),
-          IconButton(
-            icon: const Icon(Icons.translate),
-            tooltip: l.kanaTitle,
-            onPressed: _openKana,
-          ),
           IconButton(
             icon: const Icon(Icons.file_open),
             tooltip: l.importDeck,
@@ -351,21 +268,6 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
             icon: const Icon(Icons.library_add),
             tooltip: l.catalogTitle,
             onPressed: _openCatalog,
-          ),
-          IconButton(
-            icon: const Icon(Icons.settings),
-            tooltip: l.settings,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => SettingsPage(
-                  locale: widget.locale,
-                  theme: widget.theme,
-                  reading: widget.reading,
-                  loadLessonPack: widget.loadLessonPack,
-                  loadCatalog: widget.loadCatalog,
-                ),
-              ),
-            ),
           ),
         ],
       ),

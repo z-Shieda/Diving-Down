@@ -3,15 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../support/navigation.dart';
 import 'app_harness.dart';
 
 void main() {
   setUp(resetPrefs);
-
-  Future<void> openSettings(WidgetTester tester) async {
-    await tester.tap(find.byTooltip('Configurações'));
-    await tester.pumpAndSettle();
-  }
 
   bool switchValue(WidgetTester tester, String label) =>
       tester.widget<SwitchListTile>(find.widgetWithText(SwitchListTile, label)).value;

@@ -2,10 +2,14 @@ import 'package:diving_down/data/database.dart';
 import 'package:diving_down/domain/card_service.dart';
 import 'package:diving_down/domain/deck_service.dart';
 import 'package:diving_down/domain/review_service.dart';
+import 'package:diving_down/ui/catalog_page.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'app_harness.dart';
+import 'catalog_page_test.dart' show waitFor;
+import 'import_export_test.dart' show FakeDeckFiles;
 
 /// Abre o formulário de criar deck, preenche e toca em Salvar.
 Future<void> submitDeck(WidgetTester tester, String name, {String? language}) async {
@@ -178,5 +182,39 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('1 para hoje'), findsOneWidget);
+  });
+
+  testWidgets('LOBBY-08 barra do Decks só com Importar e Catálogo', (tester) async {
+    for (final platform in [TargetPlatform.android, TargetPlatform.windows]) {
+      debugDefaultTargetPlatformOverride = platform;
+      try {
+        final files = FakeDeckFiles();
+        await pumpApp(tester, openDb(), files: files);
+
+        final bar = find.byType(AppBar);
+        final tooltips = [
+          for (final b in tester.widgetList<IconButton>(find.descendant(of: bar, matching: find.byType(IconButton))))
+            b.tooltip,
+        ];
+        expect(tooltips, ['Importar', 'Conteúdo pronto'], reason: platform.name);
+        for (final gone in ['Lições', 'Kana', 'Configurações']) {
+          expect(find.descendant(of: bar, matching: find.byTooltip(gone)), findsNothing, reason: '${platform.name}: $gone');
+        }
+
+        // Importar abre a escolha do arquivo; cancelar não muda nada.
+        await tester.tap(find.descendant(of: bar, matching: find.byTooltip('Importar')));
+        await tester.pumpAndSettle();
+        expect(files.opened, 1, reason: platform.name);
+
+        // Catálogo abre o conteúdo pronto.
+        await tester.tap(find.descendant(of: bar, matching: find.byTooltip('Conteúdo pronto')));
+        await tester.pump();
+        await waitFor(tester, find.text('Kanji básicos'));
+        expect(find.byType(CatalogPage), findsOneWidget, reason: platform.name);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 }

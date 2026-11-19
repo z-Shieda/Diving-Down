@@ -3,19 +3,16 @@ import 'dart:io';
 import 'package:diving_down/data/database.dart';
 import 'package:diving_down/domain/card_service.dart';
 import 'package:diving_down/domain/deck_service.dart';
+import 'package:diving_down/ui/home_shell.dart';
 import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/navigation.dart';
 import 'app_harness.dart';
 
 /// Brilho do tema aplicado na tela em que [screenText] aparece.
 Brightness brightnessOn(WidgetTester tester, String screenText) =>
     Theme.of(tester.element(find.text(screenText))).brightness;
-
-Future<void> openSettings(WidgetTester tester) async {
-  await tester.tap(find.byTooltip('Configurações'));
-  await tester.pumpAndSettle();
-}
 
 Future<void> choose(WidgetTester tester, String option) async {
   await tester.tap(find.text(option));
@@ -68,6 +65,7 @@ void main() {
 
     expect(brightnessOn(tester, 'Configurações'), Brightness.light);
     await goBack(tester);
+    await openTab(tester, HomeTab.decks);
     expect(brightnessOn(tester, 'Meus decks'), Brightness.light);
   });
 
@@ -81,6 +79,7 @@ void main() {
 
     expect(brightnessOn(tester, 'Configurações'), Brightness.dark);
     await goBack(tester);
+    await openTab(tester, HomeTab.decks);
     expect(brightnessOn(tester, 'Meus decks'), Brightness.dark);
   });
 
@@ -164,6 +163,7 @@ void main() {
     await openSettings(tester);
     expectDarkBackground(tester, find.text('Idioma da interface'), 'configurações');
     await goBack(tester);
+    await openTab(tester, HomeTab.decks);
 
     // Cartões e o formulário de cartão.
     await tester.tap(find.text('Japonês N5'));
