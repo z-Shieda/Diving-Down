@@ -104,7 +104,7 @@ O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Cat�
 6. IF o total de cartões para hoje é 0 THEN the system SHALL mostrar "Nada para revisar hoje" sem o botão "Revisar". <!-- LOBBY-15 -->
 7. WHEN o usuário volta ao lobby depois de revisar, criar, importar ou apagar um deck THEN the system SHALL mostrar o total e o resumo de decks atualizados. <!-- LOBBY-16 -->
 8. The system SHALL mostrar abaixo do total de hoje, numa linha, cada deck com cartões para hoje e o seu número, na ordem de Meus decks, separados por " · ", cortando com "…" o que não couber. <!-- LOBBY-48 -->
-9. The system SHALL mostrar junto do total de hoje uma barra preenchida na fração revisados hoje ÷ (revisados hoje + para hoje), em que "revisados hoje" é o número de cartões distintos com revisão registrada no dia local; sem nenhum dos dois, a barra fica vazia. <!-- LOBBY-49 -->
+9. The system SHALL mostrar junto do total de hoje uma barra preenchida na fração revisados hoje ÷ (revisados hoje + para hoje), em que "revisados hoje" é o número de cartões distintos com revisão da agenda registrada no dia local, sem contar o treino livre (`isPractice`); sem nenhum dos dois, a barra fica vazia. <!-- LOBBY-49 --> <!-- 2026-11-18 -->
 
 **Independent Test**: Com dois decks com cartões vencidos, tocar em Revisar, terminar o primeiro e seguir para o segundo.
 
