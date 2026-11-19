@@ -342,8 +342,9 @@ T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes de C20 a C22 passam e o atalho de fala aciona C23 a C25 pelo lobby
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de C20 a C22 passam e o atalho de fala aciona C23 a C25 pelo lobby
+- [x] Teste de C30 nasce aqui com as atividades (o kanji do dia entra na T18)
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick
@@ -398,6 +399,7 @@ T16 → T17 → T18 → T19 → T20
 **Done when**:
 
 - [ ] Testes de C36, C39 e C42 passam
+- [ ] Teste de C30 (`test/ui/lobby_activities_test.dart`) ganha a asserção do cartão do kanji do dia sem decks
 - [ ] Gate check passes: `flutter test -r github`
 
 **Tests**: widget

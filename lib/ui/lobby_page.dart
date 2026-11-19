@@ -13,6 +13,7 @@ import 'deck_actions.dart';
 import 'decks_page.dart';
 import 'home_shell.dart';
 import 'lessons_page.dart';
+import 'lobby_activities.dart';
 import 'lobby_decks.dart';
 import 'lobby_review.dart';
 import 'lobby_today.dart';
@@ -142,7 +143,7 @@ class _LobbyPageState extends State<LobbyPage> {
                   onImport: _readingApkg ? null : _import,
                   onCreate: () => createDeck(context, _controller),
                 )
-              else ...[
+              else
                 LobbyToday(
                   summary: summary,
                   progress: _progress,
@@ -155,6 +156,29 @@ class _LobbyPageState extends State<LobbyPage> {
                     random: widget.random,
                   ),
                 ),
+              // LOBBY-20, LOBBY-30: as atividades aparecem também sem decks.
+              LobbyActivities(
+                onLessons: () => widget.onSelectTab(HomeTab.lessons),
+                onKana: () => widget.onSelectTab(HomeTab.kana),
+                onKanaQuiz: () => openKanaQuiz(
+                  context,
+                  db: widget.db,
+                  loadCatalog: widget.loadCatalog,
+                  now: widget.now,
+                  random: widget.random,
+                ),
+                onSpeak: decks == null
+                    ? null
+                    : () => pickJapaneseDeckAndSpeak(
+                          context,
+                          decks,
+                          db: widget.db,
+                          reading: widget.reading,
+                          loadCatalog: widget.loadCatalog,
+                          random: widget.random,
+                        ),
+              ),
+              if (summary != null && summary.topDecks.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 LobbyDecks(
                   summary: summary,
