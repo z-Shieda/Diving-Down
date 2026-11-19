@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../data/database.dart' hide Card;
 import '../domain/anki/anki_import_service.dart';
 import '../domain/anki/apkg_reader.dart';
+import '../domain/daily_progress.dart';
 import '../domain/lobby_summary.dart';
 import '../l10n/app_localizations.dart';
 import 'catalog_page.dart';
@@ -12,6 +13,7 @@ import 'deck_actions.dart';
 import 'decks_page.dart';
 import 'home_shell.dart';
 import 'lessons_page.dart';
+import 'lobby_today.dart';
 import 'settings_page.dart';
 
 /// O Início: cabeçalho, boas-vindas ou revisão de hoje e Meus decks
@@ -54,6 +56,8 @@ class _LobbyPageState extends State<LobbyPage> {
   DecksController get _controller => widget.controller;
 
   bool _readingApkg = false;
+
+  late final _progress = DailyProgress(widget.db, now: widget.now);
 
   /// LOBBY-27: o Catálogo; ao voltar, o Início mostra os decks adicionados.
   Future<void> _openCatalog() async {
@@ -136,12 +140,10 @@ class _LobbyPageState extends State<LobbyPage> {
                   onCreate: () => createDeck(context, _controller),
                 )
               else
-                ListTile(
-                  title: Text(l.lobbyToday),
-                  trailing: Text(
-                    '${LobbySummary(decks, _controller.dueToday).totalToday}',
-                    key: const ValueKey('lobby-total'),
-                  ),
+                LobbyToday(
+                  summary: LobbySummary(decks, _controller.dueToday),
+                  progress: _progress,
+                  onReview: () {},
                 ),
             ],
           ),
