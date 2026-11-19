@@ -128,7 +128,7 @@ class _ReviewPageState extends State<ReviewPage> {
           Text(l.score(widget.session.correctCount, widget.session.wrongCount),
               style: text.titleLarge),
           const SizedBox(height: 24),
-          FilledButton(onPressed: () => Navigator.of(context).pop(), child: Text(l.done)),
+          FilledButton(onPressed: () => Navigator.of(context).pop(true), child: Text(l.done)),
         ],
       );
 

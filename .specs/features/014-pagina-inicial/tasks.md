@@ -214,9 +214,9 @@ T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Teste "startDeckReview devolve true ao concluir e false ao sair no meio" passa (base de C12 e C14)
-- [ ] Testes atuais da revisão passam
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Teste "startDeckReview devolve true ao concluir e false ao sair no meio" passa (base de C12 e C14)
+- [x] Testes atuais da revisão passam
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick

@@ -15,8 +15,9 @@ import 'settings_page.dart';
 /// DAY-01: revisa a fila do dia do deck [deckId]. Com a fila vazia, oferece o
 /// treino livre com todos os cartões (DAY-04, DAY-05). REV-01: sem cartões a
 /// [ReviewSession] recusa e a tela mostra o motivo. Usado pela lista de
-/// cartões e pela tela de kana (DECK-03).
-Future<void> startDeckReview(
+/// cartões e pela tela de kana (DECK-03). Devolve `true` só quando a sessão
+/// terminou e o usuário tocou em "Concluir" (LOBBY-12, LOBBY-14).
+Future<bool> startDeckReview(
   BuildContext context, {
   required AppDatabase db,
   required int deckId,
@@ -36,16 +37,17 @@ Future<void> startDeckReview(
     );
   } on RuleError catch (e) {
     messenger.showSnackBar(SnackBar(content: Text(ruleMessage(l, e))));
-    return;
+    return false;
   }
-  if (!context.mounted) return;
-  if (practice && !await _confirmPractice(context)) return;
-  if (!context.mounted) return;
-  await Navigator.of(context).push(
-    MaterialPageRoute<void>(
+  if (!context.mounted) return false;
+  if (practice && !await _confirmPractice(context)) return false;
+  if (!context.mounted) return false;
+  final finished = await Navigator.of(context).push<bool>(
+    MaterialPageRoute<bool>(
       builder: (_) => ReviewPage(db: db, session: session, reading: reading, practice: practice, now: now),
     ),
   );
+  return finished ?? false;
 }
 
 /// DAY-04: avisa que não há nada para hoje e oferece o treino livre.
