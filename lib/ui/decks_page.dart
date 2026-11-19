@@ -11,25 +11,18 @@ import '../data/database.dart';
 import '../domain/anki/anki_collection.dart';
 import '../domain/anki/anki_import_service.dart';
 import '../domain/anki/apkg_reader.dart';
-import '../domain/card_service.dart';
 import '../domain/daily_queue_service.dart';
 import '../domain/deck_service.dart';
 import '../domain/export_service.dart';
 import '../domain/import_service.dart';
-import '../domain/lessons/lesson_file.dart';
-import '../domain/lessons/lesson_import_service.dart';
 import '../domain/rule_error.dart';
-import '../domain/speech/speaking_round.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
-import 'anki_import_page.dart';
-import 'cards_page.dart';
+import 'deck_actions.dart';
 import 'catalog_page.dart';
 import 'kana_page.dart';
 import 'lessons_page.dart';
-import 'review_page.dart';
 import 'settings_page.dart';
-import 'speaking_page.dart';
 
 /// Nome do idioma do deck na língua da interface.
 String languageLabel(AppLocalizations l, DeckLanguage language) => switch (language) {
@@ -223,12 +216,7 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
     });
   }
 
-  Future<void> _createDeck() async {
-    await showDialog<void>(
-      context: context,
-      builder: (_) => DeckFormDialog(onSave: _controller.create),
-    );
-  }
+  Future<void> _createDeck() => createDeck(context, _controller);
 
   Future<void> _renameDeck(Deck deck) async {
     await showDialog<void>(
@@ -250,15 +238,8 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
     );
   }
 
-  /// DAY-08: a contagem do dia muda com a revisão e com os cartões editados.
-  Future<void> _openDeck(Deck deck) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => CardsPage(db: widget.db, deck: deck, reading: widget.reading, now: widget.now, random: widget.random),
-      ),
-    );
-    if (mounted) await _controller.load();
-  }
+  Future<void> _openDeck(Deck deck) => openDeck(context, deck,
+      controller: _controller, db: widget.db, reading: widget.reading, now: widget.now, random: widget.random);
 
   /// EXP-01: grava o arquivo do deck onde o usuário escolher.
   Future<void> _exportDeck(Deck deck) async {
@@ -271,64 +252,19 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
     }
   }
 
-  /// EXP-02/EXP-03: lê o arquivo escolhido; cancelar não muda nada.
-  Future<void> _importDeck() async {
-    final l = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    final file = await widget.files.open();
-    if (file == null || !mounted) return;
-    if (ApkgReader.isApkg(file.name)) return _importApkg(file.bytes);
-    String message;
-    try {
-      final contents = utf8.decode(file.bytes, allowMalformed: true);
-      if (LessonFile.isLessonFile(contents)) {
-        // LFILE-01 a LFILE-04: a lição vai para o fim da lista de lições.
-        final pack = await widget.loadLessonPack();
-        final lesson = await LessonImportService(widget.db, pack, now: widget.now).importLesson(contents);
-        message = l.lessonImported(lesson.title);
-      } else {
-        message = l.deckImported((await _controller.importFile(contents)).name);
-      }
-    } on RuleError catch (e) {
-      message = ruleMessage(l, e);
-    }
-    messenger.showSnackBar(SnackBar(content: Text(message)));
-  }
-
-  /// ANKI-01, ANKI-05, ANKI-06: a tela de importação só abre com o que importar.
-  /// IMP-02: durante a leitura, "Importar" fica desativado.
-  /// IMP-03: no fim, mostra o resultado e os decks novos.
-  Future<void> _importApkg(Uint8List bytes) async {
-    final l = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    final navigator = Navigator.of(context);
-    final service = widget.ankiImport ?? AnkiImportService(widget.db, now: widget.now);
-    final AnkiCollection collection;
-    final List<AnkiNoteTypePreview> previews;
-    setState(() => _readingApkg = true);
-    try {
-      collection = await widget.readApkg(bytes);
-      previews = service.preview(collection);
-    } on RuleError catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(ruleMessage(l, e))));
-      return;
-    } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(l.ankiImportFailed)));
-      return;
-    } finally {
-      if (mounted) setState(() => _readingApkg = false);
-    }
-    final result = await navigator.push<AnkiImportResult>(
-      MaterialPageRoute(
-        builder: (_) => AnkiImportPage(collection: collection, previews: previews, service: service),
-      ),
-    );
-    if (result == null || !mounted) return;
-    await _controller.load();
-    messenger.showSnackBar(
-      SnackBar(content: Text(l.ankiImportResult(result.cards, result.decks, result.ignored))),
-    );
-  }
+  Future<void> _importDeck() => importDeckFile(
+        context,
+        controller: _controller,
+        db: widget.db,
+        files: widget.files,
+        loadLessonPack: widget.loadLessonPack,
+        readApkg: widget.readApkg,
+        ankiImport: widget.ankiImport,
+        now: widget.now,
+        onReading: (reading) {
+          if (mounted) setState(() => _readingApkg = reading);
+        },
+      );
 
   /// LES-01: a lista de lições. Ao voltar, a revisão do dia pode ter mudado.
   Future<void> _openLessons() async {
@@ -367,28 +303,8 @@ class _DecksPageState extends State<DecksPage> with WidgetsBindingObserver {
     await _controller.load();
   }
 
-  /// FALA-03 a FALA-05: a rodada de fala com os cartões elegíveis, ou o aviso
-  /// quando não há nenhum.
-  Future<void> _speak(Deck deck) async {
-    final l = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    final navigator = Navigator.of(context);
-    final eligible = await CardService(widget.db).speakableCards(deck.id);
-    if (eligible.isEmpty) {
-      messenger.showSnackBar(SnackBar(content: Text(l.speakNoEligible)));
-      return;
-    }
-    final kanji = await catalogKanjiOf(deck, widget.loadCatalog);
-    if (!mounted) return;
-    await navigator.push(MaterialPageRoute<void>(
-      builder: (_) => SpeakingPage(
-        deck: deck,
-        round: SpeakingRound.start(eligible, random: widget.random, kanji: kanji),
-        reading: widget.reading,
-        kanji: kanji,
-      ),
-    ));
-  }
+  Future<void> _speak(Deck deck) => startSpeaking(context, deck,
+      db: widget.db, reading: widget.reading, loadCatalog: widget.loadCatalog, random: widget.random);
 
   /// EDIT-05: só apaga depois da confirmação.
   Future<void> _deleteDeck(Deck deck) async {

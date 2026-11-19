@@ -1,0 +1,200 @@
+import 'dart:convert';
+import 'dart:math';
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+
+import '../data/database.dart';
+import '../domain/anki/anki_collection.dart';
+import '../domain/anki/anki_import_service.dart';
+import '../domain/anki/apkg_reader.dart';
+import '../domain/card_service.dart';
+import '../domain/lessons/lesson_file.dart';
+import '../domain/lessons/lesson_import_service.dart';
+import '../domain/rule_error.dart';
+import '../domain/speech/speaking_round.dart';
+import '../l10n/app_localizations.dart';
+import '../l10n/rule_messages.dart';
+import 'anki_import_page.dart';
+import 'cards_page.dart';
+import 'catalog_page.dart';
+import 'decks_page.dart';
+import 'lessons_page.dart';
+import 'review_page.dart';
+import 'settings_page.dart';
+import 'speaking_page.dart';
+
+// Ações de deck usadas pela aba Decks e pelo lobby.
+
+/// DECK-01: o formulário de criar deck.
+Future<void> createDeck(BuildContext context, DecksController controller) async {
+  await showDialog<void>(
+    context: context,
+    builder: (_) => DeckFormDialog(onSave: controller.create),
+  );
+}
+
+/// DAY-08: a contagem do dia muda com a revisão e com os cartões editados.
+Future<void> openDeck(
+  BuildContext context,
+  Deck deck, {
+  required DecksController controller,
+  required AppDatabase db,
+  required ReadingSettings reading,
+  DateTime Function() now = DateTime.now,
+  Random? random,
+}) async {
+  await Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => CardsPage(db: db, deck: deck, reading: reading, now: now, random: random),
+    ),
+  );
+  if (context.mounted) await controller.load();
+}
+
+/// EXP-02/EXP-03: lê o arquivo escolhido; cancelar não muda nada.
+/// [onReading] avisa quando a leitura do `.apkg` começa e termina (IMP-02).
+Future<void> importDeckFile(
+  BuildContext context, {
+  required DecksController controller,
+  required AppDatabase db,
+  required DeckFiles files,
+  required LessonPackLoader loadLessonPack,
+  required ApkgRead readApkg,
+  required void Function(bool reading) onReading,
+  AnkiImportService? ankiImport,
+  DateTime Function() now = DateTime.now,
+}) async {
+  final l = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final file = await files.open();
+  if (file == null || !context.mounted) return;
+  if (ApkgReader.isApkg(file.name)) {
+    return _importApkg(
+      context,
+      file.bytes,
+      controller: controller,
+      service: ankiImport ?? AnkiImportService(db, now: now),
+      readApkg: readApkg,
+      onReading: onReading,
+    );
+  }
+  String message;
+  try {
+    final contents = utf8.decode(file.bytes, allowMalformed: true);
+    if (LessonFile.isLessonFile(contents)) {
+      // LFILE-01 a LFILE-04: a lição vai para o fim da lista de lições.
+      final pack = await loadLessonPack();
+      final lesson = await LessonImportService(db, pack, now: now).importLesson(contents);
+      message = l.lessonImported(lesson.title);
+    } else {
+      message = l.deckImported((await controller.importFile(contents)).name);
+    }
+  } on RuleError catch (e) {
+    message = ruleMessage(l, e);
+  }
+  messenger.showSnackBar(SnackBar(content: Text(message)));
+}
+
+/// ANKI-01, ANKI-05, ANKI-06: a tela de importação só abre com o que importar.
+/// IMP-02: durante a leitura, "Importar" fica desativado.
+/// IMP-03: no fim, mostra o resultado e os decks novos.
+Future<void> _importApkg(
+  BuildContext context,
+  Uint8List bytes, {
+  required DecksController controller,
+  required AnkiImportService service,
+  required ApkgRead readApkg,
+  required void Function(bool reading) onReading,
+}) async {
+  final l = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final navigator = Navigator.of(context);
+  final AnkiCollection collection;
+  final List<AnkiNoteTypePreview> previews;
+  onReading(true);
+  try {
+    collection = await readApkg(bytes);
+    previews = service.preview(collection);
+  } on RuleError catch (e) {
+    messenger.showSnackBar(SnackBar(content: Text(ruleMessage(l, e))));
+    return;
+  } catch (_) {
+    messenger.showSnackBar(SnackBar(content: Text(l.ankiImportFailed)));
+    return;
+  } finally {
+    onReading(false);
+  }
+  final result = await navigator.push<AnkiImportResult>(
+    MaterialPageRoute(
+      builder: (_) => AnkiImportPage(collection: collection, previews: previews, service: service),
+    ),
+  );
+  if (result == null || !context.mounted) return;
+  await controller.load();
+  messenger.showSnackBar(
+    SnackBar(content: Text(l.ankiImportResult(result.cards, result.decks, result.ignored))),
+  );
+}
+
+/// FALA-03 a FALA-05: a rodada de fala com os cartões elegíveis, ou o aviso
+/// quando não há nenhum.
+Future<void> startSpeaking(
+  BuildContext context,
+  Deck deck, {
+  required AppDatabase db,
+  required ReadingSettings reading,
+  required CatalogLoader loadCatalog,
+  Random? random,
+}) async {
+  final l = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final navigator = Navigator.of(context);
+  final eligible = await CardService(db).speakableCards(deck.id);
+  if (eligible.isEmpty) {
+    messenger.showSnackBar(SnackBar(content: Text(l.speakNoEligible)));
+    return;
+  }
+  final kanji = await catalogKanjiOf(deck, loadCatalog);
+  if (!context.mounted) return;
+  await navigator.push(MaterialPageRoute<void>(
+    builder: (_) => SpeakingPage(
+      deck: deck,
+      round: SpeakingRound.start(eligible, random: random, kanji: kanji),
+      reading: reading,
+      kanji: kanji,
+    ),
+  ));
+}
+
+/// LOBBY-23 a LOBBY-25: a rodada de fala a partir de [decks]. Um deck em
+/// japonês abre direto; vários pedem a escolha; nenhum mostra o aviso.
+Future<void> pickJapaneseDeckAndSpeak(
+  BuildContext context,
+  List<Deck> decks, {
+  required AppDatabase db,
+  required ReadingSettings reading,
+  required CatalogLoader loadCatalog,
+  Random? random,
+}) async {
+  final l = AppLocalizations.of(context);
+  final japanese = [for (final d in decks) if (d.language == DeckLanguage.ja) d];
+  if (japanese.isEmpty) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.lobbyNoJapaneseDeck)));
+    return;
+  }
+  final deck = japanese.length == 1
+      ? japanese.single
+      : await showDialog<Deck>(
+          context: context,
+          builder: (context) => SimpleDialog(
+            title: Text(l.lobbyChooseDeck),
+            children: [
+              for (final d in japanese)
+                SimpleDialogOption(onPressed: () => Navigator.of(context).pop(d), child: Text(d.name)),
+            ],
+          ),
+        );
+  if (deck == null || !context.mounted) return;
+  await startSpeaking(context, deck, db: db, reading: reading, loadCatalog: loadCatalog, random: random);
+}

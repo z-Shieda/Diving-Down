@@ -195,9 +195,9 @@ T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Todos os testes atuais do Decks passam sem mudança
-- [ ] Testes de C23, C24 e C25 passam
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Todos os testes atuais do Decks passam sem mudança
+- [x] Testes de C23, C24 e C25 passam
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick
