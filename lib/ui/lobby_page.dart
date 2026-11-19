@@ -13,6 +13,7 @@ import 'deck_actions.dart';
 import 'decks_page.dart';
 import 'home_shell.dart';
 import 'lessons_page.dart';
+import 'lobby_decks.dart';
 import 'lobby_review.dart';
 import 'lobby_today.dart';
 import 'settings_page.dart';
@@ -91,6 +92,7 @@ class _LobbyPageState extends State<LobbyPage> {
       builder: (context, _) {
         final now = widget.now();
         final decks = _controller.decks;
+        final summary = decks == null ? null : LobbySummary(decks, _controller.dueToday);
         return Scaffold(
           appBar: AppBar(
             title: Text(
@@ -128,7 +130,7 @@ class _LobbyPageState extends State<LobbyPage> {
             padding: EdgeInsets.symmetric(horizontal: usesSideNavigation ? 40 : 20, vertical: 8),
             children: [
               // LOBBY-40: carregando, o indicador fica no lugar de Hoje e Meus decks.
-              if (decks == null)
+              if (decks == null || summary == null)
                 const Padding(
                   padding: EdgeInsets.all(24),
                   child: Center(child: CircularProgressIndicator()),
@@ -140,9 +142,9 @@ class _LobbyPageState extends State<LobbyPage> {
                   onImport: _readingApkg ? null : _import,
                   onCreate: () => createDeck(context, _controller),
                 )
-              else
+              else ...[
                 LobbyToday(
-                  summary: LobbySummary(decks, _controller.dueToday),
+                  summary: summary,
                   progress: _progress,
                   onReview: () => reviewChain(
                     context,
@@ -153,6 +155,21 @@ class _LobbyPageState extends State<LobbyPage> {
                     random: widget.random,
                   ),
                 ),
+                const SizedBox(height: 16),
+                LobbyDecks(
+                  summary: summary,
+                  onOpen: (deck) => openDeck(
+                    context,
+                    deck,
+                    controller: _controller,
+                    db: widget.db,
+                    reading: widget.reading,
+                    now: widget.now,
+                    random: widget.random,
+                  ),
+                  onSeeAll: () => widget.onSelectTab(HomeTab.decks),
+                ),
+              ],
             ],
           ),
         );

@@ -1,0 +1,119 @@
+import 'package:flutter/material.dart';
+
+import '../data/database.dart' hide Card;
+import '../domain/lobby_summary.dart';
+import '../l10n/app_localizations.dart';
+import 'home_shell.dart';
+
+/// Meus decks no Início: até 5 decks com os cartões para hoje, "Ver todos"
+/// com mais de 5 (LOBBY-17 a LOBBY-19, LOBBY-41, LOBBY-50).
+class LobbyDecks extends StatelessWidget {
+  const LobbyDecks({super.key, required this.summary, required this.onOpen, required this.onSeeAll});
+
+  final LobbySummary summary;
+  final void Function(Deck deck) onOpen;
+  final VoidCallback onSeeAll;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final decks = summary.topDecks;
+    return Column(
+      key: const ValueKey('lobby-decks'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(l.decksTitle, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
+            ),
+            if (summary.hasMore) TextButton(onPressed: onSeeAll, child: Text(l.lobbySeeAll)),
+          ],
+        ),
+        const SizedBox(height: 4),
+        // No Windows uma lista; no celular, cartões lado a lado.
+        if (usesSideNavigation)
+          Card.outlined(
+            margin: EdgeInsets.zero,
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                for (final (i, deck) in decks.indexed) ...[
+                  if (i > 0) const Divider(height: 1),
+                  InkWell(
+                    onTap: () => onOpen(deck),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                      child: Row(
+                        children: [
+                          Expanded(child: Text(deck.name, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                          const SizedBox(width: 12),
+                          _Due(count: summary.dueOf(deck)),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          )
+        else
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final deck in decks)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: SizedBox(
+                      width: 150,
+                      child: Card.outlined(
+                        margin: EdgeInsets.zero,
+                        clipBehavior: Clip.antiAlias,
+                        child: InkWell(
+                          onTap: () => onOpen(deck),
+                          child: Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  deck.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                const SizedBox(height: 4),
+                                _Due(count: summary.dueOf(deck)),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// LOBBY-17: o número para hoje; LOBBY-50: "em dia" quando é 0.
+class _Due extends StatelessWidget {
+  const _Due({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Text(
+      count == 0 ? l.lobbyUpToDate : l.dueToday(count),
+      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+    );
+  }
+}
