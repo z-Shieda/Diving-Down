@@ -9,8 +9,9 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/014-pagina-inicial/design.md`
-**Status**: Draft
-**Approved**: [aguardando o usuário]
+**Status**: Approved
+**Approved**: 2026-11-18 -
+**Settled at approval**: execução com sub-agentes por fase; T19 tema laranja vale para o app inteiro
 **Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build windows --debug; flutter build apk --debug`
 **Run unit**: `flutter test -r github`
 
