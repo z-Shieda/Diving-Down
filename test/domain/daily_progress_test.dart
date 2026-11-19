@@ -26,7 +26,8 @@ void main() {
         createdAt: DateTime(2026, 10, 1),
       ));
 
-  Future<void> answer(int cardId, DateTime at) => ReviewService(db, now: () => at).record(cardId, Grade.good);
+  Future<void> answer(int cardId, DateTime at, {bool practice = false}) =>
+      ReviewService(db, now: () => at).record(cardId, Grade.good, practice: practice);
 
   final now = DateTime(2026, 11, 18, 15);
   Future<int> reviewedToday() => DailyProgress(db, now: () => now).reviewedToday();
@@ -54,6 +55,12 @@ void main() {
     // Cartões de vários decks somam.
     await answer(a2, DateTime(2026, 11, 18, 10));
     await answer(b1, DateTime(2026, 11, 18, 11));
+    expect(await reviewedToday(), 3);
+
+    // Treino livre (isPractice) não conta, nem num cartão ainda não revisado hoje.
+    final b3 = await addCard(deckB);
+    await answer(b3, DateTime(2026, 11, 18, 12), practice: true);
+    await answer(b1, DateTime(2026, 11, 18, 13), practice: true);
     expect(await reviewedToday(), 3);
 
     // Amanhã (depois do "agora") não conta como hoje.

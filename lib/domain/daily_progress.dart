@@ -9,7 +9,7 @@ class DailyProgress {
   final AppDatabase _db;
   final DateTime Function() _now;
 
-  /// Cartões distintos, de todos os decks, com revisão registrada no dia local.
+  /// Cartões distintos, de todos os decks, com revisão da agenda registrada no dia local (sem o treino livre).
   Future<int> reviewedToday() async {
     final now = _now();
     final start = DateTime(now.year, now.month, now.day);
@@ -17,7 +17,8 @@ class DailyProgress {
     final cards = _db.reviews.cardId.count(distinct: true);
     final query = _db.selectOnly(_db.reviews)
       ..addColumns([cards])
-      ..where(_db.reviews.reviewedAt.isBiggerOrEqualValue(start) & _db.reviews.reviewedAt.isSmallerThanValue(end));
+      ..where(_db.reviews.reviewedAt.isBiggerOrEqualValue(start) & _db.reviews.reviewedAt.isSmallerThanValue(end) &
+          _db.reviews.isPractice.equals(false));
     return (await query.getSingle()).read(cards) ?? 0;
   }
 
