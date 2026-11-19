@@ -1,4 +1,5 @@
 import 'package:diving_down/data/database.dart';
+import 'package:diving_down/domain/kanji_of_day.dart';
 import 'package:diving_down/domain/kana/kana_chart.dart';
 import 'package:diving_down/ui/home_shell.dart';
 import 'package:diving_down/ui/kana_page.dart';
@@ -9,11 +10,13 @@ import 'package:diving_down/ui/speaking_page.dart';
 import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/navigation.dart' show scrollLobbyTo;
 import 'app_harness.dart';
 import 'catalog_page_test.dart' show waitFor;
 import 'deck_actions_test.dart' show speakableDeck;
 import 'home_shell_test.dart' show deckWithCards, expectHome, onBoth, selectedTab;
 import 'lessons_page_test.dart' show loadTestPack;
+import 'lobby_kanji_test.dart' show basicKanji, inCard, kanjiCard;
 
 const activities = ['Lições', 'Kana', 'Quiz de kana', 'Rodada de fala'];
 
@@ -27,13 +30,15 @@ Future<void> pumpLobby(WidgetTester tester, AppDatabase db) =>
 
 /// Toca no atalho [label] sem esperar o fim (telas que leem asset de verdade).
 Future<void> tapActivity(WidgetTester tester, String label) async {
+  await scrollLobbyTo(tester, activity(label));
   await tester.tap(activity(label));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 500));
 }
 
 /// As quatro atividades aparecem: duas por linha no celular, uma linha no Windows.
-void expectActivities(WidgetTester tester, TargetPlatform platform) {
+Future<void> expectActivities(WidgetTester tester, TargetPlatform platform) async {
+  await scrollLobbyTo(tester, section);
   for (final label in activities) {
     expect(activity(label), findsOneWidget, reason: label);
   }
@@ -58,7 +63,7 @@ void main() {
       await deckWithCards(db, 'Hiragana', 2);
       await pumpLobby(tester, db);
 
-      expectActivities(tester, platform);
+      await expectActivities(tester, platform);
     });
   });
 
@@ -88,6 +93,8 @@ void main() {
     await onBoth(tester, (platform, db) async {
       await pumpLobby(tester, db);
 
+      await scrollLobbyTo(tester, activity('Quiz de kana'));
+
       await tester.tap(activity('Quiz de kana'));
       await tester.pump();
       await waitFor(tester, find.byType(KanaQuizSetupPage));
@@ -110,6 +117,8 @@ void main() {
       await speakableDeck(db, 'Japonês N5', DeckLanguage.ja);
       await pumpLobby(tester, db);
 
+      await scrollLobbyTo(tester, activity('Rodada de fala'));
+
       await tester.tap(activity('Rodada de fala'));
       await tester.pump();
       await waitFor(tester, find.byType(SpeakingPage));
@@ -125,6 +134,8 @@ void main() {
       await speakableDeck(db, 'Deck EN', DeckLanguage.en);
       await speakableDeck(db, 'Kanji', DeckLanguage.ja);
       await pumpLobby(tester, db);
+
+      await scrollLobbyTo(tester, activity('Rodada de fala'));
 
       await tester.tap(activity('Rodada de fala'));
       await tester.pumpAndSettle();
@@ -147,6 +158,8 @@ void main() {
       await speakableDeck(db, 'Deck EN', DeckLanguage.en);
       await pumpLobby(tester, db);
 
+      await scrollLobbyTo(tester, activity('Rodada de fala'));
+
       await tester.tap(activity('Rodada de fala'));
       await tester.pumpAndSettle();
 
@@ -158,6 +171,8 @@ void main() {
     // Sem nenhum deck, o mesmo aviso.
     await onBoth(tester, (platform, db) async {
       await pumpLobby(tester, db);
+
+      await scrollLobbyTo(tester, activity('Rodada de fala'));
 
       await tester.tap(activity('Rodada de fala'));
       await tester.pumpAndSettle();
@@ -171,12 +186,14 @@ void main() {
     await onBoth(tester, (platform, db) async {
       await pumpLobby(tester, db);
 
+      // O kanji do dia aparece sem decks, com o kanji de hoje.
+      await waitFor(tester, kanjiCard);
+      expect(inCard(KanjiOfDay.pick(basicKanji, DateTime.now()).kanji), findsOneWidget);
       expect(find.text('Boas-vindas! Por onde você quer começar?'), findsOneWidget);
-      expectActivities(tester, platform);
+      await expectActivities(tester, platform);
       // As atividades funcionam sem decks.
       await tapActivity(tester, 'Kana');
       expect(find.byType(KanaPage), findsOneWidget);
-      // O kanji do dia entra com a T18, que acrescenta a asserção aqui.
     });
   });
 }

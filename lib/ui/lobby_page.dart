@@ -16,6 +16,7 @@ import 'home_shell.dart';
 import 'lessons_page.dart';
 import 'lobby_activities.dart';
 import 'lobby_continue.dart';
+import 'lobby_kanji.dart';
 import 'lobby_decks.dart';
 import 'lobby_review.dart';
 import 'lobby_today.dart';
@@ -134,6 +135,8 @@ class _LobbyPageState extends State<LobbyPage> {
           body: ListView(
             padding: EdgeInsets.symmetric(horizontal: usesSideNavigation ? 40 : 20, vertical: 8),
             children: [
+              // LOBBY-36, LOBBY-30: o kanji do dia, com ou sem decks.
+              LobbyKanji(loadCatalog: widget.loadCatalog, now: widget.now, wide: usesSideNavigation),
               // LOBBY-40: carregando, o indicador fica no lugar de Hoje e Meus decks.
               if (decks == null || summary == null)
                 const Padding(

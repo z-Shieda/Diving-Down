@@ -12,6 +12,7 @@ import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../support/navigation.dart' show scrollLobbyTo;
 import 'anki_import_test.dart' show kana, pick;
 import 'app_harness.dart';
 import 'catalog_page_test.dart' show waitFor;
@@ -101,6 +102,7 @@ void main() {
     await onBoth(tester, (platform, db) async {
       await pumpApp(tester, db, startTab: null);
 
+      await scrollLobbyTo(tester, welcomeButton('Criar deck'));
       await tester.tap(welcomeButton('Criar deck'));
       await tester.pumpAndSettle();
 

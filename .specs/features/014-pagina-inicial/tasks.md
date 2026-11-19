@@ -398,9 +398,9 @@ T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes de C36, C39 e C42 passam
-- [ ] Teste de C30 (`test/ui/lobby_activities_test.dart`) ganha a asserção do cartão do kanji do dia sem decks
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de C36, C39 e C42 passam
+- [x] Teste de C30 (`test/ui/lobby_activities_test.dart`) ganha a asserção do cartão do kanji do dia sem decks
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick

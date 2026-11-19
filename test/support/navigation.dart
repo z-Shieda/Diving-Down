@@ -1,4 +1,5 @@
 import 'package:diving_down/ui/home_shell.dart';
+import 'package:diving_down/ui/lobby_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -30,5 +31,12 @@ Future<void> openTab(WidgetTester tester, HomeTab tab) async {
 Future<void> openSettings(WidgetTester tester, {String tooltip = 'Configurações'}) async {
   if (!usesSideNavigation) await openTab(tester, HomeTab.home);
   await tester.tap(find.byTooltip(tooltip));
+  await tester.pumpAndSettle();
+}
+
+/// Rola o Início até [finder] ficar à vista, como o usuário faria antes de tocar.
+Future<void> scrollLobbyTo(WidgetTester tester, Finder finder) async {
+  final scrollable = find.descendant(of: find.byType(LobbyPage), matching: find.byType(Scrollable)).first;
+  await tester.scrollUntilVisible(finder, 100, scrollable: scrollable);
   await tester.pumpAndSettle();
 }

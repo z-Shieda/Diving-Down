@@ -7,12 +7,18 @@ import 'speech_scope.dart';
 
 /// Botões "Ouvir" e "Ouvir devagar" de um texto em japonês.
 class ListenButtons extends StatefulWidget {
-  const ListenButtons({super.key, required this.text, this.platform});
+  const ListenButtons({super.key, required this.text, this.platform, this.showSlow = true, this.style});
 
   final String text;
 
   /// Sistema cujos passos o aviso mostra; padrão `defaultTargetPlatform`.
   final TargetPlatform? platform;
+
+  /// Sem o "Ouvir devagar": o cartão do kanji do dia tem um botão só (LOBBY-39).
+  final bool showSlow;
+
+  /// Aparência dos botões; padrão a do `IconButton`.
+  final ButtonStyle? style;
 
   @override
   State<ListenButtons> createState() => _ListenButtonsState();
@@ -81,14 +87,17 @@ class _ListenButtonsState extends State<ListenButtons> {
           key: const Key('listen-normal'),
           icon: const Icon(Icons.volume_up),
           tooltip: l10n.listen,
+          style: widget.style,
           onPressed: () => _listen(speaker, slow: false),
         ),
-        IconButton(
-          key: const Key('listen-slow'),
-          icon: const Icon(Icons.slow_motion_video),
-          tooltip: l10n.listenSlow,
-          onPressed: () => _listen(speaker, slow: true),
-        ),
+        if (widget.showSlow)
+          IconButton(
+            key: const Key('listen-slow'),
+            icon: const Icon(Icons.slow_motion_video),
+            tooltip: l10n.listenSlow,
+            style: widget.style,
+            onPressed: () => _listen(speaker, slow: true),
+          ),
       ],
     );
   }
