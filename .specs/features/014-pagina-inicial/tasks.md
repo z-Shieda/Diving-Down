@@ -122,8 +122,8 @@ T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes de C37 e C38 passam, incluindo 00:00 e 23:59 do mesmo dia, dia seguinte, troca de horário de verão e a lista real do asset sem repetir em `length` dias seguidos
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de C37 e C38 passam, incluindo 00:00 e 23:59 do mesmo dia, dia seguinte, troca de horário de verão e a lista real do asset sem repetir em `length` dias seguidos
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: unit
 **Gate**: quick
