@@ -7,6 +7,7 @@ import 'package:diving_down/domain/anki/anki_import_service.dart';
 import 'package:diving_down/domain/anki/apkg_reader.dart';
 import 'package:diving_down/ui/app.dart';
 import 'package:diving_down/ui/decks_page.dart';
+import 'package:diving_down/ui/home_shell.dart';
 import 'package:diving_down/ui/lessons_page.dart';
 import 'package:diving_down/ui/settings_page.dart';
 import 'package:drift/native.dart';
@@ -16,6 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/fake_hearer.dart';
 import '../support/fake_speaker.dart';
+import '../support/navigation.dart';
 
 /// Banco em memória, fechado no fim do teste.
 AppDatabase openDb() {
@@ -27,7 +29,9 @@ AppDatabase openDb() {
 /// Lê sem isolate: o relógio falso do teste de tela não espera por `Isolate.run`.
 Future<AnkiCollection> readApkgHere(Uint8List bytes) async => ApkgReader.read(bytes);
 
-/// Abre o app como na primeira vez, com o sistema em [system].
+/// Abre o app como na primeira vez, com o sistema em [system], e vai à aba
+/// [startTab]: os testes anteriores ao lobby partem da lista de decks. Com
+/// `null`, fica na aba em que o app abre.
 Future<void> pumpApp(
   WidgetTester tester,
   AppDatabase db, {
@@ -41,6 +45,7 @@ Future<void> pumpApp(
   UrlOpener openUrl = openExternalUrl,
   FakeSpeaker? speaker,
   FakeHearer? hearer,
+  HomeTab? startTab = HomeTab.decks,
 }) async {
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(DivingDownApp(
@@ -59,6 +64,7 @@ Future<void> pumpApp(
     hearer: hearer ?? FakeHearer(),
   ));
   await tester.pumpAndSettle();
+  if (startTab != null) await openTab(tester, startTab);
 }
 
 /// Zera as configurações guardadas antes de cada teste.

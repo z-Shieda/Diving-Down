@@ -4,10 +4,12 @@ import 'package:diving_down/data/database.dart';
 import 'package:diving_down/domain/lessons/lesson_completion_service.dart';
 import 'package:diving_down/domain/lessons/lesson_file.dart';
 import 'package:diving_down/domain/lessons/lesson_repository.dart';
+import 'package:diving_down/ui/home_shell.dart';
 import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../support/navigation.dart';
 import 'app_harness.dart';
 
 const words = [
@@ -34,7 +36,7 @@ final translationOf = {for (final w in words) w.writing: w.translation};
 /// Abre a lição 1 pela lista de decks e passa pelas 5 palavras até o exercício.
 Future<void> openExercise(WidgetTester tester, AppDatabase db) async {
   await pumpApp(tester, db, loadLessonPack: () async => pack, random: Random(7), now: () => DateTime(2026, 11, 11, 9));
-  await tester.tap(find.byTooltip('Lições'));
+  await tapTab(tester, HomeTab.lessons);
   await tester.pumpAndSettle();
   await tester.tap(find.text('Lição 1 - Básico'));
   await tester.pumpAndSettle();

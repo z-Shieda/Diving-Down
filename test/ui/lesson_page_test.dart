@@ -3,10 +3,12 @@ import 'package:diving_down/domain/lessons/lesson_repository.dart';
 import 'package:diving_down/l10n/app_localizations.dart';
 import 'package:diving_down/ui/lesson_page.dart';
 import 'package:diving_down/ui/settings_page.dart';
+import 'package:diving_down/ui/home_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../support/navigation.dart';
 import 'app_harness.dart';
 
 const lesson = Lesson(title: 'Lição 1 - Cumprimentos', language: 'ja', words: [
@@ -153,7 +155,7 @@ void main() {
     await pumpApp(tester, openDb(),
         loadLessonPack: () async => const LessonPack(lessons: [lesson], sources: []));
 
-    await tester.tap(find.byTooltip('Lições'));
+    await tapTab(tester, HomeTab.lessons);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Lição 1 - Cumprimentos'));
     await tester.pumpAndSettle();

@@ -3,16 +3,18 @@ import 'dart:io';
 import 'package:diving_down/domain/kana/kana_status.dart';
 import 'package:diving_down/ui/decks_page.dart';
 import 'package:diving_down/ui/kana_page.dart';
+import 'package:diving_down/ui/home_shell.dart';
 import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/navigation.dart';
 import 'app_harness.dart';
 import 'catalog_page_test.dart' show waitFor;
 import 'kana_page_test.dart' show chooseSource;
 
-/// Toca em "Kana" (tooltip [tooltip]) na lista de decks e espera a tela.
-Future<void> tapKanaButton(WidgetTester tester, {String tooltip = 'Kana'}) async {
-  await tester.tap(find.byTooltip(tooltip));
+/// Toca na aba Kana e espera a tela.
+Future<void> tapKanaButton(WidgetTester tester) async {
+  await tapTab(tester, HomeTab.kana);
   await tester.pump();
   await waitFor(tester, find.byType(SegmentedButton<KanaSource>));
 }
@@ -62,8 +64,7 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Adicionar deck'));
     await tester.pump();
     await waitFor(tester, find.text('Revisar deck'));
-    await tester.tap(find.byType(BackButton));
-    await tester.pumpAndSettle();
+    await openTab(tester, HomeTab.decks);
 
     expect(find.byType(KanaPage), findsNothing);
     expect(find.descendant(of: find.byType(DecksPage), matching: find.text('Hiragana')), findsOneWidget);

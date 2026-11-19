@@ -5,10 +5,12 @@ import 'package:diving_down/data/database.dart';
 import 'package:diving_down/domain/lessons/lesson_file.dart';
 import 'package:diving_down/domain/lessons/lesson_import_service.dart';
 import 'package:diving_down/domain/lessons/lesson_repository.dart';
+import 'package:diving_down/ui/home_shell.dart';
 import 'package:diving_down/ui/lessons_page.dart' show loadBundledLessonPack;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/navigation.dart';
 import 'app_harness.dart';
 
 /// Pacote de teste: 3 lições com 2, 3 e 1 palavras.
@@ -43,7 +45,7 @@ String lessonFile(String title, int words) => jsonEncode({
     });
 
 Future<void> openLessons(WidgetTester tester) async {
-  await tester.tap(find.byTooltip('Lições'));
+  await tapTab(tester, HomeTab.lessons);
   await tester.pumpAndSettle();
 }
 
@@ -63,7 +65,7 @@ void main() {
     await pumpApp(tester, openDb(), loadLessonPack: loadTestPack);
     await openLessons(tester);
 
-    expect(find.text('Lições'), findsOneWidget);
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Lições')), findsOneWidget);
     const titles = ['Lição 1 - Cumprimentos', 'Lição 2 - Números', 'Lição 3 - Tempo'];
     expect(titlesOnScreen(tester, titles), titles);
     expect(find.descendant(of: tileOf(titles[0]), matching: find.text('2 palavras')), findsOneWidget);
@@ -78,7 +80,7 @@ void main() {
     final second = ((asset['licoes'] as List)[1] as Map<String, Object?>)['titulo'] as String;
 
     await pumpApp(tester, openDb());
-    await tester.tap(find.byTooltip('Lições'));
+    await tapTab(tester, HomeTab.lessons);
     await tester.pump();
     // O asset é lido de verdade, fora do relógio falso.
     for (var i = 0; i < 50 && find.text(first).evaluate().isEmpty; i++) {
@@ -234,7 +236,7 @@ String assetLessonTitle(String file, int index) {
 Future<void> openBundledLessons(WidgetTester tester, AppDatabase db) async {
   final first = assetLessonTitle('pack_ja_v1.json', 0);
   await pumpApp(tester, db);
-  await tester.tap(find.byTooltip('Lições'));
+  await tapTab(tester, HomeTab.lessons);
   await tester.pump();
   for (var i = 0; i < 50 && find.text(first).evaluate().isEmpty; i++) {
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));

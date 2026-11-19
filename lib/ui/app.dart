@@ -14,11 +14,12 @@ import '../domain/speech/speaker.dart';
 import '../l10n/app_localizations.dart';
 import 'decks_page.dart';
 import 'hearer_scope.dart';
+import 'home_shell.dart';
 import 'lessons_page.dart';
 import 'settings_page.dart';
 import 'speech_scope.dart';
 
-/// Raiz do app: abre na lista de decks, na língua escolhida.
+/// Raiz do app: abre na aba Início (LOBBY-01), na língua escolhida.
 class DivingDownApp extends StatelessWidget {
   DivingDownApp({
     super.key,
@@ -86,7 +87,7 @@ class DivingDownApp extends StatelessWidget {
             locale: locale.locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: DecksPage(
+            home: HomeShell(
               db: db,
               locale: locale,
               theme: theme,

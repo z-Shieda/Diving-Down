@@ -233,8 +233,8 @@ T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes de C1 a C6, C16 e C43 passam (Android e Windows por `debugDefaultTargetPlatformOverride`)
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug; flutter build apk --debug`
+- [x] Testes de C1 a C6, C16 e C43 passam (Android e Windows por `debugDefaultTargetPlatformOverride`)
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug; flutter build apk --debug`
 
 **Tests**: widget
 **Gate**: build
