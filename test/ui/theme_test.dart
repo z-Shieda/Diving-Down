@@ -9,6 +9,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/navigation.dart';
 import 'app_harness.dart';
+import 'catalog_page_test.dart' show waitFor;
+import 'home_shell_test.dart' show deckWithCards, onBoth;
+import 'lessons_page_test.dart' show loadTestPack;
 
 /// Brilho do tema aplicado na tela em que [screenText] aparece.
 Brightness brightnessOn(WidgetTester tester, String screenText) =>
@@ -43,8 +46,75 @@ void expectDarkBackground(WidgetTester tester, Finder target, String where) {
 Finder inDialog(String text) =>
     find.descendant(of: find.byType(AlertDialog), matching: find.text(text));
 
+/// As cores de um tema, tiradas das capturas da 014.
+typedef Palette = ({int bg, int card, int border, int tile, int primary, int ink, int track});
+
+const lightPalette = (
+  bg: 0xFFFBF7F0,
+  card: 0xFFFFFFFF,
+  border: 0xFFEADFCF,
+  tile: 0xFFF3E9DA,
+  primary: 0xFFC2410C,
+  ink: 0xFF231F1A,
+  track: 0xFFEFE4D3,
+);
+const darkPalette = (
+  bg: 0xFF1A1612,
+  card: 0xFF241E18,
+  border: 0xFF3A3128,
+  tile: 0xFF2C241C,
+  primary: 0xFFEE7F3E,
+  ink: 0xFFF7F1E8,
+  track: 0xFF3A3128,
+);
+
+/// O Início pintado com [p]: fundo, cartões, atalhos, "Revisar", barra e kanji.
+Future<void> expectLobbyColors(WidgetTester tester, TargetPlatform platform, Palette p, String where) async {
+  final glyph = find.byKey(const ValueKey('lobby-kanji-glyph'));
+  await scrollLobbyTo(tester, glyph);
+  final theme = Theme.of(tester.element(glyph));
+  expect(theme.scaffoldBackgroundColor, Color(p.bg), reason: '$where: fundo');
+  expect(theme.colorScheme.surface, Color(p.bg), reason: '$where: superfície');
+  expect(backgroundOf(tester, glyph), Color(p.card), reason: '$where: cartão do kanji');
+  final card = tester.widget<Material>(
+    find.descendant(of: find.byKey(const ValueKey('lobby-kanji')), matching: find.byType(Material)).first,
+  );
+  expect((card.shape! as RoundedRectangleBorder).side.color, Color(p.border), reason: '$where: borda do cartão');
+  final glyphStyle = tester.widget<Text>(glyph).style!;
+  expect(glyphStyle.color, Color(p.ink), reason: '$where: tinta do kanji');
+  expect(glyphStyle.fontFamily, platform == TargetPlatform.windows ? 'Yu Mincho' : 'serif', reason: where);
+
+  await scrollLobbyTo(tester, find.text('Revisar'));
+  expect(backgroundOf(tester, find.text('Revisar')), Color(p.primary), reason: '$where: Revisar');
+  final bar = find.byKey(const ValueKey('lobby-progress'));
+  expect(ProgressIndicatorTheme.of(tester.element(bar)).linearTrackColor, Color(p.track), reason: '$where: trilho');
+  expect(Theme.of(tester.element(bar)).colorScheme.primary, Color(p.primary), reason: '$where: barra do dia');
+
+  final lessons = find.descendant(of: find.byKey(const ValueKey('lobby-activities')), matching: find.text('Lições'));
+  await scrollLobbyTo(tester, lessons);
+  expect(backgroundOf(tester, lessons), Color(p.tile), reason: '$where: atalho');
+}
+
 void main() {
   setUp(resetPrefs);
+
+  testWidgets('LOBBY-44 tema claro e escuro usam as cores das capturas', (tester) async {
+    await onBoth(tester, (platform, db) async {
+      resetPrefs();
+      await deckWithCards(db, 'Hiragana', 2);
+      await pumpApp(tester, db, startTab: null, loadLessonPack: loadTestPack);
+      await waitFor(tester, find.byKey(const ValueKey('lobby-kanji')));
+
+      // O padrão é o escuro (THEME-01).
+      await expectLobbyColors(tester, platform, darkPalette, 'escuro');
+
+      // Escolher Claro nas Configurações pinta o Início de papel.
+      await openSettings(tester);
+      await choose(tester, 'Claro');
+      await goBack(tester);
+      await expectLobbyColors(tester, platform, lightPalette, 'claro');
+    });
+  });
 
   testWidgets('THEME-01 sem escolha abre escuro', (tester) async {
     // O sistema em modo claro não muda o padrão do app.

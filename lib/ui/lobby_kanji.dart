@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../domain/catalog/catalog.dart';
 import '../domain/kanji_of_day.dart';
 import '../l10n/app_localizations.dart';
+import 'app.dart';
 import 'catalog_page.dart';
 import 'listen_buttons.dart';
 
@@ -86,7 +87,7 @@ class _KanjiCard extends StatelessWidget {
     final kanji = Text(
       entry.kanji,
       key: const ValueKey('lobby-kanji-glyph'),
-      style: TextStyle(fontSize: wide ? 170 : 110, height: 1.1, color: scheme.onSurface),
+      style: kanjiSerif().copyWith(fontSize: wide ? 170 : 110, height: 1.1, color: scheme.onSurface),
     );
     final meaning = Text(
       entry.meaning,

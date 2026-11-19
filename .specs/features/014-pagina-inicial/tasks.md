@@ -417,8 +417,8 @@ T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Teste "LOBBY-44 tema claro e escuro usam as cores das capturas" passa
-- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug; flutter build apk --debug`
+- [x] Teste "LOBBY-44 tema claro e escuro usam as cores das capturas" passa
+- [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug; flutter build apk --debug`
 
 **Tests**: widget
 **Gate**: build

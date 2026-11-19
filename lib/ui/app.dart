@@ -20,6 +20,12 @@ import 'lessons_page.dart';
 import 'settings_page.dart';
 import 'speech_scope.dart';
 
+/// O kanji grande usa a serifada japonesa do sistema, sem baixar fonte:
+/// Yu Mincho no Windows, a serif do Android nos demais.
+TextStyle kanjiSerif() => defaultTargetPlatform == TargetPlatform.windows
+    ? const TextStyle(fontFamily: 'Yu Mincho', fontFamilyFallback: ['MS Mincho', 'serif'])
+    : const TextStyle(fontFamily: 'serif');
+
 /// Raiz do app: abre na aba Início (LOBBY-01), na língua escolhida.
 class DivingDownApp extends StatelessWidget {
   DivingDownApp({
@@ -64,15 +70,95 @@ class DivingDownApp extends StatelessWidget {
   /// Android; os testes passam um falso.
   final Hearer hearer;
 
-  /// THEME-05: o Material inverte a cor do aviso de rodapé; aqui ele fica escuro.
-  static ThemeData _darkTheme() {
-    final scheme = ColorScheme.fromSeed(seedColor: Colors.indigo, brightness: Brightness.dark);
+  /// LOBBY-44 a LOBBY-47: papel e laranja, com as cores tiradas das capturas.
+  static ColorScheme scheme(Brightness brightness) {
+    final light = brightness == Brightness.light;
+    Color pick(int day, int night) => Color(light ? day : night);
+    final onSurface = pick(0xFF231F1A, 0xFFF7F1E8);
+    final card = pick(0xFFFFFFFF, 0xFF241E18);
+    return ColorScheme(
+      brightness: brightness,
+      primary: pick(0xFFC2410C, 0xFFEE7F3E),
+      onPrimary: pick(0xFFFFFFFF, 0xFF1A1612),
+      primaryContainer: pick(0xFFFBEDE3, 0xFF3A2A1E),
+      onPrimaryContainer: pick(0xFF9A3412, 0xFFF59A62),
+      secondary: pick(0xFF9A3412, 0xFFF59A62),
+      onSecondary: pick(0xFFFFFFFF, 0xFF1A1612),
+      secondaryContainer: pick(0xFFF3E9DA, 0xFF2C241C),
+      onSecondaryContainer: onSurface,
+      tertiary: pick(0xFF9A3412, 0xFFF59A62),
+      onTertiary: pick(0xFFFFFFFF, 0xFF1A1612),
+      error: pick(0xFFB3261E, 0xFFF2B8B5),
+      onError: pick(0xFFFFFFFF, 0xFF601410),
+      surface: pick(0xFFFBF7F0, 0xFF1A1612),
+      onSurface: onSurface,
+      onSurfaceVariant: pick(0xFF5C5246, 0xFFB9AC9A),
+      surfaceContainerLowest: card,
+      surfaceContainerLow: card,
+      surfaceContainer: pick(0xFFEFE4D3, 0xFF3A3128),
+      surfaceContainerHigh: pick(0xFFF3E9DA, 0xFF2C241C),
+      surfaceContainerHighest: pick(0xFFEFE4D3, 0xFF3A3128),
+      outline: pick(0xFFDCCAB1, 0xFF544536),
+      outlineVariant: pick(0xFFEADFCF, 0xFF3A3128),
+      inverseSurface: pick(0xFF2C241C, 0xFFF7F1E8),
+      onInverseSurface: pick(0xFFF7F1E8, 0xFF231F1A),
+      inversePrimary: pick(0xFFEE7F3E, 0xFFC2410C),
+      surfaceTint: Colors.transparent,
+    );
+  }
+
+  /// O tema claro ou escuro do app inteiro (LOBBY-44 a LOBBY-47).
+  /// THEME-05: no escuro, o aviso de rodapé fica escuro em vez de invertido.
+  static ThemeData themeFor(Brightness brightness) {
+    final scheme = DivingDownApp.scheme(brightness);
+    final light = brightness == Brightness.light;
+    final navIdle = Color(light ? 0xFF4A4238 : 0xFFCDBFAC);
     return ThemeData(
       colorScheme: scheme,
-      snackBarTheme: SnackBarThemeData(
-        backgroundColor: scheme.surfaceContainerHigh,
-        contentTextStyle: TextStyle(color: scheme.onSurface),
+      scaffoldBackgroundColor: scheme.surface,
+      appBarTheme: AppBarTheme(
+        backgroundColor: scheme.surface,
+        foregroundColor: scheme.onSurface,
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
       ),
+      cardTheme: CardThemeData(
+        color: scheme.surfaceContainerLowest,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: scheme.outlineVariant),
+        ),
+      ),
+      dividerTheme: DividerThemeData(color: scheme.outlineVariant),
+      progressIndicatorTheme: ProgressIndicatorThemeData(linearTrackColor: scheme.surfaceContainer),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: scheme.surface,
+        surfaceTintColor: Colors.transparent,
+        indicatorColor: Colors.transparent,
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(color: states.contains(WidgetState.selected) ? scheme.secondary : navIdle),
+        ),
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? TextStyle(color: scheme.secondary, fontWeight: FontWeight.bold, fontSize: 12)
+              : TextStyle(color: navIdle, fontSize: 12),
+        ),
+      ),
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: scheme.surface,
+        indicatorColor: Color(light ? 0xFFFBE3D2 : 0xFF3A2A1E),
+        selectedIconTheme: IconThemeData(color: scheme.secondary),
+        unselectedIconTheme: IconThemeData(color: navIdle),
+        selectedLabelTextStyle: TextStyle(color: scheme.secondary, fontWeight: FontWeight.bold, fontSize: 12),
+        unselectedLabelTextStyle: TextStyle(color: navIdle, fontSize: 12),
+      ),
+      snackBarTheme: light
+          ? null
+          : SnackBarThemeData(
+              backgroundColor: scheme.surfaceContainerHigh,
+              contentTextStyle: TextStyle(color: scheme.onSurface),
+            ),
     );
   }
 
@@ -86,8 +172,8 @@ class DivingDownApp extends StatelessWidget {
           hearer: hearer,
           child: MaterialApp(
             onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-            theme: ThemeData(colorSchemeSeed: Colors.indigo),
-            darkTheme: _darkTheme(),
+            theme: themeFor(Brightness.light),
+            darkTheme: themeFor(Brightness.dark),
             themeMode: theme.mode,
             locale: locale.locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
