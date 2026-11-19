@@ -1,3 +1,4 @@
+import 'package:diving_down/data/last_lesson_store.dart';
 import 'package:diving_down/domain/daily_queue_service.dart';
 import 'package:diving_down/domain/deck_service.dart';
 import 'package:diving_down/domain/import_service.dart';
@@ -137,6 +138,7 @@ void main() {
           reading: ReadingSettings(prefs),
           onSelectTab: (_) {},
           onOpenSettings: () {},
+          lastLesson: LastLessonStore(prefs),
         ),
       ));
 

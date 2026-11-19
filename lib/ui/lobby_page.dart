@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../data/database.dart' hide Card;
+import '../data/last_lesson_store.dart';
 import '../domain/anki/anki_import_service.dart';
 import '../domain/anki/apkg_reader.dart';
 import '../domain/daily_progress.dart';
@@ -14,6 +15,7 @@ import 'decks_page.dart';
 import 'home_shell.dart';
 import 'lessons_page.dart';
 import 'lobby_activities.dart';
+import 'lobby_continue.dart';
 import 'lobby_decks.dart';
 import 'lobby_review.dart';
 import 'lobby_today.dart';
@@ -29,6 +31,7 @@ class LobbyPage extends StatefulWidget {
     required this.reading,
     required this.onSelectTab,
     required this.onOpenSettings,
+    required this.lastLesson,
     this.loadLessonPack = loadBundledLessonPack,
     this.loadCatalog = loadBundledCatalog,
     this.files = const FilePickerDeckFiles(),
@@ -43,6 +46,7 @@ class LobbyPage extends StatefulWidget {
   final ReadingSettings reading;
   final void Function(HomeTab tab) onSelectTab;
   final VoidCallback onOpenSettings;
+  final LastLessonStore lastLesson;
   final LessonPackLoader loadLessonPack;
   final CatalogLoader loadCatalog;
   final DeckFiles files;
@@ -177,6 +181,16 @@ class _LobbyPageState extends State<LobbyPage> {
                           loadCatalog: widget.loadCatalog,
                           random: widget.random,
                         ),
+              ),
+              // LOBBY-32 a LOBBY-34: a última lição aberta e não concluída.
+              LobbyContinue(
+                db: widget.db,
+                reading: widget.reading,
+                lastLesson: widget.lastLesson,
+                refresh: _controller,
+                loadPack: widget.loadLessonPack,
+                now: widget.now,
+                random: widget.random,
               ),
               if (summary != null && summary.topDecks.isNotEmpty) ...[
                 const SizedBox(height: 16),

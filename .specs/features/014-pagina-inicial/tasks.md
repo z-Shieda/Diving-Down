@@ -380,8 +380,8 @@ T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes de tela de C32 a C34 passam
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de tela de C32 a C34 passam
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick
