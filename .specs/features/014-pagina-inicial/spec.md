@@ -2,6 +2,8 @@
 
 **Approved**: 2026-11-18 -
 
+**Revised**: 2026-11-18 - visual escolhido
+
 ## Problem Statement
 
 O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Catálogo e Configurações são cinco ícones soltos na barra de cima. O usuário sente que a interface "ta muito com cara de teste ainda" e quer uma página inicial ("Main", um lobby) que reúna os decks, as atividades prontas e o que fazer hoje.
@@ -28,7 +30,11 @@ O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Cat�
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --------------------- | -------------- | --------- | ---------- |
-| Navegação | Barra inferior com Início, Decks, Kana e Lições, no Android e no Windows | | y |
+| Navegação | Barra inferior no Android; barra lateral no Windows (AD-012) |; depois | y |
+| Visual | Proposta B laranja, nos temas claro e escuro, sem símbolo na barra lateral | | y |
+| Barra de progresso de hoje | Revisados hoje ÷ (revisados hoje + para hoje), cartões distintos no dia local | A captura desenha a barra; é a leitura mais direta de "quanto do dia já foi" | n |
+| Linha de decks abaixo do total | Decks com cartões para hoje, na ordem de Meus decks, cortada com "…" | A captura desenha a linha; com até 5 decks ela pode não caber | n |
+| Deck sem cartões para hoje | "em dia" | A captura do desktop desenha assim | n |
 | Conteúdo do lobby | Revisão de hoje, Meus decks, Atividades prontas, Continuar e Kanji do dia | + pedido do kanji | y |
 | Ações extras | Engrenagem de Configurações no lobby; Importar e Catálogo na barra de Decks | | y |
 | App sem decks | Boas-vindas com Catálogo, Importar do Anki e Criar deck | | y |
@@ -54,7 +60,7 @@ O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Cat�
 
 ## User Stories
 
-### P1: Abrir na página inicial com barra inferior ⭐ MVP
+### P1: Abrir na página inicial com barra de navegação ⭐ MVP
 
 **User Story**: Como usuário, quero que o app abra numa página inicial com uma barra inferior, para chegar a decks, kana e lições sem caçar ícones.
 
@@ -63,7 +69,8 @@ O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Cat�
 **Acceptance Criteria**:
 
 1. WHEN o app abre THEN the system SHALL mostrar a aba Início (o lobby), não a lista de decks. <!-- LOBBY-01 -->
-2. The system SHALL mostrar uma barra inferior com as abas Início, Decks, Kana e Lições, nessa ordem, no Android e no Windows. <!-- LOBBY-02 -->
+2. WHERE o app roda no Android the system SHALL mostrar uma barra inferior com as abas Início, Decks, Kana e Lições, nessa ordem. <!-- LOBBY-02 -->
+10. WHERE o app roda no Windows the system SHALL mostrar as abas Início, Decks, Kana e Lições, nessa ordem, numa barra lateral à esquerda, com a engrenagem de Configurações no pé dessa barra (AD-012). <!-- LOBBY-43 -->
 3. WHEN o usuário toca numa aba da barra inferior THEN the system SHALL mostrar a tela daquela aba com a aba marcada como selecionada. <!-- LOBBY-03 -->
 4. WHILE uma tela aberta por cima de uma aba (deck, revisão, lição, quiz, rodada de fala, Configurações) está na frente the system SHALL esconder a barra inferior. <!-- LOBBY-04 -->
 5. WHEN o usuário usa o voltar do Android numa aba que não é Início THEN the system SHALL mostrar a aba Início. <!-- LOBBY-05 -->
@@ -71,6 +78,11 @@ O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Cat�
 7. WHEN o usuário toca na engrenagem do lobby THEN the system SHALL abrir as Configurações. <!-- LOBBY-07 -->
 8. The system SHALL mostrar na barra de cima da aba Decks os botões Importar deck e Catálogo, e não mais os de Lições, Kana e Configurações. <!-- LOBBY-08 -->
 9. The system SHALL mostrar todo texto novo em português e em inglês, conforme a língua escolhida. <!-- LOBBY-09 -->
+11. WHILE o tema escolhido nas Configurações é claro the system SHALL mostrar o Início no Android como em `.specs/features/014-pagina-inicial/captures/lobby-celular-claro.png`. <!-- LOBBY-44 -->
+12. WHILE o tema escolhido nas Configurações é escuro the system SHALL mostrar o Início no Android como em `.specs/features/014-pagina-inicial/captures/lobby-celular-escuro.png`. <!-- LOBBY-45 -->
+13. WHILE o tema escolhido nas Configurações é claro the system SHALL mostrar o Início no Windows como em `.specs/features/014-pagina-inicial/captures/lobby-desktop-claro.png`. <!-- LOBBY-46 -->
+14. WHILE o tema escolhido nas Configurações é escuro the system SHALL mostrar o Início no Windows como em `.specs/features/014-pagina-inicial/captures/lobby-desktop-escuro.png`. <!-- LOBBY-47 -->
+15. WHERE o app roda no Windows the system SHALL mostrar no cabeçalho do Início a data de hoje por extenso (dia da semana, dia e mês), na língua escolhida. <!-- LOBBY-51 -->
 
 **Independent Test**: Abrir o app, ver o Início, tocar em cada aba e voltar com o botão do Android.
 
@@ -91,6 +103,8 @@ O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Cat�
 5. WHEN termina a revisão de um deck aberta pelo lobby e nenhum deck tem cartões para hoje THEN the system SHALL voltar ao lobby mostrando que não há nada para revisar hoje. <!-- LOBBY-14 -->
 6. IF o total de cartões para hoje é 0 THEN the system SHALL mostrar "Nada para revisar hoje" sem o botão "Revisar". <!-- LOBBY-15 -->
 7. WHEN o usuário volta ao lobby depois de revisar, criar, importar ou apagar um deck THEN the system SHALL mostrar o total e o resumo de decks atualizados. <!-- LOBBY-16 -->
+8. The system SHALL mostrar abaixo do total de hoje, numa linha, cada deck com cartões para hoje e o seu número, na ordem de Meus decks, separados por " · ", cortando com "…" o que não couber. <!-- LOBBY-48 -->
+9. The system SHALL mostrar junto do total de hoje uma barra preenchida na fração revisados hoje ÷ (revisados hoje + para hoje), em que "revisados hoje" é o número de cartões distintos com revisão registrada no dia local; sem nenhum dos dois, a barra fica vazia. <!-- LOBBY-49 -->
 
 **Independent Test**: Com dois decks com cartões vencidos, tocar em Revisar, terminar o primeiro e seguir para o segundo.
 
@@ -105,6 +119,7 @@ O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Cat�
 **Acceptance Criteria**:
 
 1. The system SHALL mostrar no lobby até 5 decks, ordenados por cartões para hoje (maior primeiro) e depois pelo nome, cada um com o número de cartões para hoje. <!-- LOBBY-17 -->
+10. IF um deck de Meus decks tem 0 cartões para hoje THEN the system SHALL mostrar "em dia" no lugar do número. <!-- LOBBY-50 -->
 2. WHEN o usuário toca num deck do lobby THEN the system SHALL abrir aquele deck, como a aba Decks abre. <!-- LOBBY-18 -->
 3. WHEN o usuário toca em "Ver todos" THEN the system SHALL mostrar a aba Decks. <!-- LOBBY-19 -->
 4. The system SHALL mostrar no lobby os atalhos Lições, Kana, Quiz de kana e Rodada de fala. <!-- LOBBY-20 -->
@@ -225,8 +240,17 @@ O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Cat�
 | LOBBY-40 | Edge cases | Design | Pending |
 | LOBBY-41 | Edge cases | Design | Pending |
 | LOBBY-42 | Edge cases | Design | Pending |
+| LOBBY-43 | P1: Abrir na página inicial | Design | Pending |
+| LOBBY-44 | P1: Abrir na página inicial | Design | Pending |
+| LOBBY-45 | P1: Abrir na página inicial | Design | Pending |
+| LOBBY-46 | P1: Abrir na página inicial | Design | Pending |
+| LOBBY-47 | P1: Abrir na página inicial | Design | Pending |
+| LOBBY-48 | P1: Revisão de hoje | Design | Pending |
+| LOBBY-49 | P1: Revisão de hoje | Design | Pending |
+| LOBBY-50 | P1: Meus decks e atividades | Design | Pending |
+| LOBBY-51 | P1: Abrir na página inicial | Design | Pending |
 
-**Coverage:** 42 total, 0 mapped to tasks, 42 unmapped ⚠️
+**Coverage:** 51 total, 0 mapped to tasks, 51 unmapped ⚠️
 
 ---
 
@@ -244,11 +268,20 @@ O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Cat�
 | External-dependency failure | LOBBY-38 (sem internet), LOBBY-42 (voz ausente) |
 | State-transition integrity | LOBBY-12 a LOBBY-14 (sequência de revisão), LOBBY-05/06 (voltar) |
 
+## Differences from the source
+
+None - the product matches the source.
+
 ## Sources
 
 - `.specs/STATE.md` Handoff, "Nova ideia (2026-11-17)" - pedido do lobby nas palavras do usuário.
 - `context.md` desta feature - decisões do usuário em 2026-11-18.
 - `assets/catalog/catalog_ja_v1.json`, deck `kanji-basicos` - dados do kanji do dia.
+- ![lobby-celular-claro](captures/lobby-celular-claro.png) - binding - Início no Android, tema claro (390×844)
+- ![lobby-celular-escuro](captures/lobby-celular-escuro.png) - binding - Início no Android, tema escuro (390×844)
+- ![lobby-desktop-claro](captures/lobby-desktop-claro.png) - binding - Início no Windows, tema claro, barra lateral (1280×800)
+- ![lobby-desktop-escuro](captures/lobby-desktop-escuro.png) - binding - Início no Windows, tema escuro, barra lateral (1280×800)
+- Quadro com as propostas: https://claude.ai/artifact/5hsNZqJu4eFwjAZYh3E7hb (dados de exemplo: nomes de decks, números e título da lição não são transcritos)
 
 ---
 

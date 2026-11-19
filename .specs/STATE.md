@@ -90,3 +90,11 @@
 - **Date**: 2026-11-16
 - **Status**: active
 
+### AD-012
+- **Decision**: No Windows a navegação principal fica numa barra lateral à esquerda; no Android, na barra inferior.
+- **Reason**: Numa janela larga a barra inferior fica esticada e longe do conteúdo.
+- **Trade-off**: Duas formas de navegação a manter e testar, uma por sistema.
+- **Scope**: 014 e telas futuras com navegação principal.
+- **Date**: 2026-11-18
+- **Status**: active
+
