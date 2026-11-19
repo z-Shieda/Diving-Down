@@ -158,8 +158,8 @@ T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes de C31 (parte de dados) e C35 passam; C35 também confere que o JSON de `ExportService` não contém a chave
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de C31 (parte de dados) e C35 passam; C35 também confere que o JSON de `ExportService` não contém a chave
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: integration
 **Gate**: full
