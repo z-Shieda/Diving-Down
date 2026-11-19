@@ -85,9 +85,9 @@ T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes com os nomes de C10, C11, C14, C15, C17, C41 e C48 (parte de regra) passam
-- [ ] Gate check passes: `flutter test -r github`
-- [ ] Test count: os testes anteriores + os novos passam (sem remoções)
+- [x] Testes com os nomes de C10, C11, C14, C15, C17, C41 e C48 (parte de regra) passam
+- [x] Gate check passes: `flutter test -r github`
+- [x] Test count: os testes anteriores + os novos passam (sem remoções)
 
 **Tests**: unit
 **Gate**: quick
