@@ -1201,6 +1201,114 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Média'**
   String get speakAverage;
+
+  /// No description provided for @navHome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Início'**
+  String get navHome;
+
+  /// No description provided for @navDecks.
+  ///
+  /// In pt, this message translates to:
+  /// **'Decks'**
+  String get navDecks;
+
+  /// No description provided for @lobbyToday.
+  ///
+  /// In pt, this message translates to:
+  /// **'Hoje'**
+  String get lobbyToday;
+
+  /// No description provided for @lobbyCardsWord.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{cartão} other{cartões}}'**
+  String lobbyCardsWord(int count);
+
+  /// No description provided for @lobbySeeAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver todos'**
+  String get lobbySeeAll;
+
+  /// No description provided for @lobbyUpToDate.
+  ///
+  /// In pt, this message translates to:
+  /// **'em dia'**
+  String get lobbyUpToDate;
+
+  /// No description provided for @lobbyActivities.
+  ///
+  /// In pt, this message translates to:
+  /// **'Atividades'**
+  String get lobbyActivities;
+
+  /// No description provided for @lobbyKanaQuiz.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quiz de kana'**
+  String get lobbyKanaQuiz;
+
+  /// No description provided for @lobbySpeakingRound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rodada de fala'**
+  String get lobbySpeakingRound;
+
+  /// No description provided for @lobbyContinue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar'**
+  String get lobbyContinue;
+
+  /// No description provided for @lobbyKanjiOfDay.
+  ///
+  /// In pt, this message translates to:
+  /// **'Kanji do dia'**
+  String get lobbyKanjiOfDay;
+
+  /// No description provided for @lobbyWelcome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Boas-vindas! Por onde você quer começar?'**
+  String get lobbyWelcome;
+
+  /// No description provided for @lobbyReviewNextDeck.
+  ///
+  /// In pt, this message translates to:
+  /// **'Revisar o próximo deck'**
+  String get lobbyReviewNextDeck;
+
+  /// No description provided for @lobbyNextDeck.
+  ///
+  /// In pt, this message translates to:
+  /// **'{name}: {count, plural, =1{1 cartão} other{{count} cartões}} para hoje'**
+  String lobbyNextDeck(String name, int count);
+
+  /// No description provided for @lobbyBackToHome.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar ao início'**
+  String get lobbyBackToHome;
+
+  /// No description provided for @lobbyChooseDeck.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolha o deck'**
+  String get lobbyChooseDeck;
+
+  /// No description provided for @lobbyNoJapaneseDeck.
+  ///
+  /// In pt, this message translates to:
+  /// **'Crie ou importe um deck em japonês para usar a rodada de fala.'**
+  String get lobbyNoJapaneseDeck;
+
+  /// No description provided for @lobbyDate.
+  ///
+  /// In pt, this message translates to:
+  /// **'{date}'**
+  String lobbyDate(DateTime date);
 }
 
 class _AppLocalizationsDelegate

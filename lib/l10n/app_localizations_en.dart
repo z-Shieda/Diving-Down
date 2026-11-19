@@ -670,4 +670,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get speakAverage => 'Average';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navDecks => 'Decks';
+
+  @override
+  String get lobbyToday => 'Today';
+
+  @override
+  String lobbyCardsWord(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'cards',
+      one: 'card',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lobbySeeAll => 'See all';
+
+  @override
+  String get lobbyUpToDate => 'up to date';
+
+  @override
+  String get lobbyActivities => 'Activities';
+
+  @override
+  String get lobbyKanaQuiz => 'Kana quiz';
+
+  @override
+  String get lobbySpeakingRound => 'Speaking round';
+
+  @override
+  String get lobbyContinue => 'Continue';
+
+  @override
+  String get lobbyKanjiOfDay => 'Kanji of the day';
+
+  @override
+  String get lobbyWelcome => 'Welcome! Where would you like to start?';
+
+  @override
+  String get lobbyReviewNextDeck => 'Review the next deck';
+
+  @override
+  String lobbyNextDeck(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cards',
+      one: '1 card',
+    );
+    return '$name: $_temp0 for today';
+  }
+
+  @override
+  String get lobbyBackToHome => 'Back to home';
+
+  @override
+  String get lobbyChooseDeck => 'Choose the deck';
+
+  @override
+  String get lobbyNoJapaneseDeck =>
+      'Create or import a Japanese deck to use the speaking round.';
+
+  @override
+  String lobbyDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMMEEEEd(
+      localeName,
+    );
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
 }

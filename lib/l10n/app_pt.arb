@@ -363,5 +363,39 @@
   "speakNoInternet": "Sem internet. O reconhecimento de japonês deste aparelho precisa de conexão.",
   "speakNext": "Próxima",
   "speakResult": "Resultado",
-  "speakAverage": "Média"
+  "speakAverage": "Média",
+  "navHome": "Início",
+  "navDecks": "Decks",
+  "lobbyToday": "Hoje",
+  "lobbyCardsWord": "{count, plural, =1{cartão} other{cartões}}",
+  "@lobbyCardsWord": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "lobbySeeAll": "Ver todos",
+  "lobbyUpToDate": "em dia",
+  "lobbyActivities": "Atividades",
+  "lobbyKanaQuiz": "Quiz de kana",
+  "lobbySpeakingRound": "Rodada de fala",
+  "lobbyContinue": "Continuar",
+  "lobbyKanjiOfDay": "Kanji do dia",
+  "lobbyWelcome": "Boas-vindas! Por onde você quer começar?",
+  "lobbyReviewNextDeck": "Revisar o próximo deck",
+  "lobbyNextDeck": "{name}: {count, plural, =1{1 cartão} other{{count} cartões}} para hoje",
+  "@lobbyNextDeck": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "count": {"type": "int"}
+    }
+  },
+  "lobbyBackToHome": "Voltar ao início",
+  "lobbyChooseDeck": "Escolha o deck",
+  "lobbyNoJapaneseDeck": "Crie ou importe um deck em japonês para usar a rodada de fala.",
+  "lobbyDate": "{date}",
+  "@lobbyDate": {
+    "placeholders": {
+      "date": {"type": "DateTime", "format": "MMMMEEEEd"}
+    }
+  }
 }

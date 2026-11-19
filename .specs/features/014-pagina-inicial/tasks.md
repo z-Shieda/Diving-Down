@@ -176,9 +176,9 @@ T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] `app_en.arb` com as mesmas chaves; arquivos gerados atualizados
-- [ ] Teste de C9 passa, valor a valor nas duas línguas
-- [ ] Gate check passes: `flutter test -r github`
+- [x] `app_en.arb` com as mesmas chaves; arquivos gerados atualizados
+- [x] Teste de C9 passa, valor a valor nas duas línguas
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: unit
 **Gate**: quick
