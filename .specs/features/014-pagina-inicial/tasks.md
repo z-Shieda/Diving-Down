@@ -140,8 +140,8 @@ T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes de C32 e C34 (parte de regra) passam: sem chave, chave inexistente, concluída, aberta
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de C32 e C34 (parte de regra) passam: sem chave, chave inexistente, concluída, aberta
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: unit
 **Gate**: quick
