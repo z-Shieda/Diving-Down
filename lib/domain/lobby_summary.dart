@@ -34,6 +34,18 @@ class LobbySummary {
 
   static int Function(Deck, Deck) _byDueThenName(Map<int, int> due) => (a, b) {
         final byDue = (due[b.id] ?? 0).compareTo(due[a.id] ?? 0);
-        return byDue != 0 ? byDue : a.name.toLowerCase().compareTo(b.name.toLowerCase());
+        if (byDue != 0) return byDue;
+        final byName = _fold(a.name).compareTo(_fold(b.name));
+        return byName != 0 ? byName : a.name.compareTo(b.name);
       };
+
+  static const _plain = {
+    'á': 'a', 'à': 'a', 'â': 'a', 'ã': 'a', 'ä': 'a', 'é': 'e', 'è': 'e', 'ê': 'e', 'ë': 'e',
+    'í': 'i', 'ì': 'i', 'î': 'i', 'ï': 'i', 'ó': 'o', 'ò': 'o', 'ô': 'o', 'õ': 'o', 'ö': 'o',
+    'ú': 'u', 'ù': 'u', 'û': 'u', 'ü': 'u', 'ç': 'c', 'ñ': 'n',
+  };
+
+  /// Nome em minúsculas e sem acentos, para o desempate seguir a ordem alfabética.
+  static String _fold(String name) =>
+      name.toLowerCase().split('').map((c) => _plain[c] ?? c).join();
 }

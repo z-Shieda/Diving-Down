@@ -31,6 +31,11 @@ void main() {
     expect(LobbySummary([small, zeta, beta], {small.id: 2, zeta.id: 9, beta.id: 5}).nextToReview, zeta);
     // Empate em 9: vence o nome que vem antes na ordem alfabética.
     expect(LobbySummary([zeta, beta, small], {zeta.id: 9, beta.id: 9, small.id: 1}).nextToReview, beta);
+    // Inicial acentuada fica no lugar da letra sem acento: Ábaco antes de bola e Casa.
+    final abaco = deck('Ábaco');
+    final bola = deck('bola');
+    final casa = deck('Casa');
+    expect(LobbySummary([bola, casa, abaco], {bola.id: 4, casa.id: 4, abaco.id: 4}).nextToReview, abaco);
   });
 
   test('LOBBY-14 sem próximo volta ao lobby sem oferta', () {
@@ -65,6 +70,11 @@ void main() {
     // Todos em 0: ordem só pelo nome.
     final zero = LobbySummary(decks, const {});
     expect(names(zero.topDecks), ['Animais', 'Cores', 'Frases', 'Kanji', 'Números']);
+
+    // Empate com nomes acentuados: a ordem ignora acentos e maiúsculas.
+    final accented = [deck('Último'), deck('Ábaco'), deck('bola'), deck('Éter'), deck('casa')];
+    final tie = LobbySummary(accented, {for (final d in accented) d.id: 2});
+    expect(names(tie.topDecks), ['Ábaco', 'bola', 'casa', 'Éter', 'Último']);
   });
 
   test('LOBBY-41 até cinco decks sem Ver todos', () {
