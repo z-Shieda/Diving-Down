@@ -435,7 +435,7 @@ T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] `captures/lobby-celular-claro.running.png`, `lobby-celular-escuro.running.png` (emulador 390×844 dp) e `lobby-desktop-claro.running.png`, `lobby-desktop-escuro.running.png` (janela 1280×800) gravadas
+- [x] `captures/lobby-celular-claro.running.png`, `lobby-celular-escuro.running.png` (emulador 390×844 dp) e `lobby-desktop-claro.running.png`, `lobby-desktop-escuro.running.png` (janela 1280×800) gravadas
 - [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug; flutter build apk --debug`
 
 **Tests**: widget
