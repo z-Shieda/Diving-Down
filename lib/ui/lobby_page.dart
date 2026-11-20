@@ -105,7 +105,8 @@ class _LobbyPageState extends State<LobbyPage> {
               l.appTitle,
               style: usesSideNavigation
                   ? Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold)
-                  : const TextStyle(fontWeight: FontWeight.bold),
+                  // Título pequeno no celular, como na captura.
+                  : const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
             ),
             toolbarHeight: usesSideNavigation ? 88 : null,
             titleSpacing: usesSideNavigation ? 40 : 20,

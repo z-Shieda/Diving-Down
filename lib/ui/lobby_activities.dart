@@ -33,7 +33,7 @@ class LobbyActivities extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final tiles = [
-      _Activity(icon: const Icon(Icons.menu_book_outlined), label: l.lessonsTitle, onTap: onLessons),
+      _Activity(icon: const Icon(Icons.import_contacts_outlined), label: l.lessonsTitle, onTap: onLessons),
       _Activity(icon: const _KanaGlyph(), label: l.kanaTitle, onTap: onKana),
       _Activity(icon: const Icon(Icons.help_outline), label: l.lobbyKanaQuiz, onTap: onKanaQuiz),
       _Activity(icon: const Icon(Icons.mic_none), label: l.lobbySpeakingRound, onTap: onSpeak),

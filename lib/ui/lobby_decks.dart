@@ -57,7 +57,7 @@ class LobbyDecks extends StatelessWidget {
                         children: [
                           Expanded(child: Text(deck.name, maxLines: 1, overflow: TextOverflow.ellipsis)),
                           const SizedBox(width: 12),
-                          _Due(count: summary.dueOf(deck)),
+                          _Due(count: summary.dueOf(deck), emphasize: true),
                         ],
                       ),
                     ),
@@ -111,17 +111,31 @@ class LobbyDecks extends StatelessWidget {
 
 /// LOBBY-17: o número para hoje; LOBBY-50: "em dia" quando é 0.
 class _Due extends StatelessWidget {
-  const _Due({required this.count});
+  const _Due({required this.count, this.emphasize = false});
 
   final int count;
+
+  /// No Windows o número sai em negrito na cor de destaque, como na captura do desktop.
+  final bool emphasize;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    return Text(
-      count == 0 ? l.lobbyUpToDate : l.dueToday(count),
-      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+    final style = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    final text = count == 0 ? l.lobbyUpToDate : l.dueToday(count);
+    final at = text.indexOf('$count');
+    if (!emphasize || count == 0 || at < 0) return Text(text, style: style);
+    final number = TextStyle(fontWeight: FontWeight.bold, color: theme.colorScheme.secondary);
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(text: text.substring(0, at)),
+          TextSpan(text: '$count', style: number),
+          TextSpan(text: text.substring(at + '$count'.length)),
+        ],
+      ),
+      style: style,
     );
   }
 }

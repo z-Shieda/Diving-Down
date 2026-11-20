@@ -188,10 +188,11 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final labels = {
-      HomeTab.home: (l.navHome, Icons.home_outlined, Icons.home),
-      HomeTab.decks: (l.navDecks, Icons.style_outlined, Icons.style),
-      HomeTab.kana: (l.kanaTitle, Icons.translate_outlined, Icons.translate),
-      HomeTab.lessons: (l.lessonsTitle, Icons.menu_book_outlined, Icons.menu_book),
+      // Ícones de contorno como nas capturas; Kana usa o próprio あ.
+      HomeTab.home: (l.navHome, const Icon(Icons.home_outlined), const Icon(Icons.home_outlined)),
+      HomeTab.decks: (l.navDecks, const Icon(Icons.filter_none_outlined), const Icon(Icons.filter_none_outlined)),
+      HomeTab.kana: (l.kanaTitle, const KanaGlyphIcon(), const KanaGlyphIcon()),
+      HomeTab.lessons: (l.lessonsTitle, const Icon(Icons.import_contacts_outlined), const Icon(Icons.import_contacts_outlined)),
     };
     final pages = IndexedStack(
       index: _tab.index,
@@ -220,8 +221,8 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                     destinations: [
                       for (final (label, icon, selected) in labels.values)
                         NavigationRailDestination(
-                          icon: Icon(icon),
-                          selectedIcon: Icon(selected),
+                          icon: icon,
+                          selectedIcon: selected,
                           label: Text(label),
                           padding: const EdgeInsets.symmetric(vertical: 8),
                         ),
@@ -258,12 +259,30 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
                     onDestinationSelected: (i) => selectTab(HomeTab.values[i]),
                     destinations: [
                       for (final (label, icon, selected) in labels.values)
-                        NavigationDestination(icon: Icon(icon), selectedIcon: Icon(selected), label: label),
+                        NavigationDestination(icon: icon, selectedIcon: selected, label: label),
                     ],
                   ),
                 ],
               ),
             ),
+    );
+  }
+}
+
+/// O あ da aba Kana, no tamanho e na cor dos ícones da barra.
+class KanaGlyphIcon extends StatelessWidget {
+  const KanaGlyphIcon({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = IconTheme.of(context);
+    final size = icon.size ?? 24;
+    return SizedBox.square(
+      dimension: size,
+      // RichText e não Text: os rótulos das abas continuam sendo os únicos Text da barra.
+      child: Center(
+        child: RichText(text: TextSpan(text: 'あ', style: TextStyle(fontSize: size * 0.8, height: 1, color: icon.color))),
+      ),
     );
   }
 }

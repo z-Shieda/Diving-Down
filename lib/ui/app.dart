@@ -141,7 +141,15 @@ class DivingDownApp extends StatelessWidget {
         ),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
-              ? TextStyle(color: scheme.secondary, fontWeight: FontWeight.bold, fontSize: 12)
+              ? TextStyle(
+                  color: scheme.secondary,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12,
+                  // O traço laranja sob a aba escolhida, como na captura do celular.
+                  decoration: TextDecoration.underline,
+                  decorationColor: scheme.secondary,
+                  decorationThickness: 2.5,
+                )
               : TextStyle(color: navIdle, fontSize: 12),
         ),
       ),
