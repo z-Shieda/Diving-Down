@@ -43,6 +43,21 @@ int selectedTab(WidgetTester tester) {
 /// O total de hoje mostrado no Início.
 String? lobbyTotal(WidgetTester tester) => tester.widget<Text>(find.byKey(const ValueKey('lobby-total'))).data;
 
+/// O texto mostrado logo depois do nome do deck em Meus decks (o número para hoje),
+/// ou nulo quando o deck não aparece na seção.
+Future<String?> lobbyDeckDue(WidgetTester tester, String name) async {
+  final decks = find.byKey(const ValueKey('lobby-decks'));
+  await tester.scrollUntilVisible(decks, 200, scrollable: find.byType(Scrollable).first);
+  final texts = [
+    for (final r in tester.widgetList<RichText>(
+        find.descendant(of: find.byKey(const ValueKey('lobby-decks')), matching: find.byType(RichText))))
+      r.text.toPlainText(),
+  ];
+  await tester.scrollUntilVisible(find.byKey(const ValueKey('lobby-total')), -200, scrollable: find.byType(Scrollable).first);
+  final i = texts.indexOf(name);
+  return i < 0 || i + 1 >= texts.length ? null : texts[i + 1];
+}
+
 /// O app mostra o Início: nome do app no topo e nenhuma outra aba na frente.
 void expectHome(WidgetTester tester) {
   expect(find.descendant(of: find.byType(AppBar), matching: find.text('Diving Down')), findsOneWidget);
@@ -238,6 +253,8 @@ void main() {
       await tester.pumpAndSettle();
       await openTab(tester, HomeTab.home);
       expect(lobbyTotal(tester), '3');
+      expect(await lobbyDeckDue(tester, 'Hiragana'), 'em dia');
+      expect(await lobbyDeckDue(tester, 'Kanji'), '3 para hoje');
 
       // Apagar o Kanji.
       await openTab(tester, HomeTab.decks);
@@ -252,6 +269,8 @@ void main() {
       await tester.pumpAndSettle();
       await openTab(tester, HomeTab.home);
       expect(lobbyTotal(tester), '0');
+      expect(await lobbyDeckDue(tester, 'Kanji'), isNull);
+      expect(await lobbyDeckDue(tester, 'Hiragana'), 'em dia');
 
       // Importar o Katakana com 4 cartões.
       await openTab(tester, HomeTab.decks);
@@ -260,6 +279,7 @@ void main() {
       expect(find.text('Deck importado: Katakana'), findsOneWidget);
       await openTab(tester, HomeTab.home);
       expect(lobbyTotal(tester), '4');
+      expect(await lobbyDeckDue(tester, 'Katakana'), '4 para hoje');
 
       // Criar: um deck novo, sem cartões, não muda o total.
       await openTab(tester, HomeTab.decks);
@@ -273,6 +293,7 @@ void main() {
       expect(find.widgetWithText(ListTile, 'Vazio'), findsOneWidget);
       await openTab(tester, HomeTab.home);
       expect(lobbyTotal(tester), '4');
+      expect(await lobbyDeckDue(tester, 'Vazio'), 'em dia');
 
       // Voltar do segundo plano relê os números.
       final katakana = (await tester.runAsync(() => DeckService(db).list()))!.firstWhere((d) => d.name == 'Katakana');
@@ -280,6 +301,7 @@ void main() {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pumpAndSettle();
       expect(lobbyTotal(tester), '5');
+      expect(await lobbyDeckDue(tester, 'Katakana'), '5 para hoje');
     });
   });
 
