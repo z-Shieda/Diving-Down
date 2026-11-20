@@ -7,6 +7,7 @@ import '../data/last_lesson_store.dart';
 import '../domain/lessons/continue_lesson.dart';
 import '../domain/lessons/lesson_repository.dart';
 import '../l10n/app_localizations.dart';
+import 'home_shell.dart';
 import 'lessons_page.dart';
 import 'settings_page.dart';
 
@@ -86,7 +87,7 @@ class _LobbyContinueState extends State<LobbyContinue> {
     final scheme = theme.colorScheme;
     const radius = 14.0;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: EdgeInsets.symmetric(vertical: usesSideNavigation ? 8 : 6),
       child: CustomPaint(
         painter: _DashedBorder(color: scheme.outline, radius: radius),
         child: Material(
@@ -96,7 +97,7 @@ class _LobbyContinueState extends State<LobbyContinue> {
             borderRadius: BorderRadius.circular(radius),
             onTap: () => _open(entry),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              padding: EdgeInsets.symmetric(horizontal: 20, vertical: usesSideNavigation ? 12 : 10),
               child: Row(
                 children: [
                   Icon(Icons.play_arrow, size: 20, color: scheme.secondary),

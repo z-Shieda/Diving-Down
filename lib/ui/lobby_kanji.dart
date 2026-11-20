@@ -87,7 +87,7 @@ class _KanjiCard extends StatelessWidget {
     final kanji = Text(
       entry.kanji,
       key: const ValueKey('lobby-kanji-glyph'),
-      style: kanjiSerif().copyWith(fontSize: wide ? 170 : 110, height: 1.0, color: scheme.onSurface),
+      style: kanjiSerif().copyWith(fontSize: wide ? 170 : 84, height: 1.0, color: scheme.onSurface),
     );
     final meaning = Text(
       entry.meaning,
@@ -110,9 +110,9 @@ class _KanjiCard extends StatelessWidget {
 
     return Card(
       key: const ValueKey('lobby-kanji'),
-      margin: const EdgeInsets.symmetric(vertical: 8),
+      margin: EdgeInsets.symmetric(vertical: wide ? 8 : 4),
       child: Padding(
-        padding: wide ? const EdgeInsets.fromLTRB(24, 20, 16, 24) : const EdgeInsets.fromLTRB(20, 12, 12, 16),
+        padding: wide ? const EdgeInsets.fromLTRB(24, 20, 16, 24) : const EdgeInsets.fromLTRB(20, 8, 8, 12),
         child: Column(
           crossAxisAlignment: wide ? CrossAxisAlignment.stretch : CrossAxisAlignment.start,
           children: [
@@ -150,10 +150,10 @@ class _KanjiCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           meaning,
-                          const SizedBox(height: 8),
+                          const SizedBox(height: 4),
                           if (entry.on.isNotEmpty) reading('on', entry.on),
                           if (entry.kun.isNotEmpty) ...[
-                            const SizedBox(height: 4),
+                            const SizedBox(height: 2),
                             reading('kun', entry.kun),
                           ],
                         ],
@@ -164,7 +164,7 @@ class _KanjiCard extends StatelessWidget {
               ),
             Padding(
               padding: const EdgeInsets.only(right: 8),
-              child: Divider(height: wide ? 32 : 24, color: scheme.outlineVariant),
+              child: Divider(height: wide ? 32 : 16, color: scheme.outlineVariant),
             ),
             Padding(padding: const EdgeInsets.only(right: 8), child: exampleLine),
           ],

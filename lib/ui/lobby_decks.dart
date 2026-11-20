@@ -33,6 +33,9 @@ class LobbyDecks extends StatelessWidget {
                 onPressed: onSeeAll,
                 style: TextButton.styleFrom(
                   foregroundColor: theme.colorScheme.secondary,
+                  // No celular o botão não cresce a linha do título.
+                  visualDensity: usesSideNavigation ? null : VisualDensity.compact,
+                  tapTargetSize: usesSideNavigation ? null : MaterialTapTargetSize.shrinkWrap,
                   textStyle: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 child: Text(l.lobbySeeAll),
@@ -82,7 +85,7 @@ class LobbyDecks extends StatelessWidget {
                         child: InkWell(
                           onTap: () => onOpen(deck),
                           child: Padding(
-                            padding: const EdgeInsets.all(12),
+                            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -92,7 +95,7 @@ class LobbyDecks extends StatelessWidget {
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(fontWeight: FontWeight.bold),
                                 ),
-                                const SizedBox(height: 4),
+                                const SizedBox(height: 2),
                                 _Due(count: summary.dueOf(deck)),
                               ],
                             ),

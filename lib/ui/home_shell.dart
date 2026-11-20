@@ -192,7 +192,7 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       HomeTab.home: (l.navHome, const Icon(Icons.home_outlined), const Icon(Icons.home_outlined)),
       HomeTab.decks: (l.navDecks, const Icon(Icons.filter_none_outlined), const Icon(Icons.filter_none_outlined)),
       HomeTab.kana: (l.kanaTitle, const KanaGlyphIcon(), const KanaGlyphIcon()),
-      HomeTab.lessons: (l.lessonsTitle, const Icon(Icons.import_contacts_outlined), const Icon(Icons.import_contacts_outlined)),
+      HomeTab.lessons: (l.lessonsTitle, const OpenBookIcon(), const OpenBookIcon()),
     };
     final pages = IndexedStack(
       index: _tab.index,
@@ -285,4 +285,56 @@ class KanaGlyphIcon extends StatelessWidget {
       ),
     );
   }
+}
+
+/// O livro aberto de contorno de Lições, como nas capturas; o Material não tem
+/// um livro aberto só de traço.
+class OpenBookIcon extends StatelessWidget {
+  const OpenBookIcon({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = IconTheme.of(context);
+    final size = icon.size ?? 24;
+    return SizedBox.square(
+      dimension: size,
+      child: CustomPaint(painter: _OpenBookPainter(icon.color ?? const Color(0xFF000000))),
+    );
+  }
+}
+
+class _OpenBookPainter extends CustomPainter {
+  _OpenBookPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // Desenho numa grade de 24: duas páginas que se encontram na lombada.
+    final s = size.width / 24;
+    canvas.scale(s);
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.8
+      ..strokeJoin = StrokeJoin.round
+      ..strokeCap = StrokeCap.round;
+    final left = Path()
+      ..moveTo(12, 7.5)
+      ..cubicTo(10.5, 5.6, 7, 4.8, 2.5, 5)
+      ..lineTo(2.5, 18)
+      ..cubicTo(7, 17.8, 10.5, 18.6, 12, 20)
+      ..close();
+    final right = Path()
+      ..moveTo(12, 7.5)
+      ..cubicTo(13.5, 5.6, 17, 4.8, 21.5, 5)
+      ..lineTo(21.5, 18)
+      ..cubicTo(17, 17.8, 13.5, 18.6, 12, 20)
+      ..close();
+    canvas.drawPath(left, paint);
+    canvas.drawPath(right, paint);
+  }
+
+  @override
+  bool shouldRepaint(_OpenBookPainter old) => old.color != color;
 }

@@ -33,7 +33,7 @@ class LobbyActivities extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final tiles = [
-      _Activity(icon: const Icon(Icons.import_contacts_outlined), label: l.lessonsTitle, onTap: onLessons),
+      _Activity(icon: const OpenBookIcon(), label: l.lessonsTitle, onTap: onLessons),
       _Activity(icon: const _KanaGlyph(), label: l.kanaTitle, onTap: onKana),
       _Activity(icon: const Icon(Icons.help_outline), label: l.lobbyKanaQuiz, onTap: onKanaQuiz),
       _Activity(icon: const Icon(Icons.mic_none), label: l.lobbySpeakingRound, onTap: onSpeak),
@@ -51,11 +51,11 @@ class LobbyActivities extends StatelessWidget {
         );
     return Padding(
       key: const ValueKey('lobby-activities'),
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: EdgeInsets.symmetric(vertical: usesSideNavigation ? 8 : 6),
       child: usesSideNavigation
           ? row(tiles)
           : Column(
-              children: [row(tiles.sublist(0, 2)), const SizedBox(height: 12), row(tiles.sublist(2))],
+              children: [row(tiles.sublist(0, 2)), const SizedBox(height: 10), row(tiles.sublist(2))],
             ),
     );
   }
@@ -93,12 +93,12 @@ class _Activity extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: EdgeInsets.all(usesSideNavigation ? 18 : 14),
+          padding: usesSideNavigation ? const EdgeInsets.all(18) : const EdgeInsets.fromLTRB(14, 12, 14, 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               IconTheme.merge(data: IconThemeData(color: scheme.secondary, size: 24), child: icon),
-              SizedBox(height: usesSideNavigation ? 16 : 12),
+              SizedBox(height: usesSideNavigation ? 16 : 8),
               Text(label, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
             ],
           ),

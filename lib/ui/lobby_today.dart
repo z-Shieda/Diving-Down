@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../domain/daily_progress.dart';
 import '../domain/lobby_summary.dart';
 import '../l10n/app_localizations.dart';
+import 'home_shell.dart';
 
 /// Seção Hoje do Início: total, barra do dia, linha de decks e "Revisar"
 /// (LOBBY-10, LOBBY-15, LOBBY-48, LOBBY-49).
@@ -111,7 +112,7 @@ class _LobbyTodayState extends State<LobbyToday> {
       ],
     );
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: EdgeInsets.symmetric(vertical: usesSideNavigation ? 8 : 6),
       child: Row(
         children: [
           Expanded(child: info),
@@ -120,7 +121,7 @@ class _LobbyTodayState extends State<LobbyToday> {
             FilledButton(
               onPressed: widget.onReview,
               style: FilledButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 18),
+                padding: EdgeInsets.symmetric(horizontal: 28, vertical: usesSideNavigation ? 18 : 14),
                 textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               child: Text(l.review),

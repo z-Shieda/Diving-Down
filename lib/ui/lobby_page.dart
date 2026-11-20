@@ -108,7 +108,7 @@ class _LobbyPageState extends State<LobbyPage> {
                   // Título pequeno no celular, como na captura.
                   : const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
             ),
-            toolbarHeight: usesSideNavigation ? 88 : null,
+            toolbarHeight: usesSideNavigation ? 88 : 48,
             titleSpacing: usesSideNavigation ? 40 : 20,
             bottom: _readingApkg
                 ? const PreferredSize(preferredSize: Size.fromHeight(4), child: LinearProgressIndicator())
@@ -214,7 +214,7 @@ class _LobbyPageState extends State<LobbyPage> {
     );
     final myDecks = [
       if (summary != null && summary.topDecks.isNotEmpty) ...[
-        const SizedBox(height: 8),
+        SizedBox(height: usesSideNavigation ? 8 : 4),
         LobbyDecks(
           summary: summary,
           onOpen: (deck) => openDeck(
