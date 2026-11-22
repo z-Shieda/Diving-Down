@@ -2,7 +2,7 @@
 
 **Gathered:** 2026-11-22
 **Spec:** `.specs/features/011-exercicio-de-ouvir/spec.md`
-**Status:** Discussing
+**Status:** Ready for design
 
 ---
 
@@ -45,7 +45,7 @@ None yet.
 
 ### Declined / Undiscussed Gray Areas → Assumptions
 
-Em discussão (rodada 2).
+Os padrões do agente (opções do mesmo deck, mínimo 2; Ouvir devagar a 0,5; escrita só depois de responder; resultado N de T + erradas; sair sem confirmação) foram aceitos com a spec
 
 ---
 

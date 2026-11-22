@@ -1,5 +1,7 @@
 # 011 Exercício de ouvir Specification
 
+**Approved**: 2026-11-22 -
+
 ## Problem Statement
 
 O app já fala as palavras (009) e ouve a pronúncia (010), mas não treina entender o japonês de ouvido. O usuário quer uma rodada em que o app fala uma palavra de um deck e ela escolhe o significado, e quer que isso conte na revisão espaçada dos cartões que estão na data.
@@ -27,12 +29,12 @@ O app já fala as palavras (009) e ouve a pronúncia (010), mas não treina ente
 | --------------------- | -------------- | --------- | ---------- |
 | Palavras elegíveis | As mesmas da Rodada de fala (`CardService.speakableCards`): cartões com texto japonês que a voz consegue falar | Reaproveita a regra da 010; "De um deck, como a fala" | y |
 | Ordem dos cartões | Primeiro os cartões na data (sorteados entre eles), depois outros elegíveis sorteados até 10 | "Só os da data contam" | y |
-| As 4 opções | O verso do cartão certo + 3 versos diferentes sorteados de outros cartões do mesmo deck, em ordem sorteada | Quiz de 4 opções como nas lições (003) | n |
-| Deck com menos de 4 versos diferentes | Mostra só as opções que existem (mínimo 2) | Igual à limitação conhecida da 003 | n |
-| Velocidade lenta | Botão "Ouvir devagar" fala a mesma palavra com velocidade de 0,5 da normal | "Quantas quiser" inclui a opção lenta | n |
-| A palavra escrita | Só aparece depois de responder, junto com a leitura e o significado certo | Senão a rodada vira leitura, não escuta | n |
-| Resultado | No fim: "N de 10 acertos" e a lista das palavras erradas | Igual ao resultado do quiz de kana (008) | n |
-| Sair no meio | Sai sem confirmação; as revisões já respondidas ficam gravadas | Cada resposta grava na hora, como a revisão normal | n |
+| As 4 opções | O verso do cartão certo + 3 versos diferentes sorteados de outros cartões do mesmo deck, em ordem sorteada | Quiz de 4 opções como nas lições (003) | y |
+| Deck com menos de 4 versos diferentes | Mostra só as opções que existem (mínimo 2) | Igual à limitação conhecida da 003 | y |
+| Velocidade lenta | Botão "Ouvir devagar" fala a mesma palavra com velocidade de 0,5 da normal | "Quantas quiser" inclui a opção lenta | y |
+| A palavra escrita | Só aparece depois de responder, junto com a leitura e o significado certo | Senão a rodada vira leitura, não escuta | y |
+| Resultado | No fim: "N de 10 acertos" e a lista das palavras erradas | Igual ao resultado do quiz de kana (008) | y |
+| Sair no meio | Sai sem confirmação; as revisões já respondidas ficam gravadas | Cada resposta grava na hora, como a revisão normal | y |
 
 **Open questions:** none - all resolved or logged above.
 
