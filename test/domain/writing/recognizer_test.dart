@@ -9,9 +9,13 @@ void main() {
     final out = CandidateFilter.apply([
       '一', 'ー', '-', '—', '勉強', '・', '1', 'A', '一', 'べんきょう', '勉強!', '人々', 'コーヒー', '𠮟', '日',
     ]);
-    expect(out, ['一', 'ー', '勉強', 'べんきょう', '人々']);
+    // "ー" sozinho sai (spec, Assumptions, Candidatos online); コーヒー, com ー no meio, fica.
+    expect(out, ['一', '勉強', 'べんきょう', '人々', 'コーヒー']);
 
-    expect(CandidateFilter.apply(['。', '、', '〆', '゛', '', 'ｱ', 'カ', '𠮟', 'ゞ']), ['カ', '𠮟', 'ゞ']);
+    expect(CandidateFilter.apply(['。', '、', '〆', '゛', '', 'ｱ', 'カ', '𠮟', 'ゞ']), ['カ', '𠮟']);
+    // Texto feito só de marcas (alongamento e repetição) não é kanji nem kana.
+    expect(CandidateFilter.apply(['ー', 'ゝ', 'ゞ', 'ヽ', 'ヾ', '々', 'ーー', '々々', 'ゝ々']), isEmpty);
+    expect(CandidateFilter.apply(['ラーメン', 'いすゞ', '時々']), ['ラーメン', 'いすゞ', '時々']);
     expect(CandidateFilter.apply(const []), isEmpty);
   });
 

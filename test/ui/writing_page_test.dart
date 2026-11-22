@@ -144,7 +144,7 @@ void main() {
   testWidgets('REC-04 desfazer traço recalcula candidatos', (tester) async {
     await onBoth(tester, (platform, db) async {
       final kit = FakeWritingKit(
-        candidates: (ink) => ink.strokes.length == 1 ? ['一', 'ー', '丶', '二', '三'] : ['二', '三', '工', '土', '上'],
+        candidates: (ink) => ink.strokes.length == 1 ? ['一', '十', '丶', '二', '三'] : ['二', '三', '工', '土', '上'],
       );
       await pumpWriting(tester, db, kit);
       await strokeAt(tester, platform, y: 0.3);
@@ -157,7 +157,7 @@ void main() {
       expect(painted(tester), hasLength(1));
       expect(kit.online.calls.last.strokes, hasLength(1));
       expect(kit.online.calls.last.strokes.single.points.first.y, closeTo(board(tester).height * 0.3, 1));
-      expect(candidates(tester), ['一', 'ー', '丶', '二', '三']);
+      expect(candidates(tester), ['一', '十', '丶', '二', '三']);
     });
   });
 

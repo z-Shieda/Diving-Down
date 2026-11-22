@@ -23,12 +23,16 @@ class CandidateFilter {
   static List<String> apply(Iterable<String> candidates) {
     final out = <String>[];
     for (final c in candidates) {
-      if (c.isEmpty || out.contains(c) || !c.runes.every(isKanjiOrKana)) continue;
+      if (c.isEmpty || out.contains(c) || !c.runes.every(isKanjiOrKana) || c.runes.every(_marks.contains)) continue;
       out.add(c);
       if (out.length == limit) break;
     }
     return out;
   }
+
+  /// Marcas de alongamento e repetição (ー, ゝ, ゞ, ヽ, ヾ, 々): só valem junto de um kanji ou kana;
+  /// um candidato feito só delas sai (spec, Assumptions, "Candidatos online").
+  static const _marks = {0x30FC, 0x309D, 0x309E, 0x30FD, 0x30FE, 0x3005};
 
   /// Kanji (CJK, extensões e compatibilidade, e 々) ou kana (hiragana, katakana com ー e as
   /// marcas de repetição). Pontuação e símbolos como ・, ゛ e 〆 ficam de fora.
