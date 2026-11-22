@@ -2,7 +2,7 @@
 
 **Gathered:** 2026-11-22
 **Spec:** `.specs/features/007-escrita-com-caneta/spec.md`
-**Status:** Discussing
+**Status:** Ready for design
 
 ---
 

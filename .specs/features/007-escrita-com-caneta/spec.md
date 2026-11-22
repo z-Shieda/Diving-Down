@@ -1,5 +1,7 @@
 # 007-escrita-com-caneta Specification
 
+**Approved**: 2026-11-22 -
+
 ## Problem Statement
 
 O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o app não tem como descobrir um kanji a partir do desenho: ela quer escrever o kanji na mesa digitalizadora (Windows) ou com o dedo (Android, AD-006), ver como se lê e o que significa, esconder essas respostas para treinar a memória, guardar um histórico de tudo o que já escreveu, montar a frase do livro para ter contexto e aprender a ordem certa dos traços.
