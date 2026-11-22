@@ -807,6 +807,9 @@ Proof: run unit | ✅ EDGE-05 histórico grande monta só o visível
 **C76** - Falha ao abrir o tradutor mostra "Não foi possível abrir o tradutor." (EDGE-06, AC 6)
 Proof: run unit | ✅ EDGE-06 falha ao abrir o tradutor avisa
 
+**C77** - Ctrl+Z na tela de escrever tira o último traço e recalcula os candidatos (REC-16, AC 16)
+Proof: run unit | ✅ REC-16 Ctrl+Z desfaz o último traço
+
 ---
 
 ## Phase Execution Map

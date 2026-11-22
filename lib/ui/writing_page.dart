@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart' hide Ink;
 import 'package:flutter/services.dart';
 
@@ -49,22 +48,31 @@ Future<WritingKit>? _bundled;
 /// Os dados de `assets/writing/` e as lições (FRASE-04), lidos uma vez; reconhecimento do Google
 /// com o offline de reserva (AD-013) e tradução do Google.
 Future<WritingKit> loadBundledWritingKit() => _bundled ??= () async {
-      final bin = await rootBundle.load('assets/writing/strokes_v1.bin');
-      final strokes = StrokeLibrary.parse(ByteData.sublistView(bin.buffer.asUint8List(bin.offsetInBytes, bin.lengthInBytes)));
-      final kanji = KanjiDictionary.parse(await loadAssetText('assets/writing/kanji_v1.json'));
-      final pack = await loadBundledLessonPack();
-      final words = WordDictionary.build(
-        jmdictJson: await loadAssetText('assets/writing/words_v1.json'),
-        lessonWords: [for (final l in pack.lessons) ...l.words],
-      );
-      return WritingKit(
-        strokes: strokes,
-        kanji: kanji,
-        segmenter: Segmenter(words, kanji),
-        recognizer: FallbackRecognizer(GoogleHandwriting(ioPost), IsolateOfflineRecognizer(OfflineRecognizer(strokes))),
-        translator: GoogleTranslator(ioGet),
-      );
-    }();
+  final bin = await rootBundle.load('assets/writing/strokes_v1.bin');
+  final strokes = StrokeLibrary.parse(
+    ByteData.sublistView(
+      bin.buffer.asUint8List(bin.offsetInBytes, bin.lengthInBytes),
+    ),
+  );
+  final kanji = KanjiDictionary.parse(
+    await loadAssetText('assets/writing/kanji_v1.json'),
+  );
+  final pack = await loadBundledLessonPack();
+  final words = WordDictionary.build(
+    jmdictJson: await loadAssetText('assets/writing/words_v1.json'),
+    lessonWords: [for (final l in pack.lessons) ...l.words],
+  );
+  return WritingKit(
+    strokes: strokes,
+    kanji: kanji,
+    segmenter: Segmenter(words, kanji),
+    recognizer: FallbackRecognizer(
+      GoogleHandwriting(ioPost),
+      IsolateOfflineRecognizer(OfflineRecognizer(strokes)),
+    ),
+    translator: GoogleTranslator(ioGet),
+  );
+}();
 
 /// A aba Escrever: quadro, candidatos e a frase do livro (REC-01 a REC-15).
 class WritingPage extends StatefulWidget {
@@ -124,7 +132,11 @@ class WritingPageState extends State<WritingPage> {
 
   /// REC-02, REC-10, REC-12: candidatos de todos os traços do quadro; só a resposta mais nova vale (REC-14).
   Future<void> _recognize() async {
-    final ink = Ink(List.of(_strokes), width: _boardSize.width, height: _boardSize.height);
+    final ink = Ink(
+      List.of(_strokes),
+      width: _boardSize.width,
+      height: _boardSize.height,
+    );
     final result = await _gate.run(() => _kit!.recognizer.recognize(ink));
     if (result == null || !mounted) return;
     setState(() {
@@ -160,108 +172,141 @@ class WritingPageState extends State<WritingPage> {
     setState(() => _sentence += text);
     await _history.recordCandidate(text, widget.now());
     if (!mounted) return;
-    await showKanjiInfo(context, text: text, kanji: _kit!.kanji, strokes: _kit!.strokes, settings: widget.settings);
+    await showKanjiInfo(
+      context,
+      text: text,
+      kanji: _kit!.kanji,
+      strokes: _kit!.strokes,
+      settings: widget.settings,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final kit = _kit;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l.writingTitle),
-        actions: [
-          // HIDE-01, HIDE-06: liga e desliga "Esconder traduções".
-          ListenableBuilder(
-            listenable: widget.settings,
-            builder: (context, _) => IconButton(
-              isSelected: widget.settings.hideTranslations,
-              icon: const Icon(Icons.visibility_outlined),
-              selectedIcon: const Icon(Icons.visibility_off),
-              tooltip: l.writingHideTranslations,
-              onPressed: () => widget.settings.setHideTranslations(!widget.settings.hideTranslations),
-            ),
-          ),
-          if (kit != null)
-            IconButton(
-              icon: const Icon(Icons.history),
-              tooltip: l.writingHistory,
-              onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                builder: (_) => WritingHistoryPage(
-                  db: widget.db,
-                  kit: kit,
-                  settings: widget.settings,
-                  onLoadSentence: loadSentence,
+    // Ctrl+Z desfaz o último traço, como o botão "Desfazer traço" (REC-16).
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.keyZ, control: true): () {
+          if (_strokes.isNotEmpty) _undo();
+        },
+      },
+      child: Focus(
+        autofocus: true,
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(l.writingTitle),
+            actions: [
+              // HIDE-01, HIDE-06: liga e desliga "Esconder traduções".
+              ListenableBuilder(
+                listenable: widget.settings,
+                builder: (context, _) => IconButton(
+                  isSelected: widget.settings.hideTranslations,
+                  icon: const Icon(Icons.visibility_outlined),
+                  selectedIcon: const Icon(Icons.visibility_off),
+                  tooltip: l.writingHideTranslations,
+                  onPressed: () => widget.settings.setHideTranslations(
+                    !widget.settings.hideTranslations,
+                  ),
                 ),
-              )),
-            ),
-        ],
-      ),
-      body: kit == null
-          ? const Center(child: CircularProgressIndicator())
-          : SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // FRASE-01: a frase fica acima do quadro; rola quando o palavra por palavra cresce.
-                    ConstrainedBox(
-                      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.4),
-                      child: SingleChildScrollView(
-                        child: ListenableBuilder(
-                          listenable: widget.settings,
-                          builder: (context, _) => WritingSentence(
-                            sentence: _sentence,
-                            onChanged: loadSentence,
-                            segmenter: kit.segmenter,
-                            translator: kit.translator,
-                            history: _history,
-                            hide: widget.settings.hideTranslations,
-                            now: widget.now,
-                            openUrl: widget.openUrl,
+              ),
+              if (kit != null)
+                IconButton(
+                  icon: const Icon(Icons.history),
+                  tooltip: l.writingHistory,
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => WritingHistoryPage(
+                        db: widget.db,
+                        kit: kit,
+                        settings: widget.settings,
+                        onLoadSentence: loadSentence,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          body: kit == null
+              ? const Center(child: CircularProgressIndicator())
+              : SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // FRASE-01: a frase fica acima do quadro; rola quando o palavra por palavra cresce.
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxHeight: MediaQuery.sizeOf(context).height * 0.4,
+                          ),
+                          child: SingleChildScrollView(
+                            child: ListenableBuilder(
+                              listenable: widget.settings,
+                              builder: (context, _) => WritingSentence(
+                                sentence: _sentence,
+                                onChanged: loadSentence,
+                                segmenter: kit.segmenter,
+                                translator: kit.translator,
+                                history: _history,
+                                hide: widget.settings.hideTranslations,
+                                now: widget.now,
+                                openUrl: widget.openUrl,
+                              ),
+                            ),
                           ),
                         ),
-                      ),
-                    ),
-                    _candidatesRow(context),
-                    if (_offline)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 4),
-                        child: Text(l.writingOfflineNotice, style: TextStyle(color: Theme.of(context).colorScheme.error)),
-                      ),
-                    Expanded(
-                      child: Center(
-                        child: AspectRatio(
-                          aspectRatio: 1,
-                          child: LayoutBuilder(builder: (context, constraints) {
-                            _boardSize = constraints.biggest;
-                            return WritingCanvas(strokes: List.of(_strokes), onStroke: _addStroke);
-                          }),
+                        _candidatesRow(context),
+                        if (_offline)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 4),
+                            child: Text(
+                              l.writingOfflineNotice,
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                            ),
+                          ),
+                        Expanded(
+                          child: Center(
+                            child: AspectRatio(
+                              aspectRatio: 1,
+                              child: LayoutBuilder(
+                                builder: (context, constraints) {
+                                  _boardSize = constraints.biggest;
+                                  return WritingCanvas(
+                                    strokes: List.of(_strokes),
+                                    onStroke: _addStroke,
+                                  );
+                                },
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        OutlinedButton.icon(
-                          onPressed: _strokes.isEmpty ? null : _undo,
-                          icon: const Icon(Icons.undo),
-                          label: Text(l.writingUndoStroke),
-                        ),
-                        const SizedBox(width: 12),
-                        OutlinedButton.icon(
-                          onPressed: _strokes.isEmpty ? null : _clearBoard,
-                          icon: const Icon(Icons.clear),
-                          label: Text(l.writingClear),
+                        const SizedBox(height: 8),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            OutlinedButton.icon(
+                              onPressed: _strokes.isEmpty ? null : _undo,
+                              icon: const Icon(Icons.undo),
+                              label: Text(l.writingUndoStroke),
+                            ),
+                            const SizedBox(width: 12),
+                            OutlinedButton.icon(
+                              onPressed: _strokes.isEmpty ? null : _clearBoard,
+                              icon: const Icon(Icons.clear),
+                              label: Text(l.writingClear),
+                            ),
+                          ],
                         ),
                       ],
                     ),
-                  ],
+                  ),
                 ),
-              ),
-            ),
+        ),
+      ),
     );
   }
 

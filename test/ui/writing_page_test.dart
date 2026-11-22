@@ -8,6 +8,7 @@ import 'package:diving_down/ui/writing_canvas.dart';
 import 'package:diving_down/ui/writing_page.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -158,6 +159,40 @@ void main() {
       expect(kit.online.calls.last.strokes, hasLength(1));
       expect(kit.online.calls.last.strokes.single.points.first.y, closeTo(board(tester).height * 0.3, 1));
       expect(candidates(tester), ['一', '十', '丶', '二', '三']);
+    });
+  });
+
+  testWidgets('REC-16 Ctrl+Z desfaz o último traço', (tester) async {
+    await onBoth(tester, (platform, db) async {
+      final kit = FakeWritingKit(
+        candidates: (ink) => ink.strokes.length == 1 ? ['一', '十', '丶', '二', '三'] : ['二', '三', '工', '土', '上'],
+      );
+      await pumpWriting(tester, db, kit);
+      await strokeAt(tester, platform, y: 0.3);
+      await strokeAt(tester, platform, y: 0.7);
+      expect(candidates(tester), ['二', '三', '工', '土', '上']);
+
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pumpAndSettle();
+
+      expect(painted(tester), hasLength(1));
+      expect(painted(tester).single.points.first.y, closeTo(board(tester).height * 0.3, 1));
+      expect(candidates(tester), ['一', '十', '丶', '二', '三']);
+
+      // Z sem Ctrl não desfaz.
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
+      await tester.pumpAndSettle();
+      expect(painted(tester), hasLength(1));
+
+      // O segundo Ctrl+Z esvazia o quadro e tira os candidatos.
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pumpAndSettle();
+      expect(painted(tester), isEmpty);
+      expect(candidates(tester), isEmpty);
     });
   });
 

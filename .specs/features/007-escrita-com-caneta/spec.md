@@ -6,6 +6,7 @@
 
 **Revised**: 2026-11-22 - no Execute (lote 1): sem tradução do app para os kanji sem português no KANJIDIC2; eles mostram o significado em inglês, sem a marca "tradução do app"
 **Revised**: 2026-11-22 - no Execute (lote 3): kanji fora do conjunto do app fica sem a ordem dos traços (os dados de traços só cobrem o conjunto)
+**Revised**: 2026-11-22 - depois da Release v0.17.0: Ctrl+Z desfaz o último traço (REC-16)
 
 ## Problem Statement
 
@@ -107,6 +108,7 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 13. The app SHALL mostrar só candidatos feitos de kanji e kana, tirando os símbolos que o Google devolve. <!-- REC-13 -->
 14. IF chega a resposta de um traço anterior depois da de um traço mais novo THEN o app SHALL ignorar a resposta anterior. <!-- REC-14 -->
 15. WHEN o usuário toca um candidato de vários kanji THEN o app SHALL abrir a tradução do primeiro kanji, com os outros kanji do candidato tocáveis. <!-- REC-15 -->
+16. WHEN o usuário aperta Ctrl+Z na tela de escrever THEN o app SHALL tirar o último traço e recalcular os candidatos, como "Desfazer traço". <!-- REC-16 -->
 
 **Independent Test**: Escrever 日 no quadro e ver 日 entre os 5 candidatos; tocá-lo e ver 日 na linha da frase. Com internet, escrever 勉強 de uma vez e ver 勉強 entre os candidatos; sem internet, ver o aviso e os candidatos offline.
 
@@ -288,6 +290,7 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | REC-13 | P1: Escrever e reconhecer | Design | Pending |
 | REC-14 | P1: Escrever e reconhecer | Design | Pending |
 | REC-15 | P1: Escrever e reconhecer | Design | Pending |
+| REC-16 | P1: Escrever e reconhecer | Execute | Done |
 | INFO-01 | P1: Tradução do kanji | Design | Pending |
 | INFO-02 | P1: Tradução do kanji | Design | Pending |
 | INFO-03 | P1: Tradução do kanji | Design | Pending |
