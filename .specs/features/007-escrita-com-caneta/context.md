@@ -1,0 +1,81 @@
+# 007 Escrita com caneta - Context
+
+**Gathered:** 2026-11-22
+**Spec:** `.specs/features/007-escrita-com-caneta/spec.md`
+**Status:** Discussing
+
+---
+
+## Feature Boundary
+
+O usuário escreve à mão (mesa digitalizadora no Windows, dedo no Android, AD-006) e o app reconhece o kanji, mostra leituras e significado (com opção de esconder para treinar a memória), guarda um histórico de todos os kanji já escritos (ela lê um livro em japonês) e mostra a ordem correta dos traços.
+
+Pedido original (2026-11-22)
+
+---
+
+## Implementation Decisions
+
+### Reconhecimento
+
+- Reconhecedor próprio, offline, em Dart, comparando os traços com modelos do KanjiVG; igual no Windows e no Android.
+
+### Tradução
+
+- Mostra leituras japonesas em kana (on e kun), as mesmas em romaji e o significado em português.
+
+### Candidatos
+
+- Mostra os 5 kanji mais parecidos; o tocado abre a tradução e entra no histórico.
+- Pedido novo na mesma resposta: traduzir a frase inteira.
+
+### Frase inteira
+
+- O usuário escreve kanji e kana um a um; eles formam a frase numa linha (apagar/corrigir). Offline: cada palavra da frase com o significado (JMdict). Botão "Traduzir frase" abre o Google Tradutor com a frase (precisa de internet).
+- Consequência: o reconhecedor também reconhece hiragana e katakana.
+
+### Esconder traduções
+
+- Botão liga/desliga "Esconder traduções", lembrado pelo app; escondido, leitura em kana, romaji e significado viram blocos cobertos, cada um revelado ao tocar.
+
+### Histórico
+
+- Cada kanji uma vez, com quantas vezes foi escrito e a última data, com busca; tocar abre a tradução. Botão para adicionar os kanji do histórico a um deck e revisar com a repetição espaçada.
+
+### Ordem dos traços
+
+- Animação traço a traço numerada (repetir, passo a passo) e modo de praticar por cima do modelo apagado, com aviso de ordem ou direção errada.
+
+### Conjunto de kanji
+
+- Jōyō (2.136) + jinmeiyō (kanji de nomes), cerca de 3.000.
+- Fato verificado no KANJIDIC2 (2026-11-22): 1.939 dos 2.136 Jōyō têm significado em português; só 5 dos 863 jinmeiyō têm.
+- Kanji sem português na fonte: o agente traduz o significado do inglês ao montar os dados, marcado "tradução do app", e o app mostra também o inglês original para o usuário conferir. A frase inteira não passa pelo inglês: vai em japonês direto ao Google Tradutor (ja→pt).
+
+### Lugar no app
+
+- Aba nova "Escrever" na barra lateral (Windows) e na barra inferior (Android), com o histórico dentro dela, e atalho nas atividades do Início.
+
+### Frases guardadas
+
+- Ao traduzir ou limpar, a frase vai para uma lista "Frases" no histórico, com a data.
+
+### Agent's Discretion
+
+(nenhum ainda)
+
+### Declined / Undiscussed Gray Areas → Assumptions
+
+(a preencher)
+
+---
+
+## Specific References
+
+- Leitura de um livro em japonês: o histórico serve para rever os kanji encontrados no livro.
+
+---
+
+## Deferred Ideas
+
+(nenhuma ainda)
