@@ -6,7 +6,9 @@ import 'package:diving_down/domain/kanji_of_day.dart';
 import 'package:diving_down/domain/lessons/romaji.dart';
 import 'package:diving_down/domain/speech/speaker.dart';
 import 'package:diving_down/ui/kanji_info_sheet.dart';
+import 'package:diving_down/ui/lobby_kanji.dart';
 import 'package:diving_down/ui/stroke_order_page.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
 
@@ -48,16 +50,25 @@ DateTime dayOf(String kanji) {
   throw StateError('$kanji não aparece em 400 dias');
 }
 
-/// Abre o Início no dia [day] e espera o catálogo real carregar.
+/// Abre o Início no dia [day] e espera o catálogo real carregar. A janela
+/// tem o tamanho das capturas (390×844 no celular, 1280×800 no Windows) ou
+/// [size]; o cartão é o largo só no Windows com 960 px ou mais.
 Future<void> pumpLobbyOn(
   WidgetTester tester,
   AppDatabase db,
   DateTime day, {
   FakeSpeaker? speaker,
   Locale system = const Locale('pt', 'BR'),
+  Size? size,
 }) async {
+  final windows = defaultTargetPlatform == TargetPlatform.windows;
+  final view = size ?? (windows ? const Size(1280, 800) : const Size(390, 844));
+  tester.view.physicalSize = view;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
   await pumpApp(tester, db, startTab: null, loadLessonPack: loadTestPack, now: () => day, speaker: speaker, system: system);
   await waitFor(tester, kanjiCard);
+  expect(tester.widget<LobbyKanji>(find.byType(LobbyKanji)).wide, windows && view.width >= 960);
 }
 
 /// Até 3 leituras com o romaji de cada uma e "…" quando há mais, como o cartão mostra (LOBBY-52).
@@ -150,6 +161,17 @@ void main() {
 
       expect(inCard('on ジョウ (jou)・ショウ (shou)・シャン (shan)'), findsOneWidget);
       expect(inCard('kun うえ (ue)・うわ (uwa)・かみ (kami)…'), findsOneWidget);
+    });
+
+    // Janela estreita (800×600): o Windows usa o cartão do celular, com os mesmos rótulos.
+    await onBoth(tester, (platform, db) async {
+      await pumpLobbyOn(tester, db, day, size: const Size(800, 600));
+
+      expect(inCard('Significado'), findsOneWidget);
+      expect(inCard('Leitura'), findsOneWidget);
+      expect(inCard('on ニチ (nichi)・ジツ (jitsu)'), findsOneWidget);
+      expect(inCard('Palavra de exemplo'), findsOneWidget);
+      expect(inCard('今日 (きょう, kyou) · hoje'), findsOneWidget);
     });
 
     // Em inglês, os rótulos em inglês.
