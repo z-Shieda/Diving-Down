@@ -85,6 +85,8 @@ Decisão anterior, substituída como motor principal:
 
 ## Deferred Ideas
 
+- Melhorar a escrita com a caneta no Windows (pressão / traço mais natural), user (2026-11-22): "notei que ta meio ruim escrever com a caneta, deve ser por conta da pressão, mas depois damos o upgrade nisso."
+
 ### Português dos kanji sem PT (Execute, 2026-11-22)
 
 - Traduzir para português, via Google Tradutor, os significados dos kanji sem PT no KANJIDIC2.
