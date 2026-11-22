@@ -98,6 +98,20 @@ void main() {
     expect(only('来ます').kana, 'きます');
     expect(only('高かった').dictionaryForm, '高い');
     expect(only('高く').dictionaryForm, '高い');
+    // 来る escrito em kana.
+    for (final (written, kana) in [('きます', 'きます'), ('きた', 'きた'), ('こない', 'こない'), ('きて', 'きて')]) {
+      final kuru = only(written);
+      expect(kuru.dictionaryForm, '来る', reason: written);
+      expect(kuru.kana, kana, reason: written);
+      expect(kuru.meaningIsEnglish, isFalse, reason: '$written: 来る está nas lições');
+    }
+    // Godan ambíguo: った e って de 分かる, não de 分かつ.
+    expect(only('分かった').dictionaryForm, '分かる');
+    expect(only('分かった').kana, 'わかった');
+    expect(only('分かって').dictionaryForm, '分かる');
+    // E os que só existem em う ou つ continuam achados.
+    expect(only('待った').dictionaryForm, '待つ');
+    expect(only('買って').dictionaryForm, '買う');
   });
 
   test('FRASE-07 caractere sem palavra aparece sozinho', () async {

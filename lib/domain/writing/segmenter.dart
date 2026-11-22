@@ -85,6 +85,9 @@ class Segmenter {
   WordPiece? _word(String surface) {
     final direct = words.lookup(surface);
     if (direct != null) return _piece(surface, direct, direct.kana);
+    // Um fim pode vir de mais de uma forma do dicionário (分かった: 分かる ou 分かつ). Vale a primeira
+    // palavra das lições; sem nenhuma, a primeira regra, e entre os godan る vem antes de つ e う.
+    WordPiece? first;
     for (final rule in _rules) {
       if (!surface.endsWith(rule.ending)) continue;
       final stem = surface.substring(0, surface.length - rule.ending.length);
@@ -94,9 +97,11 @@ class Segmenter {
       final reading = entry.kana.endsWith(rule.dictReading)
           ? entry.kana.substring(0, entry.kana.length - rule.dictReading.length) + rule.reading
           : entry.kana;
-      return _piece(surface, entry, reading);
+      final piece = _piece(surface, entry, reading);
+      if (!entry.meaningIsEnglish) return piece;
+      first ??= piece;
     }
-    return null;
+    return first;
   }
 
   WordPiece _piece(String surface, WordEntry entry, String reading) => WordPiece(
@@ -135,6 +140,8 @@ class Segmenter {
 
   /// Verbos godan: fim do dicionário, forma -i (masu), forma -a (nai) e forma -te.
   static const _godan = [
+    // る antes de つ e う: って e った de 分かる não viram 分かつ.
+    ('る', 'り', 'ら', 'って'),
     ('う', 'い', 'わ', 'って'),
     ('く', 'き', 'か', 'いて'),
     ('ぐ', 'ぎ', 'が', 'いで'),
@@ -143,7 +150,6 @@ class Segmenter {
     ('ぬ', 'に', 'な', 'んで'),
     ('ぶ', 'び', 'ば', 'んで'),
     ('む', 'み', 'ま', 'んで'),
-    ('る', 'り', 'ら', 'って'),
   ];
 
   /// -te e -ta da forma -te: って → った, いで → いだ.
@@ -154,9 +160,11 @@ class Segmenter {
     for (final m in _masu) _Rule('し$m', 'する', emptyStem: true),
     for (final n in _nai) _Rule('し$n', 'する', emptyStem: true),
     for (final t in ['して', 'した']) _Rule(t, 'する', emptyStem: true),
-    for (final m in _masu) _Rule('き$m', 'くる', emptyStem: true),
-    for (final n in _nai) _Rule('こ$n', 'くる', emptyStem: true),
-    for (final t in ['きて', 'きた']) _Rule(t, 'くる', emptyStem: true),
+    // 来る em kana: o dicionário só tem a escrita 来る, de leitura くる.
+    _Rule('くる', '来る', emptyStem: true, reading: 'くる', dictReading: 'くる'),
+    for (final m in _masu) _Rule('き$m', '来る', emptyStem: true, reading: 'き$m', dictReading: 'くる'),
+    for (final n in _nai) _Rule('こ$n', '来る', emptyStem: true, reading: 'こ$n', dictReading: 'くる'),
+    for (final t in ['きて', 'きた']) _Rule(t, '来る', emptyStem: true, reading: t, dictReading: 'くる'),
     for (final m in _masu) _Rule('来$m', '来る', emptyStem: true, reading: 'き$m', dictReading: 'くる'),
     for (final n in _nai) _Rule('来$n', '来る', emptyStem: true, reading: 'こ$n', dictReading: 'くる'),
     for (final t in ['て', 'た']) _Rule('来$t', '来る', emptyStem: true, reading: 'き$t', dictReading: 'くる'),
