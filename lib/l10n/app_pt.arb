@@ -399,5 +399,9 @@
       "weekday": {"type": "String"},
       "date": {"type": "DateTime", "format": "MMMMd"}
     }
-  }
+  },
+  "writingTitle": "Escrever",
+  "writingUndoStroke": "Desfazer traço",
+  "writingClear": "Limpar",
+  "writingOfflineNotice": "Sem internet: reconhecimento offline."
 }

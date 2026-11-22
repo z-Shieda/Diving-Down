@@ -1309,6 +1309,30 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'{weekday, select, 1{Segunda} 2{Terça} 3{Quarta} 4{Quinta} 5{Sexta} 6{Sábado} other{Domingo}}, {date}'**
   String lobbyDate(String weekday, DateTime date);
+
+  /// No description provided for @writingTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escrever'**
+  String get writingTitle;
+
+  /// No description provided for @writingUndoStroke.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfazer traço'**
+  String get writingUndoStroke;
+
+  /// No description provided for @writingClear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar'**
+  String get writingClear;
+
+  /// No description provided for @writingOfflineNotice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem internet: reconhecimento offline.'**
+  String get writingOfflineNotice;
 }
 
 class _AppLocalizationsDelegate

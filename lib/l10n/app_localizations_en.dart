@@ -755,4 +755,16 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0, $dateString';
   }
+
+  @override
+  String get writingTitle => 'Write';
+
+  @override
+  String get writingUndoStroke => 'Undo stroke';
+
+  @override
+  String get writingClear => 'Clear';
+
+  @override
+  String get writingOfflineNotice => 'No internet: offline recognition.';
 }

@@ -201,5 +201,9 @@
   "lobbyBackToHome": "Back to home",
   "lobbyChooseDeck": "Choose the deck",
   "lobbyNoJapaneseDeck": "Create or import a Japanese deck to use the speaking round.",
-  "lobbyDate": "{weekday, select, 1{Monday} 2{Tuesday} 3{Wednesday} 4{Thursday} 5{Friday} 6{Saturday} other{Sunday}}, {date}"
+  "lobbyDate": "{weekday, select, 1{Monday} 2{Tuesday} 3{Wednesday} 4{Thursday} 5{Friday} 6{Saturday} other{Sunday}}, {date}",
+  "writingTitle": "Write",
+  "writingUndoStroke": "Undo stroke",
+  "writingClear": "Clear",
+  "writingOfflineNotice": "No internet: offline recognition."
 }

@@ -756,4 +756,16 @@ class AppLocalizationsPt extends AppLocalizations {
     });
     return '$_temp0, $dateString';
   }
+
+  @override
+  String get writingTitle => 'Escrever';
+
+  @override
+  String get writingUndoStroke => 'Desfazer traço';
+
+  @override
+  String get writingClear => 'Limpar';
+
+  @override
+  String get writingOfflineNotice => 'Sem internet: reconhecimento offline.';
 }
