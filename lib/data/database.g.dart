@@ -2513,6 +2513,527 @@ class KanaQuizAttemptsCompanion extends UpdateCompanion<KanaQuizAttempt> {
   }
 }
 
+class $WrittenKanjiTable extends WrittenKanji
+    with TableInfo<$WrittenKanjiTable, WrittenKanjiRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WrittenKanjiTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _kanjiMeta = const VerificationMeta('kanji');
+  @override
+  late final GeneratedColumn<String> kanji = GeneratedColumn<String>(
+    'kanji',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _countMeta = const VerificationMeta('count');
+  @override
+  late final GeneratedColumn<int> count = GeneratedColumn<int>(
+    'count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lastWrittenAtMeta = const VerificationMeta(
+    'lastWrittenAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastWrittenAt =
+      GeneratedColumn<DateTime>(
+        'last_written_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: true,
+      );
+  @override
+  List<GeneratedColumn> get $columns => [kanji, count, lastWrittenAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'written_kanji';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WrittenKanjiRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('kanji')) {
+      context.handle(
+        _kanjiMeta,
+        kanji.isAcceptableOrUnknown(data['kanji']!, _kanjiMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kanjiMeta);
+    }
+    if (data.containsKey('count')) {
+      context.handle(
+        _countMeta,
+        count.isAcceptableOrUnknown(data['count']!, _countMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_countMeta);
+    }
+    if (data.containsKey('last_written_at')) {
+      context.handle(
+        _lastWrittenAtMeta,
+        lastWrittenAt.isAcceptableOrUnknown(
+          data['last_written_at']!,
+          _lastWrittenAtMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_lastWrittenAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {kanji};
+  @override
+  WrittenKanjiRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WrittenKanjiRow(
+      kanji: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kanji'],
+      )!,
+      count: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}count'],
+      )!,
+      lastWrittenAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_written_at'],
+      )!,
+    );
+  }
+
+  @override
+  $WrittenKanjiTable createAlias(String alias) {
+    return $WrittenKanjiTable(attachedDatabase, alias);
+  }
+}
+
+class WrittenKanjiRow extends DataClass implements Insertable<WrittenKanjiRow> {
+  final String kanji;
+  final int count;
+  final DateTime lastWrittenAt;
+  const WrittenKanjiRow({
+    required this.kanji,
+    required this.count,
+    required this.lastWrittenAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['kanji'] = Variable<String>(kanji);
+    map['count'] = Variable<int>(count);
+    map['last_written_at'] = Variable<DateTime>(lastWrittenAt);
+    return map;
+  }
+
+  WrittenKanjiCompanion toCompanion(bool nullToAbsent) {
+    return WrittenKanjiCompanion(
+      kanji: Value(kanji),
+      count: Value(count),
+      lastWrittenAt: Value(lastWrittenAt),
+    );
+  }
+
+  factory WrittenKanjiRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WrittenKanjiRow(
+      kanji: serializer.fromJson<String>(json['kanji']),
+      count: serializer.fromJson<int>(json['count']),
+      lastWrittenAt: serializer.fromJson<DateTime>(json['lastWrittenAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'kanji': serializer.toJson<String>(kanji),
+      'count': serializer.toJson<int>(count),
+      'lastWrittenAt': serializer.toJson<DateTime>(lastWrittenAt),
+    };
+  }
+
+  WrittenKanjiRow copyWith({
+    String? kanji,
+    int? count,
+    DateTime? lastWrittenAt,
+  }) => WrittenKanjiRow(
+    kanji: kanji ?? this.kanji,
+    count: count ?? this.count,
+    lastWrittenAt: lastWrittenAt ?? this.lastWrittenAt,
+  );
+  WrittenKanjiRow copyWithCompanion(WrittenKanjiCompanion data) {
+    return WrittenKanjiRow(
+      kanji: data.kanji.present ? data.kanji.value : this.kanji,
+      count: data.count.present ? data.count.value : this.count,
+      lastWrittenAt: data.lastWrittenAt.present
+          ? data.lastWrittenAt.value
+          : this.lastWrittenAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WrittenKanjiRow(')
+          ..write('kanji: $kanji, ')
+          ..write('count: $count, ')
+          ..write('lastWrittenAt: $lastWrittenAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(kanji, count, lastWrittenAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WrittenKanjiRow &&
+          other.kanji == this.kanji &&
+          other.count == this.count &&
+          other.lastWrittenAt == this.lastWrittenAt);
+}
+
+class WrittenKanjiCompanion extends UpdateCompanion<WrittenKanjiRow> {
+  final Value<String> kanji;
+  final Value<int> count;
+  final Value<DateTime> lastWrittenAt;
+  final Value<int> rowid;
+  const WrittenKanjiCompanion({
+    this.kanji = const Value.absent(),
+    this.count = const Value.absent(),
+    this.lastWrittenAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WrittenKanjiCompanion.insert({
+    required String kanji,
+    required int count,
+    required DateTime lastWrittenAt,
+    this.rowid = const Value.absent(),
+  }) : kanji = Value(kanji),
+       count = Value(count),
+       lastWrittenAt = Value(lastWrittenAt);
+  static Insertable<WrittenKanjiRow> custom({
+    Expression<String>? kanji,
+    Expression<int>? count,
+    Expression<DateTime>? lastWrittenAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (kanji != null) 'kanji': kanji,
+      if (count != null) 'count': count,
+      if (lastWrittenAt != null) 'last_written_at': lastWrittenAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WrittenKanjiCompanion copyWith({
+    Value<String>? kanji,
+    Value<int>? count,
+    Value<DateTime>? lastWrittenAt,
+    Value<int>? rowid,
+  }) {
+    return WrittenKanjiCompanion(
+      kanji: kanji ?? this.kanji,
+      count: count ?? this.count,
+      lastWrittenAt: lastWrittenAt ?? this.lastWrittenAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (kanji.present) {
+      map['kanji'] = Variable<String>(kanji.value);
+    }
+    if (count.present) {
+      map['count'] = Variable<int>(count.value);
+    }
+    if (lastWrittenAt.present) {
+      map['last_written_at'] = Variable<DateTime>(lastWrittenAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WrittenKanjiCompanion(')
+          ..write('kanji: $kanji, ')
+          ..write('count: $count, ')
+          ..write('lastWrittenAt: $lastWrittenAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $WrittenSentencesTable extends WrittenSentences
+    with TableInfo<$WrittenSentencesTable, WrittenSentence> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WrittenSentencesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _bodyMeta = const VerificationMeta('body');
+  @override
+  late final GeneratedColumn<String> body = GeneratedColumn<String>(
+    'body',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _savedAtMeta = const VerificationMeta(
+    'savedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> savedAt = GeneratedColumn<DateTime>(
+    'saved_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, body, savedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'written_sentences';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WrittenSentence> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('body')) {
+      context.handle(
+        _bodyMeta,
+        body.isAcceptableOrUnknown(data['body']!, _bodyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bodyMeta);
+    }
+    if (data.containsKey('saved_at')) {
+      context.handle(
+        _savedAtMeta,
+        savedAt.isAcceptableOrUnknown(data['saved_at']!, _savedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_savedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  WrittenSentence map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WrittenSentence(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      body: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}body'],
+      )!,
+      savedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}saved_at'],
+      )!,
+    );
+  }
+
+  @override
+  $WrittenSentencesTable createAlias(String alias) {
+    return $WrittenSentencesTable(attachedDatabase, alias);
+  }
+}
+
+class WrittenSentence extends DataClass implements Insertable<WrittenSentence> {
+  final int id;
+  final String body;
+  final DateTime savedAt;
+  const WrittenSentence({
+    required this.id,
+    required this.body,
+    required this.savedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['body'] = Variable<String>(body);
+    map['saved_at'] = Variable<DateTime>(savedAt);
+    return map;
+  }
+
+  WrittenSentencesCompanion toCompanion(bool nullToAbsent) {
+    return WrittenSentencesCompanion(
+      id: Value(id),
+      body: Value(body),
+      savedAt: Value(savedAt),
+    );
+  }
+
+  factory WrittenSentence.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WrittenSentence(
+      id: serializer.fromJson<int>(json['id']),
+      body: serializer.fromJson<String>(json['body']),
+      savedAt: serializer.fromJson<DateTime>(json['savedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'body': serializer.toJson<String>(body),
+      'savedAt': serializer.toJson<DateTime>(savedAt),
+    };
+  }
+
+  WrittenSentence copyWith({int? id, String? body, DateTime? savedAt}) =>
+      WrittenSentence(
+        id: id ?? this.id,
+        body: body ?? this.body,
+        savedAt: savedAt ?? this.savedAt,
+      );
+  WrittenSentence copyWithCompanion(WrittenSentencesCompanion data) {
+    return WrittenSentence(
+      id: data.id.present ? data.id.value : this.id,
+      body: data.body.present ? data.body.value : this.body,
+      savedAt: data.savedAt.present ? data.savedAt.value : this.savedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WrittenSentence(')
+          ..write('id: $id, ')
+          ..write('body: $body, ')
+          ..write('savedAt: $savedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, body, savedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WrittenSentence &&
+          other.id == this.id &&
+          other.body == this.body &&
+          other.savedAt == this.savedAt);
+}
+
+class WrittenSentencesCompanion extends UpdateCompanion<WrittenSentence> {
+  final Value<int> id;
+  final Value<String> body;
+  final Value<DateTime> savedAt;
+  const WrittenSentencesCompanion({
+    this.id = const Value.absent(),
+    this.body = const Value.absent(),
+    this.savedAt = const Value.absent(),
+  });
+  WrittenSentencesCompanion.insert({
+    this.id = const Value.absent(),
+    required String body,
+    required DateTime savedAt,
+  }) : body = Value(body),
+       savedAt = Value(savedAt);
+  static Insertable<WrittenSentence> custom({
+    Expression<int>? id,
+    Expression<String>? body,
+    Expression<DateTime>? savedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (body != null) 'body': body,
+      if (savedAt != null) 'saved_at': savedAt,
+    });
+  }
+
+  WrittenSentencesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? body,
+    Value<DateTime>? savedAt,
+  }) {
+    return WrittenSentencesCompanion(
+      id: id ?? this.id,
+      body: body ?? this.body,
+      savedAt: savedAt ?? this.savedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (body.present) {
+      map['body'] = Variable<String>(body.value);
+    }
+    if (savedAt.present) {
+      map['saved_at'] = Variable<DateTime>(savedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WrittenSentencesCompanion(')
+          ..write('id: $id, ')
+          ..write('body: $body, ')
+          ..write('savedAt: $savedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2525,6 +3046,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $KanaQuizAttemptsTable kanaQuizAttempts = $KanaQuizAttemptsTable(
+    this,
+  );
+  late final $WrittenKanjiTable writtenKanji = $WrittenKanjiTable(this);
+  late final $WrittenSentencesTable writtenSentences = $WrittenSentencesTable(
     this,
   );
   late final Index reviewsCardId = Index(
@@ -2543,6 +3068,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     lessonWords,
     completedLessons,
     kanaQuizAttempts,
+    writtenKanji,
+    writtenSentences,
     reviewsCardId,
   ];
 }
@@ -4583,6 +5110,345 @@ typedef $$KanaQuizAttemptsTableProcessedTableManager =
       KanaQuizAttempt,
       PrefetchHooks Function()
     >;
+typedef $$WrittenKanjiTableCreateCompanionBuilder =
+    WrittenKanjiCompanion Function({
+      required String kanji,
+      required int count,
+      required DateTime lastWrittenAt,
+      Value<int> rowid,
+    });
+typedef $$WrittenKanjiTableUpdateCompanionBuilder =
+    WrittenKanjiCompanion Function({
+      Value<String> kanji,
+      Value<int> count,
+      Value<DateTime> lastWrittenAt,
+      Value<int> rowid,
+    });
+
+class $$WrittenKanjiTableFilterComposer
+    extends Composer<_$AppDatabase, $WrittenKanjiTable> {
+  $$WrittenKanjiTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get kanji => $composableBuilder(
+    column: $table.kanji,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get count => $composableBuilder(
+    column: $table.count,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastWrittenAt => $composableBuilder(
+    column: $table.lastWrittenAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WrittenKanjiTableOrderingComposer
+    extends Composer<_$AppDatabase, $WrittenKanjiTable> {
+  $$WrittenKanjiTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get kanji => $composableBuilder(
+    column: $table.kanji,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get count => $composableBuilder(
+    column: $table.count,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastWrittenAt => $composableBuilder(
+    column: $table.lastWrittenAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WrittenKanjiTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WrittenKanjiTable> {
+  $$WrittenKanjiTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get kanji =>
+      $composableBuilder(column: $table.kanji, builder: (column) => column);
+
+  GeneratedColumn<int> get count =>
+      $composableBuilder(column: $table.count, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get lastWrittenAt => $composableBuilder(
+    column: $table.lastWrittenAt,
+    builder: (column) => column,
+  );
+}
+
+class $$WrittenKanjiTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WrittenKanjiTable,
+          WrittenKanjiRow,
+          $$WrittenKanjiTableFilterComposer,
+          $$WrittenKanjiTableOrderingComposer,
+          $$WrittenKanjiTableAnnotationComposer,
+          $$WrittenKanjiTableCreateCompanionBuilder,
+          $$WrittenKanjiTableUpdateCompanionBuilder,
+          (
+            WrittenKanjiRow,
+            BaseReferences<_$AppDatabase, $WrittenKanjiTable, WrittenKanjiRow>,
+          ),
+          WrittenKanjiRow,
+          PrefetchHooks Function()
+        > {
+  $$WrittenKanjiTableTableManager(_$AppDatabase db, $WrittenKanjiTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WrittenKanjiTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WrittenKanjiTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WrittenKanjiTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> kanji = const Value.absent(),
+                Value<int> count = const Value.absent(),
+                Value<DateTime> lastWrittenAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => WrittenKanjiCompanion(
+                kanji: kanji,
+                count: count,
+                lastWrittenAt: lastWrittenAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String kanji,
+                required int count,
+                required DateTime lastWrittenAt,
+                Value<int> rowid = const Value.absent(),
+              }) => WrittenKanjiCompanion.insert(
+                kanji: kanji,
+                count: count,
+                lastWrittenAt: lastWrittenAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WrittenKanjiTable, WrittenKanjiRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $WrittenKanjiTable,
+                    WrittenKanjiRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WrittenKanjiTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WrittenKanjiTable,
+      WrittenKanjiRow,
+      $$WrittenKanjiTableFilterComposer,
+      $$WrittenKanjiTableOrderingComposer,
+      $$WrittenKanjiTableAnnotationComposer,
+      $$WrittenKanjiTableCreateCompanionBuilder,
+      $$WrittenKanjiTableUpdateCompanionBuilder,
+      (
+        WrittenKanjiRow,
+        BaseReferences<_$AppDatabase, $WrittenKanjiTable, WrittenKanjiRow>,
+      ),
+      WrittenKanjiRow,
+      PrefetchHooks Function()
+    >;
+typedef $$WrittenSentencesTableCreateCompanionBuilder =
+    WrittenSentencesCompanion Function({
+      Value<int> id,
+      required String body,
+      required DateTime savedAt,
+    });
+typedef $$WrittenSentencesTableUpdateCompanionBuilder =
+    WrittenSentencesCompanion Function({
+      Value<int> id,
+      Value<String> body,
+      Value<DateTime> savedAt,
+    });
+
+class $$WrittenSentencesTableFilterComposer
+    extends Composer<_$AppDatabase, $WrittenSentencesTable> {
+  $$WrittenSentencesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get savedAt => $composableBuilder(
+    column: $table.savedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WrittenSentencesTableOrderingComposer
+    extends Composer<_$AppDatabase, $WrittenSentencesTable> {
+  $$WrittenSentencesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get savedAt => $composableBuilder(
+    column: $table.savedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WrittenSentencesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WrittenSentencesTable> {
+  $$WrittenSentencesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get body =>
+      $composableBuilder(column: $table.body, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get savedAt =>
+      $composableBuilder(column: $table.savedAt, builder: (column) => column);
+}
+
+class $$WrittenSentencesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WrittenSentencesTable,
+          WrittenSentence,
+          $$WrittenSentencesTableFilterComposer,
+          $$WrittenSentencesTableOrderingComposer,
+          $$WrittenSentencesTableAnnotationComposer,
+          $$WrittenSentencesTableCreateCompanionBuilder,
+          $$WrittenSentencesTableUpdateCompanionBuilder,
+          (
+            WrittenSentence,
+            BaseReferences<
+              _$AppDatabase,
+              $WrittenSentencesTable,
+              WrittenSentence
+            >,
+          ),
+          WrittenSentence,
+          PrefetchHooks Function()
+        > {
+  $$WrittenSentencesTableTableManager(
+    _$AppDatabase db,
+    $WrittenSentencesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WrittenSentencesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WrittenSentencesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WrittenSentencesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<int> id = const Value.absent(),
+            Value<String> body = const Value.absent(),
+            Value<DateTime> savedAt = const Value.absent(),
+          }) => WrittenSentencesCompanion(id: id, body: body, savedAt: savedAt),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String body,
+                required DateTime savedAt,
+              }) => WrittenSentencesCompanion.insert(
+                id: id,
+                body: body,
+                savedAt: savedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WrittenSentencesTable, WrittenSentence>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $WrittenSentencesTable,
+                    WrittenSentence
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WrittenSentencesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WrittenSentencesTable,
+      WrittenSentence,
+      $$WrittenSentencesTableFilterComposer,
+      $$WrittenSentencesTableOrderingComposer,
+      $$WrittenSentencesTableAnnotationComposer,
+      $$WrittenSentencesTableCreateCompanionBuilder,
+      $$WrittenSentencesTableUpdateCompanionBuilder,
+      (
+        WrittenSentence,
+        BaseReferences<_$AppDatabase, $WrittenSentencesTable, WrittenSentence>,
+      ),
+      WrittenSentence,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -4601,4 +5467,8 @@ class $AppDatabaseManager {
       $$CompletedLessonsTableTableManager(_db, _db.completedLessons);
   $$KanaQuizAttemptsTableTableManager get kanaQuizAttempts =>
       $$KanaQuizAttemptsTableTableManager(_db, _db.kanaQuizAttempts);
+  $$WrittenKanjiTableTableManager get writtenKanji =>
+      $$WrittenKanjiTableTableManager(_db, _db.writtenKanji);
+  $$WrittenSentencesTableTableManager get writtenSentences =>
+      $$WrittenSentencesTableTableManager(_db, _db.writtenSentences);
 }

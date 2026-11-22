@@ -78,6 +78,26 @@ class KanaQuizAttempts extends Table {
   DateTimeColumn get answeredAt => dateTime()();
 }
 
+/// Kanji escrito no quadro (HIST-01): quantas vezes o usuário tocou um candidato com ele e quando foi
+/// a última. Não sai na exportação de decks: vai com a sincronização (004).
+@DataClassName('WrittenKanjiRow')
+class WrittenKanji extends Table {
+  TextColumn get kanji => text()();
+  IntColumn get count => integer()();
+  DateTimeColumn get lastWrittenAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {kanji};
+}
+
+/// Frase montada no quadro (FRASE-10); o mesmo texto não se repete.
+@DataClassName('WrittenSentence')
+class WrittenSentences extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get body => text().unique()();
+  DateTimeColumn get savedAt => dateTime()();
+}
+
 @DriftDatabase(tables: [
   Decks,
   Cards,
@@ -86,6 +106,8 @@ class KanaQuizAttempts extends Table {
   LessonWords,
   CompletedLessons,
   KanaQuizAttempts,
+  WrittenKanji,
+  WrittenSentences,
 ])
 class AppDatabase extends _$AppDatabase {
   /// Sem [executor], abre o banco do app no aparelho.
@@ -93,7 +115,7 @@ class AppDatabase extends _$AppDatabase {
       : super(executor ?? driftDatabase(name: 'diving_down'));
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -102,6 +124,7 @@ class AppDatabase extends _$AppDatabase {
           if (from < 3) await transaction(() => _migrateTo3(m));
           if (from < 4) await transaction(() => _migrateTo4(m));
           if (from < 5) await transaction(() => _migrateTo5(m));
+          if (from < 6) await transaction(() => _migrateTo6(m));
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
@@ -137,5 +160,11 @@ class AppDatabase extends _$AppDatabase {
   /// 008: só a tabela de respostas do quiz de kana; o resto fica como está.
   Future<void> _migrateTo5(Migrator m) async {
     await m.createTable(kanaQuizAttempts);
+  }
+
+  /// 007: só as tabelas do histórico da escrita; o resto fica como está.
+  Future<void> _migrateTo6(Migrator m) async {
+    await m.createTable(writtenKanji);
+    await m.createTable(writtenSentences);
   }
 }
