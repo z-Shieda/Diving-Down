@@ -359,8 +359,8 @@ T22 → T23 → T24 → T25 → T26
 
 **Done when**:
 
-- [ ] Testes de HIST-01, HIST-02, HIST-03, FRASE-10, FRASE-12 desta camada passam, com os nomes das linhas de prova em `## Checks`
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de HIST-01, HIST-02, HIST-03, FRASE-10, FRASE-12 desta camada passam, com os nomes das linhas de prova em `## Checks`
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: integration
 **Gate**: full
