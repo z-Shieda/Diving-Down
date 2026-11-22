@@ -86,6 +86,7 @@ Faixa julgada: `cae728a..d412795`. Sem capturas (sem screens sub-agent). Exemplo
 | C74 | test/data/google_translator_test.dart e test/ui/writing_sentence_test.dart `EDGE-04 tradução falha avisa e mantém a frase` | yes |
 | C75 | test/ui/writing_history_page_test.dart `EDGE-05 histórico grande monta só o visível` | yes |
 | C76 | test/ui/writing_sentence_test.dart `EDGE-06 falha ao abrir o tradutor avisa` | yes |
+| C77 | test/ui/writing_page_test.dart `REC-16 Ctrl+Z desfaz o último traço` | yes - self-verified (degraded - no sub-agent): falha sem o atalho (conferido com a mudança de lib/ guardada); Z sem Ctrl não desfaz; segundo Ctrl+Z esvazia o quadro |
 
 ## Findings
 
