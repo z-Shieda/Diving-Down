@@ -283,8 +283,8 @@ T22 → T23 → T24 → T25 → T26
 
 **Done when**:
 
-- [ ] `flutter build apk --debug` passa e o manifesto mesclado tem `INTERNET`
-- [ ] Gate check passes: build
+- [x] `flutter build apk --debug` passa e o manifesto mesclado tem `INTERNET`
+- [x] Gate check passes: build
 
 **Tests**: none
 **Gate**: build
