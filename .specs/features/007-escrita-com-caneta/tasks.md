@@ -568,8 +568,8 @@ T22 → T23 → T24 → T25 → T26
 
 **Done when**:
 
-- [ ] Testes de NAV-03, NAV-04 desta camada passam, com os nomes das linhas de prova em `## Checks`
-- [ ] Gate check passes: build
+- [x] Testes de NAV-03, NAV-04 desta camada passam, com os nomes das linhas de prova em `## Checks`
+- [x] Gate check passes: build
 
 **Tests**: unit
 **Gate**: build
