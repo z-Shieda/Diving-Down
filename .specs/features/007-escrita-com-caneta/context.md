@@ -85,3 +85,8 @@ Decisão anterior, substituída como motor principal:
 ## Deferred Ideas
 
 (nenhuma ainda)
+
+### Levar a outro aparelho (Design, 2026-11-22)
+
+- Sem exportação própria do histórico; vai com a sincronização (004).
+- Dados no app pré-processados (~5 MB) por script nosso.

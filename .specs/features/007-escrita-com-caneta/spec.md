@@ -2,6 +2,8 @@
 
 **Approved**: 2026-11-22 -
 
+**Revised**: 2026-11-22 - no Design: histórico sem exportação própria, vai com a sincronização (004); conjunto offline limitado aos kanji que o KanjiVG tem (2.910 de 2.999).
+
 ## Problem Statement
 
 O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o app não tem como descobrir um kanji a partir do desenho: ela quer escrever o kanji na mesa digitalizadora (Windows) ou com o dedo (Android, AD-006), ver como se lê e o que significa, esconder essas respostas para treinar a memória, guardar um histórico de tudo o que já escreveu, montar a frase do livro para ter contexto e aprender a ordem certa dos traços.
@@ -26,6 +28,8 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | Fotografar a página do livro (OCR) | Não pedido |
 | Editar e anotar PDF | Pedido futuro já anotado no STATE |
 | Mudar a revisão (002) ou o formato dos cartões | O deck do histórico usa o que já existe |
+| Levar o histórico e as frases para outro aparelho | Vai com a sincronização (004). |
+| 89 kanji de nomes sem traços no KanjiVG (formas antigas e variantes) | Sem ordem dos traços não cumprem ORD-10; online ainda podem aparecer como kanji fora do app (INFO-07) |
 
 ---
 
@@ -38,7 +42,7 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | Serviços do Google sem contrato | O app avisa no erro e cai na reserva (offline no reconhecimento; abrir o Google Tradutor na tradução); traços e frases vão ao Google sem dado do usuário | Serviços gratuitos sem chave podem mudar sem aviso; explicado ao usuário antes da escolha | y |
 | Conteúdo da tradução | Leituras on e kun em kana, as mesmas em romaji e o significado em português | | y |
 | Candidatos | Os 5 mais parecidos; o tocado abre a tradução e entra no histórico | | y |
-| Conjunto de kanji | Jōyō (2.136) + jinmeiyō (863) do KANJIDIC2, mais hiragana e katakana para a frase |; a frase precisa de kana | y |
+| Conjunto de kanji | Jōyō (2.136) + jinmeiyō (863) do KANJIDIC2 que o KanjiVG tem (2.910), mais hiragana e katakana (176) |; a frase precisa de kana; contagem do KanjiVG r20260714 em 2026-11-22 | y |
 | Frase inteira | Caracteres escolhidos formam a frase; palavra por palavra offline; "Traduzir frase" mostra a tradução ja→pt do Google dentro do app, com "Abrir no Google Tradutor" de reserva |; depois perguntou "da pra ser DENTRO do app ou ele vai me redirecionar pro outro app ?" e escolha: "Dentro do app" | y |
 | Esconder traduções | Botão liga/desliga lembrado pelo app; escondido, cada parte vira um bloco coberto revelado ao tocar | | y |
 | Histórico | Cada kanji uma vez, com contagem e última data, busca, e botão para virar deck | | y |
@@ -66,7 +70,7 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | Deck do histórico | "Adicionar ao deck" cria o deck "Kanji escritos" na primeira vez e depois só acrescenta os que faltam; cartões no formato dos cartões de kanji do catálogo (005) | Reaproveita a revisão que já existe | n |
 | Apagar do histórico | Fora desta feature | Não pedido | n |
 | Tocar numa frase da lista | Carrega a frase de volta na linha, com palavra por palavra e "Traduzir frase" | Rever o trecho do livro | n |
-| Exportação | Histórico de kanji e frases entram no arquivo exportado (formato 3); arquivos de formato 1 e 2 seguem importando (AD-003) | São dados de estudo do usuário | n |
+| Exportação | Sem exportação própria; o histórico e as frases vão com a sincronização (004) | | y |
 | Prática por cima: acerto | Traço certo = começa perto do início do traço do modelo, termina perto do fim e segue a forma; certo fica colorido | Critério de ordem e direção que dá para testar | n |
 | Créditos | KanjiVG (CC BY-SA 3.0), KANJIDIC2 e JMdict na tela de Créditos | Licenças pedem atribuição | n |
 | Textos | Português e inglês (AD-005) | Decisão do projeto | y |
@@ -90,7 +94,7 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 3. WHERE a caneta informa pressão the app SHALL engrossar a linha com a pressão. <!-- REC-03 -->
 4. WHEN o usuário toca "Desfazer traço" THEN o app SHALL tirar o último traço e recalcular os candidatos com os que sobraram. <!-- REC-04 -->
 5. WHEN o usuário toca "Desfazer traço" no último traço restante, ou "Limpar" THEN o app SHALL deixar o quadro vazio e sem candidatos. <!-- REC-05 -->
-6. WHILE sem internet the app SHALL reconhecer pelo reconhecedor offline, só entre os kanji do Jōyō e do jinmeiyō do KANJIDIC2 e os hiragana e katakana. <!-- REC-06 -->
+6. WHILE sem internet the app SHALL reconhecer pelo reconhecedor offline, só entre os kanji do Jōyō e do jinmeiyō do KANJIDIC2 que o KanjiVG tem e os hiragana e katakana. <!-- REC-06 -->
 7. WHEN o reconhecedor recebe os traços do próprio modelo de um caractere do conjunto THEN o app SHALL pôr esse caractere em 1º lugar, para pelo menos 99% dos caracteres. <!-- REC-07 -->
 8. WHEN o reconhecedor recebe os traços do modelo de um caractere com tremor e deslocamento (sorteio fixo) THEN o app SHALL pôr esse caractere entre os 5, para pelo menos 95% dos caracteres. <!-- REC-08 -->
 9. WHEN o usuário toca um candidato THEN o app SHALL limpar o quadro e acrescentar o texto do candidato ao fim da frase. <!-- REC-09 -->
@@ -237,7 +241,7 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 
 ### P2: Navegação, dados e créditos
 
-**User Story**: Como usuário, quero achar a escrita fácil e não perder o histórico ao trocar de aparelho.
+**User Story**: Como usuário, quero achar a escrita fácil e ver de onde vêm os dados.
 
 **Why P2**: Integra a feature ao resto do app.
 
@@ -245,13 +249,10 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 
 1. The app SHALL mostrar a aba "Escrever" na barra lateral (Windows) e na barra inferior (Android), depois de "Lições". <!-- NAV-01 -->
 2. WHEN o usuário toca "Escrever" nas atividades do Início THEN o app SHALL abrir a aba "Escrever". <!-- NAV-02 -->
-3. WHEN o usuário exporta os dados THEN o app SHALL incluir no arquivo o histórico de kanji (caractere, contagem, última data) e as frases (texto, data). <!-- NAV-03 -->
-4. WHEN o usuário importa um arquivo com histórico e frases THEN o app SHALL restaurá-los junto com os decks. <!-- NAV-04 -->
-5. WHEN o usuário importa um arquivo de formato 1 ou 2 THEN o app SHALL importá-lo como antes, sem histórico. <!-- NAV-05 -->
-6. The app SHALL mostrar KanjiVG (CC BY-SA 3.0), KANJIDIC2 e JMdict na tela de Créditos. <!-- NAV-06 -->
-7. The app SHALL mostrar todos os textos novos em português e em inglês. <!-- NAV-07 -->
+3. The app SHALL mostrar KanjiVG (CC BY-SA 3.0), KANJIDIC2 e JMdict na tela de Créditos. <!-- NAV-03 -->
+4. The app SHALL mostrar todos os textos novos em português e em inglês. <!-- NAV-04 -->
 
-**Independent Test**: Escrever 日, exportar, apagar os dados, importar: 日 volta ao histórico.
+**Independent Test**: Tocar "Escrever" nas atividades do Início e cair na aba; ver KanjiVG nos Créditos.
 
 ---
 
@@ -341,9 +342,6 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | NAV-02 | P2: Navegação, dados e créditos | Design | Pending |
 | NAV-03 | P2: Navegação, dados e créditos | Design | Pending |
 | NAV-04 | P2: Navegação, dados e créditos | Design | Pending |
-| NAV-05 | P2: Navegação, dados e créditos | Design | Pending |
-| NAV-06 | P2: Navegação, dados e créditos | Design | Pending |
-| NAV-07 | P2: Navegação, dados e créditos | Design | Pending |
 | EDGE-01 | Edge Cases | Design | Pending |
 | EDGE-02 | Edge Cases | Design | Pending |
 | EDGE-03 | Edge Cases | Design | Pending |
@@ -351,7 +349,7 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | EDGE-05 | Edge Cases | Design | Pending |
 | EDGE-06 | Edge Cases | Design | Pending |
 
-**Coverage:** 80 total, 0 mapped to tasks, 80 unmapped (Tasks ainda não feita).
+**Coverage:** 77 total, 0 mapped to tasks, 77 unmapped (Tasks ainda não feita).
 
 ---
 
@@ -364,7 +362,7 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | Idempotency / retry / duplicate handling | HIST-01, FRASE-10, DECK-02 |
 | Auth boundaries & rate limits | N/A because o app é de um usuário só, sem conta nem servidor |
 | Concurrency / ordering | REC-14 (respostas online fora de ordem); gravações são sequenciais |
-| Data lifecycle / expiry | HIST-07, NAV-03 a NAV-05; apagar do histórico fora do escopo |
+| Data lifecycle / expiry | HIST-07; levar a outro aparelho na 004; apagar do histórico fora do escopo |
 | Observability | N/A because app pessoal offline, sem telemetria |
 | External-dependency failure | REC-12 (reconhecimento do Google), EDGE-04 e EDGE-06 (Google Tradutor); palavra por palavra offline (FRASE-15) |
 | State-transition integrity | REC-04, REC-05, HIDE-01 a HIDE-06, ORD-05 a ORD-09 |
