@@ -6,7 +6,7 @@ import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'app_harness.dart';
-import 'home_shell_test.dart' show deckWithCards, onBoth, selectedTab;
+import 'home_shell_test.dart' show deckWithCards, on, onBoth, selectedTab;
 
 /// A seção Meus decks do Início.
 final section = find.byKey(const ValueKey('lobby-decks'));
@@ -107,16 +107,17 @@ void main() {
       await pumpLobby(tester, db, platform);
 
       expect(shownDecks(tester, five.keys.toList(), platform), ['Kana', 'Kanji', 'Adjetivos', 'Hiragana', 'Verbos']);
-      expect(find.text('Ver todos'), findsNothing);
+      // Sem "Ver todos" no Android; no Windows ele fica sempre (LOBBY-54).
+      expect(find.text('Ver todos'), platform == TargetPlatform.android ? findsNothing : findsOneWidget);
     });
 
-    // Um deck só também aparece, sem "Ver todos".
+    // Um deck só também aparece, sem "Ver todos" no Android.
     await onBoth(tester, (platform, db) async {
       await addDecks(db, {'Hiragana': 2});
       await pumpLobby(tester, db, platform);
 
       expect(inSection(find.text('Hiragana')), findsOneWidget);
-      expect(find.text('Ver todos'), findsNothing);
+      expect(find.text('Ver todos'), platform == TargetPlatform.android ? findsNothing : findsOneWidget);
     });
 
     // Com 6, aparece.
@@ -137,6 +138,47 @@ void main() {
       expect(inSection(find.text('0 para hoje')), findsNothing);
       expect(dueOf('Hiragana', '2 para hoje'), findsOneWidget);
       expect(inSection(find.text('em dia')), findsOneWidget);
+    });
+  });
+
+  testWidgets('LOBBY-54 Windows mostra Ver todos com poucos decks', (tester) async {
+    for (final decks in [
+      {'Hiragana': 2},
+      {'Hiragana': 2, 'Kanji': 0, 'Verbos': 1},
+    ]) {
+      await on(TargetPlatform.windows, () async {
+        final db = openDb();
+        await addDecks(db, decks);
+        await pumpLobby(tester, db, TargetPlatform.windows);
+
+        // Na janela da captura (1280×800), ao lado de "Meus decks", como no desenho.
+        final seeAll = inSection(find.text('Ver todos'));
+        expect(seeAll, findsOneWidget);
+        expect(tester.getTopLeft(seeAll).dy, closeTo(tester.getTopLeft(inSection(find.text('Meus decks'))).dy, 16));
+
+        await tester.tap(seeAll);
+        await tester.pumpAndSettle();
+
+        expect(selectedTab(tester), HomeTab.decks.index);
+        expect(find.byType(DecksPage), findsOneWidget);
+        for (final name in decks.keys) {
+          expect(find.widgetWithText(ListTile, name), findsOneWidget);
+        }
+        await tester.pumpWidget(const SizedBox());
+        await db.close();
+      });
+    }
+
+    // No Android, com 5 decks ou menos, continua sem "Ver todos" (LOBBY-41).
+    await on(TargetPlatform.android, () async {
+      final db = openDb();
+      await addDecks(db, {'Hiragana': 2, 'Kanji': 0, 'Verbos': 1});
+      await pumpLobby(tester, db, TargetPlatform.android);
+
+      expect(inSection(find.text('Verbos')), findsOneWidget);
+      expect(find.text('Ver todos'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+      await db.close();
     });
   });
 }

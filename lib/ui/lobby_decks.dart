@@ -6,7 +6,8 @@ import '../l10n/app_localizations.dart';
 import 'home_shell.dart';
 
 /// Meus decks no Início: até 5 decks com os cartões para hoje, "Ver todos"
-/// com mais de 5 (LOBBY-17 a LOBBY-19, LOBBY-41, LOBBY-50).
+/// com mais de 5 no celular e sempre no Windows (LOBBY-17 a LOBBY-19, LOBBY-41,
+/// LOBBY-50, LOBBY-54).
 class LobbyDecks extends StatelessWidget {
   const LobbyDecks({super.key, required this.summary, required this.onOpen, required this.onSeeAll});
 
@@ -28,7 +29,8 @@ class LobbyDecks extends StatelessWidget {
             Expanded(
               child: Text(l.decksTitle, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
             ),
-            if (summary.hasMore)
+            // LOBBY-54: no Windows, como na captura do desktop, mesmo com 5 decks ou menos.
+            if (summary.hasMore || usesSideNavigation)
               TextButton(
                 onPressed: onSeeAll,
                 style: TextButton.styleFrom(
