@@ -9,12 +9,15 @@ import 'home_shell_test.dart' show deckWithCards, lobbyTotal, onBoth;
 
 const decks = {'Hiragana': 2, 'Kanji': 3, 'Kana': 3};
 
+/// Data fixa do Início: o kanji do dia muda com a data e mexe na altura do lobby.
+DateTime fixedNow() => DateTime(2026, 11, 20, 10);
+
 /// Os três decks de [decks] e o app no Início.
 Future<void> pumpLobby(WidgetTester tester, AppDatabase db) async {
   for (final MapEntry(key: name, value: cards) in decks.entries) {
     await deckWithCards(db, name, cards);
   }
-  await pumpApp(tester, db, startTab: null);
+  await pumpApp(tester, db, startTab: null, now: fixedNow);
 }
 
 /// A revisão aberta é a do deck [name]: o cartão na frente é um dos dele.
@@ -109,7 +112,7 @@ void main() {
     await onBoth(tester, (platform, db) async {
       await deckWithCards(db, 'Hiragana', 2);
       await deckWithCards(db, 'Vazio', 0);
-      await pumpApp(tester, db, startTab: null);
+      await pumpApp(tester, db, startTab: null, now: fixedNow);
       await tapReview(tester);
       expectReviewing('Hiragana');
 
