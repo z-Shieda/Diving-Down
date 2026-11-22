@@ -146,6 +146,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: C3, C10, C11 (verification.md F3) (test)
 - last seen: 2026-11-16T23:53:46Z
 
+### L-023 - Testes de tela que mostram conteúdo do dia (kanji do dia, data) passam um now fixo; DateTime.now real muda o layout e quebra o teste em outra data.
+- signal: `gate_fail` · recurrence: 1 feature(s) · scope: `test/ui` · harmful: 0
+- features: 007-escrita-com-caneta
+- evidence: test/ui/lobby_review_test.dart (test/ui)
+- last seen: 2026-11-22T18:11:15Z
+
+### L-024 - Regras de casamento de traços (ordem, sentido) são testadas no conjunto inteiro de caracteres, não só num exemplo de traços longos e afastados.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `lib/domain/writing` · harmful: 0
+- features: 007-escrita-com-caneta
+- evidence: C40,C41 (lib/domain/writing)
+- last seen: 2026-11-22T18:11:15Z
+
+### L-025 - Regras de conjugação do segmentador testam cada verbo irregular em kana (来る/くる) e godan ambíguos (った/って), não só os exemplos da spec.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `lib/domain/writing` · harmful: 0
+- features: 007-escrita-com-caneta
+- evidence: C50 (lib/domain/writing)
+- last seen: 2026-11-22T18:11:16Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

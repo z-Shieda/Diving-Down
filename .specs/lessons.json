@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 23,
+  "next_id": 26,
   "lessons": [
     {
       "id": "L-001",
@@ -400,6 +400,60 @@
       ],
       "created": "2026-11-16T23:53:46Z",
       "last_seen": "2026-11-16T23:53:46Z"
+    },
+    {
+      "id": "L-023",
+      "key": "gate_fail::testes de tela que mostram conteudo do dia kanji do dia data passam um now fixo datetime now real muda o layout e quebra o teste em outra data",
+      "text": "Testes de tela que mostram conteúdo do dia (kanji do dia, data) passam um now fixo; DateTime.now real muda o layout e quebra o teste em outra data.",
+      "signal": "gate_fail",
+      "scope": "test/ui",
+      "status": "candidate",
+      "features": [
+        "007-escrita-com-caneta"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "test/ui/lobby_review_test.dart (test/ui)"
+      ],
+      "created": "2026-11-22T18:11:15Z",
+      "last_seen": "2026-11-22T18:11:15Z"
+    },
+    {
+      "id": "L-024",
+      "key": "weak_test::regras de casamento de tracos ordem sentido sao testadas no conjunto inteiro de caracteres nao so num exemplo de tracos longos e afastados",
+      "text": "Regras de casamento de traços (ordem, sentido) são testadas no conjunto inteiro de caracteres, não só num exemplo de traços longos e afastados.",
+      "signal": "weak_test",
+      "scope": "lib/domain/writing",
+      "status": "candidate",
+      "features": [
+        "007-escrita-com-caneta"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C40,C41 (lib/domain/writing)"
+      ],
+      "created": "2026-11-22T18:11:15Z",
+      "last_seen": "2026-11-22T18:11:15Z"
+    },
+    {
+      "id": "L-025",
+      "key": "weak_test::regras de conjugacao do segmentador testam cada verbo irregular em kana 来る くる e godan ambiguos った って nao so os exemplos da spec",
+      "text": "Regras de conjugação do segmentador testam cada verbo irregular em kana (来る/くる) e godan ambíguos (った/って), não só os exemplos da spec.",
+      "signal": "weak_test",
+      "scope": "lib/domain/writing",
+      "status": "candidate",
+      "features": [
+        "007-escrita-com-caneta"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C50 (lib/domain/writing)"
+      ],
+      "created": "2026-11-22T18:11:16Z",
+      "last_seen": "2026-11-22T18:11:16Z"
     }
   ]
 }
