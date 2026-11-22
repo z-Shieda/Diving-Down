@@ -91,10 +91,10 @@ T22 → T23 → T24 → T25 → T26
 
 **Done when**:
 
-- [ ] Roda com `py -3 -I` e recusa `--data`/`--out` dentro do repo
-- [ ] Conjunto = Jōyō + jinmeiyō presentes no KanjiVG + 176 kana
-- [ ] Grava `pt` vazio e `en` para os kanji sem PT no KANJIDIC2
-- [ ] Gate check passes: build
+- [x] Roda com `py -3 -I` e recusa `--data`/`--out` dentro do repo
+- [x] Conjunto = Jōyō + jinmeiyō presentes no KanjiVG + 176 kana
+- [x] Grava `pt` vazio e `en` para os kanji sem PT no KANJIDIC2
+- [x] Gate check passes: build
 
 **Tests**: none
 **Gate**: build
