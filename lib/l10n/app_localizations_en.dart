@@ -814,4 +814,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get writingEnglishTag => '(English)';
+
+  @override
+  String get writingReplay => 'Replay';
+
+  @override
+  String get writingPrevious => 'Previous';
+
+  @override
+  String get writingNext => 'Next';
+
+  @override
+  String writingStrokeStep(int shown, int total) {
+    return '$shown of $total';
+  }
 }

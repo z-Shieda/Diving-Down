@@ -99,7 +99,12 @@ void main() {
 
   testWidgets('INFO-07 kanji fora do conjunto avisa sem dados', (tester) async {
     await onBoth(tester, (platform, db) async {
-      await pumpWriting(tester, db, FakeWritingKit(candidates: (_) => ['龘']));
+      await pumpWriting(tester, db, FakeWritingKit(candidates: (_) => ['日', '龘']));
+      // Um kanji do conjunto tem a ordem dos traços.
+      await chooseAndOpen(tester, platform, '日');
+      expect(inSheet(find.text('Ordem dos traços')), findsOneWidget);
+      await closeSheet(tester);
+
       await chooseAndOpen(tester, platform, '龘');
 
       expect(shownCharacter(tester), '龘');

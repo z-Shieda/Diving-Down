@@ -8,6 +8,7 @@ import 'app.dart';
 import 'hidden_block.dart';
 import 'listen_buttons.dart';
 import 'settings_page.dart';
+import 'stroke_order_page.dart';
 
 /// Abre a ordem dos traços de [char].
 typedef StrokeOrderOpener = void Function(BuildContext context, String char, List<Stroke> strokes);
@@ -162,11 +163,12 @@ class _CharacterInfo extends StatelessWidget {
           label(info.meaningPt.isEmpty ? l.writingMeaningEnglish : l.writingMeaning),
           HiddenBlock(hidden: hide, child: lines([info.meaningPt.isEmpty ? info.meaningEn : info.meaningPt])),
         ],
-        if (info != null && strokes != null && onStrokeOrder != null)
+        // ORD-01: só caracteres do conjunto têm os traços (INFO-07).
+        if (info != null && strokes != null)
           Padding(
             padding: const EdgeInsets.only(top: 20),
             child: OutlinedButton.icon(
-              onPressed: () => onStrokeOrder!(context, char, strokes!),
+              onPressed: () => (onStrokeOrder ?? openStrokeOrder)(context, char, strokes!),
               icon: const Icon(Icons.gesture),
               label: Text(l.writingStrokeOrder),
             ),

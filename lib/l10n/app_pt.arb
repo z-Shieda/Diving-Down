@@ -418,5 +418,10 @@
   "writingOpenTranslator": "Abrir no Google Tradutor",
   "writingTranslateFailed": "Não foi possível traduzir agora. Confira a internet.",
   "writingOpenTranslatorFailed": "Não foi possível abrir o tradutor.",
-  "writingEnglishTag": "(inglês)"
+  "writingEnglishTag": "(inglês)",
+  "writingReplay": "Repetir",
+  "writingPrevious": "Anterior",
+  "writingNext": "Próximo",
+  "writingStrokeStep": "{shown} de {total}",
+  "@writingStrokeStep": {"placeholders": {"shown": {"type": "int"}, "total": {"type": "int"}}}
 }

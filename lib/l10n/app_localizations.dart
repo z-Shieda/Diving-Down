@@ -1423,6 +1423,30 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'(inglês)'**
   String get writingEnglishTag;
+
+  /// No description provided for @writingReplay.
+  ///
+  /// In pt, this message translates to:
+  /// **'Repetir'**
+  String get writingReplay;
+
+  /// No description provided for @writingPrevious.
+  ///
+  /// In pt, this message translates to:
+  /// **'Anterior'**
+  String get writingPrevious;
+
+  /// No description provided for @writingNext.
+  ///
+  /// In pt, this message translates to:
+  /// **'Próximo'**
+  String get writingNext;
+
+  /// No description provided for @writingStrokeStep.
+  ///
+  /// In pt, this message translates to:
+  /// **'{shown} de {total}'**
+  String writingStrokeStep(int shown, int total);
 }
 
 class _AppLocalizationsDelegate
