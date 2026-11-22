@@ -85,6 +85,8 @@ Decisão anterior, substituída como motor principal:
 
 ## Deferred Ideas
 
+- Aviso de nome com várias leituras (2026-11-22): quando um trecho de kanji não está no dicionário e parece nome, a frase mostra "Pode ser um nome; nomes têm várias leituras" (ex.: 百田 = Hyakuta ou Momota; o Google Tradutor do app e o site leram diferente).
+
 - Melhorar a escrita com a caneta no Windows (pressão / traço mais natural), user (2026-11-22): "notei que ta meio ruim escrever com a caneta, deve ser por conta da pressão, mas depois damos o upgrade nisso."
 
 ### Português dos kanji sem PT (Execute, 2026-11-22)
