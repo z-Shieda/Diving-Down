@@ -6,9 +6,9 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 
 ## Goals
 
-- [ ] O usuário escreve um kanji do Jōyō ou de nomes e o encontra entre os 5 candidatos, sem internet.
+- [ ] O usuário escreve um kanji ou uma palavra e a encontra entre os 5 candidatos: com internet pelo reconhecimento do Google; sem internet, um kanji do Jōyō ou de nomes pelo reconhecedor offline.
 - [ ] Todo kanji escolhido fica no histórico, com contagem e data, e pode virar deck de revisão.
-- [ ] A frase do livro, montada a partir da escrita, sai traduzida (Google Tradutor) e palavra por palavra (offline).
+- [ ] A frase do livro, montada a partir da escrita, sai traduzida dentro do app (Google Tradutor, online) e palavra por palavra (offline).
 - [ ] Todo kanji reconhecido mostra a ordem dos traços animada e um modo de praticar por cima.
 
 ## Out of Scope
@@ -16,10 +16,10 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | Feature | Reason |
 | ------- | ------ |
 | Kanji fora do Jōyō e do jinmeiyō (~10.000 raros) | |
-| Reconhecimento pelo Windows Ink ou Google ML Kit | |
+| Reconhecimento pelo Windows Ink ou Google ML Kit | Online usa o Google (AD-013); offline, o reconhecedor próprio. |
 | Tradução de frase offline | Não há modelo offline pequeno para os dois sistemas |
 | Traduzir para português as ~20 mil palavras do JMdict | |
-| Reconhecer frase escrita de uma vez (vários caracteres no mesmo quadro) | Um caractere por vez monta a frase; reconhecimento contínuo é outra ordem de dificuldade |
+| Vários caracteres de uma vez no reconhecedor offline | Offline é um caractere por vez; online já reconhece a palavra inteira. |
 | Pontuação, números e letras latinas no quadro | O pedido é kanji; a frase só precisa de kanji e kana para traduzir |
 | Fotografar a página do livro (OCR) | Não pedido |
 | Editar e anotar PDF | Pedido futuro já anotado no STATE |
@@ -31,11 +31,13 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --------------------- | -------------- | --------- | ---------- |
-| Motor de reconhecimento | Código próprio em Dart, offline, comparando os traços com modelos do KanjiVG; igual no Windows e no Android | | y |
+| Motor de reconhecimento | Com internet, o reconhecimento de escrita do Google (o do teclado Google, sem chave); sem internet ou se ele falhar, código próprio em Dart comparando os traços com o KanjiVG; igual no Windows e no Android (AD-013) | Primeiro; depois | y |
+| Vários caracteres de uma vez | Online, o quadro aceita uma palavra ou trecho inteiro e os candidatos vêm como textos; offline, um caractere por vez | | y |
+| Serviços do Google sem contrato | O app avisa no erro e cai na reserva (offline no reconhecimento; abrir o Google Tradutor na tradução); traços e frases vão ao Google sem dado do usuário | Serviços gratuitos sem chave podem mudar sem aviso; explicado ao usuário antes da escolha | y |
 | Conteúdo da tradução | Leituras on e kun em kana, as mesmas em romaji e o significado em português | | y |
 | Candidatos | Os 5 mais parecidos; o tocado abre a tradução e entra no histórico | | y |
 | Conjunto de kanji | Jōyō (2.136) + jinmeiyō (863) do KANJIDIC2, mais hiragana e katakana para a frase |; a frase precisa de kana | y |
-| Frase inteira | Caracteres escolhidos formam a frase; palavra por palavra offline; "Traduzir frase" abre o Google Tradutor ja→pt | | y |
+| Frase inteira | Caracteres escolhidos formam a frase; palavra por palavra offline; "Traduzir frase" mostra a tradução ja→pt do Google dentro do app, com "Abrir no Google Tradutor" de reserva |; depois perguntou "da pra ser DENTRO do app ou ele vai me redirecionar pro outro app ?" e escolha: "Dentro do app" | y |
 | Esconder traduções | Botão liga/desliga lembrado pelo app; escondido, cada parte vira um bloco coberto revelado ao tocar | | y |
 | Histórico | Cada kanji uma vez, com contagem e última data, busca, e botão para virar deck | | y |
 | Ordem dos traços | Animação numerada (repetir, passo a passo) e praticar por cima com aviso de ordem e direção | | y |
@@ -43,7 +45,11 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | Lugar no app | Aba "Escrever" na barra lateral (Windows) e inferior (Android), histórico dentro dela, atalho nas atividades do Início | | y |
 | Frases guardadas | Ao traduzir ou limpar, a frase vai para a lista "Frases" do histórico, com a data | | y |
 | Palavra por palavra | Palavra das lições do app (600, em português) aparece em português; as outras com o significado do JMdict marcado "(inglês)" | | y |
-| Quando reconhece | Os candidatos se atualizam ao fim de cada traço, sem botão "Reconhecer" | Cada traço a mais melhora o palpite e o usuário vê na hora | n |
+| Quando reconhece | Os candidatos se atualizam ao fim de cada traço, sem botão "Reconhecer"; online, só o pedido mais recente vale | Cada traço a mais melhora o palpite e o usuário vê na hora | n |
+| Candidatos online | Só textos feitos de kanji e kana (símbolos como "/" e "ー" sozinho saem), os 5 primeiros na ordem do Google | O quadro é para kanji e kana | n |
+| Espera do online | 3 segundos; sem resposta, usa o offline | Não deixar o quadro parado | n |
+| Candidato com vários kanji | Cada kanji dele entra no histórico (+1); a tradução abre a do primeiro kanji, com os outros tocáveis | O histórico é por kanji | n |
+| Kanji fora do conjunto vindo do online | Entra na frase e no histórico; a tradução mostra "Sem leitura e significado no app para este kanji." com a ordem dos traços se o KanjiVG tiver | Kanji raro do livro também é registrado | n |
 | Controles do quadro | "Desfazer traço" (tira o último) e "Limpar" (tira todos) | O mínimo para corrigir um erro de traço | n |
 | Grossura do traço | Com caneta que informa pressão (Windows), a linha engrossa com a pressão; dedo e mouse, grossura fixa | AD-006: recursos de caneta só no Windows | n |
 | Leituras kun com okurigana | Okurigana entre parênteses: `ひと.つ` vira "ひと(つ)" e "hito(tsu)"; o hífen de prefixo/sufixo fica | Mostra o que é do kanji e o que é terminação | n |
@@ -78,16 +84,22 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 **Acceptance Criteria**:
 
 1. WHEN o usuário toca na aba "Escrever" THEN o app SHALL mostrar o quadro de escrita vazio, sem candidatos. <!-- REC-01 -->
-2. WHEN o usuário termina um traço no quadro THEN o app SHALL desenhar o traço e mostrar os 5 caracteres mais parecidos, do mais parecido para o menos. <!-- REC-02 -->
+2. WHEN o usuário termina um traço no quadro THEN o app SHALL desenhar o traço e mostrar os 5 candidatos mais parecidos, do mais parecido para o menos. <!-- REC-02 -->
 3. WHERE a caneta informa pressão the app SHALL engrossar a linha com a pressão. <!-- REC-03 -->
 4. WHEN o usuário toca "Desfazer traço" THEN o app SHALL tirar o último traço e recalcular os candidatos com os que sobraram. <!-- REC-04 -->
 5. WHEN o usuário toca "Desfazer traço" no último traço restante, ou "Limpar" THEN o app SHALL deixar o quadro vazio e sem candidatos. <!-- REC-05 -->
-6. The app SHALL reconhecer sem internet, só entre os kanji do Jōyō e do jinmeiyō do KANJIDIC2 e os hiragana e katakana. <!-- REC-06 -->
+6. WHILE sem internet the app SHALL reconhecer pelo reconhecedor offline, só entre os kanji do Jōyō e do jinmeiyō do KANJIDIC2 e os hiragana e katakana. <!-- REC-06 -->
 7. WHEN o reconhecedor recebe os traços do próprio modelo de um caractere do conjunto THEN o app SHALL pôr esse caractere em 1º lugar, para pelo menos 99% dos caracteres. <!-- REC-07 -->
 8. WHEN o reconhecedor recebe os traços do modelo de um caractere com tremor e deslocamento (sorteio fixo) THEN o app SHALL pôr esse caractere entre os 5, para pelo menos 95% dos caracteres. <!-- REC-08 -->
-9. WHEN o usuário toca um candidato THEN o app SHALL limpar o quadro e acrescentar o caractere ao fim da frase. <!-- REC-09 -->
+9. WHEN o usuário toca um candidato THEN o app SHALL limpar o quadro e acrescentar o texto do candidato ao fim da frase. <!-- REC-09 -->
+10. WHILE com internet, WHEN o usuário termina um traço THEN o app SHALL pedir os candidatos ao reconhecimento de escrita do Google, em japonês. <!-- REC-10 -->
+11. WHILE com internet the app SHALL aceitar vários caracteres no quadro e mostrar candidatos de vários caracteres (ex.: 勉強). <!-- REC-11 -->
+12. IF o Google não responde em 3 segundos ou responde com erro THEN o app SHALL mostrar os candidatos do reconhecedor offline e o aviso "Sem internet: reconhecimento offline." <!-- REC-12 -->
+13. The app SHALL mostrar só candidatos feitos de kanji e kana, tirando os símbolos que o Google devolve. <!-- REC-13 -->
+14. IF chega a resposta de um traço anterior depois da de um traço mais novo THEN o app SHALL ignorar a resposta anterior. <!-- REC-14 -->
+15. WHEN o usuário toca um candidato de vários kanji THEN o app SHALL abrir a tradução do primeiro kanji, com os outros kanji do candidato tocáveis. <!-- REC-15 -->
 
-**Independent Test**: Escrever 日 no quadro e ver 日 entre os 5 candidatos; tocá-lo e ver 日 na linha da frase.
+**Independent Test**: Escrever 日 no quadro e ver 日 entre os 5 candidatos; tocá-lo e ver 日 na linha da frase. Com internet, escrever 勉強 de uma vez e ver 勉強 entre os candidatos; sem internet, ver o aviso e os candidatos offline.
 
 ---
 
@@ -102,6 +114,7 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 1. WHEN o usuário toca um kanji nos candidatos THEN o app SHALL mostrar o kanji, as leituras on e kun em kana, as mesmas leituras em romaji e o significado em português. <!-- INFO-01 -->
 2. WHEN uma leitura kun tem okurigana (`ひと.つ`) THEN o app SHALL mostrá-la como "ひと(つ)" em kana e "hito(tsu)" em romaji. <!-- INFO-02 -->
 3. IF o kanji não tem significado em português no KANJIDIC2 THEN o app SHALL mostrar o significado traduzido pelo app com a marca "tradução do app" e, junto, o significado original em inglês. <!-- INFO-03 -->
+7. IF o kanji não está no conjunto do app THEN o app SHALL mostrar "Sem leitura e significado no app para este kanji." e a ordem dos traços se o KanjiVG tiver o kanji. <!-- INFO-07 -->
 4. WHEN o usuário toca um kana nos candidatos THEN o app SHALL mostrar o kana e o romaji dele. <!-- INFO-04 -->
 5. WHEN o usuário toca o botão de ouvir na tradução THEN o app SHALL falar a primeira leitura com a voz do sistema (009). <!-- INFO-05 -->
 6. The app SHALL ter significado em português (da fonte ou do app) para todo kanji do conjunto. <!-- INFO-06 -->
@@ -137,7 +150,7 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 
 **Acceptance Criteria**:
 
-1. WHEN o usuário toca um kanji nos candidatos THEN o app SHALL gravá-lo no histórico com contagem 1 e a data e hora, ou somar 1 à contagem e atualizar a data se já estiver lá. <!-- HIST-01 -->
+1. WHEN o usuário toca um candidato THEN o app SHALL gravar cada kanji dele no histórico com contagem 1 e a data e hora, ou somar 1 à contagem e atualizar a data se já estiver lá. <!-- HIST-01 -->
 2. WHEN o usuário abre o histórico THEN o app SHALL listar cada kanji uma vez, com significado, contagem e última data, do mais recente para o mais antigo. <!-- HIST-02 -->
 3. WHEN o usuário digita na busca do histórico THEN o app SHALL mostrar só os kanji cujo caractere, leitura em kana, leitura em romaji ou significado contém o texto, sem diferença de maiúsculas e acentos. <!-- HIST-03 -->
 4. WHEN o usuário toca um kanji do histórico THEN o app SHALL abrir a tradução dele. <!-- HIST-04 -->
@@ -187,7 +200,9 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 5. WHEN uma palavra não está nas lições mas está no dicionário THEN o app SHALL mostrar o significado do JMdict com a marca "(inglês)". <!-- FRASE-05 -->
 6. WHEN um trecho da frase está conjugado (-masu, -te, -ta, -nai, -i/-ku/-katta) THEN o app SHALL achar a palavra pela forma do dicionário. <!-- FRASE-06 -->
 7. IF um caractere não forma palavra do dicionário THEN o app SHALL mostrá-lo sozinho, com leitura e significado do kanji, ou só romaji se for kana. <!-- FRASE-07 -->
-8. WHEN o usuário toca "Traduzir frase" THEN o app SHALL abrir o Google Tradutor no navegador com a frase, de japonês para português. <!-- FRASE-08 -->
+8. WHEN o usuário toca "Traduzir frase" THEN o app SHALL mostrar dentro do app, abaixo da frase, a tradução de japonês para português do Google Tradutor. <!-- FRASE-08 -->
+16. WHEN o usuário toca "Abrir no Google Tradutor" THEN o app SHALL abrir o Google Tradutor (app ou navegador) com a frase, de japonês para português. <!-- FRASE-16 -->
+17. WHEN a frase muda depois de traduzida THEN o app SHALL tirar a tradução mostrada. <!-- FRASE-17 -->
 9. IF não há frase THEN o app SHALL deixar "Traduzir frase" desativado. <!-- FRASE-09 -->
 10. WHEN o usuário toca "Traduzir frase" ou "Limpar frase" com uma frase na linha THEN o app SHALL gravá-la na lista "Frases" com a data, ou só atualizar a data se o mesmo texto já estiver lá. <!-- FRASE-10 -->
 11. WHEN o usuário toca "Limpar frase" THEN o app SHALL esvaziar a linha da frase. <!-- FRASE-11 -->
@@ -243,7 +258,8 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 - IF o usuário toca "Desfazer traço" com o quadro vazio THEN o app SHALL deixar o botão desativado. <!-- EDGE-01 -->
 - IF um traço tem um ponto só (toque) THEN o app SHALL contá-lo como traço (pontos de 氵 e ヽ). <!-- EDGE-02 -->
 - IF o usuário escreve mais traços que o maior caractere do conjunto THEN o app SHALL continuar mostrando os 5 mais parecidos. <!-- EDGE-03 -->
-- IF o Google Tradutor não pode ser aberto (sem navegador) THEN o app SHALL mostrar "Não foi possível abrir o tradutor." e manter a frase. <!-- EDGE-04 -->
+- IF a tradução falha (sem internet, erro ou 10 segundos sem resposta) THEN o app SHALL mostrar "Não foi possível traduzir agora. Confira a internet." e manter a frase e o botão "Abrir no Google Tradutor". <!-- EDGE-04 -->
+- IF o Google Tradutor não pode ser aberto THEN o app SHALL mostrar "Não foi possível abrir o tradutor." e manter a frase. <!-- EDGE-06 -->
 - WHEN o histórico tem 3.000 kanji THEN o app SHALL rolar a lista sem carregar tudo de uma vez. <!-- EDGE-05 -->
 
 ---
@@ -261,12 +277,19 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | REC-07 | P1: Escrever e reconhecer | Design | Pending |
 | REC-08 | P1: Escrever e reconhecer | Design | Pending |
 | REC-09 | P1: Escrever e reconhecer | Design | Pending |
+| REC-10 | P1: Escrever e reconhecer | Design | Pending |
+| REC-11 | P1: Escrever e reconhecer | Design | Pending |
+| REC-12 | P1: Escrever e reconhecer | Design | Pending |
+| REC-13 | P1: Escrever e reconhecer | Design | Pending |
+| REC-14 | P1: Escrever e reconhecer | Design | Pending |
+| REC-15 | P1: Escrever e reconhecer | Design | Pending |
 | INFO-01 | P1: Tradução do kanji | Design | Pending |
 | INFO-02 | P1: Tradução do kanji | Design | Pending |
 | INFO-03 | P1: Tradução do kanji | Design | Pending |
 | INFO-04 | P1: Tradução do kanji | Design | Pending |
 | INFO-05 | P1: Tradução do kanji | Design | Pending |
 | INFO-06 | P1: Tradução do kanji | Design | Pending |
+| INFO-07 | P1: Tradução do kanji | Design | Pending |
 | HIDE-01 | P1: Esconder as traduções | Design | Pending |
 | HIDE-02 | P1: Esconder as traduções | Design | Pending |
 | HIDE-03 | P1: Esconder as traduções | Design | Pending |
@@ -305,6 +328,8 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | FRASE-13 | P2: Frase do livro | Design | Pending |
 | FRASE-14 | P2: Frase do livro | Design | Pending |
 | FRASE-15 | P2: Frase do livro | Design | Pending |
+| FRASE-16 | P2: Frase do livro | Design | Pending |
+| FRASE-17 | P2: Frase do livro | Design | Pending |
 | DECK-01 | P2: Histórico vira deck | Design | Pending |
 | DECK-02 | P2: Histórico vira deck | Design | Pending |
 | DECK-03 | P2: Histórico vira deck | Design | Pending |
@@ -322,8 +347,9 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | EDGE-03 | Edge Cases | Design | Pending |
 | EDGE-04 | Edge Cases | Design | Pending |
 | EDGE-05 | Edge Cases | Design | Pending |
+| EDGE-06 | Edge Cases | Design | Pending |
 
-**Coverage:** 70 total, 0 mapped to tasks, 70 unmapped (Tasks ainda não feita).
+**Coverage:** 80 total, 0 mapped to tasks, 80 unmapped (Tasks ainda não feita).
 
 ---
 
@@ -332,13 +358,13 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | Dimension | Covered by |
 | --------- | ---------- |
 | Input validation & bounds | EDGE-01, EDGE-02, EDGE-03, REC-06, FRASE-09, DECK-05 |
-| Failure / partial-failure states | EDGE-04; importação tudo ou nada já existente (001) |
+| Failure / partial-failure states | REC-12, EDGE-04, EDGE-06; importação tudo ou nada já existente (001) |
 | Idempotency / retry / duplicate handling | HIST-01, FRASE-10, DECK-02 |
 | Auth boundaries & rate limits | N/A because o app é de um usuário só, sem conta nem servidor |
-| Concurrency / ordering | N/A because a escrita é uma tela de um usuário só; gravações são sequenciais |
+| Concurrency / ordering | REC-14 (respostas online fora de ordem); gravações são sequenciais |
 | Data lifecycle / expiry | HIST-07, NAV-03 a NAV-05; apagar do histórico fora do escopo |
 | Observability | N/A because app pessoal offline, sem telemetria |
-| External-dependency failure | EDGE-04 (Google Tradutor); o resto é offline (REC-06, FRASE-15) |
+| External-dependency failure | REC-12 (reconhecimento do Google), EDGE-04 e EDGE-06 (Google Tradutor); palavra por palavra offline (FRASE-15) |
 | State-transition integrity | REC-04, REC-05, HIDE-01 a HIDE-06, ORD-05 a ORD-09 |
 
 ---
@@ -346,6 +372,7 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 ## Sources
 
 - Pedido do usuário (2026-11-22), em `context.md`.
+- Teste dos serviços do Google (2026-11-22): o reconhecimento de escrita (`inputtools.google.com`, `ime=handwriting`) devolveu 一 em 1º para um traço reto; a tradução (`translate.googleapis.com`, `client=gtx`) traduziu 日本語を勉強します como "estudar japonês", passando internamente por ja→en→pt.
 - Decisões da discussão, em `context.md`.
 - KANJIDIC2 (EDRDG, CC BY-SA 4.0): conjunto Jōyō/jinmeiyō, leituras e significados; 1.939 dos 2.136 Jōyō e 5 dos 863 jinmeiyō com português (contagem de 2026-11-22).
 - KanjiVG (Ulrich Apel, CC BY-SA 3.0): traços, ordem e sentido de cada caractere.
@@ -356,5 +383,5 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 ## Success Criteria
 
 - [ ] O usuário acha no 1º toque, entre os 5 candidatos, os kanji que escreve do livro na maior parte das vezes (walk no Windows com a mesa).
-- [ ] Candidatos aparecem em menos de 300 ms depois do traço num PC comum.
+- [ ] Candidatos aparecem em menos de 1 s depois do traço com internet e em menos de 300 ms offline, num PC comum.
 - [ ] O histórico mostra todo kanji escolhido, e o deck "Kanji escritos" revisa todos eles.

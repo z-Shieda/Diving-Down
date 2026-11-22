@@ -18,6 +18,12 @@ Pedido original (2026-11-22)
 
 ### Reconhecimento
 
+- **Revisto (2026-11-22, AD-013)**: online primeiro. Com internet, reconhecimento de escrita do Google; sem internet ou com erro, o reconhecedor próprio offline (KanjiVG) com aviso.
+- Online o quadro aceita a palavra inteira; offline, um caractere por vez.
+- Tradução da frase dentro do app, com "Abrir no Google Tradutor" de reserva. User perguntou: "Essa questão de abrir o google tradutor, da pra ser DENTRO do app ou ele vai me redirecionar pro outro app ?"; escolha: "Dentro do app". Informado que o Google passa internamente por ja→en→pt e que os serviços são gratuitos sem contrato.
+
+Decisão anterior, substituída como motor principal:
+
 - Reconhecedor próprio, offline, em Dart, comparando os traços com modelos do KanjiVG; igual no Windows e no Android.
 
 ### Tradução

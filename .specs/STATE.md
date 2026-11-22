@@ -98,3 +98,11 @@
 - **Date**: 2026-11-18
 - **Status**: active
 
+### AD-013
+- **Decision**: Na escrita (007), o reconhecimento usa primeiro o reconhecimento de escrita online do Google (sem chave) e, sem internet ou com erro, um reconhecedor próprio offline com o KanjiVG; a tradução da frase vem do Google Tradutor online e aparece dentro do app. O resto do app segue o AD-002.
+- **Reason**: Menos erro de reconhecimento e tradução sem sair do app.
+- **Trade-off**: Serviços gratuitos sem contrato podem mudar sem aviso (reservas: offline no reconhecimento, abrir o Google Tradutor na tradução); traços e frases vão ao Google. O Google Tradutor passa internamente pelo inglês (visto em 2026-11-22).
+- **Scope**: 007.
+- **Date**: 2026-11-22
+- **Status**: active
+
