@@ -18,6 +18,7 @@ import '../domain/writing/word_dictionary.dart';
 import '../domain/writing/writing_history_service.dart';
 import '../l10n/app_localizations.dart';
 import 'app.dart';
+import 'kanji_info_sheet.dart';
 import 'lessons_page.dart';
 import 'settings_page.dart';
 import 'writing_canvas.dart';
@@ -154,6 +155,8 @@ class WritingPageState extends State<WritingPage> {
     _clearBoard();
     setState(() => _sentence += text);
     await _history.recordCandidate(text, widget.now());
+    if (!mounted) return;
+    await showKanjiInfo(context, text: text, kanji: _kit!.kanji, strokes: _kit!.strokes, settings: widget.settings);
   }
 
   @override
@@ -161,7 +164,22 @@ class WritingPageState extends State<WritingPage> {
     final l = AppLocalizations.of(context);
     final kit = _kit;
     return Scaffold(
-      appBar: AppBar(title: Text(l.writingTitle)),
+      appBar: AppBar(
+        title: Text(l.writingTitle),
+        actions: [
+          // HIDE-01, HIDE-06: liga e desliga "Esconder traduções".
+          ListenableBuilder(
+            listenable: widget.settings,
+            builder: (context, _) => IconButton(
+              isSelected: widget.settings.hideTranslations,
+              icon: const Icon(Icons.visibility_outlined),
+              selectedIcon: const Icon(Icons.visibility_off),
+              tooltip: l.writingHideTranslations,
+              onPressed: () => widget.settings.setHideTranslations(!widget.settings.hideTranslations),
+            ),
+          ),
+        ],
+      ),
       body: kit == null
           ? const Center(child: CircularProgressIndicator())
           : SafeArea(

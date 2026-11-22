@@ -767,4 +767,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get writingOfflineNotice => 'No internet: offline recognition.';
+
+  @override
+  String get writingHideTranslations => 'Hide translations';
+
+  @override
+  String get writingTapToReveal => 'Tap to reveal';
+
+  @override
+  String get writingReadings => 'Kana readings';
+
+  @override
+  String get writingRomaji => 'Romaji readings';
+
+  @override
+  String get writingMeaning => 'Meaning';
+
+  @override
+  String get writingMeaningEnglish => 'Meaning (English)';
+
+  @override
+  String get writingNoData =>
+      'No reading or meaning in the app for this kanji.';
+
+  @override
+  String get writingStrokeOrder => 'Stroke order';
 }

@@ -205,5 +205,13 @@
   "writingTitle": "Write",
   "writingUndoStroke": "Undo stroke",
   "writingClear": "Clear",
-  "writingOfflineNotice": "No internet: offline recognition."
+  "writingOfflineNotice": "No internet: offline recognition.",
+  "writingHideTranslations": "Hide translations",
+  "writingTapToReveal": "Tap to reveal",
+  "writingReadings": "Kana readings",
+  "writingRomaji": "Romaji readings",
+  "writingMeaning": "Meaning",
+  "writingMeaningEnglish": "Meaning (English)",
+  "writingNoData": "No reading or meaning in the app for this kanji.",
+  "writingStrokeOrder": "Stroke order"
 }

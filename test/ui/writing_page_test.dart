@@ -1,6 +1,7 @@
 import 'package:diving_down/data/database.dart';
 import 'package:diving_down/domain/writing/writing_history_service.dart';
 import 'package:diving_down/l10n/app_localizations.dart';
+import 'package:diving_down/ui/kanji_info_sheet.dart';
 import 'package:diving_down/ui/settings_page.dart';
 import 'package:diving_down/ui/speech_scope.dart';
 import 'package:diving_down/ui/writing_canvas.dart';
@@ -29,17 +30,20 @@ Future<WritingSettings> pumpWriting(
   FakeSpeaker? speaker,
   Future<bool> Function(Uri url)? openUrl,
   Size size = const Size(800, 1000),
+  bool freshPrefs = true,
 }) async {
+  // Cada sistema do onBoth começa com as configurações zeradas.
+  if (freshPrefs) resetPrefs();
   tester.view.physicalSize = size * tester.view.devicePixelRatio;
   addTearDown(tester.view.resetPhysicalSize);
   final settings = WritingSettings(await SharedPreferences.getInstance());
-  await tester.pumpWidget(MaterialApp(
-    locale: const Locale('pt'),
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
-    supportedLocales: AppLocalizations.supportedLocales,
-    home: SpeechScope(
-      speaker: speaker ?? FakeSpeaker(),
-      child: WritingPage(
+  await tester.pumpWidget(SpeechScope(
+    speaker: speaker ?? FakeSpeaker(),
+    child: MaterialApp(
+      locale: const Locale('pt'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: WritingPage(
         db: db,
         settings: settings,
         loadKit: kit.load,
@@ -78,10 +82,24 @@ List<String> candidates(WidgetTester tester) {
   return [for (final f in found) f.$2];
 }
 
-/// Toca o candidato [text].
-Future<void> tapCandidate(WidgetTester tester, String text) async {
+/// Toca o candidato [text] e deixa a tradução aberta.
+Future<void> openCandidate(WidgetTester tester, String text) async {
   await tester.tap(find.descendant(of: find.byKey(const ValueKey('writing-candidates')), matching: find.text(text)));
   await tester.pumpAndSettle();
+}
+
+/// Fecha a tradução aberta, tocando fora dela.
+Future<void> closeSheet(WidgetTester tester) async {
+  expect(find.byType(KanjiInfoSheet), findsOneWidget);
+  await tester.tapAt(const Offset(5, 5));
+  await tester.pumpAndSettle();
+  expect(find.byType(KanjiInfoSheet), findsNothing);
+}
+
+/// Toca o candidato [text] e fecha a tradução que ele abre.
+Future<void> tapCandidate(WidgetTester tester, String text) async {
+  await openCandidate(tester, text);
+  await closeSheet(tester);
 }
 
 /// A frase mostrada na linha da frase, ou nulo sem frase.

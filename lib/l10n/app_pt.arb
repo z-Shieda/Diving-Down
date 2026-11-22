@@ -403,5 +403,13 @@
   "writingTitle": "Escrever",
   "writingUndoStroke": "Desfazer traço",
   "writingClear": "Limpar",
-  "writingOfflineNotice": "Sem internet: reconhecimento offline."
+  "writingOfflineNotice": "Sem internet: reconhecimento offline.",
+  "writingHideTranslations": "Esconder traduções",
+  "writingTapToReveal": "Toque para ver",
+  "writingReadings": "Leituras em kana",
+  "writingRomaji": "Leituras em romaji",
+  "writingMeaning": "Significado",
+  "writingMeaningEnglish": "Significado (inglês)",
+  "writingNoData": "Sem leitura e significado no app para este kanji.",
+  "writingStrokeOrder": "Ordem dos traços"
 }

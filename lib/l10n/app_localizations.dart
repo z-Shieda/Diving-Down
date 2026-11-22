@@ -1333,6 +1333,54 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Sem internet: reconhecimento offline.'**
   String get writingOfflineNotice;
+
+  /// No description provided for @writingHideTranslations.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esconder traduções'**
+  String get writingHideTranslations;
+
+  /// No description provided for @writingTapToReveal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Toque para ver'**
+  String get writingTapToReveal;
+
+  /// No description provided for @writingReadings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leituras em kana'**
+  String get writingReadings;
+
+  /// No description provided for @writingRomaji.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leituras em romaji'**
+  String get writingRomaji;
+
+  /// No description provided for @writingMeaning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Significado'**
+  String get writingMeaning;
+
+  /// No description provided for @writingMeaningEnglish.
+  ///
+  /// In pt, this message translates to:
+  /// **'Significado (inglês)'**
+  String get writingMeaningEnglish;
+
+  /// No description provided for @writingNoData.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem leitura e significado no app para este kanji.'**
+  String get writingNoData;
+
+  /// No description provided for @writingStrokeOrder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ordem dos traços'**
+  String get writingStrokeOrder;
 }
 
 class _AppLocalizationsDelegate

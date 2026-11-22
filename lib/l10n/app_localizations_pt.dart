@@ -768,4 +768,29 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get writingOfflineNotice => 'Sem internet: reconhecimento offline.';
+
+  @override
+  String get writingHideTranslations => 'Esconder traduções';
+
+  @override
+  String get writingTapToReveal => 'Toque para ver';
+
+  @override
+  String get writingReadings => 'Leituras em kana';
+
+  @override
+  String get writingRomaji => 'Leituras em romaji';
+
+  @override
+  String get writingMeaning => 'Significado';
+
+  @override
+  String get writingMeaningEnglish => 'Significado (inglês)';
+
+  @override
+  String get writingNoData =>
+      'Sem leitura e significado no app para este kanji.';
+
+  @override
+  String get writingStrokeOrder => 'Ordem dos traços';
 }
