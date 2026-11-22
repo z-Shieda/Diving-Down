@@ -245,8 +245,8 @@ T22 → T23 → T24 → T25 → T26
 
 **Done when**:
 
-- [ ] Testes de REC-12, REC-06 desta camada passam, com os nomes das linhas de prova em `## Checks`
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de REC-12, REC-06 desta camada passam, com os nomes das linhas de prova em `## Checks`
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: unit
 **Gate**: quick
