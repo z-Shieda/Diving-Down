@@ -1,7 +1,8 @@
 # 011 Exercício de ouvir Design
 
 **Spec**: `.specs/features/011-exercicio-de-ouvir/spec.md`
-**Status**: Draft
+**Status**: Approved
+**Approved**: 2026-11-22 -
 
 ---
 
