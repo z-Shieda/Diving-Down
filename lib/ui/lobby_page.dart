@@ -184,6 +184,7 @@ class _LobbyPageState extends State<LobbyPage> {
     final activities = LobbyActivities(
       onLessons: () => widget.onSelectTab(HomeTab.lessons),
       onKana: () => widget.onSelectTab(HomeTab.kana),
+      onWriting: () => widget.onSelectTab(HomeTab.writing),
       onKanaQuiz: () => openKanaQuiz(
         context,
         db: widget.db,

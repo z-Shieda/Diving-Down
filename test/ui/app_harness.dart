@@ -11,6 +11,7 @@ import 'package:diving_down/ui/decks_page.dart';
 import 'package:diving_down/ui/home_shell.dart';
 import 'package:diving_down/ui/lessons_page.dart';
 import 'package:diving_down/ui/settings_page.dart';
+import 'package:diving_down/ui/writing_page.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,6 +20,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../support/fake_hearer.dart';
 import '../support/fake_speaker.dart';
 import '../support/navigation.dart';
+import '../support/writing_fakes.dart';
 
 /// Banco em memória, fechado no fim do teste.
 AppDatabase openDb() {
@@ -47,6 +49,7 @@ Future<void> pumpApp(
   FakeSpeaker? speaker,
   FakeHearer? hearer,
   HomeTab? startTab = HomeTab.decks,
+  WritingKitLoader? loadWriting,
 }) async {
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(DivingDownApp(
@@ -54,7 +57,9 @@ Future<void> pumpApp(
     locale: LocaleController(prefs, system),
     theme: ThemeController(prefs),
     reading: ReadingSettings(prefs),
+    writing: WritingSettings(prefs),
     lastLesson: LastLessonStore(prefs),
+    loadWriting: loadWriting ?? FakeWritingKit().load,
     loadLessonPack: loadLessonPack,
     files: files,
     readApkg: readApkg,

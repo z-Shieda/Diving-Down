@@ -19,6 +19,7 @@ import 'home_shell.dart';
 import 'lessons_page.dart';
 import 'settings_page.dart';
 import 'speech_scope.dart';
+import 'writing_page.dart';
 
 /// O kanji grande usa a serifada japonesa do sistema, sem baixar fonte:
 /// Yu Mincho no Windows, a serif do Android nos demais.
@@ -34,8 +35,10 @@ class DivingDownApp extends StatelessWidget {
     required this.locale,
     required this.theme,
     required this.reading,
+    required this.writing,
     required this.lastLesson,
     this.loadLessonPack = loadBundledLessonPack,
+    this.loadWriting = loadBundledWritingKit,
     this.files = const FilePickerDeckFiles(),
     this.readApkg = ApkgReader.readInIsolate,
     this.ankiImport,
@@ -52,6 +55,12 @@ class DivingDownApp extends StatelessWidget {
   final LocaleController locale;
   final ThemeController theme;
   final ReadingSettings reading;
+
+  /// "Esconder traduções" da escrita (HIDE-04).
+  final WritingSettings writing;
+
+  /// Os dados, o reconhecimento e a tradução da escrita (007); os testes passam falsos.
+  final WritingKitLoader loadWriting;
 
   /// A última lição aberta, para o "Continuar" do Início (LOBBY-31).
   final LastLessonStore lastLesson;
@@ -191,8 +200,10 @@ class DivingDownApp extends StatelessWidget {
               locale: locale,
               theme: theme,
               reading: reading,
+              writing: writing,
               lastLesson: lastLesson,
               loadLessonPack: loadLessonPack,
+              loadWriting: loadWriting,
               files: files,
               readApkg: readApkg,
               ankiImport: ankiImport,

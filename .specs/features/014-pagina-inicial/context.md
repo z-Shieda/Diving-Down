@@ -57,4 +57,6 @@ No specific requirements - open to standard approaches.
 
 ## Deferred Ideas
 
+- Refazer as capturas do Início no celular: a 007 (T25) acrescentou o atalho Escrever e compactou os atalhos de atividades só no celular (ícone e nome numa linha, 3 linhas: 2, 2, 1).
+
 - Widget "Kanji do dia" na tela inicial do Android (fora do app), reaproveitando o sorteio do cartão do lobby. Feature própria, a pôr na fila.

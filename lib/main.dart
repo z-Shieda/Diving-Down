@@ -13,5 +13,5 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   final locale = LocaleController(prefs, PlatformDispatcher.instance.locale);
   runApp(DivingDownApp(db: AppDatabase(), locale: locale, theme: ThemeController(prefs),
-      reading: ReadingSettings(prefs), lastLesson: LastLessonStore(prefs)));
+      reading: ReadingSettings(prefs), writing: WritingSettings(prefs), lastLesson: LastLessonStore(prefs)));
 }

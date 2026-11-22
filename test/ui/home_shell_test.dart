@@ -19,7 +19,7 @@ import 'app_harness.dart';
 import 'import_export_test.dart' show FakeDeckFiles;
 import 'lessons_page_test.dart' show loadTestPack;
 
-const tabLabels = ['Início', 'Decks', 'Kana', 'Lições'];
+const tabLabels = ['Início', 'Decks', 'Kana', 'Lições', 'Escrever'];
 
 /// Deck [name] em japonês com [cards] cartões novos (todos para hoje).
 Future<Deck> deckWithCards(AppDatabase db, String name, int cards) async {

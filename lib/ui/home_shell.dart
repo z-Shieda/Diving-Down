@@ -18,9 +18,10 @@ import 'kana_page.dart';
 import 'lessons_page.dart';
 import 'lobby_page.dart';
 import 'settings_page.dart';
+import 'writing_page.dart';
 
-/// As abas da navegação principal, nesta ordem (LOBBY-02, LOBBY-43).
-enum HomeTab { home, decks, kana, lessons }
+/// As abas da navegação principal, nesta ordem (LOBBY-02, LOBBY-43); Escrever depois de Lições (NAV-01).
+enum HomeTab { home, decks, kana, lessons, writing }
 
 /// AD-012: no Windows a navegação fica numa barra lateral; nos demais, embaixo.
 bool get usesSideNavigation => defaultTargetPlatform == TargetPlatform.windows;
@@ -34,8 +35,10 @@ class HomeShell extends StatefulWidget {
     required this.locale,
     required this.theme,
     required this.reading,
+    required this.writing,
     required this.lastLesson,
     this.loadLessonPack = loadBundledLessonPack,
+    this.loadWriting = loadBundledWritingKit,
     this.loadCatalog = loadBundledCatalog,
     this.files = const FilePickerDeckFiles(),
     this.readApkg = ApkgReader.readInIsolate,
@@ -49,8 +52,10 @@ class HomeShell extends StatefulWidget {
   final LocaleController locale;
   final ThemeController theme;
   final ReadingSettings reading;
+  final WritingSettings writing;
   final LastLessonStore lastLesson;
   final LessonPackLoader loadLessonPack;
+  final WritingKitLoader loadWriting;
   final CatalogLoader loadCatalog;
   final DeckFiles files;
   final ApkgRead readApkg;
@@ -182,6 +187,16 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             random: widget.random,
             openUrl: widget.openUrl,
           ),
+        // Montada só na primeira entrada: os dados da escrita são carregados quando o usuário vai lá.
+        HomeTab.writing => _entries[tab]! == 0 && _tab != tab
+            ? const SizedBox.shrink()
+            : WritingPage(
+                db: widget.db,
+                settings: widget.writing,
+                loadKit: widget.loadWriting,
+                now: widget.now,
+                openUrl: widget.openUrl,
+              ),
       };
 
   @override
@@ -193,6 +208,7 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       HomeTab.decks: (l.navDecks, const Icon(Icons.filter_none_outlined), const Icon(Icons.filter_none_outlined)),
       HomeTab.kana: (l.kanaTitle, const KanaGlyphIcon(), const KanaGlyphIcon()),
       HomeTab.lessons: (l.lessonsTitle, const OpenBookIcon(), const OpenBookIcon()),
+      HomeTab.writing: (l.writingTitle, const Icon(Icons.draw_outlined), const Icon(Icons.draw_outlined)),
     };
     final pages = IndexedStack(
       index: _tab.index,

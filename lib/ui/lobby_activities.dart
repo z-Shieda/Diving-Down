@@ -10,9 +10,9 @@ import 'home_shell.dart';
 import 'kana_quiz_page.dart';
 import 'kana_quiz_setup_page.dart';
 
-/// Atividades do Início: Lições, Kana, Quiz de kana e Rodada de fala
-/// (LOBBY-20 a LOBBY-22). Duas por linha no celular, as quatro numa linha no
-/// Windows.
+/// Atividades do Início: Lições, Kana, Quiz de kana, Rodada de fala
+/// (LOBBY-20 a LOBBY-22) e Escrever (NAV-02). Duas por linha no celular (2, 2, 1),
+/// todas numa linha no Windows.
 class LobbyActivities extends StatelessWidget {
   const LobbyActivities({
     super.key,
@@ -20,6 +20,7 @@ class LobbyActivities extends StatelessWidget {
     required this.onKana,
     required this.onKanaQuiz,
     required this.onSpeak,
+    required this.onWriting,
   });
 
   final VoidCallback onLessons;
@@ -28,6 +29,7 @@ class LobbyActivities extends StatelessWidget {
 
   /// Nulo enquanto os decks carregam.
   final VoidCallback? onSpeak;
+  final VoidCallback onWriting;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +39,7 @@ class LobbyActivities extends StatelessWidget {
       _Activity(icon: const _KanaGlyph(), label: l.kanaTitle, onTap: onKana),
       _Activity(icon: const Icon(Icons.help_outline), label: l.lobbyKanaQuiz, onTap: onKanaQuiz),
       _Activity(icon: const Icon(Icons.mic_none), label: l.lobbySpeakingRound, onTap: onSpeak),
+      _Activity(icon: const Icon(Icons.draw_outlined), label: l.writingTitle, onTap: onWriting),
     ];
     Widget row(List<Widget> items) => IntrinsicHeight(
           child: Row(
@@ -55,7 +58,14 @@ class LobbyActivities extends StatelessWidget {
       child: usesSideNavigation
           ? row(tiles)
           : Column(
-              children: [row(tiles.sublist(0, 2)), const SizedBox(height: 10), row(tiles.sublist(2))],
+              children: [
+                row(tiles.sublist(0, 2)),
+                const SizedBox(height: 8),
+                row(tiles.sublist(2, 4)),
+                const SizedBox(height: 8),
+                // O quinto atalho ocupa meia linha, alinhado aos de cima.
+                row([tiles[4], const SizedBox()]),
+              ],
             ),
     );
   }
@@ -92,17 +102,34 @@ class _Activity extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        child: Padding(
-          padding: usesSideNavigation ? const EdgeInsets.all(18) : const EdgeInsets.fromLTRB(14, 12, 14, 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              IconTheme.merge(data: IconThemeData(color: scheme.secondary, size: 24), child: icon),
-              SizedBox(height: usesSideNavigation ? 16 : 8),
-              Text(label, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
-            ],
-          ),
-        ),
+        child: usesSideNavigation
+            ? Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    IconTheme.merge(data: IconThemeData(color: scheme.secondary, size: 24), child: icon),
+                    const SizedBox(height: 16),
+                    Text(label, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
+                  ],
+                ),
+              )
+            // No celular, ícone e nome numa linha só: as três linhas de atalhos (com Escrever)
+            // cabem no lugar das duas de antes (decisão do usuário: "Compactar os atalhos").
+            : Padding(
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                child: Row(
+                  children: [
+                    IconTheme.merge(data: IconThemeData(color: scheme.secondary, size: 20), child: icon),
+                    const SizedBox(width: 10),
+                    Flexible(
+                      child: Text(label,
+                          style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+                          overflow: TextOverflow.ellipsis),
+                    ),
+                  ],
+                ),
+              ),
       ),
     );
   }
