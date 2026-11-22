@@ -1,7 +1,9 @@
 # 007-escrita-com-caneta Design
 
 **Spec**: `.specs/features/007-escrita-com-caneta/spec.md`
-**Status**: Draft
+**Status**: Approved
+
+**Approved**: 2026-11-22 - (troca: sem pressão da caneta, "Não precisa se preocupar com pressao da caneta, funcionando ta bom.")
 
 ---
 
@@ -156,7 +158,7 @@ Todas as regras que mudam o que o usuário vê (candidatos, filtro, ordem, conta
 | Arquivo | O que mostra |
 | --- | --- |
 | `lib/ui/writing_page.dart` | Aba: linha da frase (Apagar, Limpar frase, Traduzir frase, tradução, Abrir no Google Tradutor), palavra por palavra, candidatos, aviso offline, quadro, Desfazer traço/Limpar; na barra: Esconder traduções e Histórico |
-| `lib/ui/writing_canvas.dart` | `Listener` de ponteiro; espessura pela pressão quando `kind == stylus` e `pressureMax > pressureMin` (REC-03) |
+| `lib/ui/writing_canvas.dart` | `Listener` de ponteiro (caneta, dedo e mouse), linha de grossura fixa |
 | `lib/ui/hidden_block.dart` | Bloco coberto que revela ao tocar (HIDE-01/02) |
 | `lib/ui/kanji_info_sheet.dart` | Tradução do caractere, marca "tradução do app" + inglês, ouvir, Ordem dos traços, kanji do candidato tocáveis (REC-15) |
 | `lib/ui/stroke_order_page.dart` | Animação numerada, Repetir, Anterior/Próximo, Praticar, mensagens e "Pronto!" |
@@ -211,11 +213,10 @@ class Ink { final List<Stroke> strokes; }
 | ------- | -------------------- | ------ | ---------- |
 | Serviços do Google sem contrato podem mudar | `lib/data/google_handwriting.dart`, `google_translator.dart` (novos) | Reconhecimento online ou tradução param | Reservas do AD-013; parser tolerante; testes com respostas gravadas reais |
 | APK sem permissão de internet | `android/app/src/main/AndroidManifest.xml:3` | Online nunca funciona no APK release | Tarefa acrescenta `INTERNET`; walk no Android confere |
-| Pressão da caneta no Flutter Windows não verificada | `lib/ui/writing_canvas.dart` (novo) | REC-03 pode não ter efeito na mesa | Critério é WHERE; walk com a mesa confere; sem pressão, grossura fixa |
 | Precisão offline (REC-07 ≥ 99%, REC-08 ≥ 95%) | `offline_recognizer.dart` (novo) | Metas podem não bater de primeira | Teste de corpo inteiro (todos os 3.086 caracteres) roda o gate; ajuste de pesos dentro da tarefa |
 | Tempo do offline com 3.086 modelos | idem | Quadro trava | Filtro por nº de traços + `Isolate.run`; teste de tempo no PC |
 | Traduções do agente para ~1.250 significados | `tool/writing_data/meanings_pt_app.tsv` (novo) | Significado impreciso | Marca "tradução do app" + inglês junto (INFO-03); TSV revisável |
-| Lobby da 014 ainda sem a verificação das telas fechada; o atalho novo muda a grade das atividades | `lib/ui/lobby_activities.dart:30-63` | Capturas da 014 deixam de bater | Fechar a 014 antes; atalho "Escrever" na última tarefa; no celular as atividades passam a 3 linhas (2, 2, 1) |
+| Lobby da 014 ainda sem a verificação das telas fechada; o atalho novo muda a grade das atividades | `lib/ui/lobby_activities.dart:30-63` | Capturas da 014 deixam de bater | O usuário escolha: fazer a 007 antes e rever a 014 depois; atalho "Escrever" na última tarefa; no celular as atividades passam a 3 linhas (2, 2, 1) |
 | Verso do cartão de kanji duplicado | `lib/domain/catalog/catalog.dart:66-76` | Formatos divergem | Extrair `kanjiCardBack` e usar nos dois |
 | Migração v6 | `lib/data/database.dart:96` | Perda de dados se errar | `createTable` só; teste de migração no molde da v5 |
 

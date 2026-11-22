@@ -2,7 +2,7 @@
 
 **Approved**: 2026-11-22 -
 
-**Revised**: 2026-11-22 - no Design: histórico sem exportação própria, vai com a sincronização (004); conjunto offline limitado aos kanji que o KanjiVG tem (2.910 de 2.999).
+**Revised**: 2026-11-22 - no Design: histórico sem exportação própria, vai com a sincronização (004); conjunto offline limitado aos kanji que o KanjiVG tem (2.910 de 2.999); sem pressão da caneta
 
 ## Problem Statement
 
@@ -23,6 +23,7 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | Reconhecimento pelo Windows Ink ou Google ML Kit | Online usa o Google (AD-013); offline, o reconhecedor próprio. |
 | Tradução de frase offline | Não há modelo offline pequeno para os dois sistemas |
 | Traduzir para português as ~20 mil palavras do JMdict | |
+| Pressão da caneta engrossando a linha | |
 | Vários caracteres de uma vez no reconhecedor offline | Offline é um caractere por vez; online já reconhece a palavra inteira. |
 | Pontuação, números e letras latinas no quadro | O pedido é kanji; a frase só precisa de kanji e kana para traduzir |
 | Fotografar a página do livro (OCR) | Não pedido |
@@ -57,7 +58,7 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | Candidato com vários kanji | Cada kanji dele entra no histórico (+1); a tradução abre a do primeiro kanji, com os outros tocáveis | O histórico é por kanji | n |
 | Kanji fora do conjunto vindo do online | Entra na frase e no histórico; a tradução mostra "Sem leitura e significado no app para este kanji." com a ordem dos traços se o KanjiVG tiver | Kanji raro do livro também é registrado | n |
 | Controles do quadro | "Desfazer traço" (tira o último) e "Limpar" (tira todos) | O mínimo para corrigir um erro de traço | n |
-| Grossura do traço | Com caneta que informa pressão (Windows), a linha engrossa com a pressão; dedo e mouse, grossura fixa | AD-006: recursos de caneta só no Windows | n |
+| Grossura do traço | Fixa para caneta, dedo e mouse; pressão fora | | y |
 | Leituras kun com okurigana | Okurigana entre parênteses: `ひと.つ` vira "ひと(つ)" e "hito(tsu)"; o hífen de prefixo/sufixo fica | Mostra o que é do kanji e o que é terminação | n |
 | Quais leituras | Todas as on e kun do KANJIDIC2, sem as leituras de nome (nanori) | Nanori são muitas e raras em texto corrido | n |
 | Romaji | O conversor que o app já usa (003), com o apóstrofo da 003 | Mesmo romaji no app inteiro | n |
@@ -91,7 +92,6 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 
 1. WHEN o usuário toca na aba "Escrever" THEN o app SHALL mostrar o quadro de escrita vazio, sem candidatos. <!-- REC-01 -->
 2. WHEN o usuário termina um traço no quadro THEN o app SHALL desenhar o traço e mostrar os 5 candidatos mais parecidos, do mais parecido para o menos. <!-- REC-02 -->
-3. WHERE a caneta informa pressão the app SHALL engrossar a linha com a pressão. <!-- REC-03 -->
 4. WHEN o usuário toca "Desfazer traço" THEN o app SHALL tirar o último traço e recalcular os candidatos com os que sobraram. <!-- REC-04 -->
 5. WHEN o usuário toca "Desfazer traço" no último traço restante, ou "Limpar" THEN o app SHALL deixar o quadro vazio e sem candidatos. <!-- REC-05 -->
 6. WHILE sem internet the app SHALL reconhecer pelo reconhecedor offline, só entre os kanji do Jōyō e do jinmeiyō do KANJIDIC2 que o KanjiVG tem e os hiragana e katakana. <!-- REC-06 -->
@@ -273,7 +273,6 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | -------------- | ----- | ----- | ------ |
 | REC-01 | P1: Escrever e reconhecer | Design | Pending |
 | REC-02 | P1: Escrever e reconhecer | Design | Pending |
-| REC-03 | P1: Escrever e reconhecer | Design | Pending |
 | REC-04 | P1: Escrever e reconhecer | Design | Pending |
 | REC-05 | P1: Escrever e reconhecer | Design | Pending |
 | REC-06 | P1: Escrever e reconhecer | Design | Pending |
@@ -349,7 +348,7 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | EDGE-05 | Edge Cases | Design | Pending |
 | EDGE-06 | Edge Cases | Design | Pending |
 
-**Coverage:** 77 total, 0 mapped to tasks, 77 unmapped (Tasks ainda não feita).
+**Coverage:** 76 total, 0 mapped to tasks, 76 unmapped (Tasks ainda não feita).
 
 ---
 
