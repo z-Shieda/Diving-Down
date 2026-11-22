@@ -131,8 +131,8 @@ T22 → T23 → T24 → T25 → T26
 
 **Done when**:
 
-- [ ] Testes de leitura do binário (caractere, nº de traços, ordem dos pontos) passam
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de leitura do binário (caractere, nº de traços, ordem dos pontos) passam
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: unit
 **Gate**: quick
