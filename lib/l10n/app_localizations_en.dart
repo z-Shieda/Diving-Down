@@ -860,4 +860,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get writingPracticeAgain => 'Practice again';
+
+  @override
+  String get writingHistory => 'History';
+
+  @override
+  String get writingHistoryKanji => 'Written kanji';
+
+  @override
+  String get writingHistorySentences => 'Sentences';
+
+  @override
+  String get writingHistorySearch => 'Search';
+
+  @override
+  String get writingAddToDeck => 'Add to deck';
+
+  @override
+  String writingAddedToDeck(int count) {
+    return '$count kanji added to the Kanji escritos deck.';
+  }
+
+  @override
+  String get writingHistoryEmpty => 'No kanji written yet.';
+
+  @override
+  String get writingHistoryNotFound => 'Nothing found.';
+
+  @override
+  String get writingSentencesEmpty => 'No sentences yet.';
+
+  @override
+  String writingHistoryCount(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: 'once',
+    );
+    return '$_temp0 · $date';
+  }
 }

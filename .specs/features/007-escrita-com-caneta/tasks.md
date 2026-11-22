@@ -530,8 +530,8 @@ T22 → T23 → T24 → T25 → T26
 
 **Done when**:
 
-- [ ] Testes de HIST-02, HIST-03, HIST-04, HIST-05, HIST-06, FRASE-12, FRASE-13, FRASE-14, DECK-04, DECK-05, EDGE-05 desta camada passam, com os nomes das linhas de prova em `## Checks`
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de HIST-02, HIST-03, HIST-04, HIST-05, HIST-06, FRASE-12, FRASE-13, FRASE-14, DECK-04, DECK-05, EDGE-05 desta camada passam, com os nomes das linhas de prova em `## Checks`
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick

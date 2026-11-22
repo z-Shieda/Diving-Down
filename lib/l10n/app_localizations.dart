@@ -1489,6 +1489,66 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Praticar de novo'**
   String get writingPracticeAgain;
+
+  /// No description provided for @writingHistory.
+  ///
+  /// In pt, this message translates to:
+  /// **'Histórico'**
+  String get writingHistory;
+
+  /// No description provided for @writingHistoryKanji.
+  ///
+  /// In pt, this message translates to:
+  /// **'Kanji'**
+  String get writingHistoryKanji;
+
+  /// No description provided for @writingHistorySentences.
+  ///
+  /// In pt, this message translates to:
+  /// **'Frases'**
+  String get writingHistorySentences;
+
+  /// No description provided for @writingHistorySearch.
+  ///
+  /// In pt, this message translates to:
+  /// **'Buscar'**
+  String get writingHistorySearch;
+
+  /// No description provided for @writingAddToDeck.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar ao deck'**
+  String get writingAddToDeck;
+
+  /// No description provided for @writingAddedToDeck.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count} kanji adicionados ao deck Kanji escritos.'**
+  String writingAddedToDeck(int count);
+
+  /// No description provided for @writingHistoryEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum kanji escrito ainda.'**
+  String get writingHistoryEmpty;
+
+  /// No description provided for @writingHistoryNotFound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nada encontrado.'**
+  String get writingHistoryNotFound;
+
+  /// No description provided for @writingSentencesEmpty.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma frase ainda.'**
+  String get writingSentencesEmpty;
+
+  /// No description provided for @writingHistoryCount.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 vez} other{{count} vezes}} · {date}'**
+  String writingHistoryCount(int count, String date);
 }
 
 class _AppLocalizationsDelegate

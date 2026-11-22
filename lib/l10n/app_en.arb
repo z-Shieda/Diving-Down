@@ -231,5 +231,15 @@
   "writingTryAgain": "Try again.",
   "writingDone": "Done!",
   "writingPracticeErrors": "{count, plural, =0{No mistakes} =1{1 mistake} other{{count} mistakes}}",
-  "writingPracticeAgain": "Practice again"
+  "writingPracticeAgain": "Practice again",
+  "writingHistory": "History",
+  "writingHistoryKanji": "Written kanji",
+  "writingHistorySentences": "Sentences",
+  "writingHistorySearch": "Search",
+  "writingAddToDeck": "Add to deck",
+  "writingAddedToDeck": "{count} kanji added to the Kanji escritos deck.",
+  "writingHistoryEmpty": "No kanji written yet.",
+  "writingHistoryNotFound": "Nothing found.",
+  "writingSentencesEmpty": "No sentences yet.",
+  "writingHistoryCount": "{count, plural, =1{once} other{{count} times}} · {date}"
 }

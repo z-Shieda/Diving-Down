@@ -21,6 +21,7 @@ import 'kanji_info_sheet.dart';
 import 'lessons_page.dart';
 import 'settings_page.dart';
 import 'writing_canvas.dart';
+import 'writing_history_page.dart';
 import 'writing_sentence.dart';
 
 /// Tudo de que a escrita precisa: dados embutidos, reconhecimento e tradução.
@@ -181,6 +182,19 @@ class WritingPageState extends State<WritingPage> {
               onPressed: () => widget.settings.setHideTranslations(!widget.settings.hideTranslations),
             ),
           ),
+          if (kit != null)
+            IconButton(
+              icon: const Icon(Icons.history),
+              tooltip: l.writingHistory,
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => WritingHistoryPage(
+                  db: widget.db,
+                  kit: kit,
+                  settings: widget.settings,
+                  onLoadSentence: loadSentence,
+                ),
+              )),
+            ),
         ],
       ),
       body: kit == null

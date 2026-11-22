@@ -862,4 +862,44 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get writingPracticeAgain => 'Praticar de novo';
+
+  @override
+  String get writingHistory => 'Histórico';
+
+  @override
+  String get writingHistoryKanji => 'Kanji';
+
+  @override
+  String get writingHistorySentences => 'Frases';
+
+  @override
+  String get writingHistorySearch => 'Buscar';
+
+  @override
+  String get writingAddToDeck => 'Adicionar ao deck';
+
+  @override
+  String writingAddedToDeck(int count) {
+    return '$count kanji adicionados ao deck Kanji escritos.';
+  }
+
+  @override
+  String get writingHistoryEmpty => 'Nenhum kanji escrito ainda.';
+
+  @override
+  String get writingHistoryNotFound => 'Nada encontrado.';
+
+  @override
+  String get writingSentencesEmpty => 'Nenhuma frase ainda.';
+
+  @override
+  String writingHistoryCount(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vezes',
+      one: '1 vez',
+    );
+    return '$_temp0 · $date';
+  }
 }
