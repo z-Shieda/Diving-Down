@@ -151,6 +151,8 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             lastLesson: widget.lastLesson,
             loadLessonPack: widget.loadLessonPack,
             loadCatalog: widget.loadCatalog,
+            writing: widget.writing,
+            loadWriting: widget.loadWriting,
             files: widget.files,
             readApkg: widget.readApkg,
             ankiImport: widget.ankiImport,

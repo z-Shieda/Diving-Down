@@ -714,6 +714,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get lobbyKanjiOfDay => 'Kanji do dia';
 
   @override
+  String get lobbyKanjiMeaning => 'Significado';
+
+  @override
+  String get lobbyKanjiReading => 'Leitura';
+
+  @override
+  String get lobbyKanjiExample => 'Palavra de exemplo';
+
+  @override
   String get lobbyWelcome => 'Boas-vindas! Por onde você quer começar?';
 
   @override

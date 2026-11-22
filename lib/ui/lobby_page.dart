@@ -11,6 +11,7 @@ import '../domain/lobby_summary.dart';
 import '../l10n/app_localizations.dart';
 import 'catalog_page.dart';
 import 'deck_actions.dart';
+import 'kanji_info_sheet.dart';
 import 'decks_page.dart';
 import 'home_shell.dart';
 import 'lessons_page.dart';
@@ -21,6 +22,7 @@ import 'lobby_decks.dart';
 import 'lobby_review.dart';
 import 'lobby_today.dart';
 import 'settings_page.dart';
+import 'writing_page.dart';
 
 /// O Início: cabeçalho, boas-vindas ou revisão de hoje e Meus decks
 /// (LOBBY-07, LOBBY-26 a LOBBY-30, LOBBY-40, LOBBY-51).
@@ -35,6 +37,8 @@ class LobbyPage extends StatefulWidget {
     required this.lastLesson,
     this.loadLessonPack = loadBundledLessonPack,
     this.loadCatalog = loadBundledCatalog,
+    this.writing,
+    this.loadWriting = loadBundledWritingKit,
     this.files = const FilePickerDeckFiles(),
     this.readApkg = ApkgReader.readInIsolate,
     this.ankiImport,
@@ -50,6 +54,11 @@ class LobbyPage extends StatefulWidget {
   final LastLessonStore lastLesson;
   final LessonPackLoader loadLessonPack;
   final CatalogLoader loadCatalog;
+
+  /// LOBBY-53: a ficha do kanji do dia usa os dados e o "Esconder traduções" da escrita; sem
+  /// [writing], o cartão não abre a ficha.
+  final WritingSettings? writing;
+  final WritingKitLoader loadWriting;
   final DeckFiles files;
   final ApkgRead readApkg;
   final AnkiImportService? ankiImport;
@@ -144,7 +153,22 @@ class _LobbyPageState extends State<LobbyPage> {
   /// kanji grande e Continuar) (LOBBY-44 a LOBBY-47).
   Widget _body(BuildContext context, List<Deck>? decks, LobbySummary? summary) {
     // LOBBY-36, LOBBY-30: o kanji do dia, com ou sem decks.
-    final kanji = LobbyKanji(loadCatalog: widget.loadCatalog, now: widget.now, wide: usesSideNavigation);
+    final writing = widget.writing;
+    // No Windows o kanji grande fica só nas duas colunas; numa janela estreita, o cartão do celular.
+    LobbyKanji kanjiCard({required bool wide}) => LobbyKanji(
+      loadCatalog: widget.loadCatalog,
+      now: widget.now,
+      wide: wide,
+      // LOBBY-53: a mesma ficha da aba Escrever, com leituras, significado e ordem dos traços.
+      onOpen: writing == null
+          ? null
+          : (context, char) async {
+              final kit = await widget.loadWriting();
+              if (!context.mounted) return;
+              await showKanjiInfo(context, text: char, kanji: kit.kanji, strokes: kit.strokes, settings: writing);
+            },
+    );
+    final kanji = kanjiCard(wide: false);
     final Widget today;
     if (decks == null || summary == null) {
       // LOBBY-40: carregando, o indicador fica no lugar de Hoje e Meus decks.
@@ -242,7 +266,13 @@ class _LobbyPageState extends State<LobbyPage> {
     return LayoutBuilder(
       builder: (context, constraints) => constraints.maxWidth < 960
           ? oneColumn
-          : _twoColumns(today: today, activities: activities, myDecks: myDecks, kanji: kanji, continueCard: continueCard),
+          : _twoColumns(
+              today: today,
+              activities: activities,
+              myDecks: myDecks,
+              kanji: kanjiCard(wide: true),
+              continueCard: continueCard,
+            ),
     );
   }
 

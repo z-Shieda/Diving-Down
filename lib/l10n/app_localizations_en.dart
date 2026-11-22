@@ -713,6 +713,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lobbyKanjiOfDay => 'Kanji of the day';
 
   @override
+  String get lobbyKanjiMeaning => 'Meaning';
+
+  @override
+  String get lobbyKanjiReading => 'Reading';
+
+  @override
+  String get lobbyKanjiExample => 'Example word';
+
+  @override
   String get lobbyWelcome => 'Welcome! Where would you like to start?';
 
   @override

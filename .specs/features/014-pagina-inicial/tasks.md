@@ -451,7 +451,7 @@ T21 → T22
 
 ### T21: Kanji do dia com rótulos e ficha
 
-**What**: O cartão do Kanji do dia ganha os rótulos "Significado", "Leitura" (on e kun em kana com o romaji) e "Palavra de exemplo" (palavra, kana, romaji e tradução), em pt e en; tocar no cartão carrega o kit da escrita e abre a `KanjiInfoSheet` da 007 com o kanji do dia.
+**What**: O cartão do Kanji do dia ganha os rótulos "Significado", "Leitura" (até 3 on e 3 kun em kana com o romaji, "…" quando há mais) e "Palavra de exemplo" (palavra, kana, romaji e tradução), em pt e en; tocar no cartão carrega o kit da escrita e abre a `KanjiInfoSheet` da 007 com o kanji do dia.
 **Where**: `lib/ui/lobby_kanji.dart`
 **Depends on**: None
 **Reuses**: `showKanjiInfo` (`lib/ui/kanji_info_sheet.dart`), `WritingKitLoader` e `WritingSettings` da 007, `Romaji.fromKana`
@@ -459,9 +459,9 @@ T21 → T22
 
 **Done when**:
 
-- [ ] Testes de C52 e C53 passam (Android e Windows, data fixa via `now`; C52 em pt e en; C53 toca no cartão e confere a ficha)
-- [ ] O teste de C36 passa com o novo formato das leituras e do exemplo
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de C52 e C53 passam (Android e Windows, data fixa via `now`; C52 em pt e en; C53 toca no cartão e confere a ficha)
+- [x] O teste de C36 passa com o novo formato das leituras e do exemplo
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick

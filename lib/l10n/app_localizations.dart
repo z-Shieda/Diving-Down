@@ -1268,6 +1268,24 @@ abstract class AppLocalizations {
   /// **'Kanji do dia'**
   String get lobbyKanjiOfDay;
 
+  /// No description provided for @lobbyKanjiMeaning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Significado'**
+  String get lobbyKanjiMeaning;
+
+  /// No description provided for @lobbyKanjiReading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leitura'**
+  String get lobbyKanjiReading;
+
+  /// No description provided for @lobbyKanjiExample.
+  ///
+  /// In pt, this message translates to:
+  /// **'Palavra de exemplo'**
+  String get lobbyKanjiExample;
+
   /// No description provided for @lobbyWelcome.
   ///
   /// In pt, this message translates to:
