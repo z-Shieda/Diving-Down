@@ -25,11 +25,14 @@ class Stroke {
   final List<InkPoint> points;
 }
 
-/// A tinta do quadro: os traços na ordem em que foram desenhados.
+/// A tinta do quadro: os traços na ordem em que foram desenhados, e o tamanho do quadro
+/// (área de escrita) nas mesmas unidades dos pontos. O padrão é a caixa 0-108 do KanjiVG.
 class Ink {
-  const Ink(this.strokes);
+  const Ink(this.strokes, {this.width = 109, this.height = 109});
 
   final List<Stroke> strokes;
+  final double width;
+  final double height;
 }
 
 /// Os traços de cada caractere do conjunto, lidos de `assets/writing/strokes_v1.bin`.
