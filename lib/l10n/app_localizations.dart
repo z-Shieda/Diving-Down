@@ -1447,6 +1447,48 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'{shown} de {total}'**
   String writingStrokeStep(int shown, int total);
+
+  /// No description provided for @writingPractice.
+  ///
+  /// In pt, this message translates to:
+  /// **'Praticar'**
+  String get writingPractice;
+
+  /// No description provided for @writingOutOfOrder.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fora da ordem: esse é o traço {n}.'**
+  String writingOutOfOrder(int n);
+
+  /// No description provided for @writingReversed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sentido invertido.'**
+  String get writingReversed;
+
+  /// No description provided for @writingTryAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tente de novo.'**
+  String get writingTryAgain;
+
+  /// No description provided for @writingDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pronto!'**
+  String get writingDone;
+
+  /// No description provided for @writingPracticeErrors.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{Nenhum erro} =1{1 erro} other{{count} erros}}'**
+  String writingPracticeErrors(int count);
+
+  /// No description provided for @writingPracticeAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Praticar de novo'**
+  String get writingPracticeAgain;
 }
 
 class _AppLocalizationsDelegate

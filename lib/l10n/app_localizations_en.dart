@@ -828,4 +828,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String writingStrokeStep(int shown, int total) {
     return '$shown of $total';
   }
+
+  @override
+  String get writingPractice => 'Practice';
+
+  @override
+  String writingOutOfOrder(int n) {
+    return 'Out of order: that is stroke $n.';
+  }
+
+  @override
+  String get writingReversed => 'Reversed direction.';
+
+  @override
+  String get writingTryAgain => 'Try again.';
+
+  @override
+  String get writingDone => 'Done!';
+
+  @override
+  String writingPracticeErrors(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mistakes',
+      one: '1 mistake',
+      zero: 'No mistakes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get writingPracticeAgain => 'Practice again';
 }

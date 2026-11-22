@@ -423,5 +423,14 @@
   "writingPrevious": "Anterior",
   "writingNext": "Próximo",
   "writingStrokeStep": "{shown} de {total}",
-  "@writingStrokeStep": {"placeholders": {"shown": {"type": "int"}, "total": {"type": "int"}}}
+  "@writingStrokeStep": {"placeholders": {"shown": {"type": "int"}, "total": {"type": "int"}}},
+  "writingPractice": "Praticar",
+  "writingOutOfOrder": "Fora da ordem: esse é o traço {n}.",
+  "@writingOutOfOrder": {"placeholders": {"n": {"type": "int"}}},
+  "writingReversed": "Sentido invertido.",
+  "writingTryAgain": "Tente de novo.",
+  "writingDone": "Pronto!",
+  "writingPracticeErrors": "{count, plural, =0{Nenhum erro} =1{1 erro} other{{count} erros}}",
+  "@writingPracticeErrors": {"placeholders": {"count": {"type": "int"}}},
+  "writingPracticeAgain": "Praticar de novo"
 }

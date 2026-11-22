@@ -224,5 +224,12 @@
   "writingReplay": "Replay",
   "writingPrevious": "Previous",
   "writingNext": "Next",
-  "writingStrokeStep": "{shown} of {total}"
+  "writingStrokeStep": "{shown} of {total}",
+  "writingPractice": "Practice",
+  "writingOutOfOrder": "Out of order: that is stroke {n}.",
+  "writingReversed": "Reversed direction.",
+  "writingTryAgain": "Try again.",
+  "writingDone": "Done!",
+  "writingPracticeErrors": "{count, plural, =0{No mistakes} =1{1 mistake} other{{count} mistakes}}",
+  "writingPracticeAgain": "Practice again"
 }

@@ -5,10 +5,15 @@ import 'package:flutter/material.dart';
 import '../domain/writing/stroke_library.dart';
 import '../domain/writing/stroke_practice.dart';
 import '../l10n/app_localizations.dart';
+import 'stroke_practice_view.dart';
 
 /// Abre a ordem dos traços de [char].
 void openStrokeOrder(BuildContext context, String char, List<Stroke> strokes) {
-  Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => StrokeOrderPage(char: char, strokes: strokes)));
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => StrokeOrderPage(char: char, strokes: strokes),
+    ),
+  );
 }
 
 /// A ordem dos traços: animação traço a traço na ordem do KanjiVG, cada um com o número
@@ -29,13 +34,13 @@ class StrokeOrderPage extends StatefulWidget {
 }
 
 class _StrokeOrderPageState extends State<StrokeOrderPage> with SingleTickerProviderStateMixin {
-  late final _controller = AnimationController(
-    vsync: this,
-    duration: StrokeOrderPage.perStroke * widget.strokes.length,
-  )..forward();
+  late final _controller = AnimationController(vsync: this, duration: StrokeOrderPage.perStroke * widget.strokes.length)
+    ..forward();
 
   /// Passo a passo; nulo enquanto a animação manda.
   StrokeStepper? _stepper;
+
+  bool _practicing = false;
 
   int get _total => widget.strokes.length;
 
@@ -69,49 +74,67 @@ class _StrokeOrderPageState extends State<StrokeOrderPage> with SingleTickerProv
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              Expanded(
-                child: Center(
-                  child: AspectRatio(
-                    aspectRatio: 1,
-                    child: AnimatedBuilder(
-                      animation: _controller,
-                      builder: (context, _) => StrokeOrderBoard(
-                        strokes: widget.strokes,
-                        progress: stepper?.shown.toDouble() ?? _controller.value * _total,
+          // ORD-04: Praticar troca a animação pelo modelo apagado.
+          child: _practicing
+              ? StrokePracticeView(strokes: widget.strokes)
+              : Column(
+                  children: [
+                    Expanded(
+                      child: Center(
+                        child: AspectRatio(
+                          aspectRatio: 1,
+                          child: AnimatedBuilder(
+                            animation: _controller,
+                            builder: (context, _) => StrokeOrderBoard(
+                              strokes: widget.strokes,
+                              progress: stepper?.shown.toDouble() ?? _controller.value * _total,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                    if (stepper != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Text(
+                          l.writingStrokeStep(stepper.shown, stepper.total),
+                          key: const ValueKey('stroke-step'),
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                      ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        OutlinedButton.icon(
+                          onPressed: () => _step((s) => s.previous()),
+                          icon: const Icon(Icons.chevron_left),
+                          label: Text(l.writingPrevious),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: _replay,
+                          icon: const Icon(Icons.replay),
+                          label: Text(l.writingReplay),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: () => _step((s) => s.next()),
+                          icon: const Icon(Icons.chevron_right),
+                          label: Text(l.writingNext),
+                        ),
+                        FilledButton.icon(
+                          onPressed: () {
+                            _controller.stop();
+                            setState(() => _practicing = true);
+                          },
+                          icon: const Icon(Icons.edit),
+                          label: Text(l.writingPractice),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-              ),
-              if (stepper != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Text(l.writingStrokeStep(stepper.shown, stepper.total),
-                      key: const ValueKey('stroke-step'), style: Theme.of(context).textTheme.titleMedium),
-                ),
-              const SizedBox(height: 8),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  OutlinedButton.icon(
-                    onPressed: () => _step((s) => s.previous()),
-                    icon: const Icon(Icons.chevron_left),
-                    label: Text(l.writingPrevious),
-                  ),
-                  OutlinedButton.icon(onPressed: _replay, icon: const Icon(Icons.replay), label: Text(l.writingReplay)),
-                  OutlinedButton.icon(
-                    onPressed: () => _step((s) => s.next()),
-                    icon: const Icon(Icons.chevron_right),
-                    label: Text(l.writingNext),
-                  ),
-                ],
-              ),
-            ],
-          ),
         ),
       ),
     );
@@ -137,36 +160,38 @@ class StrokeOrderBoard extends StatelessWidget {
         border: Border.all(color: scheme.outline),
         borderRadius: BorderRadius.circular(12),
       ),
-      child: LayoutBuilder(builder: (context, constraints) {
-        final scale = constraints.maxWidth / box;
-        final started = math.min(strokes.length, progress.ceil());
-        return Stack(
-          children: [
-            Positioned.fill(
-              child: CustomPaint(
-                key: const ValueKey('stroke-order-paint'),
-                painter: StrokeOrderPainter(
-                  strokes: strokes,
-                  progress: progress,
-                  ink: scheme.onSurface,
-                  guide: scheme.outlineVariant,
-                  current: scheme.primary,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final scale = constraints.maxWidth / box;
+          final started = math.min(strokes.length, progress.ceil());
+          return Stack(
+            children: [
+              Positioned.fill(
+                child: CustomPaint(
+                  key: const ValueKey('stroke-order-paint'),
+                  painter: StrokeOrderPainter(
+                    strokes: strokes,
+                    progress: progress,
+                    ink: scheme.onSurface,
+                    guide: scheme.outlineVariant,
+                    current: scheme.primary,
+                  ),
                 ),
               ),
-            ),
-            for (var i = 0; i < started; i++)
-              Positioned(
-                left: strokes[i].points.first.x * scale - 18,
-                top: strokes[i].points.first.y * scale - 18,
-                child: Text(
-                  '${i + 1}',
-                  key: ValueKey('stroke-number-${i + 1}'),
-                  style: TextStyle(color: scheme.primary, fontWeight: FontWeight.bold, fontSize: 14),
+              for (var i = 0; i < started; i++)
+                Positioned(
+                  left: strokes[i].points.first.x * scale - 18,
+                  top: strokes[i].points.first.y * scale - 18,
+                  child: Text(
+                    '${i + 1}',
+                    key: ValueKey('stroke-number-${i + 1}'),
+                    style: TextStyle(color: scheme.primary, fontWeight: FontWeight.bold, fontSize: 14),
+                  ),
                 ),
-              ),
-          ],
-        );
-      }),
+            ],
+          );
+        },
+      ),
     );
   }
 }
