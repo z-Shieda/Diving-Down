@@ -71,6 +71,12 @@ T11 → T12 → T13 → T14 → T15
 T16 → T17 → T18 → T19 → T20
 ```
 
+### Phase 5: Retorno do usuário (2026-11-22)
+
+```
+T21 → T22
+```
+
 ---
 
 ## Task Breakdown
@@ -443,6 +449,44 @@ T16 → T17 → T18 → T19 → T20
 
 ---
 
+### T21: Kanji do dia com rótulos e ficha
+
+**What**: O cartão do Kanji do dia ganha os rótulos "Significado", "Leitura" (on e kun em kana com o romaji) e "Palavra de exemplo" (palavra, kana, romaji e tradução), em pt e en; tocar no cartão carrega o kit da escrita e abre a `KanjiInfoSheet` da 007 com o kanji do dia.
+**Where**: `lib/ui/lobby_kanji.dart`
+**Depends on**: None
+**Reuses**: `showKanjiInfo` (`lib/ui/kanji_info_sheet.dart`), `WritingKitLoader` e `WritingSettings` da 007, `Romaji.fromKana`
+**Requirement**: LOBBY-52, LOBBY-53
+
+**Done when**:
+
+- [ ] Testes de C52 e C53 passam (Android e Windows, data fixa via `now`; C52 em pt e en; C53 toca no cartão e confere a ficha)
+- [ ] O teste de C36 passa com o novo formato das leituras e do exemplo
+- [ ] Gate check passes: `flutter test -r github`
+
+**Tests**: widget
+**Gate**: quick
+
+---
+
+### T22: Ver todos no Windows
+
+**What**: Em Meus decks, "Ver todos" aparece sempre no Windows (como na captura do desktop) e abre a aba Decks; no Android continua só com mais de 5 decks.
+**Where**: `lib/ui/lobby_decks.dart`
+**Depends on**: T21
+**Reuses**: `HomeShell.selectTab`
+**Requirement**: LOBBY-54, LOBBY-41
+
+**Done when**:
+
+- [ ] Teste de C54 passa (Windows com 1 e 3 decks: "Ver todos" visível e o toque abre a aba Decks)
+- [ ] Teste de C41 passa com "Ver todos" ausente só no Android
+- [ ] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug; flutter build apk --debug`
+
+**Tests**: widget
+**Gate**: build
+
+---
+
 ## Checks
 
 **C1** - Ao abrir, o app mostra a aba Início e não a lista de decks (LOBBY-01, AC 1)
@@ -565,7 +609,7 @@ Proof: run unit | ✅ LOBBY-39 ouvir fala o exemplo do kanji
 **C40** - Carregando, aparece o indicador no lugar de Hoje e Meus decks (LOBBY-40, edge)
 Proof: run unit | ✅ LOBBY-40 carregando mostra indicador
 
-**C41** - Com 5 decks ou menos, todos aparecem e não há "Ver todos" (LOBBY-41, edge)
+**C41** - Com 5 decks ou menos, todos aparecem e, no Android, não há "Ver todos" (LOBBY-41, edge)
 Proof: run unit | ✅ LOBBY-41 até cinco decks sem Ver todos
 
 **C42** - Sem voz japonesa, o ouvir do kanji mostra o aviso da 009 (LOBBY-42, edge)
@@ -598,15 +642,25 @@ Proof: run unit | ✅ LOBBY-50 deck sem cartões mostra em dia
 **C51** - No Windows o cabeçalho mostra a data por extenso na língua escolhida (LOBBY-51, AC 15)
 Proof: run unit | ✅ LOBBY-51 Windows mostra a data por extenso
 
+**C52** - O cartão do kanji do dia mostra "Significado", "Leitura" (kana e romaji) e "Palavra de exemplo" (palavra, kana, romaji e tradução), em pt e en (LOBBY-52, AC 5)
+Proof: run unit | ✅ LOBBY-52 cartão do kanji do dia com rótulos e romaji
+
+**C53** - Tocar no cartão do kanji do dia abre a ficha do kanji com leituras, significado e Ordem dos traços (LOBBY-53, AC 6)
+Proof: run unit | ✅ LOBBY-53 tocar no kanji do dia abre a ficha
+
+**C54** - No Windows, "Ver todos" aparece com 5 decks ou menos e abre a aba Decks (LOBBY-54, AC 11)
+Proof: run unit | ✅ LOBBY-54 Windows mostra Ver todos com poucos decks
+
 ---
 
 ## Phase Execution Map
 
 ```
-Phase 1 → Phase 2 → Phase 3 → Phase 4
+Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5
 
 Phase 1: T01 → T02 → T03 → T04 → T05
 Phase 2: T06 → T07 → T08 → T09 → T10
 Phase 3: T11 → T12 → T13 → T14 → T15
 Phase 4: T16 → T17 → T18 → T19 → T20
+Phase 5: T21 → T22
 ```

@@ -4,6 +4,8 @@
 
 **Revised**: 2026-11-18 - visual escolhido
 
+**Revised**: 2026-11-22 - Kanji do dia mais fácil de entender, escolha: "Rótulos + abrir a ficha" (LOBBY-52, LOBBY-53); "Ver todos" no Windows como no desenho (LOBBY-54, LOBBY-41 só no Android)
+
 ## Problem Statement
 
 O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Catálogo e Configurações são cinco ícones soltos na barra de cima. O usuário sente que a interface "ta muito com cara de teste ainda" e quer uma página inicial ("Main", um lobby) que reúna os decks, as atividades prontas e o que fazer hoje.
@@ -46,6 +48,9 @@ O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Cat�
 | Contagem "para hoje" | A mesma de cada deck na tela de Decks hoje (`dueToday`), somada | Os números do lobby e da lista batem | y - aprovada com a spec |
 | Empate no "deck com mais cartões" | Desempate pelo nome do deck, em ordem alfabética | Ordem previsível e testável | y - aprovada com a spec |
 | Meus decks no lobby | Até 5 decks, ordenados por cartões para hoje (maior primeiro) e depois nome; "Ver todos" abre a aba Decks | Resumo, não a lista inteira | y - aprovada com a spec |
+| "Ver todos" no Windows | Sempre visível em Meus decks no Windows, como na captura do desktop; no Android só com mais de 5 decks | | y |
+| Cartão do Kanji do dia | Rótulos "Significado", "Leitura" (on e kun em kana com o romaji) e "Palavra de exemplo" (palavra, kana, romaji e tradução); tocar abre a ficha do kanji da aba Escrever | | y |
+| De onde vêm as leituras do cartão | As leituras curtas do catálogo (as mesmas de LOBBY-36), com o romaji pela conversão que o `KanjiDictionary` usa (`Romaji.fromKana`); a lista completa do `KanjiDictionary` fica na ficha | O `KanjiDictionary` chega a 18 leituras kun por kanji e carregar a escrita na abertura do app atrasaria o Início | y - decisão do agente dentro da escolha do usuário |
 | Rodada de fala no lobby | Com um deck em japonês, abre direto; com vários, o usuário escolhe o deck; sem nenhum, avisa que precisa de um deck em japonês | A rodada (010) é sempre de um deck | y - aprovada com a spec |
 | Atividades prontas | Lições, Kana, Quiz de kana e Rodada de fala | As atividades que existem hoje | y - aprovada com a spec |
 | Lição "aberta" | Conta como aberta quando o usuário entra na lição; a mais recente vale | Simples e previsível | y - aprovada com a spec |
@@ -128,6 +133,7 @@ O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Cat�
 7. WHEN o usuário toca em Rodada de fala e existe exatamente um deck em japonês THEN the system SHALL abrir a rodada de fala desse deck. <!-- LOBBY-23 -->
 8. WHEN o usuário toca em Rodada de fala e existem dois ou mais decks em japonês THEN the system SHALL pedir que ela escolha o deck e abrir a rodada do escolhido. <!-- LOBBY-24 -->
 9. IF o usuário toca em Rodada de fala e não existe deck em japonês THEN the system SHALL avisar "Crie ou importe um deck em japonês para usar a rodada de fala." sem abrir a rodada. <!-- LOBBY-25 -->
+11. WHERE o app roda no Windows the system SHALL mostrar "Ver todos" em Meus decks com qualquer número de decks, como na captura do desktop. <!-- LOBBY-54 --> <!-- 2026-11-22 -->
 
 **Independent Test**: Com 6 decks, ver só 5 no lobby na ordem certa, abrir um e usar cada atalho.
 
@@ -181,6 +187,8 @@ O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Cat�
 2. The system SHALL mostrar o mesmo kanji do dia durante todo o dia local e escolher outro kanji no dia seguinte. <!-- LOBBY-37 -->
 3. The system SHALL escolher o kanji do dia só pela data, sem internet e sem depender dos decks do usuário. <!-- LOBBY-38 -->
 4. WHEN o usuário toca em ouvir no cartão do kanji do dia THEN the system SHALL falar a palavra de exemplo em japonês, como os botões de ouvir da 009. <!-- LOBBY-39 -->
+5. The system SHALL mostrar no cartão do kanji do dia os rótulos "Significado" com o significado, "Leitura" com as leituras on e kun em kana seguidas do romaji, e "Palavra de exemplo" com a palavra, sua leitura em kana e em romaji e a tradução, com os rótulos em português ("Significado", "Leitura", "Palavra de exemplo") ou em inglês ("Meaning", "Reading", "Example word") conforme a língua escolhida. <!-- LOBBY-52 --> <!-- 2026-11-22 -->
+6. WHEN o usuário toca no cartão do kanji do dia THEN the system SHALL abrir a ficha desse kanji da aba Escrever (007), com as leituras em kana e romaji, o significado e o botão "Ordem dos traços". <!-- LOBBY-53 --> <!-- 2026-11-22 -->
 
 **Independent Test**: Mudar a data do relógio falso nos testes e ver o kanji mudar; no mesmo dia, reabrir e ver o mesmo.
 
@@ -189,7 +197,7 @@ O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Cat�
 ## Edge Cases
 
 - IF o carregamento dos decks ainda não terminou THEN the system SHALL mostrar um indicador de carregamento no lugar da revisão e de Meus decks. <!-- LOBBY-40 -->
-- WHEN existem 5 decks ou menos THEN the system SHALL mostrar todos no lobby, sem "Ver todos". <!-- LOBBY-41 -->
+- WHEN existem 5 decks ou menos THEN the system SHALL mostrar todos no lobby, e no Android sem "Ver todos". <!-- LOBBY-41 --> <!-- 2026-11-22 só no Android: -->
 - IF a voz japonesa não está instalada THEN the system SHALL mostrar no ouvir do kanji do dia o mesmo aviso da 009. <!-- LOBBY-42 -->
 
 ---
@@ -249,8 +257,11 @@ O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Cat�
 | LOBBY-49 | P1: Revisão de hoje | Design | Pending |
 | LOBBY-50 | P1: Meus decks e atividades | Design | Pending |
 | LOBBY-51 | P1: Abrir na página inicial | Design | Pending |
+| LOBBY-52 | P2: Kanji do dia | Tasks | T21 |
+| LOBBY-53 | P2: Kanji do dia | Tasks | T21 |
+| LOBBY-54 | P1: Meus decks e atividades | Tasks | T22 |
 
-**Coverage:** 51 total, 0 mapped to tasks, 51 unmapped ⚠️
+**Coverage:** 54 total, 3 mapped to tasks, 51 unmapped ⚠️
 
 ---
 

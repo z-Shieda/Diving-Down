@@ -7,6 +7,8 @@ Fotos refeitas pelo verificador em 2026-11-20 no build release da HEAD 4058137: 
 
 Rodada 2 (2026-11-20, HEAD 29b6e30, depois do commit 6a311a9): `pictures: author's` — julgadas as quatro `*.running.png` gravadas, refeitas pelo autor no build release novo nos mesmos tamanhos; não refeitas aqui. Só as linhas `differs` da rodada 1 foram reabertas. O que ainda difere vai para o usuário.
 
+**Decisão do usuário (2026-11-22)**: as divergências restantes da rodada 2 (o livro de Lições, os cartões de Meus decks junto da barra inferior no celular e a família da fonte; depois a opção C de 00e7691 e as fotos regravadas em 6e64b70 com a aba Escrever) ficam aceitas. O "Ver todos" ausente no Windows passa a aparecer (LOBBY-54) e o cartão do Kanji do dia ganha rótulos e abre a ficha (LOBBY-52, LOBBY-53).
+
 | Screen | Compared with | Verdict | Finding |
 | --- | --- | --- | --- |
 | `captures/lobby-desktop-claro.running.png` | `captures/lobby-desktop-claro.png` | diverges | 1 row differs |
