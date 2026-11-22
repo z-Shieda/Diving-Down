@@ -93,7 +93,7 @@ T22 → T23 → T24 → T25 → T26
 
 - [ ] Roda com `py -3 -I` e recusa `--data`/`--out` dentro do repo
 - [ ] Conjunto = Jōyō + jinmeiyō presentes no KanjiVG + 176 kana
-- [ ] Lê `meanings_pt_app.tsv` para os kanji sem PT
+- [ ] Grava `pt` vazio e `en` para os kanji sem PT no KANJIDIC2
 - [ ] Gate check passes: build
 
 **Tests**: none
@@ -104,8 +104,8 @@ T22 → T23 → T24 → T25 → T26
 
 ### T02: Traduções do app e dados embutidos
 
-**What**: `meanings_pt_app.tsv` com o português de cada kanji sem PT no KANJIDIC2 (feito pelo agente, inglês ao lado), os três arquivos gerados em `assets/writing/`, o `pubspec.yaml` com os assets e o teste dos dados.
-**Where**: `assets/writing/` (gerado), `tool/writing_data/meanings_pt_app.tsv`, `test/assets/writing_data_test.dart`
+**What**: Os três arquivos gerados em `assets/writing/`, o `pubspec.yaml` com os assets e o teste dos dados.
+**Where**: `assets/writing/` (gerado), `test/assets/writing_data_test.dart`
 **Depends on**: T01
 **Reuses**: molde de `test/assets/catalog_test.dart`
 **Requirement**: INFO-06, ORD-10, REC-06
@@ -142,7 +142,7 @@ T22 → T23 → T24 → T25 → T26
 
 ### T04: KanjiDictionary
 
-**What**: `KanjiDictionary.lookup` com leituras em kana e romaji, okurigana entre parênteses, PT, marca de tradução do app, inglês e primeira leitura; kana devolve kana + romaji.
+**What**: `KanjiDictionary.lookup` com leituras em kana e romaji, okurigana entre parênteses, PT, inglês quando não há PT e primeira leitura; kana devolve kana + romaji.
 **Where**: `lib/domain/writing/kanji_dictionary.dart`
 **Depends on**: T03
 **Reuses**: `Romaji.fromKana`
@@ -446,7 +446,7 @@ T22 → T23 → T24 → T25 → T26
 
 ### T20: HiddenBlock e KanjiInfoSheet
 
-**What**: Folha da tradução com blocos escondíveis, marca "tradução do app" + inglês, ouvir, Ordem dos traços, kanji do candidato tocáveis e kanji fora do conjunto.
+**What**: Folha da tradução com blocos escondíveis, significado em inglês quando não há PT, ouvir, Ordem dos traços, kanji do candidato tocáveis e kanji fora do conjunto.
 **Where**: `lib/ui/kanji_info_sheet.dart`
 **Depends on**: T19
 **Reuses**: `ListenButtons`, `Speaker`, `WritingSettings`
@@ -627,8 +627,8 @@ Proof: run unit | ✅ INFO-01 tradução mostra leituras romaji e significado
 **C16** - Leitura ひと.つ aparece como "ひと(つ)" e "hito(tsu)" (INFO-02, AC 2)
 Proof: run unit | ✅ INFO-02 okurigana entre parênteses
 
-**C17** - Kanji sem PT na fonte mostra o significado com "tradução do app" e o inglês junto (INFO-03, AC 3)
-Proof: run unit | ✅ INFO-03 tradução do app com o inglês junto
+**C17** - Kanji sem PT na fonte mostra o significado em inglês, sem "tradução do app" (INFO-03, AC 3)
+Proof: run unit | ✅ INFO-03 sem português mostra o inglês
 
 **C18** - Um kana tocado mostra o kana e o romaji (INFO-04, AC 4)
 Proof: run unit | ✅ INFO-04 kana mostra kana e romaji
@@ -636,8 +636,8 @@ Proof: run unit | ✅ INFO-04 kana mostra kana e romaji
 **C19** - O botão de ouvir fala a primeira leitura (INFO-05, AC 5)
 Proof: run unit | ✅ INFO-05 ouvir fala a primeira leitura
 
-**C20** - Todo kanji do conjunto tem significado em português (INFO-06, AC 6)
-Proof: run unit | ✅ INFO-06 todo kanji tem significado em português
+**C20** - Todo kanji do conjunto tem significado em português do KANJIDIC2 ou, sem ele, em inglês (INFO-06, AC 6)
+Proof: run unit | ✅ INFO-06 todo kanji tem significado em português ou inglês
 
 **C21** - Kanji fora do conjunto mostra "Sem leitura e significado no app para este kanji." e os traços se houver (INFO-07, AC 7)
 Proof: run unit | ✅ INFO-07 kanji fora do conjunto avisa sem dados

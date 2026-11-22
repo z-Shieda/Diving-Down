@@ -4,6 +4,8 @@
 
 **Revised**: 2026-11-22 - no Design: histórico sem exportação própria, vai com a sincronização (004); conjunto offline limitado aos kanji que o KanjiVG tem (2.910 de 2.999); sem pressão da caneta
 
+**Revised**: 2026-11-22 - no Execute (lote 1): sem tradução do app para os kanji sem português no KANJIDIC2; eles mostram o significado em inglês, sem a marca "tradução do app"
+
 ## Problem Statement
 
 O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o app não tem como descobrir um kanji a partir do desenho: ela quer escrever o kanji na mesa digitalizadora (Windows) ou com o dedo (Android, AD-006), ver como se lê e o que significa, esconder essas respostas para treinar a memória, guardar um histórico de tudo o que já escreveu, montar a frase do livro para ter contexto e aprender a ordem certa dos traços.
@@ -48,7 +50,7 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | Esconder traduções | Botão liga/desliga lembrado pelo app; escondido, cada parte vira um bloco coberto revelado ao tocar | | y |
 | Histórico | Cada kanji uma vez, com contagem e última data, busca, e botão para virar deck | | y |
 | Ordem dos traços | Animação numerada (repetir, passo a passo) e praticar por cima com aviso de ordem e direção | | y |
-| Kanji sem português na fonte (~1.050) | O agente traduz o significado do inglês ao montar os dados, marcado "tradução do app", e o app mostra o inglês original junto | | y |
+| Kanji sem português na fonte (~1.050) | O app mostra o significado em inglês do KANJIDIC2, sem tradução feita pelo app | Antes o agente traduziria, marcado "tradução do app"; depois | y |
 | Lugar no app | Aba "Escrever" na barra lateral (Windows) e inferior (Android), histórico dentro dela, atalho nas atividades do Início | | y |
 | Frases guardadas | Ao traduzir ou limpar, a frase vai para a lista "Frases" do histórico, com a data | | y |
 | Palavra por palavra | Palavra das lições do app (600, em português) aparece em português; as outras com o significado do JMdict marcado "(inglês)" | | y |
@@ -119,11 +121,11 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 
 1. WHEN o usuário toca um kanji nos candidatos THEN o app SHALL mostrar o kanji, as leituras on e kun em kana, as mesmas leituras em romaji e o significado em português. <!-- INFO-01 -->
 2. WHEN uma leitura kun tem okurigana (`ひと.つ`) THEN o app SHALL mostrá-la como "ひと(つ)" em kana e "hito(tsu)" em romaji. <!-- INFO-02 -->
-3. IF o kanji não tem significado em português no KANJIDIC2 THEN o app SHALL mostrar o significado traduzido pelo app com a marca "tradução do app" e, junto, o significado original em inglês. <!-- INFO-03 -->
+3. IF o kanji não tem significado em português no KANJIDIC2 THEN o app SHALL mostrar o significado em inglês do KANJIDIC2, sem a marca "tradução do app". <!-- INFO-03 -->
 7. IF o kanji não está no conjunto do app THEN o app SHALL mostrar "Sem leitura e significado no app para este kanji." e a ordem dos traços se o KanjiVG tiver o kanji. <!-- INFO-07 -->
 4. WHEN o usuário toca um kana nos candidatos THEN o app SHALL mostrar o kana e o romaji dele. <!-- INFO-04 -->
 5. WHEN o usuário toca o botão de ouvir na tradução THEN o app SHALL falar a primeira leitura com a voz do sistema (009). <!-- INFO-05 -->
-6. The app SHALL ter significado em português (da fonte ou do app) para todo kanji do conjunto. <!-- INFO-06 -->
+6. The app SHALL mostrar o significado em português quando o KANJIDIC2 o tiver e, sem ele, o significado em inglês, para todo kanji do conjunto. <!-- INFO-06 -->
 
 **Independent Test**: Tocar 日 e ver ニチ/ジツ, ひ/か, "nichi, jitsu", "hi, ka" e "dia; sol".
 

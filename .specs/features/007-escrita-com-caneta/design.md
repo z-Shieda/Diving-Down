@@ -86,13 +86,12 @@ Todas as regras que mudam o que o usuário vê (candidatos, filtro, ordem, conta
 ### Gerador de dados (build)
 
 - **Purpose**: Gera os três arquivos de dados da escrita a partir de KanjiVG, KANJIDIC2 e JMdict.
-- **Location**: `tool/writing_data/build_writing_data.py`, `tool/writing_data/meanings_pt_app.tsv`, `tool/writing_data/README.md`
+- **Location**: `tool/writing_data/build_writing_data.py`, `tool/writing_data/README.md`
 - **Interfaces**: `py -3 -I build_writing_data.py --data <downloads fora do repo> --out <pasta>`
 - **Saídas**:
  - `assets/writing/strokes_v1.bin`: por caractere, ponto de código, nº de traços e, por traço, pontos (x, y em 0-108, um byte cada) amostrados a cada ~2 unidades ao longo das curvas do KanjiVG, na ordem e sentido do KanjiVG.
- - `assets/writing/kanji_v1.json`: `fontes` + por kanji `on`, `kun` (com o ponto do okurigana), `pt` (lista), `pt_app` (bool), `en` (lista). Conjunto: Jōyō + jinmeiyō presentes no KanjiVG.
+ - `assets/writing/kanji_v1.json`: `fontes` + por kanji `on`, `kun` (com o ponto do okurigana), `pt` (lista, vazia quando o KANJIDIC2 não tem português), `en` (lista). Conjunto: Jōyō + jinmeiyō presentes no KanjiVG.
  - `assets/writing/words_v1.json`: `fontes` + palavras do JMdict com as marcas de frequência da 003: escrita, kana, até 3 significados em inglês.
- - `meanings_pt_app.tsv`: `kanji<TAB>inglês<TAB>português`, traduções feitas pelo agente para os kanji sem PT no KANJIDIC2; versionado para o usuário revisar.
 - **Reuses**: download e cuidados de `tool/lesson_pack/build_pack.py`.
 
 ### StrokeLibrary
@@ -121,7 +120,7 @@ Todas as regras que mudam o que o usuário vê (candidatos, filtro, ordem, conta
 ### KanjiDictionary e formatação
 
 - **Location**: `lib/domain/writing/kanji_dictionary.dart`
-- **Interfaces**: `KanjiInfo? lookup(String kanji)`; `KanjiInfo` com `onKana`, `kunKana` ("ひと(つ)"), `onRomaji`, `kunRomaji` ("hito(tsu)"), `meaningPt`, `meaningFromApp`, `meaningEn`; `firstReading` para o ouvir.
+- **Interfaces**: `KanjiInfo? lookup(String kanji)`; `KanjiInfo` com `onKana`, `kunKana` ("ひと(つ)"), `onRomaji`, `kunRomaji` ("hito(tsu)"), `meaningPt` (vazio sem português), `meaningEn`; `firstReading` para o ouvir.
 - **Reuses**: `Romaji.fromKana`.
 
 ### Segmenter e WordDictionary
@@ -160,7 +159,7 @@ Todas as regras que mudam o que o usuário vê (candidatos, filtro, ordem, conta
 | `lib/ui/writing_page.dart` | Aba: linha da frase (Apagar, Limpar frase, Traduzir frase, tradução, Abrir no Google Tradutor), palavra por palavra, candidatos, aviso offline, quadro, Desfazer traço/Limpar; na barra: Esconder traduções e Histórico |
 | `lib/ui/writing_canvas.dart` | `Listener` de ponteiro (caneta, dedo e mouse), linha de grossura fixa |
 | `lib/ui/hidden_block.dart` | Bloco coberto que revela ao tocar (HIDE-01/02) |
-| `lib/ui/kanji_info_sheet.dart` | Tradução do caractere, marca "tradução do app" + inglês, ouvir, Ordem dos traços, kanji do candidato tocáveis (REC-15) |
+| `lib/ui/kanji_info_sheet.dart` | Tradução do caractere (português, ou inglês quando não há português), ouvir, Ordem dos traços, kanji do candidato tocáveis (REC-15) |
 | `lib/ui/stroke_order_page.dart` | Animação numerada, Repetir, Anterior/Próximo, Praticar, mensagens e "Pronto!" |
 | `lib/ui/writing_history_page.dart` | Abas Kanji / Frases, busca, `ListView.builder` (EDGE-05), Adicionar ao deck, vazios |
 
@@ -215,7 +214,6 @@ class Ink { final List<Stroke> strokes; }
 | APK sem permissão de internet | `android/app/src/main/AndroidManifest.xml:3` | Online nunca funciona no APK release | Tarefa acrescenta `INTERNET`; walk no Android confere |
 | Precisão offline (REC-07 ≥ 99%, REC-08 ≥ 95%) | `offline_recognizer.dart` (novo) | Metas podem não bater de primeira | Teste de corpo inteiro (todos os 3.086 caracteres) roda o gate; ajuste de pesos dentro da tarefa |
 | Tempo do offline com 3.086 modelos | idem | Quadro trava | Filtro por nº de traços + `Isolate.run`; teste de tempo no PC |
-| Traduções do agente para ~1.250 significados | `tool/writing_data/meanings_pt_app.tsv` (novo) | Significado impreciso | Marca "tradução do app" + inglês junto (INFO-03); TSV revisável |
 | Lobby da 014 ainda sem a verificação das telas fechada; o atalho novo muda a grade das atividades | `lib/ui/lobby_activities.dart:30-63` | Capturas da 014 deixam de bater | O usuário escolha: fazer a 007 antes e rever a 014 depois; atalho "Escrever" na última tarefa; no celular as atividades passam a 3 linhas (2, 2, 1) |
 | Verso do cartão de kanji duplicado | `lib/domain/catalog/catalog.dart:66-76` | Formatos divergem | Extrair `kanjiCardBack` e usar nos dois |
 | Migração v6 | `lib/data/database.dart:96` | Perda de dados se errar | `createTable` só; teste de migração no molde da v5 |

@@ -57,6 +57,7 @@ Decisão anterior, substituída como motor principal:
 - Jōyō (2.136) + jinmeiyō (kanji de nomes), cerca de 3.000.
 - Fato verificado no KANJIDIC2 (2026-11-22): 1.939 dos 2.136 Jōyō têm significado em português; só 5 dos 863 jinmeiyō têm.
 - Kanji sem português na fonte: o agente traduz o significado do inglês ao montar os dados, marcado "tradução do app", e o app mostra também o inglês original para o usuário conferir. A frase inteira não passa pelo inglês: vai em japonês direto ao Google Tradutor (ja→pt).
+- Revisto no Execute (lote 1): sem tradução do app; o kanji sem português no KANJIDIC2 mostra o significado em inglês.
 
 ### Lugar no app
 
@@ -84,7 +85,9 @@ Decisão anterior, substituída como motor principal:
 
 ## Deferred Ideas
 
-(nenhuma ainda)
+### Português dos kanji sem PT (Execute, 2026-11-22)
+
+- Traduzir para português, via Google Tradutor, os significados dos kanji sem PT no KANJIDIC2.
 
 ### Levar a outro aparelho (Design, 2026-11-22)
 
