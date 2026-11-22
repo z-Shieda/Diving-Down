@@ -5,6 +5,7 @@
 **Revised**: 2026-11-22 - no Design: histórico sem exportação própria, vai com a sincronização (004); conjunto offline limitado aos kanji que o KanjiVG tem (2.910 de 2.999); sem pressão da caneta
 
 **Revised**: 2026-11-22 - no Execute (lote 1): sem tradução do app para os kanji sem português no KANJIDIC2; eles mostram o significado em inglês, sem a marca "tradução do app"
+**Revised**: 2026-11-22 - no Execute (lote 3): kanji fora do conjunto do app fica sem a ordem dos traços (os dados de traços só cobrem o conjunto)
 
 ## Problem Statement
 
@@ -122,7 +123,7 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 1. WHEN o usuário toca um kanji nos candidatos THEN o app SHALL mostrar o kanji, as leituras on e kun em kana, as mesmas leituras em romaji e o significado em português. <!-- INFO-01 -->
 2. WHEN uma leitura kun tem okurigana (`ひと.つ`) THEN o app SHALL mostrá-la como "ひと(つ)" em kana e "hito(tsu)" em romaji. <!-- INFO-02 -->
 3. IF o kanji não tem significado em português no KANJIDIC2 THEN o app SHALL mostrar o significado em inglês do KANJIDIC2, sem a marca "tradução do app". <!-- INFO-03 -->
-7. IF o kanji não está no conjunto do app THEN o app SHALL mostrar "Sem leitura e significado no app para este kanji." e a ordem dos traços se o KanjiVG tiver o kanji. <!-- INFO-07 -->
+7. IF o kanji não está no conjunto do app THEN o app SHALL mostrar "Sem leitura e significado no app para este kanji.", sem a ordem dos traços. <!-- INFO-07 -->
 4. WHEN o usuário toca um kana nos candidatos THEN o app SHALL mostrar o kana e o romaji dele. <!-- INFO-04 -->
 5. WHEN o usuário toca o botão de ouvir na tradução THEN o app SHALL falar a primeira leitura com a voz do sistema (009). <!-- INFO-05 -->
 6. The app SHALL mostrar o significado em português quando o KANJIDIC2 o tiver e, sem ele, o significado em inglês, para todo kanji do conjunto. <!-- INFO-06 -->

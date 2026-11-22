@@ -639,7 +639,7 @@ Proof: run unit | ✅ INFO-05 ouvir fala a primeira leitura
 **C20** - Todo kanji do conjunto tem significado em português do KANJIDIC2 ou, sem ele, em inglês (INFO-06, AC 6)
 Proof: run unit | ✅ INFO-06 todo kanji tem significado em português ou inglês
 
-**C21** - Kanji fora do conjunto mostra "Sem leitura e significado no app para este kanji." e os traços se houver (INFO-07, AC 7)
+**C21** - Kanji fora do conjunto mostra "Sem leitura e significado no app para este kanji." sem a ordem dos traços (INFO-07, AC 7)
 Proof: run unit | ✅ INFO-07 kanji fora do conjunto avisa sem dados
 
 **C22** - Ligar Esconder traduções cobre kana, romaji e significado em três blocos (HIDE-01, AC 1)
