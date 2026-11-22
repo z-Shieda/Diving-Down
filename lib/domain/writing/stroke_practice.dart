@@ -68,12 +68,15 @@ class PracticeSession {
     if (done) throw StateError('a prática já terminou');
     final ink = _points(drawn.points);
     final expected = _points(model[_painted].points);
-    if (_matches(ink, expected)) {
-      _painted++;
-      return const PracticeVerdict(PracticeResult.correct);
+    if (_matches(ink, expected) || _matches(ink, _reverse(expected))) {
+      if (!_reversed(ink, expected)) {
+        _painted++;
+        return const PracticeVerdict(PracticeResult.correct);
+      }
+      _errors++;
+      return const PracticeVerdict(PracticeResult.reversed);
     }
     _errors++;
-    if (_matches(ink, _reverse(expected))) return const PracticeVerdict(PracticeResult.reversed);
     int? other;
     var best = double.infinity;
     for (var i = 0; i < model.length; i++) {
@@ -87,6 +90,33 @@ class PracticeSession {
     }
     if (other != null) return PracticeVerdict(PracticeResult.outOfOrder, strokeNumber: other + 1);
     return const PracticeVerdict(PracticeResult.retry);
+  }
+
+  /// O sentido do traço (ORD-07): sem a posição (cada forma centrada no próprio centro), o escrito
+  /// fica mais perto do modelo invertido que do modelo. Comparar as duas distâncias, e não uma com
+  /// um limite fixo, faz o limite acompanhar o tamanho do traço: um ponto curto invertido também
+  /// fica mais longe do modelo que do modelo invertido.
+  static bool _reversed(Float64List ink, Float64List model) {
+    final i = _centered(ink);
+    final m = _centered(model);
+    return _shape(i, _reverse(m)) < _shape(i, m);
+  }
+
+  static Float64List _centered(Float64List p) {
+    final n = p.length ~/ 2;
+    var cx = 0.0, cy = 0.0;
+    for (var k = 0; k < n; k++) {
+      cx += p[k * 2];
+      cy += p[k * 2 + 1];
+    }
+    cx /= n;
+    cy /= n;
+    final out = Float64List(p.length);
+    for (var k = 0; k < n; k++) {
+      out[k * 2] = p[k * 2] - cx;
+      out[k * 2 + 1] = p[k * 2 + 1] - cy;
+    }
+    return out;
   }
 
   static Float64List _points(List<InkPoint> points) {

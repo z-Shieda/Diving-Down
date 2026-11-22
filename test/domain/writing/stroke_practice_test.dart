@@ -85,7 +85,32 @@ void main() {
     expect(verdict.result, PracticeResult.reversed);
     expect(session.painted, 0);
     expect(session.errors, 1);
-  });
+
+    // O traço 1 de ぅ é um risco curto: invertido, avisa como o traço longo.
+    final library = await loadLibrary();
+    final small = library.strokesOf('ぅ')!;
+    final shortSession = PracticeSession(small);
+    expect(shortSession.judge(backwards(hand(small[0]))).result, PracticeResult.reversed);
+    expect(shortSession.painted, 0);
+    expect(shortSession.judge(hand(small[0])).result, PracticeResult.correct);
+
+    // Em todo o conjunto: cada traço do modelo escrito ao contrário avisa o sentido, e escrito
+    // como o modelo nunca vira "invertido".
+    final wrong = <String>[];
+    for (final char in library.characters) {
+      final strokes = library.strokesOf(char)!;
+      final forward = PracticeSession(strokes);
+      for (var i = 0; i < strokes.length; i++) {
+        final reversed = PracticeSession(strokes);
+        for (var j = 0; j < i; j++) {
+          reversed.judge(strokes[j]);
+        }
+        if (reversed.judge(backwards(strokes[i])).result != PracticeResult.reversed) wrong.add('$char ${i + 1} invertido');
+        if (forward.judge(strokes[i]).result == PracticeResult.reversed) wrong.add('$char ${i + 1} certo');
+      }
+    }
+    expect(wrong, isEmpty);
+  }, timeout: const Timeout(Duration(minutes: 2)));
 
   test('ORD-08 traço sem casar pede de novo', () async {
     final ten = (await loadLibrary()).strokesOf('十')!;
