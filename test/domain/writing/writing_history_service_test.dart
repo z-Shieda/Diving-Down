@@ -44,9 +44,10 @@ void main() {
     expect(rows.map((r) => r.$1), unorderedEquals(['日', '本', '食']));
     expect(rows.firstWhere((r) => r.$1 == '食'), ('食', 1, t3));
 
-    // Kanji fora do conjunto do app (vindo do online) também entra, fora do BMP inclusive.
+    // Kanji fora do BMP (𠮟) e kanji fora do conjunto do app (龘, vindo do online) também entram.
     await history.recordCandidate('𠮟', t3);
-    expect((await stored()).map((r) => r.$1), contains('𠮟'));
+    await history.recordCandidate('龘', t3);
+    expect((await stored()).map((r) => r.$1), containsAll(['𠮟', '龘']));
   });
 
   test('HIST-02 histórico lista do mais recente', () async {
