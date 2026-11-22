@@ -76,6 +76,9 @@ flutter:
     - assets/catalog/catalog_ja_v1.json
     - assets/lessons/pack_ja_v1.json
     - assets/lessons/pack_ja_v2.json
+    - assets/writing/strokes_v1.bin
+    - assets/writing/kanji_v1.json
+    - assets/writing/words_v1.json
 
   # To add assets to your application, add an assets section, like this:
   # assets:
