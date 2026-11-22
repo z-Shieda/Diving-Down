@@ -28,6 +28,10 @@ class OfflineRecognizer {
 
   final List<_Features> _models = [];
 
+  /// [count] pontos (x, y intercalados) igualmente espaçados ao longo do traço; um toque vira
+  /// [count] pontos iguais. A prática por cima usa a mesma reamostragem.
+  static Float64List resample(List<InkPoint> input, int count) => _Features._resample(input, count);
+
   /// Os [limit] caracteres mais parecidos, do mais para o menos parecido.
   /// Tinta vazia não tem candidatos.
   List<String> recognize(Ink ink, {int limit = 5}) {
