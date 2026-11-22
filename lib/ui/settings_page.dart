@@ -90,6 +90,26 @@ class ReadingSettings extends ChangeNotifier {
   }
 }
 
+/// "Esconder traduções" da aba Escrever, lembrado entre aberturas do app (HIDE-04).
+class WritingSettings extends ChangeNotifier {
+  /// Sem escolha guardada, as traduções aparecem.
+  WritingSettings(this._prefs) : _hideTranslations = _prefs.getBool(_hideKey) ?? false;
+
+  /// Gravada como `flutter.writing_hide_translations`.
+  static const _hideKey = 'writing_hide_translations';
+
+  final SharedPreferences _prefs;
+  bool _hideTranslations;
+
+  bool get hideTranslations => _hideTranslations;
+
+  Future<void> setHideTranslations(bool value) async {
+    _hideTranslations = value;
+    notifyListeners();
+    await _prefs.setBool(_hideKey, value);
+  }
+}
+
 class SettingsPage extends StatelessWidget {
   const SettingsPage({
     super.key,
