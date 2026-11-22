@@ -1,0 +1,62 @@
+# 011 Exercício de ouvir Context
+
+**Gathered:** 2026-11-22
+**Spec:** `.specs/features/011-exercicio-de-ouvir/spec.md`
+**Status:** Discussing
+
+---
+
+## Feature Boundary
+
+Rodada de ouvir: o app fala uma palavra em japonês com a voz do sistema (AD-009) e o usuário escolhe o significado. Origem no roteiro de 2026-11-12.
+
+---
+
+## Implementation Decisions
+
+### Resposta
+
+- Escolher o significado entre 4 opções.
+
+### Palavras
+
+- De um deck, como a Rodada de fala da 010: o usuário escolhe o deck e a rodada sorteia cartões dele.
+
+### Revisão espaçada
+
+- O acerto/erro conta na agenda do cartão (acertar = Bom, errar = De novo).
+- Só os cartões na data de revisão contam: a rodada usa primeiro os cartões para hoje; se completar com outros, esses são treino e não mudam a agenda.
+
+### Entrada
+
+- Junto da Rodada de fala: nas ações do deck e um atalho "Ouvir" nas atividades do Início (o celular fica 2-2-2).
+
+### Tamanho da rodada
+
+- 10 palavras, como a Rodada de fala.
+
+### Ouvir de novo
+
+- Ouvir de novo sem limite, com opção de velocidade lenta.
+
+### Agent's Discretion
+
+None yet.
+
+### Declined / Undiscussed Gray Areas → Assumptions
+
+Em discussão (rodada 2).
+
+---
+
+## Specific References
+
+- Rodada de fala (010): `lib/ui/speaking_page.dart`, `lib/domain/speech/speaking_round.dart`.
+- Voz: `Speaker` (009, AD-009).
+- Quiz de 4 opções: exercícios das lições (003) e quiz de kana (008).
+
+---
+
+## Deferred Ideas
+
+None yet.
