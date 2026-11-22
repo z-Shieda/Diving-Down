@@ -96,6 +96,23 @@ void main() {
     });
   });
 
+  testWidgets('FRASE-05 palavra do JMdict marcada inglês na tela', (tester) async {
+    await onBoth(tester, (platform, db) async {
+      final kit = FakeWritingKit();
+      await pumpWriting(tester, db, kit);
+      // 経済 só está no JMdict; 勉強 está nas lições.
+      await write(tester, platform, kit, '経済を勉強');
+
+      expect(inWords(find.text('economy; finance; being economical (inglês)')), findsOneWidget);
+      expect(inWords(find.text('estudo')), findsOneWidget);
+      expect(inWords(find.textContaining('estudo (inglês)')), findsNothing);
+      // O cartão de 勉強 não leva a marca em nenhum texto.
+      final study = find.ancestor(of: inWords(find.text('estudo')), matching: find.byKey(const ValueKey('writing-word')));
+      expect(study, findsOneWidget);
+      expect(find.descendant(of: study, matching: find.textContaining('(inglês)')), findsNothing);
+    });
+  });
+
   testWidgets('FRASE-08 traduzir mostra a tradução no app', (tester) async {
     await onBoth(tester, (platform, db) async {
       final translator = FakeTranslator('Estudo japonês.');
