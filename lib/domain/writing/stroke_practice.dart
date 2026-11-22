@@ -67,8 +67,22 @@ class PracticeSession {
   PracticeVerdict judge(Stroke drawn) {
     if (done) throw StateError('a prática já terminou');
     final ink = _points(drawn.points);
-    final expected = _points(model[_painted].points);
-    if (_matches(ink, expected) || _matches(ink, _reverse(expected))) {
+    // O traço do modelo mais perto do escrito, em qualquer sentido (ORD-06): o esperado só vence
+    // quando nenhum outro traço do modelo fica mais perto.
+    int? best;
+    var bestCost = double.infinity;
+    for (var i = 0; i < model.length; i++) {
+      final m = _points(model[i].points);
+      final r = _reverse(m);
+      if (!_matches(ink, m) && !_matches(ink, r)) continue;
+      final cost = math.min(_shape(ink, m), _shape(ink, r));
+      if (cost < bestCost) {
+        bestCost = cost;
+        best = i;
+      }
+    }
+    if (best == _painted) {
+      final expected = _points(model[_painted].points);
       if (!_reversed(ink, expected)) {
         _painted++;
         return const PracticeVerdict(PracticeResult.correct);
@@ -77,18 +91,7 @@ class PracticeSession {
       return const PracticeVerdict(PracticeResult.reversed);
     }
     _errors++;
-    int? other;
-    var best = double.infinity;
-    for (var i = 0; i < model.length; i++) {
-      if (i == _painted) continue;
-      final m = _points(model[i].points);
-      final d = _shape(ink, m);
-      if (_matches(ink, m) && d < best) {
-        best = d;
-        other = i;
-      }
-    }
-    if (other != null) return PracticeVerdict(PracticeResult.outOfOrder, strokeNumber: other + 1);
+    if (best != null) return PracticeVerdict(PracticeResult.outOfOrder, strokeNumber: best + 1);
     return const PracticeVerdict(PracticeResult.retry);
   }
 

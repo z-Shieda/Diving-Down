@@ -74,7 +74,32 @@ void main() {
     expect(verdict.strokeNumber, 2);
     expect(session.painted, 0, reason: 'o traço escrito é apagado; o 1 continua esperado');
     expect(session.errors, 1);
-  });
+
+    // Em 喜 os traços 1 e 3 são horizontais paralelos e próximos: o 3 escrito primeiro casa também
+    // com o 1, mas fica mais perto do 3.
+    final library = await loadLibrary();
+    final joy = library.strokesOf('喜')!;
+    final joySession = PracticeSession(joy);
+    final third = joySession.judge(hand(joy[2]));
+    expect(third.result, PracticeResult.outOfOrder);
+    expect(third.strokeNumber, 3);
+    expect(joySession.painted, 0);
+
+    // Em todo o conjunto: cada traço posterior escrito primeiro avisa o próprio número, e os traços
+    // do modelo escritos em ordem são todos certos.
+    final wrong = <String>[];
+    for (final char in library.characters) {
+      final strokes = library.strokesOf(char)!;
+      final inOrder = PracticeSession(strokes);
+      for (var i = 0; i < strokes.length; i++) {
+        if (inOrder.judge(strokes[i]).result != PracticeResult.correct) wrong.add('$char ${i + 1} em ordem');
+        if (i == 0) continue;
+        final v = PracticeSession(strokes).judge(strokes[i]);
+        if (v.result != PracticeResult.outOfOrder || v.strokeNumber != i + 1) wrong.add('$char ${i + 1} primeiro');
+      }
+    }
+    expect(wrong, isEmpty);
+  }, timeout: const Timeout(Duration(minutes: 2)));
 
   test('ORD-07 sentido invertido avisa', () async {
     final ten = (await loadLibrary()).strokesOf('十')!;
