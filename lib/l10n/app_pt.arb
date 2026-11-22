@@ -411,5 +411,12 @@
   "writingMeaning": "Significado",
   "writingMeaningEnglish": "Significado (inglês)",
   "writingNoData": "Sem leitura e significado no app para este kanji.",
-  "writingStrokeOrder": "Ordem dos traços"
+  "writingStrokeOrder": "Ordem dos traços",
+  "writingBackspace": "Apagar",
+  "writingClearSentence": "Limpar frase",
+  "writingTranslate": "Traduzir frase",
+  "writingOpenTranslator": "Abrir no Google Tradutor",
+  "writingTranslateFailed": "Não foi possível traduzir agora. Confira a internet.",
+  "writingOpenTranslatorFailed": "Não foi possível abrir o tradutor.",
+  "writingEnglishTag": "(inglês)"
 }

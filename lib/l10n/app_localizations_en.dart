@@ -792,4 +792,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get writingStrokeOrder => 'Stroke order';
+
+  @override
+  String get writingBackspace => 'Delete';
+
+  @override
+  String get writingClearSentence => 'Clear sentence';
+
+  @override
+  String get writingTranslate => 'Translate sentence';
+
+  @override
+  String get writingOpenTranslator => 'Open in Google Translate';
+
+  @override
+  String get writingTranslateFailed =>
+      'Could not translate now. Check the internet.';
+
+  @override
+  String get writingOpenTranslatorFailed => 'Could not open the translator.';
+
+  @override
+  String get writingEnglishTag => '(English)';
 }

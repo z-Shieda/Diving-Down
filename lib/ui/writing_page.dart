@@ -1,4 +1,3 @@
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart' hide Ink;
 import 'package:flutter/services.dart';
@@ -22,6 +21,7 @@ import 'kanji_info_sheet.dart';
 import 'lessons_page.dart';
 import 'settings_page.dart';
 import 'writing_canvas.dart';
+import 'writing_sentence.dart';
 
 /// Tudo de que a escrita precisa: dados embutidos, reconhecimento e tradução.
 class WritingKit {
@@ -100,6 +100,9 @@ class WritingPageState extends State<WritingPage> {
 
   /// A frase montada até agora.
   String get sentence => _sentence;
+
+  /// Põe [sentence] na linha da frase (Apagar, Limpar frase e as frases do histórico, FRASE-13).
+  void loadSentence(String sentence) => setState(() => _sentence = sentence);
 
   @override
   void initState() {
@@ -188,8 +191,25 @@ class WritingPageState extends State<WritingPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (_sentence.isNotEmpty)
-                      Text(_sentence, key: const ValueKey('writing-sentence'), style: Theme.of(context).textTheme.headlineSmall),
+                    // FRASE-01: a frase fica acima do quadro; rola quando o palavra por palavra cresce.
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.4),
+                      child: SingleChildScrollView(
+                        child: ListenableBuilder(
+                          listenable: widget.settings,
+                          builder: (context, _) => WritingSentence(
+                            sentence: _sentence,
+                            onChanged: loadSentence,
+                            segmenter: kit.segmenter,
+                            translator: kit.translator,
+                            history: _history,
+                            hide: widget.settings.hideTranslations,
+                            now: widget.now,
+                            openUrl: widget.openUrl,
+                          ),
+                        ),
+                      ),
+                    ),
                     _candidatesRow(context),
                     if (_offline)
                       Padding(

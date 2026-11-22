@@ -793,4 +793,27 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get writingStrokeOrder => 'Ordem dos traços';
+
+  @override
+  String get writingBackspace => 'Apagar';
+
+  @override
+  String get writingClearSentence => 'Limpar frase';
+
+  @override
+  String get writingTranslate => 'Traduzir frase';
+
+  @override
+  String get writingOpenTranslator => 'Abrir no Google Tradutor';
+
+  @override
+  String get writingTranslateFailed =>
+      'Não foi possível traduzir agora. Confira a internet.';
+
+  @override
+  String get writingOpenTranslatorFailed =>
+      'Não foi possível abrir o tradutor.';
+
+  @override
+  String get writingEnglishTag => '(inglês)';
 }

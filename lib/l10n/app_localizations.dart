@@ -1381,6 +1381,48 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Ordem dos traços'**
   String get writingStrokeOrder;
+
+  /// No description provided for @writingBackspace.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar'**
+  String get writingBackspace;
+
+  /// No description provided for @writingClearSentence.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar frase'**
+  String get writingClearSentence;
+
+  /// No description provided for @writingTranslate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Traduzir frase'**
+  String get writingTranslate;
+
+  /// No description provided for @writingOpenTranslator.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir no Google Tradutor'**
+  String get writingOpenTranslator;
+
+  /// No description provided for @writingTranslateFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível traduzir agora. Confira a internet.'**
+  String get writingTranslateFailed;
+
+  /// No description provided for @writingOpenTranslatorFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível abrir o tradutor.'**
+  String get writingOpenTranslatorFailed;
+
+  /// No description provided for @writingEnglishTag.
+  ///
+  /// In pt, this message translates to:
+  /// **'(inglês)'**
+  String get writingEnglishTag;
 }
 
 class _AppLocalizationsDelegate

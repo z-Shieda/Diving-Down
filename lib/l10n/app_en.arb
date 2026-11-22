@@ -213,5 +213,12 @@
   "writingMeaning": "Meaning",
   "writingMeaningEnglish": "Meaning (English)",
   "writingNoData": "No reading or meaning in the app for this kanji.",
-  "writingStrokeOrder": "Stroke order"
+  "writingStrokeOrder": "Stroke order",
+  "writingBackspace": "Delete",
+  "writingClearSentence": "Clear sentence",
+  "writingTranslate": "Translate sentence",
+  "writingOpenTranslator": "Open in Google Translate",
+  "writingTranslateFailed": "Could not translate now. Check the internet.",
+  "writingOpenTranslatorFailed": "Could not open the translator.",
+  "writingEnglishTag": "(English)"
 }

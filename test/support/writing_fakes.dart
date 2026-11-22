@@ -85,13 +85,17 @@ class WritingData {
 
 /// O kit da escrita com os dados reais e o reconhecimento e a tradução falsos.
 class FakeWritingKit {
-  FakeWritingKit({List<String> Function(Ink ink)? candidates, List<String> Function(Ink ink)? offlineCandidates})
-      : online = FakeRecognizer(candidates ?? ((_) => const ['日', '目', '白', '旧', '田'])),
-        offline = FakeRecognizer(offlineCandidates ?? ((_) => const ['月', '用', '円', '冂', '同']));
+  FakeWritingKit({
+    List<String> Function(Ink ink)? candidates,
+    List<String> Function(Ink ink)? offlineCandidates,
+    Translator? translator,
+  })  : online = FakeRecognizer(candidates ?? ((_) => const ['日', '目', '白', '旧', '田'])),
+        offline = FakeRecognizer(offlineCandidates ?? ((_) => const ['月', '用', '円', '冂', '同'])),
+        translator = translator ?? FakeTranslator();
 
   final FakeRecognizer online;
   final FakeRecognizer offline;
-  final translator = FakeTranslator();
+  final Translator translator;
 
   late final WritingKit kit = () {
     final data = WritingData.load();
