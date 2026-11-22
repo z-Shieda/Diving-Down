@@ -67,16 +67,26 @@ class CatalogDeck {
             for (final k in kanji)
               CatalogCard(
                 front: k.kanji,
-                back: [
-                  k.meaning,
-                  k.on.join('、'),
-                  if (k.kun.isNotEmpty) k.kun.join('、'),
-                  '${k.example.writing} (${k.example.kana}) ${k.example.translation}',
-                ].join('\n'),
+                back: kanjiCardBack(meaning: k.meaning, on: k.on, kun: k.kun, example: k.example),
               ),
           ],
       };
 }
+
+/// Verso de um cartão de kanji (KANJI-03, e o deck "Kanji escritos" da 007): significado, on, kun e
+/// exemplo, uma linha cada; on, kun e exemplo só quando há.
+String kanjiCardBack({
+  required String meaning,
+  required List<String> on,
+  required List<String> kun,
+  KanjiExample? example,
+}) =>
+    [
+      meaning,
+      if (on.isNotEmpty) on.join('、'),
+      if (kun.isNotEmpty) kun.join('、'),
+      if (example != null) '${example.writing} (${example.kana}) ${example.translation}',
+    ].join('\n');
 
 /// O catálogo embutido (`assets/catalog/catalog_ja_v1.json`).
 class Catalog {
