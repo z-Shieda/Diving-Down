@@ -96,9 +96,9 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Teste: cada uma das 6 fontes, sozinha, faz o dia contar; duas fontes no mesmo dia dão um dia só
-- [ ] Teste: 23:59 e 00:01 locais caem em dias diferentes
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Teste: cada uma das 6 fontes, sozinha, faz o dia contar; duas fontes no mesmo dia dão um dia só
+- [x] Teste: 23:59 e 00:01 locais caem em dias diferentes
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: integration
 **Gate**: full
