@@ -1567,6 +1567,54 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'{count, plural, =1{1 vez} other{{count} vezes}} · {date}'**
   String writingHistoryCount(int count, String date);
+
+  /// No description provided for @listenRound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rodada de ouvir'**
+  String get listenRound;
+
+  /// No description provided for @lobbyListen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir'**
+  String get lobbyListen;
+
+  /// No description provided for @listenWordOf.
+  ///
+  /// In pt, this message translates to:
+  /// **'Palavra {current} de {total}'**
+  String listenWordOf(int current, int total);
+
+  /// No description provided for @listenAgain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ouvir de novo'**
+  String get listenAgain;
+
+  /// No description provided for @listenScore.
+  ///
+  /// In pt, this message translates to:
+  /// **'{correct} de {total} acertos'**
+  String listenScore(int correct, int total);
+
+  /// No description provided for @listenWrongWords.
+  ///
+  /// In pt, this message translates to:
+  /// **'Palavras erradas'**
+  String get listenWrongWords;
+
+  /// No description provided for @listenNoEligible.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este deck não tem palavras para ouvir.'**
+  String get listenNoEligible;
+
+  /// No description provided for @listenNeedMeanings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este deck precisa de pelo menos 2 significados diferentes.'**
+  String get listenNeedMeanings;
 }
 
 class _AppLocalizationsDelegate

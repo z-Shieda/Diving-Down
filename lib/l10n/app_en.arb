@@ -244,5 +244,14 @@
   "writingHistoryEmpty": "No kanji written yet.",
   "writingHistoryNotFound": "Nothing found.",
   "writingSentencesEmpty": "No sentences yet.",
-  "writingHistoryCount": "{count, plural, =1{once} other{{count} times}} · {date}"
+  "writingHistoryCount": "{count, plural, =1{once} other{{count} times}} · {date}",
+  "listenRound": "Listening round",
+  "lobbyListen": "Listen",
+  "listenWordOf": "Word {current} of {total}",
+  "listenAgain": "Listen again",
+  "listenSlow": "Listen slowly",
+  "listenScore": "{correct} of {total} correct",
+  "listenWrongWords": "Wrong words",
+  "listenNoEligible": "This deck has no words to listen to.",
+  "listenNeedMeanings": "This deck needs at least 2 different meanings."
 }

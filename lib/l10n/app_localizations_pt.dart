@@ -911,4 +911,33 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0 · $date';
   }
+
+  @override
+  String get listenRound => 'Rodada de ouvir';
+
+  @override
+  String get lobbyListen => 'Ouvir';
+
+  @override
+  String listenWordOf(int current, int total) {
+    return 'Palavra $current de $total';
+  }
+
+  @override
+  String get listenAgain => 'Ouvir de novo';
+
+  @override
+  String listenScore(int correct, int total) {
+    return '$correct de $total acertos';
+  }
+
+  @override
+  String get listenWrongWords => 'Palavras erradas';
+
+  @override
+  String get listenNoEligible => 'Este deck não tem palavras para ouvir.';
+
+  @override
+  String get listenNeedMeanings =>
+      'Este deck precisa de pelo menos 2 significados diferentes.';
 }

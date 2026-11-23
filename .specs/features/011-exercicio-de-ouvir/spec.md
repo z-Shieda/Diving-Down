@@ -138,8 +138,8 @@ O app já fala as palavras (009) e ouve a pronúncia (010), mas não treina ente
 | OUVIR-19 | P1: Entradas da rodada | Design | Pending |
 | OUVIR-20 | P1: Entradas da rodada | Design | Pending |
 | OUVIR-21 | P1: Entradas da rodada | Design | Pending |
-| OUVIR-22 | P1: Entradas da rodada | Design | Pending |
-| EDGE-01 | Edge Cases | Design | Pending |
+| OUVIR-22 | P1: Entradas da rodada | Design | Done |
+| EDGE-01 | Edge Cases | Design | In Progress |
 | EDGE-02 | Edge Cases | Design | Done |
 | EDGE-03 | Edge Cases | Design | In Progress |
 | EDGE-04 | Edge Cases | Design | Pending |

@@ -149,8 +149,8 @@ T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Teste confere cada chave nova em pt e en, valor a valor
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Teste confere cada chave nova em pt e en, valor a valor
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: unit
 **Gate**: quick

@@ -447,5 +447,16 @@
   "writingHistoryNotFound": "Nada encontrado.",
   "writingSentencesEmpty": "Nenhuma frase ainda.",
   "writingHistoryCount": "{count, plural, =1{1 vez} other{{count} vezes}} · {date}",
-  "@writingHistoryCount": {"placeholders": {"count": {"type": "int"}, "date": {"type": "String"}}}
+  "@writingHistoryCount": {"placeholders": {"count": {"type": "int"}, "date": {"type": "String"}}},
+  "listenRound": "Rodada de ouvir",
+  "lobbyListen": "Ouvir",
+  "listenWordOf": "Palavra {current} de {total}",
+  "@listenWordOf": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "listenAgain": "Ouvir de novo",
+  "listenSlow": "Ouvir devagar",
+  "listenScore": "{correct} de {total} acertos",
+  "@listenScore": {"placeholders": {"correct": {"type": "int"}, "total": {"type": "int"}}},
+  "listenWrongWords": "Palavras erradas",
+  "listenNoEligible": "Este deck não tem palavras para ouvir.",
+  "listenNeedMeanings": "Este deck precisa de pelo menos 2 significados diferentes."
 }
