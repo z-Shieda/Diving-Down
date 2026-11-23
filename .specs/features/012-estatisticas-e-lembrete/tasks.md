@@ -133,8 +133,8 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes: agenda e treino contam; "De novo" não conta como acerto; fora dos 30 dias não entra; filtro de deck; dia sem respostas com `percent` nulo; total e acerto dos 30 dias arredondados
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes: agenda e treino contam; "De novo" não conta como acerto; fora dos 30 dias não entra; filtro de deck; dia sem respostas com `percent` nulo; total e acerto dos 30 dias arredondados
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: integration
 **Gate**: full
