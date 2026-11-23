@@ -41,7 +41,9 @@ Rodada de ouvir: o app fala uma palavra em japonês com a voz do sistema (AD-009
 
 ### Agent's Discretion
 
-None yet.
+- Atalho "Ouvir" sem deck em japonês: aviso próprio `lobbyNoJapaneseDeckListen` ("Crie ou importe um deck em japonês para usar a rodada de ouvir."), em vez do aviso da fala (2026-11-23).
+- Falha da voz (não ausência) na 1ª palavra: mostra o aviso da 009 e abre a rodada mesmo assim.
+- Marca das opções: borda de 2 px e texto em verde/vermelho, sem fundo (THEME-05).
 
 ### Declined / Undiscussed Gray Areas → Assumptions
 
