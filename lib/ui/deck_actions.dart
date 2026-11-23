@@ -9,9 +9,14 @@ import '../domain/anki/anki_collection.dart';
 import '../domain/anki/anki_import_service.dart';
 import '../domain/anki/apkg_reader.dart';
 import '../domain/card_service.dart';
+import '../domain/daily_queue_service.dart';
 import '../domain/lessons/lesson_file.dart';
 import '../domain/lessons/lesson_import_service.dart';
+import '../domain/review_service.dart';
 import '../domain/rule_error.dart';
+import '../domain/speech/listening_round.dart';
+import '../domain/speech/speaker.dart';
+import '../domain/speech/speech_text.dart';
 import '../domain/speech/speaking_round.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
@@ -20,9 +25,12 @@ import 'cards_page.dart';
 import 'catalog_page.dart';
 import 'decks_page.dart';
 import 'lessons_page.dart';
+import 'listen_buttons.dart';
+import 'listening_page.dart';
 import 'review_page.dart';
 import 'settings_page.dart';
 import 'speaking_page.dart';
+import 'speech_scope.dart';
 
 // Ações de deck usadas pela aba Decks e pelo lobby.
 
@@ -197,4 +205,54 @@ Future<void> pickJapaneseDeckAndSpeak(
         );
   if (deck == null || !context.mounted) return;
   await startSpeaking(context, deck, db: db, reading: reading, loadCatalog: loadCatalog, random: random);
+}
+
+/// OUVIR-01, EDGE-01, EDGE-03 a EDGE-05: monta a rodada de ouvir do [deck] com
+/// os cartões elegíveis (os na data primeiro) e fala a 1ª palavra; sem voz
+/// japonesa mostra o aviso da 009 e não abre. [speaker] padrão: o do [SpeechScope].
+Future<void> startListening(
+  BuildContext context,
+  Deck deck, {
+  required AppDatabase db,
+  Speaker? speaker,
+  Random? random,
+  DateTime Function()? now,
+  TargetPlatform? platform,
+}) async {
+  final l = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final navigator = Navigator.of(context);
+  final voice = speaker ?? SpeechScope.of(context);
+  final eligible = await CardService(db).speakableCards(deck.id);
+  if (eligible.isEmpty) {
+    messenger.showSnackBar(SnackBar(content: Text(l.listenNoEligible)));
+    return;
+  }
+  if (!ListeningRound.hasEnoughMeanings(eligible)) {
+    messenger.showSnackBar(SnackBar(content: Text(l.listenNeedMeanings)));
+    return;
+  }
+  final due = await DailyQueueService(db, now: now).dueCardIds(deck.id);
+  final round = ListeningRound.start(eligible, due, random: random);
+  final first = round.current;
+  // Elegível tem texto para falar (FALA-05).
+  final text = SpeechText.forCard(language: deck.language, front: first.front, reading: first.reading)!;
+  // A fala é da rodada: a página a para ao sair.
+  final result = await voice.speak(text, slow: false, owner: round);
+  if (!context.mounted) return;
+  if (result == SpeakResult.noJapaneseVoice) {
+    await showNoVoiceDialog(context, platform: platform);
+    return;
+  }
+  // Outra falha da voz: o aviso, e a rodada abre (dá para tocar "Ouvir de novo").
+  if (result == SpeakResult.failed) await showNoVoiceDialog(context, platform: platform);
+  if (!context.mounted) return;
+  await navigator.push(MaterialPageRoute<void>(
+    builder: (_) => ListeningPage(
+      deck: deck,
+      round: round,
+      reviews: ReviewService(db, now: now),
+      platform: platform,
+    ),
+  ));
 }

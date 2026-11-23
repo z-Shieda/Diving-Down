@@ -240,8 +240,8 @@ T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Testes: deck sem elegível → snackbar EDGE-01 e sem página; 1 verso → snackbar EDGE-03; `noJapaneseVoice` → aviso e sem página; deck com 4 elegíveis → "Palavra 1 de 4" e só uma fala da 1ª palavra
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes: deck sem elegível → snackbar EDGE-01 e sem página; 1 verso → snackbar EDGE-03; `noJapaneseVoice` → aviso e sem página; deck com 4 elegíveis → "Palavra 1 de 4" e só uma fala da 1ª palavra
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: full
