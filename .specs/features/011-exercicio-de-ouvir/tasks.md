@@ -313,8 +313,8 @@ T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Testes: tocar "Ouvir" abre a rodada; responder 1 cartão da data e voltar aumenta a revisão de hoje em 1; Android 390×844 mostra os 6 atalhos e "Meus decks" sem rolar
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes: tocar "Ouvir" abre a rodada; responder 1 cartão da data e voltar aumenta a revisão de hoje em 1; Android 390×844 mostra os 6 atalhos e "Meus decks" sem rolar
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: build

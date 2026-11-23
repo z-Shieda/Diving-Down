@@ -84,6 +84,13 @@ class _LobbyPageState extends State<LobbyPage> {
     await _controller.load();
   }
 
+  /// OUVIR-17, OUVIR-20: a rodada de ouvir; ao voltar, o Início relê os decks,
+  /// e com eles a revisão de hoje, para contar as revisões gravadas.
+  Future<void> _listen(List<Deck> decks) async {
+    await pickJapaneseDeckAndListen(context, decks, db: widget.db, random: widget.random, now: widget.now);
+    if (mounted) await _controller.load();
+  }
+
   /// LOBBY-28: a mesma escolha de arquivo do Importar da aba Decks.
   Future<void> _import() => importDeckFile(
         context,
@@ -226,6 +233,7 @@ class _LobbyPageState extends State<LobbyPage> {
                 loadCatalog: widget.loadCatalog,
                 random: widget.random,
               ),
+      onListen: decks == null ? null : () => _listen(decks),
     );
     // LOBBY-32 a LOBBY-34: a última lição aberta e não concluída.
     final continueCard = LobbyContinue(

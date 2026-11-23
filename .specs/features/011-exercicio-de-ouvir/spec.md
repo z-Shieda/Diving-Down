@@ -133,11 +133,11 @@ O app já fala as palavras (009) e ouve a pronúncia (010), mas não treina ente
 | OUVIR-14 | P1: Vale na revisão espaçada | Design | Done |
 | OUVIR-15 | P1: Vale na revisão espaçada | Design | Done |
 | OUVIR-16 | P1: Vale na revisão espaçada | Design | Done |
-| OUVIR-17 | P1: Vale na revisão espaçada | Design | Pending |
+| OUVIR-17 | P1: Vale na revisão espaçada | Design | Done |
 | OUVIR-18 | P1: Entradas da rodada | Design | Done |
 | OUVIR-19 | P1: Entradas da rodada | Design | Done |
-| OUVIR-20 | P1: Entradas da rodada | Design | Pending |
-| OUVIR-21 | P1: Entradas da rodada | Design | Pending |
+| OUVIR-20 | P1: Entradas da rodada | Design | Done |
+| OUVIR-21 | P1: Entradas da rodada | Design | Done |
 | OUVIR-22 | P1: Entradas da rodada | Design | Done |
 | EDGE-01 | Edge Cases | Design | Done |
 | EDGE-02 | Edge Cases | Design | Done |
