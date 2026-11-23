@@ -92,7 +92,7 @@ void main() {
 
     // O banco segue até a versão atual (4), com o índice e a chave estrangeira.
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 6);
+    expect(version.read<int>('user_version'), 7);
     final index = await db
         .customSelect("SELECT tbl_name FROM sqlite_master WHERE type = 'index' AND name = 'reviews_card_id'")
         .getSingle();

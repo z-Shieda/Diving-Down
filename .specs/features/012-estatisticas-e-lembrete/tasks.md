@@ -77,9 +77,9 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Teste: banco v6 com revisões migra para v7 com as revisões intactas e `study_days` vazia
-- [ ] Teste: inserir o mesmo dia duas vezes deixa uma linha
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Teste: banco v6 com revisões migra para v7 com as revisões intactas e `study_days` vazia
+- [x] Teste: inserir o mesmo dia duas vezes deixa uma linha
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: integration
 **Gate**: full

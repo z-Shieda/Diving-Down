@@ -3034,6 +3034,159 @@ class WrittenSentencesCompanion extends UpdateCompanion<WrittenSentence> {
   }
 }
 
+class $StudyDaysTable extends StudyDays
+    with TableInfo<$StudyDaysTable, StudyDayRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StudyDaysTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _dayMeta = const VerificationMeta('day');
+  @override
+  late final GeneratedColumn<DateTime> day = GeneratedColumn<DateTime>(
+    'day',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [day];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'study_days';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StudyDayRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('day')) {
+      context.handle(
+        _dayMeta,
+        day.isAcceptableOrUnknown(data['day']!, _dayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dayMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {day};
+  @override
+  StudyDayRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StudyDayRow(
+      day: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}day'],
+      )!,
+    );
+  }
+
+  @override
+  $StudyDaysTable createAlias(String alias) {
+    return $StudyDaysTable(attachedDatabase, alias);
+  }
+}
+
+class StudyDayRow extends DataClass implements Insertable<StudyDayRow> {
+  final DateTime day;
+  const StudyDayRow({required this.day});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['day'] = Variable<DateTime>(day);
+    return map;
+  }
+
+  StudyDaysCompanion toCompanion(bool nullToAbsent) {
+    return StudyDaysCompanion(day: Value(day));
+  }
+
+  factory StudyDayRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StudyDayRow(day: serializer.fromJson<DateTime>(json['day']));
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{'day': serializer.toJson<DateTime>(day)};
+  }
+
+  StudyDayRow copyWith({DateTime? day}) => StudyDayRow(day: day ?? this.day);
+  StudyDayRow copyWithCompanion(StudyDaysCompanion data) {
+    return StudyDayRow(day: data.day.present ? data.day.value : this.day);
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StudyDayRow(')
+          ..write('day: $day')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => day.hashCode;
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) || (other is StudyDayRow && other.day == this.day);
+}
+
+class StudyDaysCompanion extends UpdateCompanion<StudyDayRow> {
+  final Value<DateTime> day;
+  final Value<int> rowid;
+  const StudyDaysCompanion({
+    this.day = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StudyDaysCompanion.insert({
+    required DateTime day,
+    this.rowid = const Value.absent(),
+  }) : day = Value(day);
+  static Insertable<StudyDayRow> custom({
+    Expression<DateTime>? day,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (day != null) 'day': day,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StudyDaysCompanion copyWith({Value<DateTime>? day, Value<int>? rowid}) {
+    return StudyDaysCompanion(day: day ?? this.day, rowid: rowid ?? this.rowid);
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (day.present) {
+      map['day'] = Variable<DateTime>(day.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StudyDaysCompanion(')
+          ..write('day: $day, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3052,6 +3205,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $WrittenSentencesTable writtenSentences = $WrittenSentencesTable(
     this,
   );
+  late final $StudyDaysTable studyDays = $StudyDaysTable(this);
   late final Index reviewsCardId = Index(
     'reviews_card_id',
     'CREATE INDEX reviews_card_id ON reviews (card_id)',
@@ -3070,6 +3224,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     kanaQuizAttempts,
     writtenKanji,
     writtenSentences,
+    studyDays,
     reviewsCardId,
   ];
 }
@@ -5449,6 +5604,129 @@ typedef $$WrittenSentencesTableProcessedTableManager =
       WrittenSentence,
       PrefetchHooks Function()
     >;
+typedef $$StudyDaysTableCreateCompanionBuilder = StudyDaysCompanion Function({
+  required DateTime day,
+  Value<int> rowid,
+});
+typedef $$StudyDaysTableUpdateCompanionBuilder = StudyDaysCompanion Function({
+  Value<DateTime> day,
+  Value<int> rowid,
+});
+
+class $$StudyDaysTableFilterComposer
+    extends Composer<_$AppDatabase, $StudyDaysTable> {
+  $$StudyDaysTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<DateTime> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$StudyDaysTableOrderingComposer
+    extends Composer<_$AppDatabase, $StudyDaysTable> {
+  $$StudyDaysTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<DateTime> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$StudyDaysTableAnnotationComposer
+    extends Composer<_$AppDatabase, $StudyDaysTable> {
+  $$StudyDaysTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<DateTime> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => column);
+}
+
+class $$StudyDaysTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $StudyDaysTable,
+          StudyDayRow,
+          $$StudyDaysTableFilterComposer,
+          $$StudyDaysTableOrderingComposer,
+          $$StudyDaysTableAnnotationComposer,
+          $$StudyDaysTableCreateCompanionBuilder,
+          $$StudyDaysTableUpdateCompanionBuilder,
+          (
+            StudyDayRow,
+            BaseReferences<_$AppDatabase, $StudyDaysTable, StudyDayRow>,
+          ),
+          StudyDayRow,
+          PrefetchHooks Function()
+        > {
+  $$StudyDaysTableTableManager(_$AppDatabase db, $StudyDaysTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StudyDaysTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StudyDaysTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StudyDaysTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<DateTime> day = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => StudyDaysCompanion(day: day, rowid: rowid),
+          createCompanionCallback: ({
+            required DateTime day,
+            Value<int> rowid = const Value.absent(),
+          }) => StudyDaysCompanion.insert(day: day, rowid: rowid),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$StudyDaysTable, StudyDayRow>(table),
+                  BaseReferences<_$AppDatabase, $StudyDaysTable, StudyDayRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$StudyDaysTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $StudyDaysTable,
+      StudyDayRow,
+      $$StudyDaysTableFilterComposer,
+      $$StudyDaysTableOrderingComposer,
+      $$StudyDaysTableAnnotationComposer,
+      $$StudyDaysTableCreateCompanionBuilder,
+      $$StudyDaysTableUpdateCompanionBuilder,
+      (
+        StudyDayRow,
+        BaseReferences<_$AppDatabase, $StudyDaysTable, StudyDayRow>,
+      ),
+      StudyDayRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5471,4 +5749,6 @@ class $AppDatabaseManager {
       $$WrittenKanjiTableTableManager(_db, _db.writtenKanji);
   $$WrittenSentencesTableTableManager get writtenSentences =>
       $$WrittenSentencesTableTableManager(_db, _db.writtenSentences);
+  $$StudyDaysTableTableManager get studyDays =>
+      $$StudyDaysTableTableManager(_db, _db.studyDays);
 }

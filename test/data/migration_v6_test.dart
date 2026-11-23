@@ -90,7 +90,7 @@ void main() {
     expect(await db.select(db.writtenSentences).get(), isEmpty);
 
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 6);
+    expect(version.read<int>('user_version'), 7);
   });
 
   test('HIST-07 histórico persiste no banco', () async {

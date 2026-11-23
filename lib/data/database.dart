@@ -98,6 +98,16 @@ class WrittenSentences extends Table {
   DateTimeColumn get savedAt => dateTime()();
 }
 
+/// Dia local estudado (SEQ-01), gravado pelas atividades que não deixam outra data por dia:
+/// fala, ouvir e escrita. [day] é a meia-noite local.
+@DataClassName('StudyDayRow')
+class StudyDays extends Table {
+  DateTimeColumn get day => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {day};
+}
+
 @DriftDatabase(tables: [
   Decks,
   Cards,
@@ -108,6 +118,7 @@ class WrittenSentences extends Table {
   KanaQuizAttempts,
   WrittenKanji,
   WrittenSentences,
+  StudyDays,
 ])
 class AppDatabase extends _$AppDatabase {
   /// Sem [executor], abre o banco do app no aparelho.
@@ -115,7 +126,7 @@ class AppDatabase extends _$AppDatabase {
       : super(executor ?? driftDatabase(name: 'diving_down'));
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -125,6 +136,7 @@ class AppDatabase extends _$AppDatabase {
           if (from < 4) await transaction(() => _migrateTo4(m));
           if (from < 5) await transaction(() => _migrateTo5(m));
           if (from < 6) await transaction(() => _migrateTo6(m));
+          if (from < 7) await transaction(() => _migrateTo7(m));
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
@@ -166,5 +178,10 @@ class AppDatabase extends _$AppDatabase {
   Future<void> _migrateTo6(Migrator m) async {
     await m.createTable(writtenKanji);
     await m.createTable(writtenSentences);
+  }
+
+  /// 012: só a tabela de dias estudados; o resto fica como está.
+  Future<void> _migrateTo7(Migrator m) async {
+    await m.createTable(studyDays);
   }
 }
