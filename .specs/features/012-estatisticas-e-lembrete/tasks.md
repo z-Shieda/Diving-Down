@@ -151,8 +151,8 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes: cartão só com treino é novo; intervalo 20 é aprendendo e 21 é maduro; por deck inclui deck vazio com zeros; filtro de deck
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes: cartão só com treino é novo; intervalo 20 é aprendendo e 21 é maduro; por deck inclui deck vazio com zeros; filtro de deck
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: integration
 **Gate**: full

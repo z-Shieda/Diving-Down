@@ -1,5 +1,6 @@
 import 'package:diving_down/data/database.dart' hide StudyDays;
 import 'package:diving_down/domain/review_service.dart';
+import 'package:diving_down/domain/scheduler.dart';
 import 'package:diving_down/domain/stats/stats_service.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -120,6 +121,82 @@ void main() {
       expect((onlyB.last.total, onlyB.last.correct, onlyB.last.percent), (2, 0, 0));
       expect(onlyB[28].total, 0);
       expect(onlyA, hasLength(30));
+    });
+  });
+
+  /// Responde [grades] em dias seguidos, um por dia, terminando ontem.
+  Future<void> answerDays(int card, List<Grade> grades) async {
+    for (var i = 0; i < grades.length; i++) {
+      await answer(card, day(i - grades.length), grades[i]);
+    }
+  }
+
+  Future<int> intervalOf(int card) async =>
+      Scheduler.fromHistory(await (db.select(db.reviews)..where((r) => r.cardId.equals(card))).get()).state.interval;
+
+  (int, int, int) triple(CardStates s) => (s.fresh, s.learning, s.mature);
+
+  group('estado dos cartões', () {
+    test('STAT-07 novos aprendendo e maduros com corte em 21', () async {
+      final deck = await addDeck();
+      await addCard(deck); // nunca revisado: novo
+      final practiced = await addCard(deck); // só treino: ainda novo
+      final learning20 = await addCard(deck);
+      final mature21 = await addCard(deck);
+      final learning1 = await addCard(deck);
+
+      await answer(practiced, day(-2), Grade.easy, practice: true);
+      await answer(practiced, day(-1), Grade.easy, practice: true);
+      await answerDays(learning20, [Grade.hard, Grade.easy, Grade.good, Grade.good]);
+      await answerDays(mature21, [Grade.easy, Grade.good, Grade.good]);
+      await answer(learning1, day(-1), Grade.again);
+
+      // A agenda da revisão (AD-008) dá exatamente estes intervalos.
+      expect(await intervalOf(learning20), 20);
+      expect(await intervalOf(mature21), 21);
+      expect(await intervalOf(learning1), 1);
+
+      expect(triple(await service().cardStates()), (2, 2, 1));
+    });
+
+    test('T05 com deck escolhido conta só os cartões desse deck', () async {
+      final deckA = await addDeck();
+      final deckB = await addDeck();
+      await addCard(deckA);
+      final a2 = await addCard(deckA);
+      final b1 = await addCard(deckB);
+      await answerDays(a2, [Grade.easy, Grade.good, Grade.good]); // maduro
+      await answer(b1, day(-1), Grade.good); // aprendendo
+
+      expect(triple(await service().cardStates(deckId: deckA)), (1, 0, 1));
+      expect(triple(await service().cardStates(deckId: deckB)), (0, 1, 0));
+      expect(triple(await service().cardStates()), (1, 1, 1));
+    });
+
+    test('T05 estados de cada deck, inclusive o deck sem cartões', () async {
+      final deckA = await addDeck();
+      final deckB = await addDeck();
+      final empty = await addDeck();
+      await addCard(deckA);
+      await addCard(deckA);
+      final b1 = await addCard(deckB);
+      await answer(b1, day(-1), Grade.hard);
+
+      final byDeck = await service().cardStatesByDeck();
+      expect(byDeck.keys.toSet(), {deckA, deckB, empty});
+      expect(triple(byDeck[deckA]!), (2, 0, 0));
+      expect(triple(byDeck[deckB]!), (0, 1, 0));
+      expect(triple(byDeck[empty]!), (0, 0, 0));
+    });
+
+    test('STAT-13 deck vazio com zeros', () async {
+      final other = await addDeck();
+      final card = await addCard(other);
+      await answer(card, day(-1), Grade.good);
+      final empty = await addDeck();
+
+      expect(triple(await service().cardStates(deckId: empty)), (0, 0, 0));
+      expect(triple((await service().cardStatesByDeck())[empty]!), (0, 0, 0));
     });
   });
 }
