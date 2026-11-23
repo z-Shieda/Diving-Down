@@ -75,10 +75,10 @@ T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Teste com relógio fixo: vencido entra; futuro, novo, só treino e cartão de outro deck não entram
-- [ ] Teste: `dueCardIds` = ids vencidos de `queueFor` no mesmo deck
-- [ ] Testes de `queueFor` existentes seguem verdes
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Teste com relógio fixo: vencido entra; futuro, novo, só treino e cartão de outro deck não entram
+- [x] Teste: `dueCardIds` = ids vencidos de `queueFor` no mesmo deck
+- [x] Testes de `queueFor` existentes seguem verdes
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: integration
 **Gate**: full

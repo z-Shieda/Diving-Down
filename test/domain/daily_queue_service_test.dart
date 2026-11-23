@@ -207,4 +207,39 @@ void main() {
 
     expect(await service.countFor(await addDeck()), 0);
   });
+  test('OUVIR-02 regra: dueCardIds só traz os cartões na data do deck', () async {
+    final deck = await addDeck();
+    final overdue = await addCard(deck);
+    final dueToday = await addCard(deck);
+    final future = await addCard(deck);
+    await addCard(deck); // novo: não entra
+    final practiced = await addCard(deck);
+    await answer(overdue, DateTime(2026, 11, 5, 9), Grade.good); // venceu em 7/11
+    await answer(dueToday, DateTime(2026, 11, 8, 22), Grade.good); // vence em 10/11
+    await answer(future, DateTime(2026, 11, 9, 9), Grade.good); // vence em 11/11
+    await answer(practiced, DateTime(2026, 11, 1, 9), Grade.good, practice: true); // só treino
+
+    final other = await addDeck();
+    final otherDue = await addCard(other);
+    await answer(otherDue, DateTime(2026, 11, 1, 9), Grade.good); // vencido, mas de outro deck
+
+    expect(await serviceAt(today).dueCardIds(deck), {overdue, dueToday});
+    expect(await serviceAt(today).dueCardIds(other), {otherDue});
+  });
+
+  test('OUVIR-15 regra: dueCardIds é igual aos vencidos de queueFor', () async {
+    final deck = await addDeck(limit: 0); // sem novos: a fila é só de vencidos
+    final ids = [for (var i = 0; i < 6; i++) await addCard(deck)];
+    await answer(ids[0], DateTime(2026, 11, 1, 9), Grade.good);
+    await answer(ids[1], DateTime(2026, 11, 8, 9), Grade.good);
+    await answer(ids[2], DateTime(2026, 11, 9, 9), Grade.easy); // futuro
+    await answer(ids[3], today, Grade.again); // vence amanhã
+    await answer(ids[4], DateTime(2026, 11, 2, 9), Grade.hard, practice: true); // só treino: novo
+    // ids[5] novo
+
+    final service = serviceAt(today);
+    final queued = (await service.queueFor(deck)).map((c) => c.id).toSet();
+    expect(queued, {ids[0], ids[1]});
+    expect(await service.dueCardIds(deck), queued);
+  });
 }

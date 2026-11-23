@@ -118,7 +118,7 @@ O app já fala as palavras (009) e ouve a pronúncia (010), mas não treina ente
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
 | OUVIR-01 | P1: Rodada de ouvir | Design | Pending |
-| OUVIR-02 | P1: Rodada de ouvir | Design | Pending |
+| OUVIR-02 | P1: Rodada de ouvir | Design | In Progress |
 | OUVIR-03 | P1: Rodada de ouvir | Design | Pending |
 | OUVIR-04 | P1: Rodada de ouvir | Design | Pending |
 | OUVIR-05 | P1: Rodada de ouvir | Design | Pending |
@@ -131,7 +131,7 @@ O app já fala as palavras (009) e ouve a pronúncia (010), mas não treina ente
 | OUVIR-12 | P1: Rodada de ouvir | Design | Pending |
 | OUVIR-13 | P1: Vale na revisão espaçada | Design | Pending |
 | OUVIR-14 | P1: Vale na revisão espaçada | Design | Pending |
-| OUVIR-15 | P1: Vale na revisão espaçada | Design | Pending |
+| OUVIR-15 | P1: Vale na revisão espaçada | Design | In Progress |
 | OUVIR-16 | P1: Vale na revisão espaçada | Design | Pending |
 | OUVIR-17 | P1: Vale na revisão espaçada | Design | Pending |
 | OUVIR-18 | P1: Entradas da rodada | Design | Pending |

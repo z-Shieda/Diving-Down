@@ -16,6 +16,19 @@ class DailyQueueService {
 
   Future<List<Card>> queueFor(int deckId) async {
     final deck = await (_db.select(_db.decks)..where((d) => d.id.equals(deckId))).getSingle();
+    final scan = await _scan(deckId);
+    final newSlots = max(0, deck.newCardsPerDay - scan.newAnsweredToday);
+    return [...scan.due, ...scan.fresh.take(newSlots)]..shuffle(_random);
+  }
+
+  /// OUVIR-02, OUVIR-15: os cartões do deck na data hoje (não novos, com a
+  /// próxima data até hoje), pela mesma conta dos vencidos de [queueFor].
+  Future<Set<int>> dueCardIds(int deckId) async =>
+      {for (final card in (await _scan(deckId)).due) card.id};
+
+  /// Separa os cartões do deck em vencidos e novos, e conta os novos
+  /// respondidos hoje (NEW-05).
+  Future<({List<Card> due, List<Card> fresh, int newAnsweredToday})> _scan(int deckId) async {
     // NEW-04: os novos entram por ordem de criação.
     final cards = await (_db.select(_db.cards)
           ..where((c) => c.deckId.equals(deckId))
@@ -40,9 +53,7 @@ class DailyQueueService {
       if (schedule.firstDay == today) newAnsweredToday++; // NEW-05
       if (!schedule.nextDate!.isAfter(today)) due.add(card);
     }
-
-    final newSlots = max(0, deck.newCardsPerDay - newAnsweredToday);
-    return [...due, ...fresh.take(newSlots)]..shuffle(_random);
+    return (due: due, fresh: fresh, newAnsweredToday: newAnsweredToday);
   }
 
   /// DAY-08: o tamanho da fila que a revisão montaria agora.
