@@ -34,7 +34,7 @@ void main() {
     expect(round.finished, isFalse);
   });
 
-  test('OUVIR-02 cartões na data primeiro e completa até 10', () {
+  test('OUVIR-02 regra: cartões na data primeiro e completa até 10', () {
     final eligible = cards(15);
     const due = {2, 5, 9};
     final round = ListeningRound.start(eligible, due, random: Random(42));

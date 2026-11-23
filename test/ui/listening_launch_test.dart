@@ -98,4 +98,30 @@ void main() {
     expect(seen.map((c) => c.deckId).toSet(), {_page(tester).deck.id});
     expect(find.text('10 de 10 acertos'), findsOneWidget);
   });
+
+  testWidgets('OUVIR-02 cartões na data primeiro e completa até 10', (tester) async {
+    final db = openDb();
+    // 13 elegíveis: os de índice 4, 8 e 11 revisados há 30 dias (na data hoje),
+    // os outros revisados hoje (fora da data).
+    const dueAt = {4, 8, 11};
+    final n5 = await _deck(db, 'Japonês N5', _words,
+        (i) => dueAt.contains(i) ? DateTime(2026, 10, 24, 10) : DateTime(2026, 11, 23, 9));
+    final due = {for (final i in dueAt) n5[i]};
+    // Outro deck japonês com cartões na data: não entram.
+    await _deck(db, 'Kanji', _others, (_) => DateTime(2026, 10, 24, 10));
+    await pumpApp(tester, db, now: today, random: Random(7));
+
+    await tester.tap(buttonIn('Japonês N5', 'Rodada de ouvir'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Palavra 1 de 10'), findsOneWidget);
+    final seen = await _walk(tester, 10);
+    final ids = [for (final c in seen) c.id];
+    // Os 3 na data nas 3 primeiras palavras; depois 7 de fora da data do deck.
+    expect(ids.take(3).toSet(), due);
+    expect(ids.skip(3), hasLength(7));
+    expect(ids.skip(3).toSet().intersection(due), isEmpty);
+    expect(n5, containsAll(ids));
+    expect(ids.toSet(), hasLength(10));
+  });
 }
