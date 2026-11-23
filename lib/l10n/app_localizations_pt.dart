@@ -944,4 +944,85 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get lobbyNoJapaneseDeckListen =>
       'Crie ou importe um deck em japonês para usar a rodada de ouvir.';
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dias seguidos',
+      one: '1 dia seguido',
+      zero: '0 dias seguidos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String streakBest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dias',
+      one: '1 dia',
+      zero: '0 dias',
+    );
+    return 'Recorde: $_temp0';
+  }
+
+  @override
+  String get streakKeep => 'Estude hoje para manter a sequência';
+
+  @override
+  String get statsTitle => 'Estatísticas';
+
+  @override
+  String get statsAllDecks => 'Todos os decks';
+
+  @override
+  String get statsLast30Days => 'Últimos 30 dias';
+
+  @override
+  String statsAnswers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count respostas',
+      one: '1 resposta',
+      zero: '0 respostas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsAccuracy(String value) {
+    return 'Acerto: $value';
+  }
+
+  @override
+  String get statsCardStates => 'Estado dos cartões';
+
+  @override
+  String get statsNew => 'Novos';
+
+  @override
+  String get statsLearning => 'Aprendendo';
+
+  @override
+  String get statsMature => 'Maduros';
+
+  @override
+  String get statsNext7Days => 'Próximos 7 dias';
+
+  @override
+  String get reminderTitle => 'Lembrete diário';
+
+  @override
+  String get reminderTime => 'Horário';
+
+  @override
+  String get reminderDenied =>
+      'Sem permissão de notificação. Libere nas configurações do Android.';
+
+  @override
+  String get reminderNotificationBody => 'Você ainda não estudou japonês hoje.';
 }

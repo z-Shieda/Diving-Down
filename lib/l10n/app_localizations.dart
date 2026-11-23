@@ -1621,6 +1621,108 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Crie ou importe um deck em japonês para usar a rodada de ouvir.'**
   String get lobbyNoJapaneseDeckListen;
+
+  /// No description provided for @streakDays.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{0 dias seguidos} =1{1 dia seguido} other{{count} dias seguidos}}'**
+  String streakDays(int count);
+
+  /// No description provided for @streakBest.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recorde: {count, plural, =0{0 dias} =1{1 dia} other{{count} dias}}'**
+  String streakBest(int count);
+
+  /// No description provided for @streakKeep.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estude hoje para manter a sequência'**
+  String get streakKeep;
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estatísticas'**
+  String get statsTitle;
+
+  /// No description provided for @statsAllDecks.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todos os decks'**
+  String get statsAllDecks;
+
+  /// No description provided for @statsLast30Days.
+  ///
+  /// In pt, this message translates to:
+  /// **'Últimos 30 dias'**
+  String get statsLast30Days;
+
+  /// No description provided for @statsAnswers.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =0{0 respostas} =1{1 resposta} other{{count} respostas}}'**
+  String statsAnswers(int count);
+
+  /// value é a porcentagem ("87%") ou "—" sem respostas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acerto: {value}'**
+  String statsAccuracy(String value);
+
+  /// No description provided for @statsCardStates.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estado dos cartões'**
+  String get statsCardStates;
+
+  /// No description provided for @statsNew.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novos'**
+  String get statsNew;
+
+  /// No description provided for @statsLearning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aprendendo'**
+  String get statsLearning;
+
+  /// No description provided for @statsMature.
+  ///
+  /// In pt, this message translates to:
+  /// **'Maduros'**
+  String get statsMature;
+
+  /// No description provided for @statsNext7Days.
+  ///
+  /// In pt, this message translates to:
+  /// **'Próximos 7 dias'**
+  String get statsNext7Days;
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lembrete diário'**
+  String get reminderTitle;
+
+  /// No description provided for @reminderTime.
+  ///
+  /// In pt, this message translates to:
+  /// **'Horário'**
+  String get reminderTime;
+
+  /// No description provided for @reminderDenied.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem permissão de notificação. Libere nas configurações do Android.'**
+  String get reminderDenied;
+
+  /// No description provided for @reminderNotificationBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você ainda não estudou japonês hoje.'**
+  String get reminderNotificationBody;
 }
 
 class _AppLocalizationsDelegate

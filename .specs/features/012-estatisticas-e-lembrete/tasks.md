@@ -315,8 +315,8 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Teste: cada chave nova em pt e en, valor a valor; "1 dia seguido" / "2 dias seguidos" e "1 day in a row" / "2 days in a row"
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Teste: cada chave nova em pt e en, valor a valor; "1 dia seguido" / "2 dias seguidos" e "1 day in a row" / "2 days in a row"
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: unit
 **Gate**: quick

@@ -942,4 +942,83 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get lobbyNoJapaneseDeckListen =>
       'Create or import a Japanese deck to use the listening round.';
+
+  @override
+  String streakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days in a row',
+      one: '1 day in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String streakBest(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return 'Best: $_temp0';
+  }
+
+  @override
+  String get streakKeep => 'Study today to keep your streak';
+
+  @override
+  String get statsTitle => 'Statistics';
+
+  @override
+  String get statsAllDecks => 'All decks';
+
+  @override
+  String get statsLast30Days => 'Last 30 days';
+
+  @override
+  String statsAnswers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count answers',
+      one: '1 answer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsAccuracy(String value) {
+    return 'Accuracy: $value';
+  }
+
+  @override
+  String get statsCardStates => 'Card states';
+
+  @override
+  String get statsNew => 'New';
+
+  @override
+  String get statsLearning => 'Learning';
+
+  @override
+  String get statsMature => 'Mature';
+
+  @override
+  String get statsNext7Days => 'Next 7 days';
+
+  @override
+  String get reminderTitle => 'Daily reminder';
+
+  @override
+  String get reminderTime => 'Time';
+
+  @override
+  String get reminderDenied =>
+      'No notification permission. Allow it in Android settings.';
+
+  @override
+  String get reminderNotificationBody =>
+      'You haven\'t studied Japanese today yet.';
 }

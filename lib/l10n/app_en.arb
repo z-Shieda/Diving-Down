@@ -254,5 +254,22 @@
   "listenWrongWords": "Wrong words",
   "listenNoEligible": "This deck has no words to listen to.",
   "listenNeedMeanings": "This deck needs at least 2 different meanings.",
-  "lobbyNoJapaneseDeckListen": "Create or import a Japanese deck to use the listening round."
+  "lobbyNoJapaneseDeckListen": "Create or import a Japanese deck to use the listening round.",
+  "streakDays": "{count, plural, =1{1 day in a row} other{{count} days in a row}}",
+  "streakBest": "Best: {count, plural, =1{1 day} other{{count} days}}",
+  "streakKeep": "Study today to keep your streak",
+  "statsTitle": "Statistics",
+  "statsAllDecks": "All decks",
+  "statsLast30Days": "Last 30 days",
+  "statsAnswers": "{count, plural, =1{1 answer} other{{count} answers}}",
+  "statsAccuracy": "Accuracy: {value}",
+  "statsCardStates": "Card states",
+  "statsNew": "New",
+  "statsLearning": "Learning",
+  "statsMature": "Mature",
+  "statsNext7Days": "Next 7 days",
+  "reminderTitle": "Daily reminder",
+  "reminderTime": "Time",
+  "reminderDenied": "No notification permission. Allow it in Android settings.",
+  "reminderNotificationBody": "You haven't studied Japanese today yet."
 }
