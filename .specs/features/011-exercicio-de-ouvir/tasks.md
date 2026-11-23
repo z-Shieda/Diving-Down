@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/011-exercicio-de-ouvir/design.md`
-**Status**: Draft
-**Approved**: [written when the user approves]
+**Status**: In Progress
+**Approved**: 2026-11-23 -
 **Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build windows --debug; flutter build apk --debug`
 **Run unit**: `flutter test -r github`
 
