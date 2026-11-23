@@ -458,5 +458,6 @@
   "@listenScore": {"placeholders": {"correct": {"type": "int"}, "total": {"type": "int"}}},
   "listenWrongWords": "Palavras erradas",
   "listenNoEligible": "Este deck não tem palavras para ouvir.",
-  "listenNeedMeanings": "Este deck precisa de pelo menos 2 significados diferentes."
+  "listenNeedMeanings": "Este deck precisa de pelo menos 2 significados diferentes.",
+  "lobbyNoJapaneseDeckListen": "Crie ou importe um deck em japonês para usar a rodada de ouvir."
 }

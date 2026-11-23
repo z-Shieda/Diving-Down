@@ -940,4 +940,8 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get listenNeedMeanings =>
       'Este deck precisa de pelo menos 2 significados diferentes.';
+
+  @override
+  String get lobbyNoJapaneseDeckListen =>
+      'Crie ou importe um deck em japonês para usar a rodada de ouvir.';
 }

@@ -51,4 +51,14 @@ void main() {
       expect(t.$2, isNot(t.$3), reason: t.$1);
     }
   });
+
+  test('OUVIR-20 aviso sem deck japonês da rodada de ouvir em pt e en', () {
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    final en = lookupAppLocalizations(const Locale('en'));
+
+    expect(pt.lobbyNoJapaneseDeckListen, 'Crie ou importe um deck em japonês para usar a rodada de ouvir.');
+    expect(en.lobbyNoJapaneseDeckListen, 'Create or import a Japanese deck to use the listening round.');
+    // O aviso da fala continua o mesmo.
+    expect(pt.lobbyNoJapaneseDeck, 'Crie ou importe um deck em japonês para usar a rodada de fala.');
+  });
 }

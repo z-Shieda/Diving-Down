@@ -253,5 +253,6 @@
   "listenScore": "{correct} of {total} correct",
   "listenWrongWords": "Wrong words",
   "listenNoEligible": "This deck has no words to listen to.",
-  "listenNeedMeanings": "This deck needs at least 2 different meanings."
+  "listenNeedMeanings": "This deck needs at least 2 different meanings.",
+  "lobbyNoJapaneseDeckListen": "Create or import a Japanese deck to use the listening round."
 }

@@ -276,8 +276,8 @@ T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Testes: dois decks `ja` → diálogo de escolha e a rodada do escolhido; um deck → abre direto; nenhum → aviso; testes LOBBY-23.25 da fala seguem verdes
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes: dois decks `ja` → diálogo de escolha e a rodada do escolhido; um deck → abre direto; nenhum → aviso; testes LOBBY-23.25 da fala seguem verdes
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick

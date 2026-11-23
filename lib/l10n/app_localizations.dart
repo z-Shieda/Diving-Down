@@ -1615,6 +1615,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Este deck precisa de pelo menos 2 significados diferentes.'**
   String get listenNeedMeanings;
+
+  /// No description provided for @lobbyNoJapaneseDeckListen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Crie ou importe um deck em japonês para usar a rodada de ouvir.'**
+  String get lobbyNoJapaneseDeckListen;
 }
 
 class _AppLocalizationsDelegate

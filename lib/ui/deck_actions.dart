@@ -175,6 +175,28 @@ Future<void> startSpeaking(
   ));
 }
 
+/// O deck em japonês de [decks] para uma rodada: um abre direto; vários pedem
+/// a escolha; nenhum mostra [noDeckMessage] e devolve `null`, como cancelar.
+Future<Deck?> pickJapaneseDeck(BuildContext context, List<Deck> decks, {required String noDeckMessage}) async {
+  final l = AppLocalizations.of(context);
+  final japanese = [for (final d in decks) if (d.language == DeckLanguage.ja) d];
+  if (japanese.isEmpty) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(noDeckMessage)));
+    return null;
+  }
+  if (japanese.length == 1) return japanese.single;
+  return showDialog<Deck>(
+    context: context,
+    builder: (context) => SimpleDialog(
+      title: Text(l.lobbyChooseDeck),
+      children: [
+        for (final d in japanese)
+          SimpleDialogOption(onPressed: () => Navigator.of(context).pop(d), child: Text(d.name)),
+      ],
+    ),
+  );
+}
+
 /// LOBBY-23 a LOBBY-25: a rodada de fala a partir de [decks]. Um deck em
 /// japonês abre direto; vários pedem a escolha; nenhum mostra o aviso.
 Future<void> pickJapaneseDeckAndSpeak(
@@ -185,26 +207,27 @@ Future<void> pickJapaneseDeckAndSpeak(
   required CatalogLoader loadCatalog,
   Random? random,
 }) async {
-  final l = AppLocalizations.of(context);
-  final japanese = [for (final d in decks) if (d.language == DeckLanguage.ja) d];
-  if (japanese.isEmpty) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.lobbyNoJapaneseDeck)));
-    return;
-  }
-  final deck = japanese.length == 1
-      ? japanese.single
-      : await showDialog<Deck>(
-          context: context,
-          builder: (context) => SimpleDialog(
-            title: Text(l.lobbyChooseDeck),
-            children: [
-              for (final d in japanese)
-                SimpleDialogOption(onPressed: () => Navigator.of(context).pop(d), child: Text(d.name)),
-            ],
-          ),
-        );
+  final deck = await pickJapaneseDeck(context, decks,
+      noDeckMessage: AppLocalizations.of(context).lobbyNoJapaneseDeck);
   if (deck == null || !context.mounted) return;
   await startSpeaking(context, deck, db: db, reading: reading, loadCatalog: loadCatalog, random: random);
+}
+
+/// OUVIR-20: a rodada de ouvir a partir de [decks], com a mesma escolha de
+/// deck da rodada de fala.
+Future<void> pickJapaneseDeckAndListen(
+  BuildContext context,
+  List<Deck> decks, {
+  required AppDatabase db,
+  Speaker? speaker,
+  Random? random,
+  DateTime Function()? now,
+  TargetPlatform? platform,
+}) async {
+  final deck = await pickJapaneseDeck(context, decks,
+      noDeckMessage: AppLocalizations.of(context).lobbyNoJapaneseDeckListen);
+  if (deck == null || !context.mounted) return;
+  await startListening(context, deck, db: db, speaker: speaker, random: random, now: now, platform: platform);
 }
 
 /// OUVIR-01, EDGE-01, EDGE-03 a EDGE-05: monta a rodada de ouvir do [deck] com
