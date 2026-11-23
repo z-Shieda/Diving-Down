@@ -333,8 +333,8 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes de widget: textos exatos; aviso só sem estudo hoje e com sequência > 0
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de widget: textos exatos; aviso só sem estudo hoje e com sequência > 0
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick
