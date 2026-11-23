@@ -1,6 +1,6 @@
 # 012 Estatísticas e lembrete Specification
 
-**Approved**: [aguardando o usuário]
+**Approved**: 2026-11-23 -
 
 ## Problem Statement
 
@@ -29,14 +29,14 @@ O app guarda cada revisão, lição, quiz e kanji escrito, mas não mostra o pro
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --------------------- | -------------- | --------- | ---------- |
-| Dia | Dia do calendário local do aparelho, da meia-noite à meia-noite | Igual à barra de progresso do lobby (LOBBY-49) | n |
-| Sequência atual | Dias estudados seguidos terminando hoje; se hoje ainda não foi estudado, terminando ontem; senão 0 | Hoje só quebra a sequência quando acaba sem estudo | n |
-| Dias antes da 012 | Reconstruídos do que o banco já guarda: revisões e treinos, lições concluídas, quiz de kana, último dia de cada kanji escrito, frases salvas; rodadas de ouvir sem revisão e rodadas de fala antigas não contam | O app não guardava esses dias | n |
-| Revisões por dia | Conta cada resposta gravada (agenda e treino); acerto = respostas diferentes de "De novo" ÷ respostas do dia | É o que a tabela de revisões guarda | n |
-| Próximos 7 dias | De hoje a hoje+6; cartões atrasados entram em "Hoje"; cartões novos (nunca revisados) não entram | Cartões novos não têm data; a fila de novos já aparece no Início | n |
-| Texto do lembrete | Título "Diving Down", texto "Você ainda não estudou japonês hoje." | Curto; o número de cartões mudaria até a hora do aviso | n |
-| Horário do lembrete | Pode atrasar alguns minutos (aviso não exato do Android) | Aviso exato exige permissão especial do Android | n |
-| Estudo no PC | O celular não sabe; o lembrete aparece se no celular não houve estudo | Sem sincronização (004) | n |
+| Dia | Dia do calendário local do aparelho, da meia-noite à meia-noite | Igual à barra de progresso do lobby (LOBBY-49) | y |
+| Sequência atual | Dias estudados seguidos terminando hoje; se hoje ainda não foi estudado, terminando ontem; senão 0 | Hoje só quebra a sequência quando acaba sem estudo | y |
+| Dias antes da 012 | Reconstruídos do que o banco já guarda: revisões e treinos, lições concluídas, quiz de kana, último dia de cada kanji escrito, frases salvas; rodadas de ouvir sem revisão e rodadas de fala antigas não contam | O app não guardava esses dias | y |
+| Revisões por dia | Conta cada resposta gravada (agenda e treino); acerto = respostas diferentes de "De novo" ÷ respostas do dia | É o que a tabela de revisões guarda | y |
+| Próximos 7 dias | De hoje a hoje+6; cartões atrasados entram em "Hoje"; cartões novos (nunca revisados) não entram | Cartões novos não têm data; a fila de novos já aparece no Início | y |
+| Texto do lembrete | Título "Diving Down", texto "Você ainda não estudou japonês hoje." | Curto; o número de cartões mudaria até a hora do aviso | y |
+| Horário do lembrete | Pode atrasar alguns minutos (aviso não exato do Android) | Aviso exato exige permissão especial do Android | y |
+| Estudo no PC | O celular não sabe; o lembrete aparece se no celular não houve estudo | Sem sincronização (004) | y |
 
 **Open questions:** none - all resolved or logged above.
 

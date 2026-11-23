@@ -12,4 +12,5 @@
 - Maduro: intervalo de 21 dias ou mais; novo = nunca revisado na agenda; aprendendo = revisado, intervalo < 21.
 - Lembrete vem desligado; ao ligar em Configurações o Android pede a permissão; horário inicial 20:00.
 - Rodada de fala conta como dia estudado; o app grava só o dia, não a %.
+- Lembrete (Design): avisos já agendados para os próximos 30 dias, recalculados; o de hoje sai quando já estudou.
 - Seletor de deck no topo ("Todos os decks" ou um deck): gráfico, estado e próximos 7 dias seguem a escolha; a sequência é sempre geral.
