@@ -1,4 +1,5 @@
-import 'package:diving_down/data/database.dart';
+import 'package:diving_down/data/database.dart' hide StudyDays;
+import 'package:diving_down/domain/stats/study_days.dart';
 import 'package:diving_down/domain/writing/kanji_dictionary.dart';
 import 'package:diving_down/domain/writing/writing_history_service.dart';
 import 'package:drift/native.dart';
@@ -26,6 +27,23 @@ void main() {
     final rows = await db.select(db.writtenKanji).get();
     return [for (final r in rows) (r.kanji, r.count, r.lastWrittenAt)]..sort((a, b) => a.$1.compareTo(b.$1));
   }
+
+  test('T10 escrever o mesmo kanji em dois dias deixa os dois dias', () async {
+    await history.recordCandidate('日', DateTime(2026, 11, 20, 9));
+    await history.recordCandidate('日', DateTime(2026, 11, 22, 21));
+
+    // `writtenKanji` guarda só o último dia; `study_days` guarda os dois.
+    expect(await StudyDays(db).days(), {DateTime(2026, 11, 20), DateTime(2026, 11, 22)});
+  });
+
+  test('T10 frase salva e candidato só de kana', () async {
+    await history.recordCandidate('ひらがな', DateTime(2026, 11, 19, 9));
+    expect(await StudyDays(db).days(), isEmpty);
+
+    await history.saveSentence('日本', DateTime(2026, 11, 21, 9));
+    await history.saveSentence('日本', DateTime(2026, 11, 23, 9));
+    expect(await StudyDays(db).days(), {DateTime(2026, 11, 21), DateTime(2026, 11, 23)});
+  });
 
   test('HIST-01 candidato grava ou soma kanji no histórico', () async {
     // Candidato com dois kanji: cada um entra com contagem 1 e a data.

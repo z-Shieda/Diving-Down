@@ -242,8 +242,8 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Teste: escrever o mesmo kanji em dois dias deixa os dois dias em `StudyDays.days`
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Teste: escrever o mesmo kanji em dois dias deixa os dois dias em `StudyDays.days`
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: integration
 **Gate**: full

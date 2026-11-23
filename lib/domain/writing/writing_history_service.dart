@@ -1,7 +1,8 @@
 import 'package:drift/drift.dart';
 
-import '../../data/database.dart';
+import '../../data/database.dart' hide StudyDays;
 import '../lessons/romaji.dart';
+import '../stats/study_days.dart';
 import 'kanji_dictionary.dart';
 
 /// Um kanji do histórico como a lista mostra (HIST-02).
@@ -35,7 +36,7 @@ class WritingHistoryService {
   final KanjiDictionary _kanji;
 
   /// O usuário tocou o candidato [text]: cada kanji dele (uma vez por toque) ganha +1 e a data [at];
-  /// kana e outros sinais ficam de fora (HIST-01).
+  /// kana e outros sinais ficam de fora (HIST-01). Com kanji, o dia conta como estudado (SEQ-01).
   Future<void> recordCandidate(String text, DateTime at) => _db.transaction(() async {
         final kanji = {
           for (final r in text.runes)
@@ -50,6 +51,7 @@ class WritingHistoryService {
                 .write(WrittenKanjiCompanion(count: Value(row.count + 1), lastWrittenAt: Value(at)));
           }
         }
+        if (kanji.isNotEmpty) await StudyDays(_db).mark(at);
       });
 
   /// Cada kanji uma vez, do mais recente para o mais antigo (HIST-02); com [query], só os que têm o texto
@@ -71,16 +73,20 @@ class WritingHistoryService {
   }
 
   /// Guarda a frase com a data [at]; o mesmo texto só atualiza a data (FRASE-10). Frase vazia não entra.
+  /// O dia conta como estudado (SEQ-01).
   Future<void> saveSentence(String sentence, DateTime at) async {
     final body = sentence.trim();
     if (body.isEmpty) return;
-    await _db.into(_db.writtenSentences).insert(
-          WrittenSentencesCompanion.insert(body: body, savedAt: at),
-          onConflict: DoUpdate(
-            (_) => WrittenSentencesCompanion(savedAt: Value(at)),
-            target: [_db.writtenSentences.body],
-          ),
-        );
+    await _db.transaction(() async {
+      await _db.into(_db.writtenSentences).insert(
+            WrittenSentencesCompanion.insert(body: body, savedAt: at),
+            onConflict: DoUpdate(
+              (_) => WrittenSentencesCompanion(savedAt: Value(at)),
+              target: [_db.writtenSentences.body],
+            ),
+          );
+      await StudyDays(_db).mark(at);
+    });
   }
 
   /// As frases da mais recente para a mais antiga (FRASE-12).
