@@ -99,6 +99,23 @@ class StatsService {
     return byDeck;
   }
 
+  /// Cartões já revisados que vencem em cada dia de hoje a hoje+6; os atrasados contam em hoje e os novos
+  /// ficam de fora (STAT-09, STAT-10).
+  Future<List<int>> forecast({int? deckId}) async {
+    final today = _today;
+    final counts = List.filled(7, 0);
+    for (final (_, schedule) in await _schedules(deckId: deckId)) {
+      final next = schedule.nextDate;
+      if (next == null) continue;
+      final index = next.isBefore(today) ? 0 : _daysBetween(today, next);
+      if (index < 7) counts[index]++;
+    }
+    return counts;
+  }
+
+  static int _daysBetween(DateTime from, DateTime to) =>
+      DateTime.utc(to.year, to.month, to.day).difference(DateTime.utc(from.year, from.month, from.day)).inDays;
+
   /// Deck e agenda de cada cartão, calculada do histórico com `Scheduler.fromHistory` (AD-008).
   Future<List<(int, CardSchedule)>> _schedules({int? deckId}) async {
     final cardsQuery = _db.select(_db.cards);

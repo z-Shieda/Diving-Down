@@ -199,4 +199,116 @@ void main() {
       expect(triple((await service().cardStatesByDeck())[empty]!), (0, 0, 0));
     });
   });
+
+  Future<DateTime?> nextDateOf(int card) async =>
+      Scheduler.fromHistory(await (db.select(db.reviews)..where((r) => r.cardId.equals(card))).get()).nextDate;
+
+  /// Responde [grades] nos dias [offsets] (relativos a hoje).
+  Future<void> answerOn(int card, List<int> offsets, List<Grade> grades) async {
+    for (var i = 0; i < grades.length; i++) {
+      await answer(card, day(offsets[i]), grades[i]);
+    }
+  }
+
+  group('próximos 7 dias', () {
+    test('STAT-09 previsão de 7 dias com atrasados em hoje', () async {
+      final deck = await addDeck();
+      final overdue = await addCard(deck);
+      final dueToday = await addCard(deck);
+      final dueIn6 = await addCard(deck);
+      final dueIn7 = await addCard(deck);
+      final dueTomorrow = await addCard(deck);
+      await addCard(deck); // novo, nunca revisado: fora
+      final practiced = await addCard(deck); // só treino: novo, fora
+      await answer(practiced, day(-1), Grade.good, practice: true);
+
+      await answerOn(overdue, [-5], [Grade.good]);
+      await answerOn(dueToday, [-2], [Grade.good]);
+      await answerOn(dueIn6, [-3, -2], [Grade.easy, Grade.good]);
+      await answerOn(dueIn7, [-2, -1], [Grade.easy, Grade.good]);
+      await answerOn(dueTomorrow, [-1], [Grade.good]);
+
+      // Próximas datas pela agenda da revisão (AD-008).
+      expect(await nextDateOf(overdue), day(-3, 0));
+      expect(await nextDateOf(dueToday), day(0, 0));
+      expect(await nextDateOf(dueIn6), day(6, 0));
+      expect(await nextDateOf(dueIn7), day(7, 0));
+      expect(await nextDateOf(dueTomorrow), day(1, 0));
+
+      expect(await service().forecast(), [2, 1, 0, 0, 0, 0, 1]);
+    });
+
+    test('STAT-10 treino não muda intervalo nem data', () async {
+      final deck = await addDeck();
+      final mature = await addCard(deck);
+      final tomorrow = await addCard(deck);
+      await answerDays(mature, [Grade.easy, Grade.good, Grade.good]); // intervalo 21
+      await answerOn(tomorrow, [-1], [Grade.good]); // vence amanhã
+
+      final statesBefore = triple(await service().cardStates());
+      final forecastBefore = await service().forecast();
+      expect(statesBefore, (0, 1, 1));
+      expect(forecastBefore, [0, 1, 0, 0, 0, 0, 0]);
+
+      // Treinos com "De novo" e "Fácil" hoje não mexem na agenda.
+      await answer(mature, day(0, 9), Grade.again, practice: true);
+      await answer(tomorrow, day(0, 10), Grade.again, practice: true);
+      await answer(tomorrow, day(0, 11), Grade.easy, practice: true);
+
+      expect(triple(await service().cardStates()), statesBefore);
+      expect(await service().forecast(), forecastBefore);
+
+      // A mesma resposta como revisão da agenda muda: o cartão maduro volta a aprender e vence amanhã.
+      await answer(mature, day(0, 12), Grade.again);
+      expect(triple(await service().cardStates()), (0, 2, 0));
+      expect(await service().forecast(), [0, 2, 0, 0, 0, 0, 0]);
+    });
+
+    test('T06 previsão com deck escolhido conta só esse deck', () async {
+      final deckA = await addDeck();
+      final deckB = await addDeck();
+      final a = await addCard(deckA);
+      final b = await addCard(deckB);
+      await answerOn(a, [-5], [Grade.good]); // atrasado
+      await answerOn(b, [-1], [Grade.good]); // amanhã
+
+      expect(await service().forecast(deckId: deckA), [1, 0, 0, 0, 0, 0, 0]);
+      expect(await service().forecast(deckId: deckB), [0, 1, 0, 0, 0, 0, 0]);
+      expect(await service().forecast(), [1, 1, 0, 0, 0, 0, 0]);
+    });
+  });
+
+  test('STAT-11 serviço calcula sem tela', () async {
+    // Dois decks com revisões conhecidas: todos os números da tela saem do serviço.
+    final deckA = await addDeck();
+    final deckB = await addDeck();
+    final a1 = await addCard(deckA);
+    final a2 = await addCard(deckA);
+    final b1 = await addCard(deckB);
+    await addCard(deckB);
+
+    await answerDays(a1, [Grade.easy, Grade.good, Grade.good]); // maduro, vence hoje+20
+    await answer(a2, day(-1), Grade.again); // aprendendo, vence hoje
+    await answer(a2, day(0, 9), Grade.good, practice: true);
+    await answer(b1, day(-1), Grade.good); // aprendendo, vence amanhã
+
+    final all = await service().last30Days();
+    expect([for (final d in all.sublist(26)) (d.total, d.correct)], [(1, 1), (1, 1), (3, 2), (1, 1)]);
+    final sumAll = Answers.sum(all);
+    expect((sumAll.total, sumAll.correct, sumAll.percent), (6, 5, 83));
+    final sumA = Answers.sum(await service().last30Days(deckId: deckA));
+    expect((sumA.total, sumA.correct, sumA.percent), (5, 4, 80));
+    final sumB = Answers.sum(await service().last30Days(deckId: deckB));
+    expect((sumB.total, sumB.correct, sumB.percent), (1, 1, 100));
+
+    expect(triple(await service().cardStates()), (1, 2, 1));
+    expect(triple(await service().cardStates(deckId: deckA)), (0, 1, 1));
+    expect(triple(await service().cardStates(deckId: deckB)), (1, 1, 0));
+    final byDeck = await service().cardStatesByDeck();
+    expect({for (final e in byDeck.entries) e.key: triple(e.value)}, {deckA: (0, 1, 1), deckB: (1, 1, 0)});
+
+    expect(await service().forecast(), [1, 1, 0, 0, 0, 0, 0]);
+    expect(await service().forecast(deckId: deckA), [1, 0, 0, 0, 0, 0, 0]);
+    expect(await service().forecast(deckId: deckB), [0, 1, 0, 0, 0, 0, 0]);
+  });
 }

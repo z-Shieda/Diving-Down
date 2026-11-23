@@ -169,8 +169,8 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes: atrasado conta em hoje; hoje+6 entra e hoje+7 não; cartão novo fora; treino não muda a data; filtro de deck
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes: atrasado conta em hoje; hoje+6 entra e hoje+7 não; cartão novo fora; treino não muda a data; filtro de deck
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: integration
 **Gate**: full
