@@ -117,8 +117,8 @@ O app já fala as palavras (009) e ouve a pronúncia (010), mas não treina ente
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| OUVIR-01 | P1: Rodada de ouvir | Design | Pending |
-| OUVIR-02 | P1: Rodada de ouvir | Design | In Progress |
+| OUVIR-01 | P1: Rodada de ouvir | Design | In Progress |
+| OUVIR-02 | P1: Rodada de ouvir | Design | Done |
 | OUVIR-03 | P1: Rodada de ouvir | Design | Pending |
 | OUVIR-04 | P1: Rodada de ouvir | Design | Pending |
 | OUVIR-05 | P1: Rodada de ouvir | Design | Pending |
@@ -143,7 +143,7 @@ O app já fala as palavras (009) e ouve a pronúncia (010), mas não treina ente
 | EDGE-02 | Edge Cases | Design | Pending |
 | EDGE-03 | Edge Cases | Design | Pending |
 | EDGE-04 | Edge Cases | Design | Pending |
-| EDGE-05 | Edge Cases | Design | Pending |
+| EDGE-05 | Edge Cases | Design | Done |
 
 **Coverage:** 27 total, 0 mapped to tasks, 27 unmapped ⚠️
 

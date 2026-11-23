@@ -95,8 +95,8 @@ T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Testes: 15 elegíveis, 3 na data → 10 sem repetir, os 3 nas primeiras posições; 6 elegíveis → 6; 12 na data → 10 todos da data
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes: 15 elegíveis, 3 na data → 10 sem repetir, os 3 nas primeiras posições; 6 elegíveis → 6; 12 na data → 10 todos da data
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: unit
 **Gate**: quick
