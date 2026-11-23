@@ -260,8 +260,8 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes: padrão desligado e 20:00; valores gravados voltam numa instância nova sobre as mesmas preferências
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes: padrão desligado e 20:00; valores gravados voltam numa instância nova sobre as mesmas preferências
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: unit
 **Gate**: quick

@@ -110,6 +110,39 @@ class WritingSettings extends ChangeNotifier {
   }
 }
 
+/// "Lembrete diário" no Android: ligado e horário, lembrados entre aberturas do app (LEMB-01, LEMB-11).
+class ReminderSettings extends ChangeNotifier {
+  /// Na primeira vez, desligado e às 20:00.
+  ReminderSettings(this._prefs)
+      : _enabled = _prefs.getBool(_enabledKey) ?? false,
+        _time = TimeOfDay(hour: _prefs.getInt(_hourKey) ?? 20, minute: _prefs.getInt(_minuteKey) ?? 0);
+
+  static const _enabledKey = 'reminder_enabled';
+  static const _hourKey = 'reminder_hour';
+  static const _minuteKey = 'reminder_minute';
+
+  final SharedPreferences _prefs;
+  bool _enabled;
+  TimeOfDay _time;
+
+  bool get enabled => _enabled;
+
+  TimeOfDay get time => _time;
+
+  Future<void> setEnabled(bool value) async {
+    _enabled = value;
+    notifyListeners();
+    await _prefs.setBool(_enabledKey, value);
+  }
+
+  Future<void> setTime(TimeOfDay value) async {
+    _time = value;
+    notifyListeners();
+    await _prefs.setInt(_hourKey, value.hour);
+    await _prefs.setInt(_minuteKey, value.minute);
+  }
+}
+
 class SettingsPage extends StatelessWidget {
   const SettingsPage({
     super.key,
