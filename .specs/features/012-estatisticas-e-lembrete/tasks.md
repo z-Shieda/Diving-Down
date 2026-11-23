@@ -278,9 +278,9 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] `flutter build apk --debug` e `flutter build windows --debug` passam
-- [ ] `FakeNotifier` em `test/support/` registra permissão, horários, título e texto
-- [ ] Gate check passes: build gate
+- [x] `flutter build apk --debug` e `flutter build windows --debug` passam
+- [x] `FakeNotifier` em `test/support/` registra permissão, horários, título e texto
+- [x] Gate check passes: build gate
 
 **Tests**: none
 **Gate**: build
