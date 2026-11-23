@@ -187,8 +187,8 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes: não estudado e antes do horário → hoje é o primeiro de 30; estudado → começa amanhã; horário de hoje já passou → começa amanhã; 30 horários em dias seguidos no horário pedido
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes: não estudado e antes do horário → hoje é o primeiro de 30; estudado → começa amanhã; horário de hoje já passou → começa amanhã; 30 horários em dias seguidos no horário pedido
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: unit
 **Gate**: quick
