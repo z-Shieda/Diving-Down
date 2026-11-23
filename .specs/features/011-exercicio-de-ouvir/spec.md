@@ -119,10 +119,10 @@ O app já fala as palavras (009) e ouve a pronúncia (010), mas não treina ente
 | -------------- | ----- | ----- | ------ |
 | OUVIR-01 | P1: Rodada de ouvir | Design | In Progress |
 | OUVIR-02 | P1: Rodada de ouvir | Design | Done |
-| OUVIR-03 | P1: Rodada de ouvir | Design | Pending |
-| OUVIR-04 | P1: Rodada de ouvir | Design | Pending |
-| OUVIR-05 | P1: Rodada de ouvir | Design | Pending |
-| OUVIR-06 | P1: Rodada de ouvir | Design | Pending |
+| OUVIR-03 | P1: Rodada de ouvir | Design | In Progress |
+| OUVIR-04 | P1: Rodada de ouvir | Design | In Progress |
+| OUVIR-05 | P1: Rodada de ouvir | Design | Done |
+| OUVIR-06 | P1: Rodada de ouvir | Design | Done |
 | OUVIR-07 | P1: Rodada de ouvir | Design | Done |
 | OUVIR-08 | P1: Rodada de ouvir | Design | Pending |
 | OUVIR-09 | P1: Rodada de ouvir | Design | Pending |

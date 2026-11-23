@@ -186,8 +186,8 @@ T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Testes com `FakeSpeaker`: 1 fala ao entrar na 2ª palavra, escrita ausente; "Palavra 1 de 10"; 3 toques em "Ouvir de novo" → 3 falas normais; "Ouvir devagar" → fala com `slow: true`; voz falha no meio → aviso da 009 e a rodada segue
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes com `FakeSpeaker`: 1 fala ao entrar na 2ª palavra, escrita ausente; "Palavra 1 de 10"; 3 toques em "Ouvir de novo" → 3 falas normais; "Ouvir devagar" → fala com `slow: true`; voz falha no meio → aviso da 009 e a rodada segue
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick
