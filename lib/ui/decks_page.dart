@@ -232,6 +232,12 @@ class _DecksPageState extends State<DecksPage> {
   Future<void> _speak(Deck deck) => startSpeaking(context, deck,
       db: widget.db, reading: widget.reading, loadCatalog: widget.loadCatalog, random: widget.random);
 
+  /// OUVIR-18: ao voltar, a contagem do dia mostra as revisões gravadas.
+  Future<void> _listen(Deck deck) async {
+    await startListening(context, deck, db: widget.db, random: widget.random, now: widget.now);
+    if (mounted) await _controller.load();
+  }
+
   /// EDIT-05: só apaga depois da confirmação.
   Future<void> _deleteDeck(Deck deck) async {
     final l = AppLocalizations.of(context);
@@ -304,6 +310,13 @@ class _DecksPageState extends State<DecksPage> {
                           icon: const Icon(Icons.mic),
                           tooltip: l.speak,
                           onPressed: () => _speak(deck),
+                        ),
+                      // OUVIR-18: a rodada de ouvir, ao lado da fala.
+                      if (deck.language == DeckLanguage.ja)
+                        IconButton(
+                          icon: const Icon(Icons.headphones),
+                          tooltip: l.listenRound,
+                          onPressed: () => _listen(deck),
                         ),
                       PopupMenuButton<_DeckAction>(
                         onSelected: (action) => switch (action) {

@@ -258,8 +258,8 @@ T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Testes: deck `ja` mostra o botão ao lado de "Falar" e abre a rodada; deck de outra língua não mostra
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes: deck `ja` mostra o botão ao lado de "Falar" e abre a rodada; deck de outra língua não mostra
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick
