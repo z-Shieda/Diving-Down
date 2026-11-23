@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../domain/stats/reminder_sync.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/initial_locale.dart';
 import 'catalog_page.dart';
@@ -111,7 +112,7 @@ class WritingSettings extends ChangeNotifier {
 }
 
 /// "Lembrete diário" no Android: ligado e horário, lembrados entre aberturas do app (LEMB-01, LEMB-11).
-class ReminderSettings extends ChangeNotifier {
+class ReminderSettings extends ChangeNotifier implements ReminderConfig {
   /// Na primeira vez, desligado e às 20:00.
   ReminderSettings(this._prefs)
       : _enabled = _prefs.getBool(_enabledKey) ?? false,
@@ -125,9 +126,16 @@ class ReminderSettings extends ChangeNotifier {
   bool _enabled;
   TimeOfDay _time;
 
+  @override
   bool get enabled => _enabled;
 
   TimeOfDay get time => _time;
+
+  @override
+  int get hour => _time.hour;
+
+  @override
+  int get minute => _time.minute;
 
   Future<void> setEnabled(bool value) async {
     _enabled = value;

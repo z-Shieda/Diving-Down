@@ -297,8 +297,8 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes com `FakeNotifier`: desligado cancela; ligado agenda 30 a partir de hoje; estudado hoje começa amanhã; horário novo troca os horários; título "Diving Down" e texto "Você ainda não estudou japonês hoje."; `Notifier` que lança não derruba `refresh`
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes com `FakeNotifier`: desligado cancela; ligado agenda 30 a partir de hoje; estudado hoje começa amanhã; horário novo troca os horários; título "Diving Down" e texto "Você ainda não estudou japonês hoje."; `Notifier` que lança não derruba `refresh`
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: integration
 **Gate**: full
