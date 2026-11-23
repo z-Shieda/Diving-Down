@@ -142,7 +142,7 @@ O app já fala as palavras (009) e ouve a pronúncia (010), mas não treina ente
 | EDGE-01 | Edge Cases | Design | In Progress |
 | EDGE-02 | Edge Cases | Design | Done |
 | EDGE-03 | Edge Cases | Design | In Progress |
-| EDGE-04 | Edge Cases | Design | Pending |
+| EDGE-04 | Edge Cases | Design | In Progress |
 | EDGE-05 | Edge Cases | Design | Done |
 
 **Coverage:** 27 total, 0 mapped to tasks, 27 unmapped ⚠️

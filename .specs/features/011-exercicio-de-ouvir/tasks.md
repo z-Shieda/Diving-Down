@@ -167,9 +167,9 @@ T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Teste de widget: `showNoVoiceDialog` mostra título e passos do Windows e do Android
-- [ ] Testes da 009 (`listen_buttons_test.dart`) seguem verdes
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Teste de widget: `showNoVoiceDialog` mostra título e passos do Windows e do Android
+- [x] Testes da 009 (`listen_buttons_test.dart`) seguem verdes
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick

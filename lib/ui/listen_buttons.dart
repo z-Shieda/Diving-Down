@@ -5,6 +5,28 @@ import '../domain/speech/speaker.dart';
 import '../l10n/app_localizations.dart';
 import 'speech_scope.dart';
 
+/// VOZ-11, EDGE-04 (011): aviso de voz japonesa ausente, com os passos do
+/// [platform] (padrão `defaultTargetPlatform`).
+Future<void> showNoVoiceDialog(BuildContext context, {TargetPlatform? platform}) {
+  final l10n = AppLocalizations.of(context);
+  final steps = (platform ?? defaultTargetPlatform) == TargetPlatform.windows
+      ? l10n.speechStepsWindows
+      : l10n.speechStepsAndroid;
+  return showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(l10n.speechNoVoiceTitle),
+      content: Text(steps),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(MaterialLocalizations.of(context).okButtonLabel),
+        ),
+      ],
+    ),
+  );
+}
+
 /// Botões "Ouvir" e "Ouvir devagar" de um texto em japonês.
 class ListenButtons extends StatefulWidget {
   const ListenButtons({super.key, required this.text, this.platform, this.showSlow = true, this.style});
@@ -48,25 +70,7 @@ class _ListenButtonsState extends State<ListenButtons> {
     await _showNoVoice();
   }
 
-  Future<void> _showNoVoice() {
-    final l10n = AppLocalizations.of(context);
-    final platform = widget.platform ?? defaultTargetPlatform;
-    final steps =
-        platform == TargetPlatform.windows ? l10n.speechStepsWindows : l10n.speechStepsAndroid;
-    return showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.speechNoVoiceTitle),
-        content: Text(steps),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(MaterialLocalizations.of(context).okButtonLabel),
-          ),
-        ],
-      ),
-    );
-  }
+  Future<void> _showNoVoice() => showNoVoiceDialog(context, platform: widget.platform);
 
   @override
   void dispose() {

@@ -183,4 +183,32 @@ void main() {
     await _pump(tester, speaker, locale: const Locale('en'));
     expect((tip(_normal), tip(_slow)), ('Listen', 'Listen slowly'));
   });
+
+  testWidgets('EDGE-04 showNoVoiceDialog mostra título e passos de cada sistema', (tester) async {
+    for (final (platform, steps, other) in [
+      (TargetPlatform.windows, _windows, _android),
+      (TargetPlatform.android, _android, _windows),
+    ]) {
+      await tester.pumpWidget(_host(
+        FakeSpeaker(),
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showNoVoiceDialog(context, platform: platform),
+            child: const Text('abrir'),
+          ),
+        ),
+      ));
+      await tester.tap(find.text('abrir'));
+      await tester.pumpAndSettle();
+
+      expect(find.descendant(of: find.byType(AlertDialog), matching: find.text(_title)),
+          findsOneWidget);
+      expect(find.text(steps), findsOneWidget);
+      expect(find.text(other), findsNothing);
+
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsNothing);
+    }
+  });
 }
