@@ -164,6 +164,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: C50 (lib/domain/writing)
 - last seen: 2026-11-22T18:11:16Z
 
+### L-026 - Critério que começa com um toque (WHEN toca X) é provado pelo toque ou pelo lançador com banco real, não pela regra pura com a lista montada à mão.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `test/ui` · harmful: 0
+- features: 011-exercicio-de-ouvir
+- evidence: F1/F2 C1,C2 (test/ui)
+- last seen: 2026-11-23T10:28:58Z
+
+### L-027 - Teste de regra renomeado não pode conter, na mesma ordem, as palavras da linha de prova do check, senão a prova casa com o teste errado.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `tasks.md` · harmful: 0
+- features: 011-exercicio-de-ouvir
+- evidence: C2 proof line (tasks.md)
+- last seen: 2026-11-23T10:28:58Z
+
+### L-028 - Toda fala pedida pelo Speaker que o usuário precisa ouvir passa onFailure, inclusive a primeira falada pelo lançador antes de abrir a página.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `lib/ui` · harmful: 0
+- features: 011-exercicio-de-ouvir
+- evidence: F4 EDGE-04 (lib/ui)
+- last seen: 2026-11-23T10:28:59Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

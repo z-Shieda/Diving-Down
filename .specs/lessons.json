@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 26,
+  "next_id": 29,
   "lessons": [
     {
       "id": "L-001",
@@ -454,6 +454,60 @@
       ],
       "created": "2026-11-22T18:11:16Z",
       "last_seen": "2026-11-22T18:11:16Z"
+    },
+    {
+      "id": "L-026",
+      "key": "weak_test::criterio que comeca com um toque when toca x e provado pelo toque ou pelo lancador com banco real nao pela regra pura com a lista montada a mao",
+      "text": "Critério que começa com um toque (WHEN toca X) é provado pelo toque ou pelo lançador com banco real, não pela regra pura com a lista montada à mão.",
+      "signal": "weak_test",
+      "scope": "test/ui",
+      "status": "candidate",
+      "features": [
+        "011-exercicio-de-ouvir"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F1/F2 C1,C2 (test/ui)"
+      ],
+      "created": "2026-11-23T10:28:58Z",
+      "last_seen": "2026-11-23T10:28:58Z"
+    },
+    {
+      "id": "L-027",
+      "key": "weak_test::teste de regra renomeado nao pode conter na mesma ordem as palavras da linha de prova do check senao a prova casa com o teste errado",
+      "text": "Teste de regra renomeado não pode conter, na mesma ordem, as palavras da linha de prova do check, senão a prova casa com o teste errado.",
+      "signal": "weak_test",
+      "scope": "tasks.md",
+      "status": "candidate",
+      "features": [
+        "011-exercicio-de-ouvir"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C2 proof line (tasks.md)"
+      ],
+      "created": "2026-11-23T10:28:58Z",
+      "last_seen": "2026-11-23T10:28:58Z"
+    },
+    {
+      "id": "L-028",
+      "key": "ac_gap::toda fala pedida pelo speaker que o usuario precisa ouvir passa onfailure inclusive a primeira falada pelo lancador antes de abrir a pagina",
+      "text": "Toda fala pedida pelo Speaker que o usuário precisa ouvir passa onFailure, inclusive a primeira falada pelo lançador antes de abrir a página.",
+      "signal": "ac_gap",
+      "scope": "lib/ui",
+      "status": "candidate",
+      "features": [
+        "011-exercicio-de-ouvir"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F4 EDGE-04 (lib/ui)"
+      ],
+      "created": "2026-11-23T10:28:59Z",
+      "last_seen": "2026-11-23T10:28:59Z"
     }
   ]
 }
