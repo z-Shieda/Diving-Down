@@ -205,8 +205,8 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Teste de widget: com `FakeHearer` que ouve, o dia de hoje aparece em `StudyDays.days`; com falha de reconhecimento, não aparece; nenhuma tabela guarda a %
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Teste de widget: com `FakeHearer` que ouve, o dia de hoje aparece em `StudyDays.days`; com falha de reconhecimento, não aparece; nenhuma tabela guarda a %
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick

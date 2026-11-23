@@ -21,6 +21,9 @@ class StudyDays {
       .into(_db.studyDays)
       .insert(StudyDaysCompanion.insert(day: dayOf(at)), mode: InsertMode.insertOrIgnore);
 
+  /// Grava o dia de hoje (fala e ouvir: SEQ-02, SEQ-03).
+  Future<void> markToday() => mark(_now());
+
   /// Revisões e treinos, lições concluídas, quiz de kana, kanji escritos, frases salvas e `study_days`.
   Future<Set<DateTime>> days() async {
     final dates = [

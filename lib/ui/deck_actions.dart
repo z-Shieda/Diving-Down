@@ -4,7 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
-import '../data/database.dart';
+import '../data/database.dart' hide StudyDays;
 import '../domain/anki/anki_collection.dart';
 import '../domain/anki/anki_import_service.dart';
 import '../domain/anki/apkg_reader.dart';
@@ -18,6 +18,7 @@ import '../domain/speech/listening_round.dart';
 import '../domain/speech/speaker.dart';
 import '../domain/speech/speech_text.dart';
 import '../domain/speech/speaking_round.dart';
+import '../domain/stats/study_days.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
 import 'anki_import_page.dart';
@@ -170,6 +171,7 @@ Future<void> startSpeaking(
       deck: deck,
       round: SpeakingRound.start(eligible, random: random, kanji: kanji),
       reading: reading,
+      studyDays: StudyDays(db),
       kanji: kanji,
     ),
   ));

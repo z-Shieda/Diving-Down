@@ -1,9 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' hide Card;
 
-import '../data/database.dart';
+import '../data/database.dart' hide StudyDays;
 import '../domain/catalog/catalog.dart';
 import '../domain/lessons/romaji.dart';
+import '../domain/stats/study_days.dart';
 import '../domain/speech/hearer.dart';
 import '../domain/speech/speaking_round.dart';
 import '../l10n/app_localizations.dart';
@@ -30,6 +31,7 @@ class SpeakingPage extends StatefulWidget {
     required this.deck,
     required this.round,
     required this.reading,
+    required this.studyDays,
     this.kanji = const {},
     this.platform,
   });
@@ -37,6 +39,9 @@ class SpeakingPage extends StatefulWidget {
   final Deck deck;
   final SpeakingRound round;
   final ReadingSettings reading;
+
+  /// Grava o dia estudado ao ouvir uma palavra (SEQ-02); a % não é gravada.
+  final StudyDays studyDays;
 
   /// Kanji do catálogo pelo caractere, para o texto dos botões de ouvir.
   final Map<String, KanjiEntry> kanji;
@@ -90,6 +95,11 @@ class _SpeakingPageState extends State<SpeakingPage> {
           _failure = kind;
       }
     });
+    // SEQ-02: palavra ouvida conta o dia; a % fica só na tela.
+    if (result case Heard(:final alternatives) when alternatives.isNotEmpty) {
+      await widget.studyDays.markToday();
+      if (!mounted) return;
+    }
     final l = AppLocalizations.of(context);
     final windows = (widget.platform ?? defaultTargetPlatform) == TargetPlatform.windows;
     switch (_failure) {

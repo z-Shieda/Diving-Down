@@ -1,17 +1,19 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:diving_down/data/database.dart';
+import 'package:diving_down/data/database.dart' hide StudyDays;
 import 'package:diving_down/domain/card_service.dart';
 import 'package:diving_down/domain/deck_service.dart';
 import 'package:diving_down/domain/review_service.dart';
 import 'package:diving_down/domain/speech/hearer.dart';
 import 'package:diving_down/domain/speech/speaking_round.dart';
+import 'package:diving_down/domain/stats/study_days.dart';
 import 'package:diving_down/l10n/app_localizations.dart';
 import 'package:diving_down/ui/hearer_scope.dart';
 import 'package:diving_down/ui/settings_page.dart';
 import 'package:diving_down/ui/speaking_page.dart';
 import 'package:diving_down/ui/speech_scope.dart';
+import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -66,6 +68,7 @@ Future<void> pumpSpeaking(
   bool showKana = true,
   FakeSpeaker? speaker,
   TargetPlatform platform = TargetPlatform.android,
+  StudyDays? studyDays,
 }) async {
   SharedPreferences.setMockInitialValues({'reading_show_kana': showKana});
   final reading = ReadingSettings(await SharedPreferences.getInstance());
@@ -81,6 +84,7 @@ Future<void> pumpSpeaking(
           deck: deck,
           round: SpeakingRound.start(cards, random: KeepOrder()),
           reading: reading,
+          studyDays: studyDays ?? StudyDays(openDb()),
           platform: platform,
         ),
       ),
@@ -109,6 +113,41 @@ String? resultOf(WidgetTester tester, String front) => tester
     .data;
 
 void main() {
+  // Sem `studyDays`, `pumpSpeaking` abre um banco à parte do deck.
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+
+  testWidgets('SEQ-02 fala grava só o dia', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await japaneseDeck(db, tenWords);
+    final days = StudyDays(db, now: () => DateTime(2026, 11, 23, 10));
+    await pumpSpeaking(tester, deck, cards, FakeHearer([const Heard(['せんせい'])]), studyDays: days);
+    expect(await days.days(), isEmpty);
+
+    await tester.tap(mic);
+    await tester.pumpAndSettle();
+
+    expect(find.text('100%'), findsOneWidget);
+    expect(await days.days(), {DateTime(2026, 11, 23)});
+    // A % não vai para o banco: nenhuma revisão, e o dia é a única coisa gravada.
+    expect(await db.select(db.reviews).get(), isEmpty);
+    expect([for (final row in await db.select(db.studyDays).get()) row.day], [DateTime(2026, 11, 23)]);
+  });
+
+  testWidgets('T08 falha de reconhecimento não grava o dia', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await japaneseDeck(db, tenWords);
+    final days = StudyDays(db, now: () => DateTime(2026, 11, 23, 10));
+    await pumpSpeaking(tester, deck, cards,
+        FakeHearer([const HearFailure(HearFailureKind.noSpeech), const Heard([])]), studyDays: days);
+
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(mic);
+      await tester.pumpAndSettle();
+    }
+
+    expect(await days.days(), isEmpty);
+  });
+
   testWidgets('FALA-06 palavra mostra frente leitura e contador sem o verso', (tester) async {
     final (deck, cards) = await japaneseDeck(openDb(), tenWords);
 
@@ -372,6 +411,7 @@ void main() {
                   deck: deck,
                   round: SpeakingRound.start(cards, random: KeepOrder()),
                   reading: reading,
+                  studyDays: StudyDays(openDb()),
                 ),
               )),
               child: const Text('abrir'),
