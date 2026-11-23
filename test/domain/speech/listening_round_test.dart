@@ -19,7 +19,7 @@ List<Card> cards(int n) => [for (var i = 1; i <= n; i++) card(i)];
 List<int> ids(ListeningRound round) => [for (final c in round.cards) c.id];
 
 void main() {
-  test('OUVIR-01 rodada com até 10 cartões sem repetir', () {
+  test('OUVIR-01 regra: até 10 cartões sem repetir', () {
     final eligible = cards(15);
     // O id 99 está na data, mas não é elegível: não entra.
     final round = ListeningRound.start(eligible, {2, 5, 9, 99}, random: Random(42));
