@@ -260,8 +260,11 @@ Future<void> startListening(
   final first = round.current;
   // Elegível tem texto para falar (FALA-05).
   final text = SpeechText.forCard(language: deck.language, front: first.front, reading: first.reading)!;
-  // A fala é da rodada: a página a para ao sair.
-  final result = await voice.speak(text, slow: false, owner: round);
+  // A fala é da rodada: a página a para ao sair. Erro do mecanismo depois de
+  // começar (VOZ-26) mostra o aviso por cima da rodada.
+  final result = await voice.speak(text, slow: false, owner: round, onFailure: () {
+    if (context.mounted) showNoVoiceDialog(context, platform: platform);
+  });
   if (!context.mounted) return;
   if (result == SpeakResult.noJapaneseVoice) {
     await showNoVoiceDialog(context, platform: platform);

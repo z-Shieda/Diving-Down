@@ -134,4 +134,33 @@ void main() {
     expect(find.text('先生'), findsNothing);
     expect(find.byType(AlertDialog), findsNothing);
   });
+
+  testWidgets('EDGE-04 falha da voz na 1ª palavra mostra o aviso', (tester) async {
+    final db = openDb();
+    final deck = await _deck(db, [
+      ('先生', 'professor', 'せんせい', true),
+      ('水', 'água', 'みず', true),
+    ]);
+    final speaker = FakeSpeaker();
+    await _pumpButton(tester, db, deck, speaker);
+    expect(find.byType(ListeningPage), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+
+    // A 1ª palavra começou (`spoken`) e o mecanismo informa erro depois.
+    speaker.reportFailure();
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: find.byType(AlertDialog), matching: find.text(_title)),
+        findsOneWidget);
+    expect(find.text(_android), findsOneWidget);
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+
+    // A rodada segue: dá para responder a palavra.
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text('Palavra 1 de 2'), findsOneWidget);
+    await tester.tap(find.descendant(of: find.byType(ListeningPage), matching: find.text('professor')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('listen-continue')), findsOneWidget);
+    expect(find.text('先生'), findsOneWidget);
+  });
 }
