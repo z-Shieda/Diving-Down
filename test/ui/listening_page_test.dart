@@ -8,6 +8,7 @@ import 'package:diving_down/domain/speech/listening_round.dart';
 import 'package:diving_down/domain/speech/speaker.dart';
 import 'package:diving_down/l10n/app_localizations.dart';
 import 'package:diving_down/ui/listening_page.dart';
+import 'package:diving_down/ui/speaking_page.dart';
 import 'package:diving_down/ui/speech_scope.dart';
 import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
@@ -65,26 +66,70 @@ Future<ListeningRound> _pump(
   required FakeSpeaker speaker,
   Set<int> due = const {},
   bool firstSpoken = true,
+  bool pushed = false,
 }) async {
   final round = ListeningRound.start(cards, due, random: _KeepOrder());
+  final page = ListeningPage(
+    deck: deck,
+    round: round,
+    reviews: ReviewService(db),
+    firstSpoken: firstSpoken,
+    platform: TargetPlatform.android,
+  );
   await tester.pumpWidget(SpeechScope(
     speaker: speaker,
     child: MaterialApp(
       locale: const Locale('pt'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: ListeningPage(
-        deck: deck,
-        round: round,
-        reviews: ReviewService(db),
-        firstSpoken: firstSpoken,
-        platform: TargetPlatform.android,
-      ),
+      // Com [pushed], a rodada abre por cima de outra tela e dá para voltar.
+      home: pushed
+          ? Builder(
+              builder: (context) => Scaffold(
+                body: TextButton(
+                  onPressed: () =>
+                      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page)),
+                  child: const Text('abrir'),
+                ),
+              ),
+            )
+          : page,
     ),
   ));
   await tester.pumpAndSettle();
+  if (pushed) {
+    await tester.tap(find.text('abrir'));
+    await tester.pumpAndSettle();
+  }
   return round;
 }
+
+/// O botão da opção [option].
+Finder _option(String option) => find.widgetWithText(OutlinedButton, option);
+
+/// A cor do texto do botão da opção [option]; `null` sem marca.
+Color? _color(WidgetTester tester, String option) =>
+    tester.widget<OutlinedButton>(_option(option)).style?.foregroundColor?.resolve({});
+
+/// A cor da borda do botão da opção [option]; `null` sem marca.
+Color? _border(WidgetTester tester, String option) =>
+    tester.widget<OutlinedButton>(_option(option)).style?.side?.resolve({})?.color;
+
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+final _continue = find.byKey(const Key('listen-continue'));
+
+String _shown(WidgetTester tester, String key) => tester.widget<Text>(find.byKey(Key(key))).data!;
+
+/// As revisões gravadas: (cartão, nota, treino).
+Future<List<(int, Grade, bool)>> _reviews(AppDatabase db) async => [
+      for (final r in await db.select(db.reviews).get()) (r.cardId, r.grade, r.isPractice),
+    ];
 
 void main() {
   testWidgets('OUVIR-03 fala a palavra uma vez sem mostrar a escrita', (tester) async {
@@ -97,6 +142,13 @@ void main() {
     expect(speaker.calls.map((c) => (c.text, c.slow)), [('せんせい', false)]);
     expect(find.text('先生'), findsNothing);
     expect(find.text('せんせい'), findsNothing);
+
+    // Ao entrar na 2ª palavra, uma fala dela, ainda sem a escrita.
+    await _tap(tester, _option('professor'));
+    await _tap(tester, _continue);
+    expect(speaker.calls.map((c) => (c.text, c.slow)), [('せんせい', false), ('みず', false)]);
+    expect(find.text('水'), findsNothing);
+    expect(find.text('みず'), findsNothing);
   });
 
   testWidgets('OUVIR-03 regra: a 1ª palavra já falada pelo lançador não repete', (tester) async {
@@ -116,6 +168,11 @@ void main() {
 
     expect(find.text('Palavra 1 de 10'), findsOneWidget);
     expect(find.text('Palavra 2 de 10'), findsNothing);
+
+    await _tap(tester, _option('professor'));
+    await _tap(tester, _continue);
+    expect(find.text('Palavra 2 de 10'), findsOneWidget);
+    expect(find.text('Palavra 1 de 10'), findsNothing);
   });
 
   testWidgets('OUVIR-05 Ouvir de novo sem limite', (tester) async {
@@ -181,5 +238,140 @@ void main() {
       expect(find.widgetWithText(OutlinedButton, option), findsOneWidget);
     }
     expect(find.byType(OutlinedButton), findsNWidgets(4));
+  });
+
+  testWidgets('OUVIR-08 certa em verde e revela a palavra', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await _deck(db);
+    await _pump(tester, db, deck, cards, speaker: FakeSpeaker());
+    expect(find.byKey(const Key('listen-front')), findsNothing);
+    expect(_color(tester, 'professor'), isNull);
+
+    await _tap(tester, _option('professor'));
+
+    expect(_color(tester, 'professor'), speakGreen);
+    expect(_border(tester, 'professor'), speakGreen);
+    for (final other in ['água', 'fogo', 'árvore']) {
+      expect(_color(tester, other), isNull);
+    }
+    expect(_shown(tester, 'listen-front'), '先生');
+    expect(_shown(tester, 'listen-reading'), 'せんせい');
+    expect(_shown(tester, 'listen-back'), 'professor');
+  });
+
+  testWidgets('OUVIR-09 errada em vermelho e certa em verde', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await _deck(db);
+    await _pump(tester, db, deck, cards, speaker: FakeSpeaker());
+
+    await _tap(tester, _option('fogo'));
+
+    expect(_color(tester, 'fogo'), speakRed);
+    expect(_border(tester, 'fogo'), speakRed);
+    expect(_color(tester, 'professor'), speakGreen);
+    expect(_color(tester, 'água'), isNull);
+    expect(_color(tester, 'árvore'), isNull);
+    expect(_shown(tester, 'listen-front'), '先生');
+    expect(_shown(tester, 'listen-reading'), 'せんせい');
+    expect(_shown(tester, 'listen-back'), 'professor');
+  });
+
+  testWidgets('OUVIR-10 ignora outro toque depois de responder', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await _deck(db);
+    await _pump(tester, db, deck, cards, speaker: FakeSpeaker(), due: {cards[0].id});
+
+    await _tap(tester, _option('fogo'));
+    await _tap(tester, _option('professor'));
+    await _tap(tester, _option('água'));
+
+    expect(_color(tester, 'fogo'), speakRed);
+    expect(_color(tester, 'professor'), speakGreen);
+    expect(_color(tester, 'água'), isNull);
+    expect(await _reviews(db), [(cards[0].id, Grade.again, false)]);
+  });
+
+  testWidgets('OUVIR-11 Continuar vai para a próxima', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await _deck(db);
+    await _pump(tester, db, deck, cards, speaker: FakeSpeaker());
+    expect(_continue, findsNothing);
+
+    await _tap(tester, _option('professor'));
+    expect(find.descendant(of: _continue, matching: find.text('Continuar')), findsOneWidget);
+    await _tap(tester, _continue);
+
+    expect(find.text('Palavra 2 de 10'), findsOneWidget);
+    expect(find.byKey(const Key('listen-front')), findsNothing);
+    expect(_continue, findsNothing);
+    // As opções da 2ª palavra, sem marca.
+    for (final option in ['água', 'professor', 'fogo', 'árvore']) {
+      expect(_option(option), findsOneWidget);
+      expect(_color(tester, option), isNull);
+    }
+  });
+
+  testWidgets('OUVIR-13 acerto na data grava Bom', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await _deck(db);
+    await _pump(tester, db, deck, cards, speaker: FakeSpeaker(), due: {cards[0].id});
+
+    await _tap(tester, _option('professor'));
+
+    expect(await _reviews(db), [(cards[0].id, Grade.good, false)]);
+  });
+
+  testWidgets('OUVIR-14 erro na data grava De novo', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await _deck(db);
+    await _pump(tester, db, deck, cards, speaker: FakeSpeaker(), due: {cards[0].id});
+
+    await _tap(tester, _option('água'));
+
+    expect(await _reviews(db), [(cards[0].id, Grade.again, false)]);
+  });
+
+  testWidgets('OUVIR-15 fora da data não grava revisão', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await _deck(db);
+    // Só o 2º cartão está na data: ele vem primeiro; o 1º e o 3º são treino.
+    final round =
+        await _pump(tester, db, deck, cards, speaker: FakeSpeaker(), due: {cards[1].id});
+    expect(round.cards.first.id, cards[1].id);
+
+    await _tap(tester, _option('água'));
+    await _tap(tester, _continue);
+    // Fora da data, um certo e um errado.
+    await _tap(tester, _option('professor'));
+    await _tap(tester, _continue);
+    await _tap(tester, _option('água'));
+
+    expect(await _reviews(db), [(cards[1].id, Grade.good, false)]);
+  });
+
+  testWidgets('OUVIR-16 sair mantém só as respondidas', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await _deck(db);
+    final speaker = FakeSpeaker();
+    await _pump(tester, db, deck, cards,
+        speaker: speaker, due: {for (final c in cards) c.id}, pushed: true);
+
+    await _tap(tester, _option('professor'));
+    await _tap(tester, _continue);
+    await _tap(tester, _option('fogo'));
+    await _tap(tester, _continue);
+    expect(find.text('Palavra 3 de 10'), findsOneWidget);
+    expect(speaker.owner, isNotNull);
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ListeningPage), findsNothing);
+    expect(await _reviews(db), [
+      (cards[0].id, Grade.good, false),
+      (cards[1].id, Grade.again, false),
+    ]);
+    // Sair para a fala da rodada.
+    expect(speaker.owner, isNull);
   });
 }

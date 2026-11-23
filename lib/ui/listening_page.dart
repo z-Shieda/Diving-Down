@@ -8,6 +8,7 @@ import '../domain/speech/speaker.dart';
 import '../domain/speech/speech_text.dart';
 import '../l10n/app_localizations.dart';
 import 'listen_buttons.dart';
+import 'speaking_page.dart';
 import 'speech_scope.dart';
 
 /// Rodada de ouvir de um deck: a voz fala a palavra, o usuário escolhe o
@@ -76,6 +77,23 @@ class _ListeningPageState extends State<ListeningPage> {
     await _noVoice();
   }
 
+  /// OUVIR-08 a OUVIR-10, OUVIR-13 a OUVIR-15: marca a resposta e, para
+  /// cartão na data, grava a revisão na hora (OUVIR-16). Depois de responder,
+  /// outro toque não muda nada.
+  Future<void> _answer(String option) async {
+    final card = widget.round.current;
+    final answer = widget.round.answer(option);
+    if (answer == null) return;
+    setState(() {});
+    if (answer.grade case final grade?) await widget.reviews.record(card.id, grade);
+  }
+
+  /// OUVIR-11: a próxima palavra, falada ao aparecer (OUVIR-03).
+  void _next() {
+    setState(widget.round.next);
+    _speak(slow: false);
+  }
+
   Future<void> _noVoice() => showNoVoiceDialog(context, platform: widget.platform);
 
   @override
@@ -92,6 +110,8 @@ class _ListeningPageState extends State<ListeningPage> {
     final l = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final round = widget.round;
+    final answer = round.currentAnswer;
+    final card = round.current;
     return Scaffold(
       appBar: AppBar(title: Text(l.listenRound)),
       body: ListView(
@@ -100,6 +120,17 @@ class _ListeningPageState extends State<ListeningPage> {
           // OUVIR-04
           Text(l.listenWordOf(round.index + 1, round.total),
               key: const Key('listen-counter'), style: text.labelLarge, textAlign: TextAlign.center),
+          // OUVIR-08, OUVIR-09: a escrita só aparece depois de responder.
+          if (answer != null) ...[
+            const SizedBox(height: 24),
+            Text(card.front,
+                key: const Key('listen-front'), style: text.displayMedium, textAlign: TextAlign.center),
+            if (card.reading case final reading? when reading.trim().isNotEmpty)
+              Text(reading,
+                  key: const Key('listen-reading'), style: text.titleLarge, textAlign: TextAlign.center),
+            Text(card.back,
+                key: const Key('listen-back'), style: text.titleMedium, textAlign: TextAlign.center),
+          ],
           const SizedBox(height: 24),
           Wrap(
             alignment: WrapAlignment.center,
@@ -123,15 +154,38 @@ class _ListeningPageState extends State<ListeningPage> {
           const SizedBox(height: 32),
           // OUVIR-07: as opções de significado.
           for (final (i, option) in round.options.indexed) ...[
-            OutlinedButton(
-              key: ValueKey('listen-option-$i'),
-              onPressed: () {},
-              child: Text(option, textAlign: TextAlign.center),
-            ),
+            _option(i, option, answer),
             const SizedBox(height: 12),
+          ],
+          if (answer != null) ...[
+            const SizedBox(height: 20),
+            FilledButton(
+                key: const Key('listen-continue'), onPressed: _next, child: Text(l.exerciseContinue)),
           ],
         ],
       ),
+    );
+  }
+
+  /// OUVIR-08, OUVIR-09: a certa em verde; a escolhida errada em vermelho.
+  Widget _option(int i, String option, ListeningAnswer? answer) {
+    final color = answer == null
+        ? null
+        : option == answer.correctOption
+            ? speakGreen
+            : option == answer.chosen
+                ? speakRed
+                : null;
+    return OutlinedButton(
+      key: ValueKey('listen-option-$i'),
+      style: color == null
+          ? null
+          : OutlinedButton.styleFrom(
+              foregroundColor: color,
+              side: BorderSide(color: color, width: 2),
+            ),
+      onPressed: () => _answer(option),
+      child: Text(option, textAlign: TextAlign.center),
     );
   }
 }

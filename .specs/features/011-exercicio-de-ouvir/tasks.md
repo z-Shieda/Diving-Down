@@ -204,8 +204,8 @@ T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Testes com banco em memória: certa → verde + escrita/leitura/verso + revisão `good` não-treino; errada → vermelho + certa em verde + revisão `again`; fora da data → nenhuma revisão; segundo toque não muda marca nem grava; sair na 3ª palavra → só as 2 revisões respondidas
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes com banco em memória: certa → verde + escrita/leitura/verso + revisão `good` não-treino; errada → vermelho + certa em verde + revisão `again`; fora da data → nenhuma revisão; segundo toque não muda marca nem grava; sair na 3ª palavra → só as 2 revisões respondidas
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: full
