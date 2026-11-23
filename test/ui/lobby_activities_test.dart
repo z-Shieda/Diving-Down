@@ -182,6 +182,42 @@ void main() {
     });
   });
 
+  testWidgets('OUVIR-19 atalho Ouvir no Windows e no Android', (tester) async {
+    const all = ['Lições', 'Kana', 'Quiz de kana', 'Rodada de fala', 'Escrever', 'Ouvir'];
+    await onBoth(tester, (platform, db) async {
+      await deckWithCards(db, 'Hiragana', 2);
+      await pumpLobby(tester, db);
+      await scrollLobbyTo(tester, activity('Ouvir'));
+
+      // O atalho existe, com o fone, junto dos outros cinco.
+      expect(activity('Ouvir'), findsOneWidget);
+      final tile = find.ancestor(of: activity('Ouvir'), matching: find.byType(InkWell)).first;
+      expect(find.descendant(of: tile, matching: find.byIcon(Icons.headphones_outlined)), findsOneWidget);
+      for (final label in all) {
+        expect(activity(label), findsOneWidget, reason: label);
+      }
+
+      final at = [for (final label in all) tester.getTopLeft(activity(label))];
+      if (platform == TargetPlatform.windows) {
+        // Uma linha só, na ordem, com Ouvir por último.
+        expect({for (final p in at) p.dy}.length, 1);
+        for (var i = 1; i < at.length; i++) {
+          expect(at[i].dx, greaterThan(at[i - 1].dx), reason: all[i]);
+        }
+      } else {
+        // Três linhas de dois: (Lições, Kana), (Quiz, Fala), (Escrever, Ouvir).
+        for (final i in [0, 2, 4]) {
+          expect(at[i].dy, at[i + 1].dy, reason: all[i]);
+          expect(at[i].dx, lessThan(at[i + 1].dx), reason: all[i]);
+        }
+        expect(at[2].dy, greaterThan(at[0].dy));
+        expect(at[4].dy, greaterThan(at[2].dy));
+        expect({at[0].dx, at[2].dx, at[4].dx}.length, 1);
+        expect({at[1].dx, at[3].dx, at[5].dx}.length, 1);
+      }
+    });
+  });
+
   testWidgets('LOBBY-30 sem decks mantém atividades e kanji do dia', (tester) async {
     await onBoth(tester, (platform, db) async {
       await pumpLobby(tester, db);

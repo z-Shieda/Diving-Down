@@ -135,7 +135,7 @@ O app já fala as palavras (009) e ouve a pronúncia (010), mas não treina ente
 | OUVIR-16 | P1: Vale na revisão espaçada | Design | Done |
 | OUVIR-17 | P1: Vale na revisão espaçada | Design | Pending |
 | OUVIR-18 | P1: Entradas da rodada | Design | Done |
-| OUVIR-19 | P1: Entradas da rodada | Design | Pending |
+| OUVIR-19 | P1: Entradas da rodada | Design | Done |
 | OUVIR-20 | P1: Entradas da rodada | Design | Pending |
 | OUVIR-21 | P1: Entradas da rodada | Design | Pending |
 | OUVIR-22 | P1: Entradas da rodada | Design | Done |

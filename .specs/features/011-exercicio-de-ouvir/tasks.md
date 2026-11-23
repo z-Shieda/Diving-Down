@@ -294,9 +294,9 @@ T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Testes: "Ouvir" aparece no Windows e no Android; no Android os 6 atalhos ficam em 3 linhas de 2
-- [ ] Testes do lobby (014) atualizados para 6 atalhos, sem perder o que provam
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes: "Ouvir" aparece no Windows e no Android; no Android os 6 atalhos ficam em 3 linhas de 2
+- [x] Testes do lobby (014) atualizados para 6 atalhos, sem perder o que provam
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick

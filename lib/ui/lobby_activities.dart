@@ -11,8 +11,8 @@ import 'kana_quiz_page.dart';
 import 'kana_quiz_setup_page.dart';
 
 /// Atividades do Início: Lições, Kana, Quiz de kana, Rodada de fala
-/// (LOBBY-20 a LOBBY-22) e Escrever (NAV-02). Duas por linha no celular (2, 2, 1),
-/// todas numa linha no Windows.
+/// (LOBBY-20 a LOBBY-22), Escrever (NAV-02) e Ouvir (OUVIR-19). Duas por linha
+/// no celular (2, 2, 2, OUVIR-21), todas numa linha no Windows.
 class LobbyActivities extends StatelessWidget {
   const LobbyActivities({
     super.key,
@@ -21,6 +21,7 @@ class LobbyActivities extends StatelessWidget {
     required this.onKanaQuiz,
     required this.onSpeak,
     required this.onWriting,
+    this.onListen,
   });
 
   final VoidCallback onLessons;
@@ -31,6 +32,9 @@ class LobbyActivities extends StatelessWidget {
   final VoidCallback? onSpeak;
   final VoidCallback onWriting;
 
+  /// Nulo enquanto os decks carregam, como [onSpeak].
+  final VoidCallback? onListen;
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -40,6 +44,7 @@ class LobbyActivities extends StatelessWidget {
       _Activity(icon: const Icon(Icons.help_outline), label: l.lobbyKanaQuiz, onTap: onKanaQuiz),
       _Activity(icon: const Icon(Icons.mic_none), label: l.lobbySpeakingRound, onTap: onSpeak),
       _Activity(icon: const Icon(Icons.draw_outlined), label: l.writingTitle, onTap: onWriting),
+      _Activity(icon: const Icon(Icons.headphones_outlined), label: l.lobbyListen, onTap: onListen),
     ];
     Widget row(List<Widget> items) => IntrinsicHeight(
           child: Row(
@@ -63,8 +68,7 @@ class LobbyActivities extends StatelessWidget {
                 const SizedBox(height: 8),
                 row(tiles.sublist(2, 4)),
                 const SizedBox(height: 8),
-                // O quinto atalho ocupa meia linha, alinhado aos de cima.
-                row([tiles[4], const SizedBox()]),
+                row(tiles.sublist(4, 6)),
               ],
             ),
     );
