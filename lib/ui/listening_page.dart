@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart' hide Card;
 
-import '../data/database.dart';
+import '../data/database.dart' hide StudyDays;
 import '../domain/review_service.dart';
 import '../domain/speech/listening_round.dart';
 import '../domain/speech/speaker.dart';
 import '../domain/speech/speech_text.dart';
+import '../domain/stats/study_days.dart';
 import '../l10n/app_localizations.dart';
 import 'listen_buttons.dart';
 import 'speaking_page.dart';
@@ -18,6 +19,7 @@ class ListeningPage extends StatefulWidget {
     required this.deck,
     required this.round,
     required this.reviews,
+    required this.studyDays,
     this.firstSpoken = true,
     this.platform,
   });
@@ -27,6 +29,9 @@ class ListeningPage extends StatefulWidget {
 
   /// Grava a resposta dos cartões na data (OUVIR-13, OUVIR-14).
   final ReviewService reviews;
+
+  /// Toda resposta conta o dia estudado, na data ou não (SEQ-03).
+  final StudyDays studyDays;
 
   /// O lançador já falou a 1ª palavra (EDGE-04): a página não repete.
   final bool firstSpoken;
@@ -84,6 +89,7 @@ class _ListeningPageState extends State<ListeningPage> {
     final answer = widget.round.answer(option);
     if (answer == null) return;
     setState(() {});
+    await widget.studyDays.markToday();
     if (answer.grade case final grade?) await widget.reviews.record(card.id, grade);
   }
 

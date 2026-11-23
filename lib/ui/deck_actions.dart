@@ -280,6 +280,7 @@ Future<void> startListening(
       deck: deck,
       round: round,
       reviews: ReviewService(db, now: now),
+      studyDays: StudyDays(db, now: now),
       platform: platform,
     ),
   ));

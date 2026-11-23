@@ -1,11 +1,12 @@
 import 'dart:math';
 
-import 'package:diving_down/data/database.dart';
+import 'package:diving_down/data/database.dart' hide StudyDays;
 import 'package:diving_down/domain/card_service.dart';
 import 'package:diving_down/domain/deck_service.dart';
 import 'package:diving_down/domain/review_service.dart';
 import 'package:diving_down/domain/speech/listening_round.dart';
 import 'package:diving_down/domain/speech/speaker.dart';
+import 'package:diving_down/domain/stats/study_days.dart';
 import 'package:diving_down/l10n/app_localizations.dart';
 import 'package:diving_down/ui/listening_page.dart';
 import 'package:diving_down/ui/speaking_page.dart';
@@ -67,12 +68,14 @@ Future<ListeningRound> _pump(
   Set<int> due = const {},
   bool firstSpoken = true,
   bool pushed = false,
+  StudyDays? studyDays,
 }) async {
   final round = ListeningRound.start(cards, due, random: _KeepOrder());
   final page = ListeningPage(
     deck: deck,
     round: round,
     reviews: ReviewService(db),
+    studyDays: studyDays ?? StudyDays(db),
     firstSpoken: firstSpoken,
     platform: TargetPlatform.android,
   );
@@ -132,6 +135,33 @@ Future<List<(int, Grade, bool)>> _reviews(AppDatabase db) async => [
     ];
 
 void main() {
+  testWidgets('SEQ-03 ouvir fora da data grava o dia sem revisão', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await _deck(db);
+    final days = StudyDays(db, now: () => DateTime(2026, 11, 23, 10));
+    // Nenhum cartão na data: todos são treino.
+    await _pump(tester, db, deck, cards, speaker: FakeSpeaker(), studyDays: days);
+    expect(await days.days(), isEmpty);
+
+    await _tap(tester, _option('professor'));
+
+    expect(await days.days(), {DateTime(2026, 11, 23)});
+    expect(await _reviews(db), isEmpty);
+  });
+
+  testWidgets('T09 resposta errada e na data também grava o dia', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await _deck(db);
+    final days = StudyDays(db, now: () => DateTime(2026, 11, 23, 10));
+    await _pump(tester, db, deck, cards, speaker: FakeSpeaker(), due: {cards[0].id}, studyDays: days);
+
+    await _tap(tester, _option('água'));
+
+    // A revisão usa o relógio real; o dia gravado pela rodada fica em `study_days`.
+    expect([for (final row in await db.select(db.studyDays).get()) row.day], [DateTime(2026, 11, 23)]);
+    expect(await _reviews(db), [(cards[0].id, Grade.again, false)]);
+  });
+
   testWidgets('OUVIR-03 fala a palavra uma vez sem mostrar a escrita', (tester) async {
     final db = openDb();
     final (deck, cards) = await _deck(db);

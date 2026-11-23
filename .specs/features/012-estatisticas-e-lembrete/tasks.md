@@ -223,9 +223,9 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Teste de widget: responder um cartão fora da data grava o dia e nenhuma revisão
-- [ ] Testes da 011 seguem verdes
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Teste de widget: responder um cartão fora da data grava o dia e nenhuma revisão
+- [x] Testes da 011 seguem verdes
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick
