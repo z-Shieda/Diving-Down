@@ -374,4 +374,30 @@ void main() {
     // Sair para a fala da rodada.
     expect(speaker.owner, isNull);
   });
+
+  testWidgets('OUVIR-12 resultado com acertos e erradas', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await _deck(db, _words.take(3).toList());
+    final speaker = FakeSpeaker();
+    await _pump(tester, db, deck, cards, speaker: speaker);
+    expect(find.text('Palavra 1 de 3'), findsOneWidget);
+
+    await _tap(tester, _option('professor'));
+    await _tap(tester, _continue);
+    await _tap(tester, _option('professor')); // errada: a certa é "água"
+    await _tap(tester, _continue);
+    await _tap(tester, _option('fogo'));
+    await _tap(tester, _continue);
+
+    expect(find.text('2 de 3 acertos'), findsOneWidget);
+    expect(find.text('Palavras erradas'), findsOneWidget);
+    final wrong = find.byKey(ValueKey('listen-wrong-${cards[1].id}'));
+    expect(find.descendant(of: wrong, matching: find.text('水')), findsOneWidget);
+    expect(find.descendant(of: wrong, matching: find.text('água')), findsOneWidget);
+    expect(find.byType(ListTile), findsOneWidget);
+    expect(find.text('先生'), findsNothing);
+    expect(find.text('火'), findsNothing);
+    // O fim não fala nada além das palavras 2 e 3.
+    expect(speaker.calls.map((c) => c.text), ['みず', 'ひ']);
+  });
 }

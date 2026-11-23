@@ -110,6 +110,7 @@ class _ListeningPageState extends State<ListeningPage> {
     final l = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final round = widget.round;
+    if (round.finished) return _result(l, text);
     final answer = round.currentAnswer;
     final card = round.current;
     return Scaffold(
@@ -162,6 +163,34 @@ class _ListeningPageState extends State<ListeningPage> {
             FilledButton(
                 key: const Key('listen-continue'), onPressed: _next, child: Text(l.exerciseContinue)),
           ],
+        ],
+      ),
+    );
+  }
+
+  /// OUVIR-12: "N de T acertos" e as palavras erradas com o significado.
+  Widget _result(AppLocalizations l, TextTheme text) {
+    final round = widget.round;
+    final wrong = round.wrongCards;
+    return Scaffold(
+      appBar: AppBar(title: Text(l.listenRound)),
+      body: ListView(
+        padding: const EdgeInsets.all(24),
+        children: [
+          Text(l.listenScore(round.correctCount, round.total),
+              key: const Key('listen-score'), style: text.headlineMedium, textAlign: TextAlign.center),
+          if (wrong.isNotEmpty) ...[
+            const SizedBox(height: 24),
+            Text(l.listenWrongWords, style: text.titleMedium),
+            for (final card in wrong)
+              ListTile(
+                key: ValueKey('listen-wrong-${card.id}'),
+                title: Text(card.front, style: text.titleLarge),
+                subtitle: Text(card.back),
+              ),
+          ],
+          const SizedBox(height: 24),
+          FilledButton(onPressed: () => Navigator.of(context).pop(), child: Text(l.done)),
         ],
       ),
     );

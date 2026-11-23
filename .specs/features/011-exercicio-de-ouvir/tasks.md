@@ -222,8 +222,8 @@ T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Teste: rodada de 3 com 2 certas e 1 errada → "2 de 3 acertos" e a errada com o verso
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Teste: rodada de 3 com 2 certas e 1 errada → "2 de 3 acertos" e a errada com o verso
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick

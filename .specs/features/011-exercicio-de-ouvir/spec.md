@@ -128,7 +128,7 @@ O app já fala as palavras (009) e ouve a pronúncia (010), mas não treina ente
 | OUVIR-09 | P1: Rodada de ouvir | Design | Done |
 | OUVIR-10 | P1: Rodada de ouvir | Design | Done |
 | OUVIR-11 | P1: Rodada de ouvir | Design | Done |
-| OUVIR-12 | P1: Rodada de ouvir | Design | In Progress |
+| OUVIR-12 | P1: Rodada de ouvir | Design | Done |
 | OUVIR-13 | P1: Vale na revisão espaçada | Design | Done |
 | OUVIR-14 | P1: Vale na revisão espaçada | Design | Done |
 | OUVIR-15 | P1: Vale na revisão espaçada | Design | Done |
