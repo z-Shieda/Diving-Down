@@ -113,8 +113,8 @@ T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Testes: 4 opções distintas com o verso certo; verso repetido não duplica opção; 3 versos diferentes → 3 opções; 2 → 2; 1 verso → `hasEnoughMeanings` falso
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes: 4 opções distintas com o verso certo; verso repetido não duplica opção; 3 versos diferentes → 3 opções; 2 → 2; 1 verso → `hasEnoughMeanings` falso
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: unit
 **Gate**: quick

@@ -73,4 +73,68 @@ void main() {
       expect(ids(round).first, 1); // o da data primeiro
     }
   });
+
+  test('OUVIR-07 quatro opções com o verso certo', () {
+    final eligible = cards(15);
+    final backs = {for (final c in eligible) c.back};
+    for (var seed = 0; seed < 20; seed++) {
+      final round = ListeningRound.start(eligible, {1, 2}, random: Random(seed));
+      final options = round.options;
+      expect(options, hasLength(4));
+      expect(options.toSet(), hasLength(4)); // 4 versos diferentes
+      expect(options, contains(round.current.back));
+      expect(backs, containsAll(options)); // versos de cartões do deck
+    }
+
+    // Ordem sorteada: a certa não fica sempre no mesmo lugar.
+    final positions = {
+      for (var seed = 0; seed < 20; seed++)
+        for (final r in [ListeningRound.start(eligible, const {}, random: Random(seed))])
+          r.options.indexOf(r.current.back),
+    };
+    expect(positions.length, greaterThan(1));
+
+    // As erradas vêm dos outros elegíveis do deck, não só dos 10 da rodada.
+    final outside = <String>{};
+    for (var seed = 0; seed < 20; seed++) {
+      final r = ListeningRound.start(eligible, const {}, random: Random(seed));
+      final inRound = {for (final c in r.cards) c.back};
+      outside.addAll(r.options.where((o) => !inRound.contains(o)));
+    }
+    expect(outside, isNotEmpty);
+
+    // Verso repetido em outro cartão não vira opção duplicada nem segunda certa.
+    final twins = [card(1, back: 'gato'), card(2, back: 'gato'), card(3), card(4), card(5), card(6)];
+    final currents = <int>{};
+    for (var seed = 0; seed < 30; seed++) {
+      final r = ListeningRound.start(twins, const {}, random: Random(seed));
+      currents.add(r.current.id);
+      expect(r.options, hasLength(4));
+      expect(r.options.toSet(), hasLength(4));
+      expect(r.options.where((o) => o == r.current.back), hasLength(1));
+    }
+    expect(currents, containsAll([1, 2])); // os gêmeos foram a palavra atual
+  });
+
+  test('EDGE-02 menos de 4 versos mostra os que existem', () {
+    // 3 versos diferentes em 5 cartões → 3 opções.
+    final three = [card(1, back: 'a'), card(2, back: 'b'), card(3, back: 'c'), card(4, back: 'a'), card(5, back: 'b')];
+    for (var seed = 0; seed < 10; seed++) {
+      expect(ListeningRound.start(three, const {}, random: Random(seed)).options, unorderedEquals(['a', 'b', 'c']));
+    }
+
+    // 2 versos diferentes → 2 opções.
+    final two = [card(1, back: 'a'), card(2, back: 'b'), card(3, back: 'a')];
+    for (var seed = 0; seed < 10; seed++) {
+      expect(ListeningRound.start(two, const {}, random: Random(seed)).options, unorderedEquals(['a', 'b']));
+    }
+    expect(ListeningRound.hasEnoughMeanings(two), isTrue);
+  });
+
+  test('EDGE-03 regra: um só verso não basta', () {
+    expect(ListeningRound.hasEnoughMeanings([card(1, back: 'a'), card(2, back: 'a'), card(3, back: 'a')]), isFalse);
+    expect(ListeningRound.hasEnoughMeanings([card(1)]), isFalse);
+    expect(ListeningRound.hasEnoughMeanings(const []), isFalse);
+    expect(ListeningRound.hasEnoughMeanings([card(1, back: 'a'), card(2, back: 'b')]), isTrue);
+  });
 }
