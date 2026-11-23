@@ -21,6 +21,7 @@ void main() {
       ('listenWrongWords', pt.listenWrongWords, en.listenWrongWords),
       ('listenNoEligible', pt.listenNoEligible, en.listenNoEligible),
       ('listenNeedMeanings', pt.listenNeedMeanings, en.listenNeedMeanings),
+      ('lobbyNoJapaneseDeckListen', pt.lobbyNoJapaneseDeckListen, en.lobbyNoJapaneseDeckListen),
     ];
 
     expect([for (final t in texts) (t.$1, t.$2)], [
@@ -34,6 +35,7 @@ void main() {
       ('listenWrongWords', 'Palavras erradas'),
       ('listenNoEligible', 'Este deck não tem palavras para ouvir.'),
       ('listenNeedMeanings', 'Este deck precisa de pelo menos 2 significados diferentes.'),
+      ('lobbyNoJapaneseDeckListen', 'Crie ou importe um deck em japonês para usar a rodada de ouvir.'),
     ]);
     expect([for (final t in texts) (t.$1, t.$3)], [
       ('listenRound', 'Listening round'),
@@ -46,6 +48,7 @@ void main() {
       ('listenWrongWords', 'Wrong words'),
       ('listenNoEligible', 'This deck has no words to listen to.'),
       ('listenNeedMeanings', 'This deck needs at least 2 different meanings.'),
+      ('lobbyNoJapaneseDeckListen', 'Create or import a Japanese deck to use the listening round.'),
     ]);
     for (final t in texts) {
       expect(t.$2, isNot(t.$3), reason: t.$1);
