@@ -137,4 +137,90 @@ void main() {
     expect(ListeningRound.hasEnoughMeanings(const []), isFalse);
     expect(ListeningRound.hasEnoughMeanings([card(1, back: 'a'), card(2, back: 'b')]), isTrue);
   });
+
+  String wrongOf(ListeningRound r) => r.options.firstWhere((o) => o != r.current.back);
+
+  test('OUVIR-13 regra: acerto na data dá good', () {
+    final round = ListeningRound.start(cards(6), {3}, random: Random(42));
+    expect(round.current.id, 3);
+    final answer = round.answer('significado 3')!;
+    expect(answer.correct, isTrue);
+    expect(answer.chosen, 'significado 3');
+    expect(answer.correctOption, 'significado 3');
+    expect(answer.grade, Grade.good);
+    expect(round.currentAnswer, same(answer));
+  });
+
+  test('OUVIR-14 regra: erro na data dá again', () {
+    final round = ListeningRound.start(cards(6), {3}, random: Random(42));
+    final wrong = wrongOf(round);
+    final answer = round.answer(wrong)!;
+    expect(answer.correct, isFalse);
+    expect(answer.chosen, wrong);
+    expect(answer.correctOption, 'significado 3');
+    expect(answer.grade, Grade.again);
+  });
+
+  test('OUVIR-15 regra: fora da data não dá nota', () {
+    final round = ListeningRound.start(cards(6), {3}, random: Random(42));
+    round.answer(round.current.back);
+    round.next();
+    expect(round.current.id, isNot(3));
+    final right = round.answer(round.current.back)!;
+    expect(right.correct, isTrue);
+    expect(right.grade, isNull);
+    round.next();
+    final wrong = round.answer(wrongOf(round))!;
+    expect(wrong.correct, isFalse);
+    expect(wrong.grade, isNull);
+  });
+
+  test('OUVIR-10 regra: segunda resposta é ignorada', () {
+    final round = ListeningRound.start(cards(6), {3}, random: Random(42));
+    final first = round.answer(wrongOf(round))!;
+    expect(round.answer(round.current.back), isNull);
+    expect(round.answer(wrongOf(round)), isNull);
+    expect(round.currentAnswer, same(first));
+    expect(round.correctCount, 0);
+    expect(round.wrongCards.map((c) => c.id), [3]);
+  });
+
+  test('OUVIR-11 regra: next só avança depois de responder', () {
+    final round = ListeningRound.start(cards(3), const {}, random: Random(42));
+    final first = round.current;
+    round.next(); // sem resposta: não avança
+    expect(round.index, 0);
+    expect(round.current, first);
+    expect(round.currentAnswer, isNull);
+
+    round.answer(round.current.back);
+    round.next();
+    expect(round.index, 1);
+    expect(round.current, round.cards[1]);
+    expect(round.currentAnswer, isNull); // a nova palavra ainda sem resposta
+    expect(round.options, contains(round.current.back));
+  });
+
+  test('OUVIR-12 regra: acertos e erradas no fim', () {
+    final round = ListeningRound.start(cards(3), const {}, random: Random(42));
+    final missed = round.cards[1];
+    round.answer(round.current.back);
+    round.next();
+    round.answer(wrongOf(round));
+    round.next();
+    round.answer(round.current.back);
+    expect(round.finished, isFalse);
+    round.next();
+
+    expect(round.finished, isTrue);
+    expect(round.index, 3);
+    expect(round.total, 3);
+    expect(round.correctCount, 2);
+    expect(round.wrongCards, [missed]);
+    expect(round.currentAnswer, isNull);
+    expect(round.answer('significado 1'), isNull); // depois do fim, nada muda
+    round.next();
+    expect(round.index, 3);
+    expect(round.correctCount, 2);
+  });
 }

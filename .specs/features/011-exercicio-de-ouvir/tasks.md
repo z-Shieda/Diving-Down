@@ -131,8 +131,8 @@ T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [ ] Testes: certo na data → `Grade.good`; errado na data → `Grade.again`; fora da data → `grade` nulo; segunda resposta → `null` e não muda a contagem; `next` sem resposta não avança; contagem e lista de erradas no fim
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes: certo na data → `Grade.good`; errado na data → `Grade.again`; fora da data → `grade` nulo; segunda resposta → `null` e não muda a contagem; `next` sem resposta não avança; contagem e lista de erradas no fim
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: unit
 **Gate**: quick

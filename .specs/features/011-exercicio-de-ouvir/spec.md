@@ -126,11 +126,11 @@ O app já fala as palavras (009) e ouve a pronúncia (010), mas não treina ente
 | OUVIR-07 | P1: Rodada de ouvir | Design | Done |
 | OUVIR-08 | P1: Rodada de ouvir | Design | Pending |
 | OUVIR-09 | P1: Rodada de ouvir | Design | Pending |
-| OUVIR-10 | P1: Rodada de ouvir | Design | Pending |
-| OUVIR-11 | P1: Rodada de ouvir | Design | Pending |
-| OUVIR-12 | P1: Rodada de ouvir | Design | Pending |
-| OUVIR-13 | P1: Vale na revisão espaçada | Design | Pending |
-| OUVIR-14 | P1: Vale na revisão espaçada | Design | Pending |
+| OUVIR-10 | P1: Rodada de ouvir | Design | In Progress |
+| OUVIR-11 | P1: Rodada de ouvir | Design | In Progress |
+| OUVIR-12 | P1: Rodada de ouvir | Design | In Progress |
+| OUVIR-13 | P1: Vale na revisão espaçada | Design | In Progress |
+| OUVIR-14 | P1: Vale na revisão espaçada | Design | In Progress |
 | OUVIR-15 | P1: Vale na revisão espaçada | Design | In Progress |
 | OUVIR-16 | P1: Vale na revisão espaçada | Design | Pending |
 | OUVIR-17 | P1: Vale na revisão espaçada | Design | Pending |
