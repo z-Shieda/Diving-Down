@@ -115,8 +115,8 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes: termina hoje; termina ontem sem hoje; sem hoje nem ontem = 0; recorde maior que a atual; buraco de um dia quebra; virada de mês e de ano; conjunto vazio = 0 e 0
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes: termina hoje; termina ontem sem hoje; sem hoje nem ontem = 0; recorde maior que a atual; buraco de um dia quebra; virada de mês e de ano; conjunto vazio = 0 e 0
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: unit
 **Gate**: quick
