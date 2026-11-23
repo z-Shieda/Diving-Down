@@ -1,7 +1,8 @@
 # 012 Estatísticas e lembrete Design
 
 **Spec**: `.specs/features/012-estatisticas-e-lembrete/spec.md`
-**Status**: Draft
+**Status**: Approved
+**Approved**: 2026-11-23 -
 
 ---
 
