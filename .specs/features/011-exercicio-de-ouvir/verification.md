@@ -1,0 +1,48 @@
+# 011 Exercício de ouvir verification
+
+**Verdict**: FAIL
+**Proofs**: `proofs.md` at 1ca27fd (HEAD 58a4f7a; depois só commits de docs)
+**Verifier**: independent sub-agent (author != verifier)
+
+## Checks
+
+| Check | Test | Holds |
+| --- | --- | --- |
+| C1 | `test/domain/speech/listening_round_test.dart` `OUVIR-01 rodada com até 10 cartões sem repetir` | parcial - prova 10 sem repetir e só elegíveis na regra pura, com a lista de elegíveis montada pelo teste; não toca "Rodada de ouvir" nem prova que o lançador usa só cartões elegíveis daquele deck com mais de 10 (ver F1) |
+| C2 | `test/domain/speech/listening_round_test.dart` `OUVIR-02 cartões na data primeiro e completa até 10` | parcial - a ordem (3 da data nas 3 primeiras, 7 de fora, sorteio dos dois grupos, 12 na data → 10 da data) está bem presa na regra; mas a ligação lançador → `dueCardIds` → `start` não é provada por este teste: trocar `due` por `const {}` no `startListening` deixa C2 verde (só C17 cai) (ver F2) |
+| C3 | `test/ui/listening_page_test.dart` `OUVIR-03 fala a palavra uma vez sem mostrar a escrita` | sim - lista exata de falas `[('せんせい', false)]` e depois `[…, ('みず', false)]`, frente e leitura ausentes; a 1ª palavra no caminho real (lançador, `firstSpoken: true`) é coberta por `OUVIR-01 lançador abre a rodada com a 1ª palavra falada uma vez` |
+| C4 | `test/ui/listening_page_test.dart` `OUVIR-04 mostra Palavra N de T` | sim - "Palavra 1 de 10", depois "Palavra 2 de 10" e a anterior some |
+| C5 | `test/ui/listening_page_test.dart` `OUVIR-05 Ouvir de novo sem limite` | sim - 3 toques → 3 falas normais iguais, escrita ainda escondida |
+| C6 | `test/ui/listening_page_test.dart` `OUVIR-06 Ouvir devagar fala lento` | sim - uma fala `slow: true`; a taxa 0,5 do `slow` é da 009 (`SpeechRates`) |
+| C7 | `test/domain/speech/listening_round_test.dart` `OUVIR-07 quatro opções com o verso certo` | sim - 4 opções distintas com o verso certo em 20 sementes, posição da certa varia, erradas vêm também de fora da rodada, verso gêmeo não duplica; a tela mostra 4 `OutlinedButton` (`OUVIR-07 regra: as opções aparecem como botões`) |
+| C8 | `test/ui/listening_page_test.dart` `OUVIR-08 certa em verde e revela a palavra` | sim - texto e borda `speakGreen` na certa, outras sem cor, frente/leitura/verso com valores exatos |
+| C9 | `test/ui/listening_page_test.dart` `OUVIR-09 errada em vermelho e certa em verde` | sim - errada `speakRed` (texto e borda), certa `speakGreen`, as duas restantes sem cor, palavra revelada |
+| C10 | `test/ui/listening_page_test.dart` `OUVIR-10 ignora outro toque depois de responder` | sim - dois toques depois da resposta não mudam as cores e o banco tem exatamente uma revisão `again` |
+| C11 | `test/ui/listening_page_test.dart` `OUVIR-11 Continuar vai para a próxima` | sim - "Continuar" só aparece depois de responder; tocar leva a "Palavra 2 de 10" com opções sem marca e escrita escondida |
+| C12 | `test/ui/listening_page_test.dart` `OUVIR-12 resultado com acertos e erradas` | sim - "2 de 3 acertos", "Palavras erradas", um `ListTile` só, o da errada com 水 e "água" |
+| C13 | `test/ui/listening_page_test.dart` `OUVIR-13 acerto na data grava Bom` | sim - linha real em `reviews`: `(id, Grade.good, isPractice false)` e nada mais |
+| C14 | `test/ui/listening_page_test.dart` `OUVIR-14 erro na data grava De novo` | sim - linha real `(id, Grade.again, false)` e nada mais |
+| C15 | `test/ui/listening_page_test.dart` `OUVIR-15 fora da data não grava revisão` | sim - certo e errado fora da data e o banco só tem a revisão do cartão na data; cartão só com treino fica fora de `dueCardIds` (`OUVIR-02 regra: dueCardIds só traz os cartões na data do deck`) |
+| C16 | `test/ui/listening_page_test.dart` `OUVIR-16 sair mantém só as respondidas` | sim - 10 na data, responde 2, sai pelo `BackButton` na 3ª: banco com exatamente as 2 revisões e a fala parada |
+| C17 | `test/ui/listening_lobby_test.dart` `OUVIR-17 revisão da rodada conta no Início` | sim - pelo atalho real, nos dois sistemas: total "2" → "1" e barra 0 → 0,5 sem trocar de aba; também é o único teste que cai se o lançador não passar os cartões na data |
+| C18 | `test/ui/listening_decks_test.dart` `OUVIR-18 deck japonês mostra Rodada de ouvir` | sim - mesma linha, logo à direita de "Falar", ordem exata dos ícones, ausente em `en`/`pt`, e o toque abre a rodada do deck |
+| C19 | `test/ui/lobby_activities_test.dart` `OUVIR-19 atalho Ouvir no Windows e no Android` | sim - "Ouvir" com `headphones_outlined` nos dois sistemas; Windows numa linha, Android 3×2 em colunas alinhadas |
+| C20 | `test/ui/listening_lobby_test.dart` `OUVIR-20 atalho Ouvir pede o deck e abre a rodada` | sim - diálogo "Escolha o deck" só com os 2 decks `ja`, escolhe "Kanji" e cai na rodada dele ("Palavra 1 de 2") |
+| C21 | `test/ui/listening_lobby_test.dart` `OUVIR-21 celular 3 linhas de 2 e Meus decks sem rolar` | sim - 390×844, pares na mesma altura, rolagem em 0, "Meus decks" acima da `NavigationBar` e abaixo do atalho "Ouvir" |
+| C22 | `test/l10n/listening_l10n_test.dart` `OUVIR-22 textos da rodada em pt e en` | parcial - 10 chaves valor a valor em pt e en; o texto novo `lobbyNoJapaneseDeckListen` fica fora deste teste (está em outro teste, `OUVIR-20 aviso sem deck japonês…`, que nenhuma prova seleciona) (ver F3) |
+| C23 | `test/ui/listening_launcher_test.dart` `EDGE-01 deck sem palavras para ouvir` | sim - deck com cartão japonês nunca revisado e cartão só romaji: mensagem exata, sem página, nenhuma fala |
+| C24 | `test/domain/speech/listening_round_test.dart` `EDGE-02 menos de 4 versos mostra os que existem` | sim - 3 versos → exatamente `{a,b,c}`, 2 → `{a,b}`, em 10 sementes cada |
+| C25 | `test/ui/listening_launcher_test.dart` `EDGE-03 deck com um só significado` | sim - dois elegíveis "professor" e um não elegível "água": mensagem exata, sem página, nenhuma fala (separa elegível de todos) |
+| C26 | `test/ui/listening_launcher_test.dart` `EDGE-04 sem voz japonesa não abre` | sim - diálogo da 009 com título e passos do Android; depois do OK, nenhuma `ListeningPage` |
+| C27 | `test/domain/speech/listening_round_test.dart` `EDGE-05 menos de 10 usa todos` | sim - 2, 6 e 9 elegíveis → total igual e todos os ids, o da data primeiro; o lançador real com 4 elegíveis mostra "Palavra 1 de 4" |
+
+Exemplos próprios rodados a HEAD (teste descartável, removido): pelo `startListening` com banco real e idioma `en` - deck com 14 elegíveis (3 na data, 2 só com revisão de treino, 9 fora da data) e outro deck `ja` com 5 cartões na data: rodada de 10, os 3 da data nas 3 primeiras, nenhum cartão nem opção do outro deck, "Word 1 of 10", responder tudo grava exatamente 3 revisões (só as da data) e mostra "10 of 10 correct"; sair antes da 1ª resposta não grava nada; deck com versos repetidos (猫/ねこ = "gato", 犬 = "cão") → 2 opções por palavra, errar as 3 → "0 de 3 acertos" e 3 revisões `again`. Todos passaram. Mutação (restaurada): `startListening` com `due` = `const {}` → C1, C2, C18, C20, C21, C23-C27 seguem verdes; só C17 cai.
+
+## Findings
+
+| Finding | Check | Evidence | Severity | Fix | Closed |
+| --- | --- | --- | --- | --- | --- |
+| F1 - A prova de C1 não passa pelo toque em "Rodada de ouvir" nem pelo lançador | C1 (OUVIR-01) | O critério é "WHEN toca 'Rodada de ouvir' nas ações de um deck THEN abre a rodada com até 10 cartões elegíveis desse deck, sem repetir". O teste da prova chama `ListeningRound.start(cards(15), …)` com a lista pronta. Cenário que passaria verde: `startListening` buscar elegíveis sem filtrar pelo deck (ou sem `speakableCards`) ou passar `size` errado - C1 não cai; os testes de lançador existentes usam um deck só e ≤ 4 elegíveis | Minor | Trocar a prova de C1 por um teste de widget que toca o botão (ou chama `startListening`) num deck com 12+ elegíveis e outro deck `ja` ao lado, e confere `round.total == 10`, ids únicos e todos `deckId` do deck tocado | |
+| F2 - A ligação lançador → cartões na data não é provada por C2 | C2 (OUVIR-02) | Mutação a HEAD: `ListeningRound.start(eligible, const <int>{}, …)` em `lib/ui/deck_actions.dart` deixa a prova de C2 verde (é teste de regra pura com `dueIds` passados à mão); só `OUVIR-17 revisão da rodada conta no Início` cai, e ele não confere a ordem | Minor | Acrescentar à prova de C2 (ou trocar por) um teste com banco real e `now` fixo via `startListening`: 3 cartões vencidos entre 12+ elegíveis → os 3 nas 3 primeiras posições da `round` aberta | |
+| F3 - Texto novo fora da prova de C22 | C22 (OUVIR-22) | `lobbyNoJapaneseDeckListen` é texto novo da 011 (aviso do atalho "Ouvir"), mas a prova seleciona só `OUVIR-22 textos da rodada em pt e en`, que não o lista; a chave é conferida em `OUVIR-20 aviso sem deck japonês…`, que nenhuma prova seleciona. Cenário: deixar o valor `en` dessa chave igual ao português e C22 segue verde | Minor | Incluir `lobbyNoJapaneseDeckListen` (pt e en, valor a valor) no teste `OUVIR-22 textos da rodada em pt e en` | |
+| F4 - Falha assíncrona da voz na 1ª palavra não avisa | design (Error Handling: "Voz falha no meio da rodada (`failed` / `onFailure`) → página mostra o mesmo aviso") | `startListening` fala a 1ª palavra com `owner: round` e sem `onFailure` (`lib/ui/deck_actions.dart`); se o mecanismo devolve `spoken` e depois informa erro (VOZ-26), `SpeechOwnership` chama um `_onFailure` nulo: nenhum aviso, o usuário fica numa palavra que não ouviu. Nas palavras seguintes a página passa `onFailure` e avisa | Minor | Passar ao `speak` do lançador um `onFailure` que a página consiga mostrar (por exemplo, a página registra o aviso pendente ao montar), com teste de widget usando um `FakeSpeaker` que dispara a falha depois de `spoken` | |
