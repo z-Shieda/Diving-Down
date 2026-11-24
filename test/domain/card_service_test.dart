@@ -1,4 +1,5 @@
 import 'package:diving_down/data/database.dart';
+import 'package:diving_down/domain/catalog/catalog.dart';
 import 'package:diving_down/domain/card_service.dart';
 import 'package:diving_down/domain/deck_service.dart';
 import 'package:diving_down/domain/review_service.dart';
@@ -134,5 +135,46 @@ void main() {
     final speakable = await cards.speakableCards(deck.id);
     expect(speakable.map((c) => c.id), [practiced.id, reviewed.id]);
     expect(speakable.map((c) => c.id), isNot(contains(notReviewed.id)));
+  });
+
+  test('DIG-02 só cartões revisados com kanji e leitura em kana', () async {
+    final reviews = ReviewService(db);
+    Future<Card> reviewed(int deckId, String front, String? reading) async {
+      final c = await cards.add(deckId, front, 'significado', reading);
+      await reviews.record(c.id, Grade.good);
+      return c;
+    }
+
+    final kyou = await reviewed(deck.id, '今日', 'きょう');
+    final notReviewed = await cards.add(deck.id, '猫', 'gato', 'ねこ');
+    final practiced = await cards.add(deck.id, '先生', 'professor', 'せんせい');
+    await reviews.record(practiced.id, Grade.again, practice: true);
+    await reviewed(deck.id, 'ねこ', 'ねこ');
+    await reviewed(deck.id, '犬', 'inu');
+    await reviewed(deck.id, '水', null);
+    await reviewed(deck.id, '本', ' ');
+    final mixed = await reviewed(deck.id, '日本', 'nihon、にほん');
+    final catalog = await reviewed(deck.id, '日', null);
+    final english = await DeckService(db).create('English', DeckLanguage.en);
+    await reviewed(english.id, '今日', 'きょう');
+
+    const nichi = KanjiEntry(
+      kanji: '日',
+      frequency: 1,
+      meaning: 'dia',
+      on: ['ニチ'],
+      kun: ['ひ'],
+      example: KanjiExample(writing: '日本', kana: 'にほん', translation: 'Japão'),
+    );
+    final typeable = await cards.typeableCards(deck.id, kanji: {'日': nichi});
+    expect(typeable.map((c) => c.id), [kyou.id, practiced.id, mixed.id, catalog.id]);
+    expect(typeable.map((c) => c.id), isNot(contains(notReviewed.id)));
+
+    // Sem as leituras do catálogo, 日 sem leitura fica de fora.
+    final withoutCatalog = await cards.typeableCards(deck.id);
+    expect(withoutCatalog.map((c) => c.id), [kyou.id, practiced.id, mixed.id]);
+
+    // Deck que não é em japonês não tem cartões para digitar.
+    expect(await cards.typeableCards(english.id), isEmpty);
   });
 }

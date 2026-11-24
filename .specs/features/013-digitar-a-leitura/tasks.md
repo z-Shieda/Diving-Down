@@ -111,8 +111,8 @@ T09 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Testes com banco em memória: entra revisado com kanji e leitura kana; fica fora não revisado, só kana, leitura só romaji, leitura vazia, deck não `ja`; kanji do catálogo sem leitura no cartão entra pelas leituras do KANJIDIC
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes com banco em memória: entra revisado com kanji e leitura kana; fica fora não revisado, só kana, leitura só romaji, leitura vazia, deck não `ja`; kanji do catálogo sem leitura no cartão entra pelas leituras do KANJIDIC
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: integration
 **Gate**: full
