@@ -147,8 +147,8 @@ T09 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Testes de widget num `TextField`: digitar "kyou" letra a letra mostra きょう; "k" sozinho fica "k"; texto com composição ativa não muda; kana colado fica igual
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de widget num `TextField`: digitar "kyou" letra a letra mostra きょう; "k" sozinho fica "k"; texto com composição ativa não muda; kana colado fica igual
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick
