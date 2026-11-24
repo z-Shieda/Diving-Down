@@ -75,8 +75,8 @@ T09 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Testes: ka→か, kya→きゃ, shi/si→し, chi/ti→ち, tsu/tu→つ, fu/hu→ふ, ji/zi→じ, sha/sya→しゃ, kka→っか, nn→ん, n'a→んあ, kon'nichiha→こんにちは, nka→んか, nya→にゃ, `-`→ー, xa/la→ぁ, xtsu→っ, maiúsculas, "ky" fica "ky", kana passa igual; `finish("kan")` = かん
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes: ka→か, kya→きゃ, shi/si→し, chi/ti→ち, tsu/tu→つ, fu/hu→ふ, ji/zi→じ, sha/sya→しゃ, kka→っか, nn→ん, n'a→んあ, kon'nichiha→こんにちは, nka→んか, nya→にゃ, `-`→ー, xa/la→ぁ, xtsu→っ, maiúsculas, "ky" fica "ky", kana passa igual; `finish("kan")` = かん
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: unit
 **Gate**: quick
