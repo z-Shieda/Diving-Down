@@ -6,11 +6,13 @@ import 'package:flutter/material.dart';
 
 import '../data/database.dart' hide StudyDays;
 import '../data/last_lesson_store.dart';
+import '../data/notifier.dart';
 import '../domain/anki/anki_import_service.dart';
 import '../domain/anki/apkg_reader.dart';
 import '../domain/daily_queue_service.dart';
 import '../domain/deck_service.dart';
 import '../domain/import_service.dart';
+import '../domain/stats/reminder_sync.dart';
 import '../domain/stats/study_days.dart';
 import '../l10n/app_localizations.dart';
 import 'catalog_page.dart';
@@ -38,6 +40,8 @@ class HomeShell extends StatefulWidget {
     required this.reading,
     required this.writing,
     required this.lastLesson,
+    required this.reminder,
+    required this.notifier,
     this.loadLessonPack = loadBundledLessonPack,
     this.loadWriting = loadBundledWritingKit,
     this.loadCatalog = loadBundledCatalog,
@@ -55,6 +59,8 @@ class HomeShell extends StatefulWidget {
   final ReadingSettings reading;
   final WritingSettings writing;
   final LastLessonStore lastLesson;
+  final ReminderSettings reminder;
+  final Notifier notifier;
   final LessonPackLoader loadLessonPack;
   final WritingKitLoader loadWriting;
   final CatalogLoader loadCatalog;
@@ -76,6 +82,14 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     DailyQueueService(widget.db, now: widget.now),
     studyDays: StudyDays(widget.db, now: widget.now),
   )..load();
+
+  /// Os avisos do lembrete diário, recalculados pela configuração e pelo estudo de hoje (LEMB-03 a LEMB-08).
+  late final reminderSync = ReminderSync(
+    config: widget.reminder,
+    studyDays: StudyDays(widget.db, now: widget.now),
+    notifier: widget.notifier,
+    now: widget.now,
+  );
 
   HomeTab _tab = HomeTab.home;
 
@@ -137,6 +151,9 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             locale: widget.locale,
             theme: widget.theme,
             reading: widget.reading,
+            reminder: widget.reminder,
+            reminderSync: reminderSync,
+            notifier: widget.notifier,
             loadLessonPack: widget.loadLessonPack,
             loadCatalog: widget.loadCatalog,
           ),

@@ -405,8 +405,8 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes de widget: Android mostra desligado e 20:00; Windows não mostra; ligar com permissão agenda; negar volta a desligado com o aviso exato; novo horário reagenda; desligar cancela
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de widget: Android mostra desligado e 20:00; Windows não mostra; ligar com permissão agenda; negar volta a desligado com o aviso exato; novo horário reagenda; desligar cancela
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick

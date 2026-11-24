@@ -18,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/fake_hearer.dart';
+import '../support/fake_notifier.dart';
 import '../support/fake_speaker.dart';
 import '../support/navigation.dart';
 import '../support/writing_fakes.dart';
@@ -48,6 +49,7 @@ Future<void> pumpApp(
   UrlOpener openUrl = openExternalUrl,
   FakeSpeaker? speaker,
   FakeHearer? hearer,
+  FakeNotifier? notifier,
   HomeTab? startTab = HomeTab.decks,
   WritingKitLoader? loadWriting,
 }) async {
@@ -59,6 +61,8 @@ Future<void> pumpApp(
     reading: ReadingSettings(prefs),
     writing: WritingSettings(prefs),
     lastLesson: LastLessonStore(prefs),
+    reminder: ReminderSettings(prefs),
+    notifier: notifier ?? FakeNotifier(),
     loadWriting: loadWriting ?? FakeWritingKit().load,
     loadLessonPack: loadLessonPack,
     files: files,

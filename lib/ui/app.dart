@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../data/database.dart';
 import '../data/last_lesson_store.dart';
+import '../data/notifier.dart';
 import '../data/stt_hearer.dart';
 import '../data/tts_speaker.dart';
 import '../data/win_hearer.dart';
@@ -37,6 +38,7 @@ class DivingDownApp extends StatelessWidget {
     required this.reading,
     required this.writing,
     required this.lastLesson,
+    required this.reminder,
     this.loadLessonPack = loadBundledLessonPack,
     this.loadWriting = loadBundledWritingKit,
     this.files = const FilePickerDeckFiles(),
@@ -47,7 +49,9 @@ class DivingDownApp extends StatelessWidget {
     this.openUrl = openExternalUrl,
     Speaker? speaker,
     Hearer? hearer,
-  })  : speaker = speaker ?? TtsSpeaker(),
+    Notifier? notifier,
+  })  : notifier = notifier ?? LocalNotifier(),
+        speaker = speaker ?? TtsSpeaker(),
         hearer = hearer ??
             (defaultTargetPlatform == TargetPlatform.windows ? WinHearer() : SttHearer());
 
@@ -64,6 +68,12 @@ class DivingDownApp extends StatelessWidget {
 
   /// A última lição aberta, para o "Continuar" do Início (LOBBY-31).
   final LastLessonStore lastLesson;
+
+  /// "Lembrete diário" do Android (LEMB-01, LEMB-11).
+  final ReminderSettings reminder;
+
+  /// Notificações do sistema (012); os testes passam um falso.
+  final Notifier notifier;
   final LessonPackLoader loadLessonPack;
   final DeckFiles files;
   final ApkgRead readApkg;
@@ -202,6 +212,8 @@ class DivingDownApp extends StatelessWidget {
               reading: reading,
               writing: writing,
               lastLesson: lastLesson,
+              reminder: reminder,
+              notifier: notifier,
               loadLessonPack: loadLessonPack,
               loadWriting: loadWriting,
               files: files,

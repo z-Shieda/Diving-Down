@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/notifier.dart';
 import '../domain/stats/reminder_sync.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/initial_locale.dart';
@@ -157,6 +159,10 @@ class SettingsPage extends StatelessWidget {
     required this.locale,
     required this.theme,
     required this.reading,
+    this.reminder,
+    this.reminderSync,
+    this.notifier,
+    this.platform,
     this.loadLessonPack = loadBundledLessonPack,
     this.loadCatalog = loadBundledCatalog,
   });
@@ -164,6 +170,14 @@ class SettingsPage extends StatelessWidget {
   final LocaleController locale;
   final ThemeController theme;
   final ReadingSettings reading;
+
+  /// "Lembrete diário" (LEMB-01 a LEMB-06); sem eles, o item não aparece.
+  final ReminderSettings? reminder;
+  final ReminderSync? reminderSync;
+  final Notifier? notifier;
+
+  /// Sistema em que o app roda; padrão `defaultTargetPlatform`. O lembrete é só do Android (LEMB-02).
+  final TargetPlatform? platform;
   final LessonPackLoader loadLessonPack;
   final CatalogLoader loadCatalog;
 
@@ -219,6 +233,70 @@ class SettingsPage extends StatelessWidget {
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => CreditsPage(loadPack: loadLessonPack, loadCatalog: loadCatalog)),
             ),
+          ),
+          ?_reminderSection(context),
+        ],
+      ),
+    );
+  }
+
+  /// LEMB-01, LEMB-02: "Lembrete diário" com interruptor e horário, só no Android.
+  Widget? _reminderSection(BuildContext context) {
+    final reminder = this.reminder;
+    final sync = reminderSync;
+    final notifier = this.notifier;
+    if ((platform ?? defaultTargetPlatform) != TargetPlatform.android) return null;
+    if (reminder == null || sync == null || notifier == null) return null;
+    final l = AppLocalizations.of(context);
+
+    Future<void> refresh() {
+      // LEMB-07: o aviso na língua da interface.
+      sync
+        ..title = l.appTitle
+        ..body = l.reminderNotificationBody;
+      return sync.refresh();
+    }
+
+    Future<void> toggle(bool on) async {
+      if (!on) {
+        // LEMB-06: desligar cancela os avisos.
+        await reminder.setEnabled(false);
+        await refresh();
+        return;
+      }
+      // LEMB-03: ligar pede a permissão; concedida, agenda.
+      if (await notifier.requestPermission()) {
+        await reminder.setEnabled(true);
+        await refresh();
+      } else if (context.mounted) {
+        // LEMB-04: negada, o interruptor fica desligado e o aviso explica.
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.reminderDenied)));
+      }
+    }
+
+    Future<void> pickTime() async {
+      final picked = await showTimePicker(context: context, initialTime: reminder.time);
+      if (picked == null) return;
+      // LEMB-05: grava o horário e reagenda.
+      await reminder.setTime(picked);
+      await refresh();
+    }
+
+    return ListenableBuilder(
+      listenable: reminder,
+      builder: (context, _) => Column(
+        children: [
+          SwitchListTile(
+            key: const ValueKey('reminder-switch'),
+            title: Text(l.reminderTitle),
+            value: reminder.enabled,
+            onChanged: toggle,
+          ),
+          ListTile(
+            key: const ValueKey('reminder-time'),
+            title: Text(l.reminderTime),
+            trailing: Text(reminder.time.format(context)),
+            onTap: pickTime,
           ),
         ],
       ),
