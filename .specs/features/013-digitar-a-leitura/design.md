@@ -1,7 +1,8 @@
 # 013 Digitar a leitura Design
 
 **Spec**: `.specs/features/013-digitar-a-leitura/spec.md`
-**Status**: Draft
+**Status**: Approved
+**Approved**: 2026-11-24 -
 
 ---
 
