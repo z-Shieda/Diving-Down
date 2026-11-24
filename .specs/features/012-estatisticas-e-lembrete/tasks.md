@@ -534,14 +534,17 @@ Proof: walk - emulador Android, lembrete ligado para 2 minutos à frente, sem es
 **C33** - Com estudo hoje, o primeiro aviso é amanhã (LEMB-08, AC 8)
 Proof: run unit | ✅ LEMB-08 estudado hoje começa amanhã
 
-**C34** - Tocar na notificação abre o app no Início (LEMB-09, AC 9)
-Proof: walk - emulador Android, app fechado, tocar a notificação: abre no Início
+**C34** - Tocar na notificação abre o app no Início, também com o app aberto em outra aba ou tela (LEMB-09, AC 9; app fechado visto no walk)
+Proof: run unit | ✅ LEMB-09 toque na notificação volta ao Início
 
 **C35** - Depois de reiniciar o aparelho, o aviso continua agendado (LEMB-10, AC 10)
 Proof: walk - emulador Android, lembrete ligado, reiniciar o emulador sem abrir o app: a notificação aparece no horário
 
 **C36** - Ligado e horário ficam gravados depois de fechar o app (LEMB-11, AC 11)
 Proof: run unit | ✅ LEMB-11 configuração do lembrete persiste
+
+**C37** - Estudar fora do Início com o app aberto reagenda o lembrete para amanhã (LEMB-08, AC 8)
+Proof: run unit | ✅ LEMB-08 estudo fora do Início reagenda o lembrete
 
 ---
 

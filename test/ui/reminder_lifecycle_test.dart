@@ -114,6 +114,21 @@ void main() {
     });
   });
 
+  testWidgets('LEMB-08 estudo fora do Início reagenda o lembrete', (tester) async {
+    await on(TargetPlatform.android, () async {
+      final (db, notifier) = await openWithReminder(tester);
+      await openTab(tester, HomeTab.decks);
+      expect(notifier.scheduled, fromToday);
+
+      // Estuda com o app aberto em Decks, sem trocar de aba nem de ciclo de vida.
+      await studyNow(db);
+      await tester.pumpAndSettle();
+
+      expect(notifier.scheduled, fromTomorrow);
+      await tester.pumpWidget(const SizedBox());
+    });
+  });
+
   testWidgets('LEMB-09 toque na notificação volta ao Início', (tester) async {
     await on(TargetPlatform.android, () async {
       final (_, notifier) = await openWithReminder(tester);

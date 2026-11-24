@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:drift/drift.dart' show TableUpdateQuery;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -98,6 +99,9 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   final _entries = {for (final tab in HomeTab.values) tab: 0};
   Timer? _midnight;
   StreamSubscription<void>? _notificationTaps;
+  StreamSubscription<void>? _studyWrites;
+  Future<void>? _reminderRun;
+  bool _reminderAgain = false;
 
   HomeTab get tab => _tab;
 
@@ -110,6 +114,18 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     WidgetsBinding.instance.addPostFrameCallback((_) => _refreshReminder());
     // LEMB-09: o toque na notificação leva ao Início, com o app aberto ou aberto por ele.
     _notificationTaps = widget.notifier.taps.listen((_) => _openHomeFromNotification());
+    // LEMB-08: estudar em qualquer aba ou tela, com o app aberto, tira o aviso de hoje.
+    final db = widget.db;
+    _studyWrites = db
+        .tableUpdates(TableUpdateQuery.onAllTables([
+          db.reviews,
+          db.completedLessons,
+          db.kanaQuizAttempts,
+          db.writtenKanji,
+          db.writtenSentences,
+          db.studyDays,
+        ]))
+        .listen((_) => _refreshReminder());
     widget.notifier.launchedFromNotification().then((launched) {
       if (launched) _openHomeFromNotification();
     });
@@ -122,20 +138,34 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     selectTab(HomeTab.home);
   }
 
-  /// Refaz os avisos do lembrete na língua da interface (LEMB-07, LEMB-08).
-  Future<void> _refreshReminder() async {
-    if (!mounted) return;
-    final l = AppLocalizations.of(context);
-    reminderSync
-      ..title = l.appTitle
-      ..body = l.reminderNotificationBody;
-    await reminderSync.refresh();
+  /// Refaz os avisos do lembrete na língua da interface (LEMB-07, LEMB-08). Um pedido durante
+  /// outro refaz depois dele, para dois agendamentos não se misturarem.
+  void _refreshReminder() {
+    if (_reminderRun != null) {
+      _reminderAgain = true;
+      return;
+    }
+    _reminderRun = _runReminder();
+  }
+
+  Future<void> _runReminder() async {
+    do {
+      _reminderAgain = false;
+      if (!mounted) break;
+      final l = AppLocalizations.of(context);
+      reminderSync
+        ..title = l.appTitle
+        ..body = l.reminderNotificationBody;
+      await reminderSync.refresh();
+    } while (_reminderAgain);
+    _reminderRun = null;
   }
 
   @override
   void dispose() {
     _midnight?.cancel();
     _notificationTaps?.cancel();
+    _studyWrites?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     controller.dispose();
     super.dispose();
