@@ -1,9 +1,9 @@
 # 012-estatisticas-e-lembrete proofs
 
-**HEAD**: f25dbf5
+**HEAD**: cb8a181
 **Tree**: clean
 **Shell**: C:/Program Files/Git\bin\bash.exe
-**Result**: 40 pass, 0 fail
+**Result**: 41 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -40,9 +40,10 @@
 | C31 | `run unit / ✅ LEMB-06 desligar cancela os avisos` | pass |
 | C32 | `walk - emulador Android, lembrete ligado para 2 minutos à frente, sem estudar no dia: a notificação aparece co` | pass (Walked) |
 | C33 | `run unit / ✅ LEMB-08 estudado hoje começa amanhã` | pass |
-| C34 | `walk - emulador Android, app fechado, tocar a notificação: abre no Início` | pass (Walked) |
+| C34 | `run unit / ✅ LEMB-09 toque na notificação volta ao Início` | pass |
 | C35 | `walk - emulador Android, lembrete ligado, reiniciar o emulador sem abrir o app: a notificação aparece no horár` | pass (Walked) |
 | C36 | `run unit / ✅ LEMB-11 configuração do lembrete persiste` | pass |
+| C37 | `run unit / ✅ LEMB-08 estudo fora do Início reagenda o lembrete` | pass |
 | Build | `dart run build_runner build --delete-conflicting-outputs` | pass |
 | Build | `flutter analyze` | pass |
 | Build | `flutter build windows --debug` | pass |
@@ -53,11 +54,11 @@
 `Run unit` - exit 0
 
 ```
-✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-04 tema fica guardado ao reabrir
-✅ G:/Claude/Diving Down languages/test/ui/writing_history_page_test.dart: EDGE-05 histórico grande monta só o visível
+✅ G:/Claude/Diving Down languages/test/ui/writing_page_test.dart: EDGE-01 desfazer desativado com quadro vazio
 ✅ G:/Claude/Diving Down languages/test/ui/writing_sentence_test.dart: FRASE-10 frase gravada sem duplicar
-✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-05 aviso de rodapé usa fundo escuro
+✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-04 tema fica guardado ao reabrir
 ✅ G:/Claude/Diving Down languages/test/ui/writing_sentence_test.dart: FRASE-11 limpar frase esvazia a linha
+✅ G:/Claude/Diving Down languages/test/ui/theme_test.dart: THEME-05 aviso de rodapé usa fundo escuro
 ✅ G:/Claude/Diving Down languages/test/ui/writing_sentence_test.dart: FRASE-16 abrir no Google Tradutor com a frase
 ✅ G:/Claude/Diving Down languages/test/ui/writing_page_test.dart: EDGE-03 traços demais ainda mostram 5
 ✅ G:/Claude/Diving Down languages/test/ui/writing_sentence_test.dart: FRASE-17 frase mudada tira a tradução
@@ -67,5 +68,5 @@
 ✅ G:/Claude/Diving Down languages/test/ui/writing_sentence_test.dart: EDGE-06 falha ao abrir o tradutor avisa
 ::endgroup::
 
-🎉 817 tests passed.
+🎉 818 tests passed.
 ```
