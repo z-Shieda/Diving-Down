@@ -1025,4 +1025,42 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get reminderNotificationBody => 'Você ainda não estudou japonês hoje.';
+
+  @override
+  String get typeRound => 'Rodada de digitar';
+
+  @override
+  String get lobbyType => 'Digitar';
+
+  @override
+  String get typeHint => 'Digite a leitura';
+
+  @override
+  String get typeCheck => 'Conferir';
+
+  @override
+  String get typeDontKnow => 'Não sei';
+
+  @override
+  String typeYouTyped(String typed) {
+    return 'Você digitou: $typed';
+  }
+
+  @override
+  String typeReadings(String readings) {
+    return 'Leitura: $readings';
+  }
+
+  @override
+  String typeMeaning(String meaning) {
+    return 'Significado: $meaning';
+  }
+
+  @override
+  String get typeNoEligible =>
+      'Este deck não tem palavras com kanji já revisadas para digitar.';
+
+  @override
+  String get lobbyNoJapaneseDeckType =>
+      'Crie ou importe um deck em japonês para usar a rodada de digitar.';
 }

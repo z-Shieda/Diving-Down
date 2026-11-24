@@ -271,5 +271,15 @@
   "reminderTitle": "Daily reminder",
   "reminderTime": "Time",
   "reminderDenied": "No notification permission. Allow it in Android settings.",
-  "reminderNotificationBody": "You haven't studied Japanese today yet."
+  "reminderNotificationBody": "You haven't studied Japanese today yet.",
+  "typeRound": "Typing round",
+  "lobbyType": "Type",
+  "typeHint": "Type the reading",
+  "typeCheck": "Check",
+  "typeDontKnow": "I don't know",
+  "typeYouTyped": "You typed: {typed}",
+  "typeReadings": "Reading: {readings}",
+  "typeMeaning": "Meaning: {meaning}",
+  "typeNoEligible": "This deck has no reviewed kanji words to type.",
+  "lobbyNoJapaneseDeckType": "Create or import a Japanese deck to use the typing round."
 }

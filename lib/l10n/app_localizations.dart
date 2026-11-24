@@ -1723,6 +1723,66 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Você ainda não estudou japonês hoje.'**
   String get reminderNotificationBody;
+
+  /// No description provided for @typeRound.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rodada de digitar'**
+  String get typeRound;
+
+  /// No description provided for @lobbyType.
+  ///
+  /// In pt, this message translates to:
+  /// **'Digitar'**
+  String get lobbyType;
+
+  /// No description provided for @typeHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Digite a leitura'**
+  String get typeHint;
+
+  /// No description provided for @typeCheck.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conferir'**
+  String get typeCheck;
+
+  /// No description provided for @typeDontKnow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não sei'**
+  String get typeDontKnow;
+
+  /// No description provided for @typeYouTyped.
+  ///
+  /// In pt, this message translates to:
+  /// **'Você digitou: {typed}'**
+  String typeYouTyped(String typed);
+
+  /// No description provided for @typeReadings.
+  ///
+  /// In pt, this message translates to:
+  /// **'Leitura: {readings}'**
+  String typeReadings(String readings);
+
+  /// No description provided for @typeMeaning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Significado: {meaning}'**
+  String typeMeaning(String meaning);
+
+  /// No description provided for @typeNoEligible.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este deck não tem palavras com kanji já revisadas para digitar.'**
+  String get typeNoEligible;
+
+  /// No description provided for @lobbyNoJapaneseDeckType.
+  ///
+  /// In pt, this message translates to:
+  /// **'Crie ou importe um deck em japonês para usar a rodada de digitar.'**
+  String get lobbyNoJapaneseDeckType;
 }
 
 class _AppLocalizationsDelegate

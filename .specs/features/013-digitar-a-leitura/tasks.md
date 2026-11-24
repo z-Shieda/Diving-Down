@@ -165,8 +165,8 @@ T09 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Teste: cada chave nova em pt e en, valor a valor, com os textos exatos da spec
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Teste: cada chave nova em pt e en, valor a valor, com os textos exatos da spec
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: unit
 **Gate**: quick
