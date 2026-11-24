@@ -129,8 +129,8 @@ T09 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Testes com `Random` de semente: até 10 sem repetir; na data primeiro; menos de 10 → total = elegíveis; `check` certo/errado com `grade` Bom/De novo só na data e nulo fora; `giveUp` = errado; `next` e `finished`; `correctCount` e `wrongCards`
-- [ ] Gate check passes: build gate (fim da fase)
+- [x] Testes com `Random` de semente: até 10 sem repetir; na data primeiro; menos de 10 → total = elegíveis; `check` certo/errado com `grade` Bom/De novo só na data e nulo fora; `giveUp` = errado; `next` e `finished`; `correctCount` e `wrongCards`
+- [x] Gate check passes: build gate (fim da fase)
 
 **Tests**: unit
 **Gate**: build
