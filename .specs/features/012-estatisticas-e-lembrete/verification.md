@@ -45,9 +45,10 @@ Exemplos próprios rodados em `HEAD` (teste descartável, apagado): banco vazio 
 | C31 | `test/ui/settings_reminder_test.dart` `LEMB-06 desligar cancela os avisos` | yes |
 | C32 | walk - emulador Android, lembrete para 2 minutos à frente (Walked 2026-11-23) | yes - título e texto vistos na notificação |
 | C33 | `test/domain/stats/reminder_plan_test.dart` `LEMB-08 estudado hoje começa amanhã` | yes no plano; o app só refaz o plano ao abrir, voltar, sair e voltar ao Início (F3) |
-| C34 | walk - emulador Android, app fechado, tocar a notificação (Walked 2026-11-23) | yes para app fechado; com o app vivo em outra aba ou tela o toque não leva ao Início (F1) |
+| C34 | `test/ui/reminder_lifecycle_test.dart` `LEMB-09 toque na notificação volta ao Início` | yes - app em Decks com uma tela por cima, `FakeNotifier.tap`; sem o ouvinte de `taps` no `HomeShell` a tela por cima fica e `expectHome` falha (round 2, `HEAD` 6cf198f) |
 | C35 | walk - emulador reiniciado sem abrir o app (Walked 2026-11-23) | yes |
 | C36 | `test/ui/reminder_settings_test.dart` `LEMB-11 configuração do lembrete persiste` | yes |
+| C37 | `test/ui/reminder_lifecycle_test.dart` `LEMB-08 estudo fora do Início reagenda o lembrete` | yes - lembrete ligado, aba Decks, revisão gravada sem trocar de aba nem de ciclo; sem o ouvinte de `tableUpdates` no `HomeShell` os horários seguem a partir de hoje e o teste falha. Prova pela tabela de revisões; as outras tabelas de estudo estão na mesma lista ouvida (round 2, `HEAD` 6cf198f) |
 
 ## Findings
 
