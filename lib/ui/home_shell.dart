@@ -105,6 +105,18 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _scheduleMidnightReload();
+    // LEMB-08, LEMB-10: ao abrir, os avisos são refeitos; a tradução só existe depois do primeiro quadro.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _refreshReminder());
+  }
+
+  /// Refaz os avisos do lembrete na língua da interface (LEMB-07, LEMB-08).
+  Future<void> _refreshReminder() async {
+    if (!mounted) return;
+    final l = AppLocalizations.of(context);
+    reminderSync
+      ..title = l.appTitle
+      ..body = l.reminderNotificationBody;
+    await reminderSync.refresh();
   }
 
   @override
@@ -116,12 +128,14 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   }
 
   /// LOBBY-16: o app pode ter ficado em segundo plano na virada do dia.
+  /// LEMB-08: na volta e na ida para o segundo plano, o aviso de hoje sai se já estudou.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       controller.load();
       _scheduleMidnightReload();
     }
+    if (state == AppLifecycleState.resumed || state == AppLifecycleState.paused) _refreshReminder();
   }
 
   /// DAY-09: com o app aberto, a contagem muda à meia-noite.
@@ -142,6 +156,8 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
       _tab = tab;
     });
     controller.load();
+    // LEMB-08: na volta ao Início, depois de estudar, o aviso de hoje sai.
+    if (tab == HomeTab.home) _refreshReminder();
   }
 
   /// LOBBY-07: as Configurações abertas por cima da moldura.

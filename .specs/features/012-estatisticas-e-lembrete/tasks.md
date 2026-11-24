@@ -423,8 +423,8 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes de widget com `FakeNotifier`: abrir, `paused` e `resumed` chamam `refresh`; depois de estudar e ir para o segundo plano o primeiro horário é amanhã
-- [ ] Gate check passes: build gate
+- [x] Testes de widget com `FakeNotifier`: abrir, `paused` e `resumed` chamam `refresh`; depois de estudar e ir para o segundo plano o primeiro horário é amanhã
+- [x] Gate check passes: build gate
 
 **Tests**: widget
 **Gate**: build
