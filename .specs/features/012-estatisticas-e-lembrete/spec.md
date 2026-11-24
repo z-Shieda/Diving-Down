@@ -37,6 +37,7 @@ O app guarda cada revisão, lição, quiz e kanji escrito, mas não mostra o pro
 | Texto do lembrete | Título "Diving Down", texto "Você ainda não estudou japonês hoje." | Curto; o número de cartões mudaria até a hora do aviso | y |
 | Horário do lembrete | Pode atrasar alguns minutos (aviso não exato do Android) | Aviso exato exige permissão especial do Android | y |
 | Estudo no PC | O celular não sabe; o lembrete aparece se no celular não houve estudo | Sem sincronização (004) | y |
+| Avisos já agendados por 30 dias | O app agenda um aviso por dia para os próximos 30 dias e refaz a lista ao abrir, voltar ao Início, sair para o segundo plano e estudar; sem abrir o app por 30 dias, os avisos acabam | Escolha do usuário no Design, que trazia esse limite: "Avisos já agendados" (Verifier F2) | y |
 
 **Open questions:** none - all resolved or logged above.
 
