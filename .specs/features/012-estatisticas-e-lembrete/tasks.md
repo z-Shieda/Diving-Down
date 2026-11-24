@@ -387,8 +387,8 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes de widget com banco em memória: seletor e troca de deck mudam gráfico, estados e previsão; sequência igual nos dois; lista por deck só em "Todos os decks"; deck apagado volta a "Todos os decks"
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de widget com banco em memória: seletor e troca de deck mudam gráfico, estados e previsão; sequência igual nos dois; lista por deck só em "Todos os decks"; deck apagado volta a "Todos os decks"
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick

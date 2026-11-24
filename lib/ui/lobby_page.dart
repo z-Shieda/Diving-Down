@@ -78,10 +78,19 @@ class _LobbyPageState extends State<LobbyPage> {
 
   late final _progress = DailyProgress(widget.db, now: widget.now);
 
+  /// STAT-15: o deck escolhido nas estatísticas, lembrado enquanto o app está aberto.
+  final _statsDeck = ValueNotifier<int?>(null);
+
+  @override
+  void dispose() {
+    _statsDeck.dispose();
+    super.dispose();
+  }
+
   /// SEQ-09: a tela de estatísticas.
   Future<void> _openStats() async {
     await Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => StatsPage(db: widget.db, now: widget.now),
+      builder: (_) => StatsPage(db: widget.db, now: widget.now, deck: _statsDeck),
     ));
     if (mounted) await _controller.load();
   }
