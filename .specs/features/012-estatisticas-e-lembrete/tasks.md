@@ -369,8 +369,8 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes de widget: 30 barras com alturas proporcionais; total e acerto; toque mostra o dia; vazio com "—"; dia vazio "0 respostas" sem %
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de widget: 30 barras com alturas proporcionais; total e acerto; toque mostra o dia; vazio com "—"; dia vazio "0 respostas" sem %
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick
