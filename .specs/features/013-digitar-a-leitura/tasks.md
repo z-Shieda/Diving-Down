@@ -93,8 +93,8 @@ T09 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Testes: `にち、じつ` → 2; `た.べる` → たべる; `-ほん` → ほん; romaji ignorado; leitura vazia → []; kanji do catálogo on (katakana → hiragana) + kun; `matches`: "kyou" = きょう, "kyo" ≠ きょう, katakana = hiragana, espaços ignorados, "n" final = ん
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes: `にち、じつ` → 2; `た.べる` → たべる; `-ほん` → ほん; romaji ignorado; leitura vazia → []; kanji do catálogo on (katakana → hiragana) + kun; `matches`: "kyou" = きょう, "kyo" ≠ きょう, katakana = hiragana, espaços ignorados, "n" final = ん
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: unit
 **Gate**: quick
