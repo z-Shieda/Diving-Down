@@ -351,8 +351,8 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [ ] Testes de widget: depois de uma revisão e da volta ao Início a sequência sobe; toque no cartão abre a tela de estatísticas; testes da 014 seguem verdes
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de widget: depois de uma revisão e da volta ao Início a sequência sobe; toque no cartão abre a tela de estatísticas; testes da 014 seguem verdes
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick

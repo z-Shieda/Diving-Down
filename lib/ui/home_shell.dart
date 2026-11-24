@@ -4,13 +4,14 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../data/database.dart';
+import '../data/database.dart' hide StudyDays;
 import '../data/last_lesson_store.dart';
 import '../domain/anki/anki_import_service.dart';
 import '../domain/anki/apkg_reader.dart';
 import '../domain/daily_queue_service.dart';
 import '../domain/deck_service.dart';
 import '../domain/import_service.dart';
+import '../domain/stats/study_days.dart';
 import '../l10n/app_localizations.dart';
 import 'catalog_page.dart';
 import 'decks_page.dart';
@@ -73,6 +74,7 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     DeckService(widget.db),
     ImportService(widget.db),
     DailyQueueService(widget.db, now: widget.now),
+    studyDays: StudyDays(widget.db, now: widget.now),
   )..load();
 
   HomeTab _tab = HomeTab.home;

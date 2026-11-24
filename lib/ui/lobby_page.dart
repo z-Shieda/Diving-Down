@@ -20,8 +20,10 @@ import 'lobby_continue.dart';
 import 'lobby_kanji.dart';
 import 'lobby_decks.dart';
 import 'lobby_review.dart';
+import 'lobby_streak.dart';
 import 'lobby_today.dart';
 import 'settings_page.dart';
+import 'stats_page.dart';
 import 'writing_page.dart';
 
 /// O Início: cabeçalho, boas-vindas ou revisão de hoje e Meus decks
@@ -75,6 +77,20 @@ class _LobbyPageState extends State<LobbyPage> {
   bool _readingApkg = false;
 
   late final _progress = DailyProgress(widget.db, now: widget.now);
+
+  /// SEQ-09: a tela de estatísticas.
+  Future<void> _openStats() async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => StatsPage(db: widget.db, now: widget.now),
+    ));
+    if (mounted) await _controller.load();
+  }
+
+  /// SEQ-08: depois de uma atividade aberta do Início, os números e a sequência são relidos.
+  Future<void> _reloadAfter(Future<void> activity) async {
+    await activity;
+    if (mounted) await _controller.load();
+  }
 
   /// LOBBY-27: o Catálogo; ao voltar, o Início mostra os decks adicionados.
   Future<void> _openCatalog() async {
@@ -216,23 +232,23 @@ class _LobbyPageState extends State<LobbyPage> {
       onLessons: () => widget.onSelectTab(HomeTab.lessons),
       onKana: () => widget.onSelectTab(HomeTab.kana),
       onWriting: () => widget.onSelectTab(HomeTab.writing),
-      onKanaQuiz: () => openKanaQuiz(
+      onKanaQuiz: () => _reloadAfter(openKanaQuiz(
         context,
         db: widget.db,
         loadCatalog: widget.loadCatalog,
         now: widget.now,
         random: widget.random,
-      ),
+      )),
       onSpeak: decks == null
           ? null
-          : () => pickJapaneseDeckAndSpeak(
+          : () => _reloadAfter(pickJapaneseDeckAndSpeak(
                 context,
                 decks,
                 db: widget.db,
                 reading: widget.reading,
                 loadCatalog: widget.loadCatalog,
                 random: widget.random,
-              ),
+              )),
       onListen: decks == null ? null : () => _listen(decks),
     );
     // LOBBY-32 a LOBBY-34: a última lição aberta e não concluída.
@@ -244,7 +260,13 @@ class _LobbyPageState extends State<LobbyPage> {
       loadPack: widget.loadLessonPack,
       now: widget.now,
       random: widget.random,
+      onReturn: _controller.load,
     );
+    // SEQ-06, SEQ-08: a sequência, lida com os decks a cada volta ao Início.
+    final streak = _controller.streak;
+    final streakCard = decks == null || streak == null
+        ? const SizedBox.shrink()
+        : LobbyStreak(streak: streak, onOpen: _openStats);
     final myDecks = [
       if (summary != null && summary.topDecks.isNotEmpty) ...[
         SizedBox(height: usesSideNavigation ? 8 : 4),
@@ -267,7 +289,7 @@ class _LobbyPageState extends State<LobbyPage> {
     final side = usesSideNavigation ? 40.0 : 20.0;
     final oneColumn = ListView(
       padding: EdgeInsets.fromLTRB(side, 0, side, 16),
-      children: [kanji, today, activities, continueCard, ...myDecks],
+      children: [kanji, today, streakCard, activities, continueCard, ...myDecks],
     );
     if (!usesSideNavigation) return oneColumn;
     // Janela estreita no Windows: uma coluna, para Hoje não espremer a linha de decks.
@@ -280,6 +302,7 @@ class _LobbyPageState extends State<LobbyPage> {
               myDecks: myDecks,
               kanji: kanjiCard(wide: true),
               continueCard: continueCard,
+              streakCard: streakCard,
             ),
     );
   }
@@ -292,6 +315,7 @@ class _LobbyPageState extends State<LobbyPage> {
     required List<Widget> myDecks,
     required Widget kanji,
     required Widget continueCard,
+    required Widget streakCard,
   }) {
     return ListView(
       padding: const EdgeInsets.fromLTRB(40, 0, 40, 24),
@@ -311,7 +335,7 @@ class _LobbyPageState extends State<LobbyPage> {
               flex: 440,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [kanji, continueCard],
+                children: [kanji, streakCard, continueCard],
               ),
             ),
           ],

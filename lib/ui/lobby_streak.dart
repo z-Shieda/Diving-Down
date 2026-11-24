@@ -33,7 +33,8 @@ class LobbyStreak extends StatelessWidget {
                 children: [
                   Icon(Icons.local_fire_department_outlined, size: 20, color: scheme.primary),
                   const SizedBox(width: 8),
-                  Flexible(
+                  // Em telas estreitas os textos encurtam com "…" em vez de estourar a linha.
+                  Expanded(
                     child: Text(
                       l.streakDays(streak.current),
                       overflow: TextOverflow.ellipsis,
@@ -41,8 +42,13 @@ class LobbyStreak extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Spacer(),
-                  Text(l.streakBest(streak.best), style: muted.merge(theme.textTheme.bodySmall)),
+                  Flexible(
+                    child: Text(
+                      l.streakBest(streak.best),
+                      overflow: TextOverflow.ellipsis,
+                      style: muted.merge(theme.textTheme.bodySmall),
+                    ),
+                  ),
                   const SizedBox(width: 4),
                   Icon(Icons.chevron_right, size: 18, color: scheme.onSurfaceVariant),
                 ],

@@ -24,6 +24,7 @@ class LobbyContinue extends StatefulWidget {
     this.loadPack = loadBundledLessonPack,
     this.now = DateTime.now,
     this.random,
+    this.onReturn,
   });
 
   final AppDatabase db;
@@ -33,6 +34,9 @@ class LobbyContinue extends StatefulWidget {
   final LessonPackLoader loadPack;
   final DateTime Function() now;
   final Random? random;
+
+  /// SEQ-08: chamado na volta da lição, para o Início reler a sequência.
+  final VoidCallback? onReturn;
 
   @override
   State<LobbyContinue> createState() => _LobbyContinueState();
@@ -76,6 +80,7 @@ class _LobbyContinueState extends State<LobbyContinue> {
       random: widget.random,
     );
     await _load();
+    widget.onReturn?.call();
   }
 
   @override

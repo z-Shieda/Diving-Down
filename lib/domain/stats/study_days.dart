@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 
 import '../../data/database.dart';
+import 'streak.dart';
 
 /// Dias locais estudados (SEQ-01): a união das datas que o banco já guarda com `study_days`,
 /// onde fala, ouvir e escrita gravam o dia.
@@ -38,6 +39,9 @@ class StudyDays {
   }
 
   Future<bool> studiedToday() async => (await days()).contains(dayOf(_now()));
+
+  /// Sequência atual e recorde até hoje (SEQ-04, SEQ-05).
+  Future<Streak> streak() async => Streak.from(await days(), dayOf(_now()));
 
   Future<List<DateTime>> _column(TableInfo<Table, dynamic> table, GeneratedColumn<DateTime> column) async {
     final query = _db.selectOnly(table)..addColumns([column]);

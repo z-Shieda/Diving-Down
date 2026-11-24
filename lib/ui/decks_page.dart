@@ -6,7 +6,7 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
-import '../data/database.dart';
+import '../data/database.dart' hide StudyDays;
 import '../domain/anki/anki_collection.dart';
 import '../domain/anki/anki_import_service.dart';
 import '../domain/anki/apkg_reader.dart';
@@ -14,6 +14,8 @@ import '../domain/daily_queue_service.dart';
 import '../domain/deck_service.dart';
 import '../domain/export_service.dart';
 import '../domain/import_service.dart';
+import '../domain/stats/streak.dart';
+import '../domain/stats/study_days.dart';
 import '../domain/rule_error.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
@@ -78,12 +80,16 @@ class FilePickerDeckFiles implements DeckFiles {
 
 /// Estado da lista de decks. As regras ficam na [DeckService].
 class DecksController extends ChangeNotifier {
-  DecksController(this._decks, this._import, this._queue);
+  DecksController(this._decks, this._import, this._queue, {this.studyDays});
 
   final DeckService _decks;
   final ImportService _import;
   final DailyQueueService _queue;
+  final StudyDays? studyDays;
   List<Deck>? decks;
+
+  /// SEQ-06, SEQ-08: a sequência de dias, relida junto com os decks; nula sem [StudyDays].
+  Streak? streak;
 
   /// DAY-08: cartões para hoje de cada deck, por id.
   Map<int, int> dueToday = const {};
@@ -91,6 +97,7 @@ class DecksController extends ChangeNotifier {
   Future<void> load() async {
     final list = await _decks.list();
     dueToday = {for (final deck in list) deck.id: await _queue.countFor(deck.id)};
+    streak = await studyDays?.streak();
     decks = list;
     notifyListeners();
   }
