@@ -97,6 +97,7 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   /// da lista de decks.
   final _entries = {for (final tab in HomeTab.values) tab: 0};
   Timer? _midnight;
+  StreamSubscription<void>? _notificationTaps;
 
   HomeTab get tab => _tab;
 
@@ -107,6 +108,18 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     _scheduleMidnightReload();
     // LEMB-08, LEMB-10: ao abrir, os avisos são refeitos; a tradução só existe depois do primeiro quadro.
     WidgetsBinding.instance.addPostFrameCallback((_) => _refreshReminder());
+    // LEMB-09: o toque na notificação leva ao Início, com o app aberto ou aberto por ele.
+    _notificationTaps = widget.notifier.taps.listen((_) => _openHomeFromNotification());
+    widget.notifier.launchedFromNotification().then((launched) {
+      if (launched) _openHomeFromNotification();
+    });
+  }
+
+  /// LEMB-09: fecha as telas abertas por cima e mostra o Início.
+  void _openHomeFromNotification() {
+    if (!mounted) return;
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    selectTab(HomeTab.home);
   }
 
   /// Refaz os avisos do lembrete na língua da interface (LEMB-07, LEMB-08).
@@ -122,6 +135,7 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   @override
   void dispose() {
     _midnight?.cancel();
+    _notificationTaps?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     controller.dispose();
     super.dispose();

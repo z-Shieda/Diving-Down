@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
@@ -17,6 +19,9 @@ abstract class Notifier {
 
   /// O app abriu pelo toque numa notificação.
   Future<bool> launchedFromNotification();
+
+  /// Um toque numa notificação com o app já aberto, em primeiro ou segundo plano (LEMB-09).
+  Stream<void> get taps;
 }
 
 /// [Notifier] com `flutter_local_notifications`. O lembrete é só do Android (LEMB-02):
@@ -30,6 +35,7 @@ class LocalNotifier implements Notifier {
   /// Sistema em que o app roda; padrão `defaultTargetPlatform`.
   final TargetPlatform? platform;
   Future<void>? _ready;
+  final _taps = StreamController<void>.broadcast();
 
   bool get _android => (platform ?? defaultTargetPlatform) == TargetPlatform.android;
 
@@ -50,6 +56,7 @@ class LocalNotifier implements Notifier {
     }
     await _plugin.initialize(
       settings: const InitializationSettings(android: AndroidInitializationSettings('@mipmap/ic_launcher')),
+      onDidReceiveNotificationResponse: (_) => _taps.add(null),
     );
   }
 
@@ -93,4 +100,7 @@ class LocalNotifier implements Notifier {
     final details = await _plugin.getNotificationAppLaunchDetails();
     return details?.didNotificationLaunchApp ?? false;
   }
+
+  @override
+  Stream<void> get taps => _taps.stream;
 }

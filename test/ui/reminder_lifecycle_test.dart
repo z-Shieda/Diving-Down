@@ -1,5 +1,6 @@
 import 'package:diving_down/data/database.dart';
 import 'package:diving_down/domain/review_service.dart';
+import 'package:diving_down/ui/decks_page.dart';
 import 'package:diving_down/ui/home_shell.dart';
 import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
@@ -113,13 +114,20 @@ void main() {
     });
   });
 
-  testWidgets('T20 aberto pela notificação o app mostra o Início', (tester) async {
+  testWidgets('LEMB-09 toque na notificação volta ao Início', (tester) async {
     await on(TargetPlatform.android, () async {
-      SharedPreferences.setMockInitialValues({'reminder_enabled': true});
-      final db = openDb();
-      await deckWithCards(db, 'Hiragana', 1);
-      await pumpApp(tester, db, startTab: null, now: () => now, notifier: FakeNotifier(launched: true));
+      final (_, notifier) = await openWithReminder(tester);
+      await openTab(tester, HomeTab.decks);
+      // Uma tela aberta por cima da aba Decks.
+      Navigator.of(tester.element(find.byType(DecksPage)))
+          .push(MaterialPageRoute<void>(builder: (_) => const Scaffold(body: Text('tela por cima'))));
+      await tester.pumpAndSettle();
+      expect(find.text('tela por cima'), findsOneWidget);
 
+      notifier.tap();
+      await tester.pumpAndSettle();
+
+      expect(find.text('tela por cima'), findsNothing);
       expectHome(tester);
       await tester.pumpWidget(const SizedBox());
     });
