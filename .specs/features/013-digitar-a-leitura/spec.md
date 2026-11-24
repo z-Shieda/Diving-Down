@@ -1,6 +1,6 @@
 # 013 Digitar a leitura Specification
 
-**Approved**: [aguardando o usuário]
+**Approved**: 2026-11-24 -
 
 ## Problem Statement
 
@@ -28,14 +28,14 @@ O app treina reconhecer o significado (revisão, lições, ouvir) e a pronúncia
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --------------------- | -------------- | --------- | ---------- |
-| Cartões elegíveis | Do deck em japonês, com pelo menos uma revisão (como a rodada de ouvir), frente com pelo menos um kanji e leitura só de kana depois de tirar separadores; kanji do catálogo usam as leituras on e kun do KANJIDIC | Igual à regra de cartões da rodada de ouvir (011) + decisão "Palavras com kanji" | n |
-| Leituras aceitas de um cartão | A leitura dividida em `、` `。` `・` `,` `/` `;` e espaços; cada parte sem `.` e `-` (okurigana do KANJIDIC: `た.べる` vale `たべる`); on em katakana vira hiragana | "Qualquer uma vale" | n |
-| Ordem | Primeiro os cartões na data, sorteados, depois os outros elegíveis sorteados até 10 | Igual à rodada de ouvir (OUVIR-02) | n |
-| Conversão de romaji | Estilo de teclado japonês: sílabas Hepburn e Kunrei (shi/si, chi/ti, tsu/tu, fu/hu, ji/zi, sha/sya), `nn` e `n'` = ん, `n` antes de consoante que não seja y = ん, consoante dobrada = っ + sílaba, `-` = ー, `xa`/`la` etc. = kana pequeno; o que ainda não forma sílaba fica como digitado | Igual ao IME japonês e ao romaji das lições (READ-05) | n |
-| `n` no fim | Ao conferir, um `n` sozinho no fim vira ん | O IME faz o mesmo ao confirmar | n |
-| Comparação | Kana da resposta e da leitura em hiragana, sem espaços; igual = certo | "Mesma leitura em kana" | n |
-| Resultado | "N de T acertos" e a lista das palavras erradas com a leitura | Igual à rodada de ouvir | n |
-| Sair no meio | Sem confirmação; respostas já dadas ficam gravadas | Igual à rodada de ouvir | n |
+| Cartões elegíveis | Do deck em japonês, com pelo menos uma revisão (como a rodada de ouvir), frente com pelo menos um kanji e leitura só de kana depois de tirar separadores; kanji do catálogo usam as leituras on e kun do KANJIDIC | Igual à regra de cartões da rodada de ouvir (011) + decisão "Palavras com kanji" | y |
+| Leituras aceitas de um cartão | A leitura dividida em `、` `。` `・` `,` `/` `;` e espaços; cada parte sem `.` e `-` (okurigana do KANJIDIC: `た.べる` vale `たべる`); on em katakana vira hiragana | "Qualquer uma vale" | y |
+| Ordem | Primeiro os cartões na data, sorteados, depois os outros elegíveis sorteados até 10 | Igual à rodada de ouvir (OUVIR-02) | y |
+| Conversão de romaji | Estilo de teclado japonês: sílabas Hepburn e Kunrei (shi/si, chi/ti, tsu/tu, fu/hu, ji/zi, sha/sya), `nn` e `n'` = ん, `n` antes de consoante que não seja y = ん, consoante dobrada = っ + sílaba, `-` = ー, `xa`/`la` etc. = kana pequeno; o que ainda não forma sílaba fica como digitado | Igual ao IME japonês e ao romaji das lições (READ-05) | y |
+| `n` no fim | Ao conferir, um `n` sozinho no fim vira ん | O IME faz o mesmo ao confirmar | y |
+| Comparação | Kana da resposta e da leitura em hiragana, sem espaços; igual = certo | "Mesma leitura em kana" | y |
+| Resultado | "N de T acertos" e a lista das palavras erradas com a leitura | Igual à rodada de ouvir | y |
+| Sair no meio | Sem confirmação; respostas já dadas ficam gravadas | Igual à rodada de ouvir | y |
 | Atalho no Início | 7º atalho "Digitar" depois de "Ouvir"; no celular 2-2-2-1 e "Meus decks" pode ficar abaixo da dobra (substitui o OUVIR-21) | | y |
 
 **Open questions:** none - all resolved or logged above.
