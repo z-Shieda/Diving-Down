@@ -182,6 +182,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: F4 EDGE-04 (lib/ui)
 - last seen: 2026-11-23T10:28:59Z
 
+### L-029 - A test for 'opens on screen X' must start on another screen, or it passes when X is already the default.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `test/ui` · harmful: 0
+- features: 012-estatisticas-e-lembrete
+- evidence: C34 / test/ui/reminder_lifecycle_test.dart (test/ui)
+- last seen: 2026-11-24T01:08:20Z
+
+### L-030 - State that depends on 'studied today' must refresh on every study write (e.g. drift tableUpdates), not only on navigation or lifecycle events.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `lib/ui` · harmful: 0
+- features: 012-estatisticas-e-lembrete
+- evidence: LEMB-08 / F3 (lib/ui)
+- last seen: 2026-11-24T01:08:20Z
+
+### L-031 - A notification-tap criterion covers both a cold start and an app already alive in the background; wire the plugin tap callback, not only the launch details.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `lib/data` · harmful: 0
+- features: 012-estatisticas-e-lembrete
+- evidence: LEMB-09 / F1 (lib/data)
+- last seen: 2026-11-24T01:08:20Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

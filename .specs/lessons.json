@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 29,
+  "next_id": 32,
   "lessons": [
     {
       "id": "L-001",
@@ -508,6 +508,60 @@
       ],
       "created": "2026-11-23T10:28:59Z",
       "last_seen": "2026-11-23T10:28:59Z"
+    },
+    {
+      "id": "L-029",
+      "key": "weak_test::a test for opens on screen x must start on another screen or it passes when x is already the default",
+      "text": "A test for 'opens on screen X' must start on another screen, or it passes when X is already the default.",
+      "signal": "weak_test",
+      "scope": "test/ui",
+      "status": "candidate",
+      "features": [
+        "012-estatisticas-e-lembrete"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C34 / test/ui/reminder_lifecycle_test.dart (test/ui)"
+      ],
+      "created": "2026-11-24T01:08:20Z",
+      "last_seen": "2026-11-24T01:08:20Z"
+    },
+    {
+      "id": "L-030",
+      "key": "ac_gap::state that depends on studied today must refresh on every study write e g drift tableupdates not only on navigation or lifecycle events",
+      "text": "State that depends on 'studied today' must refresh on every study write (e.g. drift tableUpdates), not only on navigation or lifecycle events.",
+      "signal": "ac_gap",
+      "scope": "lib/ui",
+      "status": "candidate",
+      "features": [
+        "012-estatisticas-e-lembrete"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "LEMB-08 / F3 (lib/ui)"
+      ],
+      "created": "2026-11-24T01:08:20Z",
+      "last_seen": "2026-11-24T01:08:20Z"
+    },
+    {
+      "id": "L-031",
+      "key": "ac_gap::a notification tap criterion covers both a cold start and an app already alive in the background wire the plugin tap callback not only the launch details",
+      "text": "A notification-tap criterion covers both a cold start and an app already alive in the background; wire the plugin tap callback, not only the launch details.",
+      "signal": "ac_gap",
+      "scope": "lib/data",
+      "status": "candidate",
+      "features": [
+        "012-estatisticas-e-lembrete"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "LEMB-09 / F1 (lib/data)"
+      ],
+      "created": "2026-11-24T01:08:20Z",
+      "last_seen": "2026-11-24T01:08:20Z"
     }
   ]
 }
