@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 32,
+  "next_id": 36,
   "lessons": [
     {
       "id": "L-001",
@@ -562,6 +562,78 @@
       ],
       "created": "2026-11-24T01:08:20Z",
       "last_seen": "2026-11-24T01:08:20Z"
+    },
+    {
+      "id": "L-032",
+      "key": "ac_gap::before adding a control to a list row check the row still leaves the title tappable at 360 390 px more than two trailing icons belong in a menu",
+      "text": "Before adding a control to a list row, check the row still leaves the title tappable at 360-390 px; more than two trailing icons belong in a menu.",
+      "signal": "ac_gap",
+      "scope": "lib/ui",
+      "status": "candidate",
+      "features": [
+        "013-digitar-a-leitura"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "DIG-19 / AD-014 (lib/ui)"
+      ],
+      "created": "2026-11-25T01:14:21Z",
+      "last_seen": "2026-11-25T01:14:21Z"
+    },
+    {
+      "id": "L-033",
+      "key": "ac_gap::when a row of tiles grows add a criterion that labels never break mid word at the real desktop window sizes tests at 800x600 with ahem miss it",
+      "text": "When a row of tiles grows, add a criterion that labels never break mid-word at the real desktop window sizes; tests at 800x600 with Ahem miss it.",
+      "signal": "ac_gap",
+      "scope": "lib/ui",
+      "status": "candidate",
+      "features": [
+        "013-digitar-a-leitura"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "DIG-29 / walk (lib/ui)"
+      ],
+      "created": "2026-11-25T01:14:21Z",
+      "last_seen": "2026-11-25T01:14:21Z"
+    },
+    {
+      "id": "L-034",
+      "key": "weak_test::text input normalisers need tests with spaces inside and at the end and with each spelling variant the spec names e g hepburn tch",
+      "text": "Text-input normalisers need tests with spaces inside and at the end, and with each spelling variant the spec names (e.g. Hepburn tch).",
+      "signal": "weak_test",
+      "scope": "lib/domain/typing",
+      "status": "candidate",
+      "features": [
+        "013-digitar-a-leitura"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "DIG-08 / F1, DIG-05 / F2 (lib/domain/typing)"
+      ],
+      "created": "2026-11-25T01:14:21Z",
+      "last_seen": "2026-11-25T01:14:21Z"
+    },
+    {
+      "id": "L-035",
+      "key": "weak_test::a layout criterion with two branches needs a test that exercises both branches and asserts the exact structure not only the absence of the defect",
+      "text": "A layout criterion with two branches needs a test that exercises both branches and asserts the exact structure, not only the absence of the defect.",
+      "signal": "weak_test",
+      "scope": "test/ui",
+      "status": "candidate",
+      "features": [
+        "013-digitar-a-leitura"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C30 / F3 (test/ui)"
+      ],
+      "created": "2026-11-25T01:14:21Z",
+      "last_seen": "2026-11-25T01:14:21Z"
     }
   ]
 }

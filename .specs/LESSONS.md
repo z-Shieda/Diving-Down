@@ -200,6 +200,30 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: LEMB-09 / F1 (lib/data)
 - last seen: 2026-11-24T01:08:20Z
 
+### L-032 - Before adding a control to a list row, check the row still leaves the title tappable at 360-390 px; more than two trailing icons belong in a menu.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `lib/ui` · harmful: 0
+- features: 013-digitar-a-leitura
+- evidence: DIG-19 / AD-014 (lib/ui)
+- last seen: 2026-11-25T01:14:21Z
+
+### L-033 - When a row of tiles grows, add a criterion that labels never break mid-word at the real desktop window sizes; tests at 800x600 with Ahem miss it.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `lib/ui` · harmful: 0
+- features: 013-digitar-a-leitura
+- evidence: DIG-29 / walk (lib/ui)
+- last seen: 2026-11-25T01:14:21Z
+
+### L-034 - Text-input normalisers need tests with spaces inside and at the end, and with each spelling variant the spec names (e.g. Hepburn tch).
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `lib/domain/typing` · harmful: 0
+- features: 013-digitar-a-leitura
+- evidence: DIG-08 / F1, DIG-05 / F2 (lib/domain/typing)
+- last seen: 2026-11-25T01:14:21Z
+
+### L-035 - A layout criterion with two branches needs a test that exercises both branches and asserts the exact structure, not only the absence of the defect.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `test/ui` · harmful: 0
+- features: 013-digitar-a-leitura
+- evidence: C30 / F3 (test/ui)
+- last seen: 2026-11-25T01:14:21Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
