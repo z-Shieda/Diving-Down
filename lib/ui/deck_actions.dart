@@ -324,3 +324,19 @@ Future<void> startTyping(
     ),
   ));
 }
+
+/// DIG-21, DIG-22: a rodada de digitar a partir de [decks], com a mesma
+/// escolha de deck das rodadas de fala e de ouvir.
+Future<void> pickJapaneseDeckAndType(
+  BuildContext context,
+  List<Deck> decks, {
+  required AppDatabase db,
+  required CatalogLoader loadCatalog,
+  Random? random,
+  DateTime Function()? now,
+}) async {
+  final deck = await pickJapaneseDeck(context, decks,
+      noDeckMessage: AppLocalizations.of(context).lobbyNoJapaneseDeckType);
+  if (deck == null || !context.mounted) return;
+  await startTyping(context, deck, db: db, loadCatalog: loadCatalog, random: random, now: now);
+}

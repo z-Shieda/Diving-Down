@@ -237,8 +237,8 @@ T09 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Testes de widget: dois decks → escolha e rodada do escolhido; um → abre direto; nenhum → aviso exato
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de widget: dois decks → escolha e rodada do escolhido; um → abre direto; nenhum → aviso exato
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick
