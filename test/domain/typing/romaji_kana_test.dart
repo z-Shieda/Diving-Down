@@ -41,6 +41,11 @@ void main() {
     expectConverts({'kka': 'っか', 'kitte': 'きって', 'zasshi': 'ざっし'});
   });
 
+  test('T01 tch do Hepburn vira っ', () {
+    expectConverts({'kotchi': 'こっち', 'matcha': 'まっちゃ', 'itchi': 'いっち'});
+    expect(ReadingAnswers.matches('kotchi', ['こっち']), isTrue);
+  });
+
   test('T01 ん com nn, apóstrofo e n antes de consoante', () {
     expectConverts({
       'nn': 'ん',
