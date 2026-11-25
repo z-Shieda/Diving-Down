@@ -139,6 +139,9 @@ class DecksController extends ChangeNotifier {
 
 enum _DeckAction { rename, newCardsLimit, export, delete }
 
+/// As rodadas do menu "Atividades" do deck (DIG-19).
+enum _DeckRound { speak, listen, type }
+
 /// Lista de decks (DECK-01 a DECK-05). Os números vêm do [controller] da
 /// moldura, o mesmo do Início (LOBBY-10, LOBBY-16).
 class DecksPage extends StatefulWidget {
@@ -245,6 +248,44 @@ class _DecksPageState extends State<DecksPage> {
     if (mounted) await _controller.load();
   }
 
+  /// DIG-19: ao voltar, a contagem do dia mostra as revisões gravadas.
+  Future<void> _type(Deck deck) async {
+    await startTyping(context, deck,
+        db: widget.db, loadCatalog: widget.loadCatalog, random: widget.random, now: widget.now);
+    if (mounted) await _controller.load();
+  }
+
+  /// DIG-19: o menu "Atividades" junto do [button], com as rodadas do deck.
+  Future<void> _activities(BuildContext button, Deck deck) async {
+    final l = AppLocalizations.of(context);
+    final box = button.findRenderObject()! as RenderBox;
+    final overlay = Navigator.of(button).overlay!.context.findRenderObject()! as RenderBox;
+    final round = await showMenu<_DeckRound>(
+      context: button,
+      position: RelativeRect.fromRect(
+        Rect.fromPoints(
+          box.localToGlobal(Offset.zero, ancestor: overlay),
+          box.localToGlobal(box.size.bottomRight(Offset.zero), ancestor: overlay),
+        ),
+        Offset.zero & overlay.size,
+      ),
+      items: [
+        PopupMenuItem(value: _DeckRound.speak, child: Text(l.lobbySpeakingRound)),
+        PopupMenuItem(value: _DeckRound.listen, child: Text(l.listenRound)),
+        PopupMenuItem(value: _DeckRound.type, child: Text(l.typeRound)),
+      ],
+    );
+    switch (round) {
+      case _DeckRound.speak:
+        await _speak(deck);
+      case _DeckRound.listen:
+        await _listen(deck);
+      case _DeckRound.type:
+        await _type(deck);
+      case null:
+    }
+  }
+
   /// EDIT-05: só apaga depois da confirmação.
   Future<void> _deleteDeck(Deck deck) async {
     final l = AppLocalizations.of(context);
@@ -311,19 +352,15 @@ class _DecksPageState extends State<DecksPage> {
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      // FALA-01, FALA-02: só decks em japonês.
+                      // DIG-19 (AD-014): as rodadas do deck em japonês num só
+                      // botão, para o nome do deck caber e o toque na linha abrir o deck.
                       if (deck.language == DeckLanguage.ja)
-                        IconButton(
-                          icon: const Icon(Icons.mic),
-                          tooltip: l.speak,
-                          onPressed: () => _speak(deck),
-                        ),
-                      // OUVIR-18: a rodada de ouvir, ao lado da fala.
-                      if (deck.language == DeckLanguage.ja)
-                        IconButton(
-                          icon: const Icon(Icons.headphones),
-                          tooltip: l.listenRound,
-                          onPressed: () => _listen(deck),
+                        Builder(
+                          builder: (button) => IconButton(
+                            icon: const Icon(Icons.play_circle_outline),
+                            tooltip: l.deckActivities,
+                            onPressed: () => _activities(button, deck),
+                          ),
                         ),
                       PopupMenuButton<_DeckAction>(
                         onSelected: (action) => switch (action) {

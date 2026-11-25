@@ -1730,6 +1730,12 @@ abstract class AppLocalizations {
   /// **'Rodada de digitar'**
   String get typeRound;
 
+  /// No description provided for @deckActivities.
+  ///
+  /// In pt, this message translates to:
+  /// **'Atividades'**
+  String get deckActivities;
+
   /// No description provided for @lobbyType.
   ///
   /// In pt, this message translates to:

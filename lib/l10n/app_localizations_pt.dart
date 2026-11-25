@@ -1030,6 +1030,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get typeRound => 'Rodada de digitar';
 
   @override
+  String get deckActivities => 'Atividades';
+
+  @override
   String get lobbyType => 'Digitar';
 
   @override

@@ -255,8 +255,8 @@ T09 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Testes de widget: "Atividades" aparece em deck `ja` e não em outro idioma; o menu tem as 3 rodadas na ordem; cada item abre a sua rodada; tocar no nome do deck em 360 px abre o deck (ANS-01, KANJI-03 seguem verdes)
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de widget: "Atividades" aparece em deck `ja` e não em outro idioma; o menu tem as 3 rodadas na ordem; cada item abre a sua rodada; tocar no nome do deck em 360 px abre o deck (ANS-01, KANJI-03 seguem verdes)
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick

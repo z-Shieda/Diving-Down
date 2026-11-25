@@ -14,6 +14,24 @@ Finder buttonIn(String name, String tooltip) => find.descendant(
       matching: find.byTooltip(tooltip),
     );
 
+/// O botão "Atividades" na linha do deck [name] (AD-014).
+Finder activitiesIn(String name) => buttonIn(name, 'Atividades');
+
+/// Os textos do menu aberto, na ordem.
+List<String?> menuItems(WidgetTester tester) => [
+      for (final item in tester.widgetList<PopupMenuItem<Object?>>(
+          find.byWidgetPredicate((w) => w is PopupMenuItem)))
+        (item.child as Text).data,
+    ];
+
+/// Abre a rodada [round] pelo menu "Atividades" do deck [name] (AD-014).
+Future<void> openRound(WidgetTester tester, String name, String round) async {
+  await tester.tap(activitiesIn(name));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(round).last);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   setUp(resetPrefs);
 
@@ -28,27 +46,24 @@ void main() {
     await DeckService(db).create('Deck PT', DeckLanguage.pt);
     await pumpApp(tester, db);
 
-    // No deck japonês, ao lado de "Falar": mesma linha, logo à direita.
-    final listen = buttonIn('Japonês N5', 'Rodada de ouvir');
-    final speak = buttonIn('Japonês N5', 'Falar');
-    expect(listen, findsOneWidget);
-    expect(speak, findsOneWidget);
-    expect(tester.getCenter(listen).dy, tester.getCenter(speak).dy);
-    expect(tester.getCenter(listen).dx, greaterThan(tester.getCenter(speak).dx));
-    final buttons = tester.widgetList<IconButton>(
-        find.descendant(of: find.widgetWithText(ListTile, 'Japonês N5'), matching: find.byType(IconButton)));
-    // O fone vem logo depois do microfone, antes do menu do deck.
-    expect([for (final b in buttons) b.tooltip], ['Falar', 'Rodada de ouvir', 'Mostrar menu']);
-    expect((buttons.elementAt(1).icon as Icon).icon, Icons.headphones);
+    // No deck japonês, "Rodada de ouvir" está no menu "Atividades", logo depois
+    // de "Rodada de fala" (AD-014).
+    expect(activitiesIn('Japonês N5'), findsOneWidget);
+    await tester.tap(activitiesIn('Japonês N5'));
+    await tester.pumpAndSettle();
+    final items = menuItems(tester);
+    expect(items, contains('Rodada de fala'));
+    expect(items.indexOf('Rodada de ouvir'), items.indexOf('Rodada de fala') + 1);
+    await tester.tap(find.byType(ModalBarrier).last);
+    await tester.pumpAndSettle();
 
-    // Decks de outra língua não têm o botão.
-    expect(buttonIn('Deck EN', 'Rodada de ouvir'), findsNothing);
-    expect(buttonIn('Deck PT', 'Rodada de ouvir'), findsNothing);
-    expect(find.byTooltip('Rodada de ouvir'), findsOneWidget);
+    // Decks de outra língua não têm o menu.
+    expect(activitiesIn('Deck EN'), findsNothing);
+    expect(activitiesIn('Deck PT'), findsNothing);
+    expect(find.byTooltip('Atividades'), findsOneWidget);
 
     // Tocar abre a rodada do deck.
-    await tester.tap(listen);
-    await tester.pumpAndSettle();
+    await openRound(tester, 'Japonês N5', 'Rodada de ouvir');
     expect(find.byType(ListeningPage), findsOneWidget);
     expect(tester.widget<ListeningPage>(find.byType(ListeningPage)).deck.name, 'Japonês N5');
     expect(find.text('Palavra 1 de 2'), findsOneWidget);

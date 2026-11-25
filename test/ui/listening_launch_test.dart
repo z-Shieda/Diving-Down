@@ -9,7 +9,7 @@ import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'app_harness.dart';
-import 'listening_decks_test.dart' show buttonIn;
+import 'listening_decks_test.dart' show openRound;
 
 const _words = [
   ('先生', 'professor', 'せんせい'),
@@ -84,7 +84,7 @@ void main() {
     final other = await _deck(db, 'Kanji', _others, (_) => DateTime(2026, 10, 24, 10));
     await pumpApp(tester, db, now: today, random: Random(7));
 
-    await tester.tap(buttonIn('Japonês N5', 'Rodada de ouvir'));
+    await openRound(tester, 'Japonês N5', 'Rodada de ouvir');
     await tester.pumpAndSettle();
 
     expect(find.byType(ListeningPage), findsOneWidget);
@@ -111,7 +111,7 @@ void main() {
     await _deck(db, 'Kanji', _others, (_) => DateTime(2026, 10, 24, 10));
     await pumpApp(tester, db, now: today, random: Random(7));
 
-    await tester.tap(buttonIn('Japonês N5', 'Rodada de ouvir'));
+    await openRound(tester, 'Japonês N5', 'Rodada de ouvir');
     await tester.pumpAndSettle();
 
     expect(find.text('Palavra 1 de 10'), findsOneWidget);

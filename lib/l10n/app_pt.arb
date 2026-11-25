@@ -482,6 +482,7 @@
   "reminderDenied": "Sem permissão de notificação. Libere nas configurações do Android.",
   "reminderNotificationBody": "Você ainda não estudou japonês hoje.",
   "typeRound": "Rodada de digitar",
+  "deckActivities": "Atividades",
   "lobbyType": "Digitar",
   "typeHint": "Digite a leitura",
   "typeCheck": "Conferir",

@@ -12,6 +12,7 @@ void main() {
     // acertos", "Palavras erradas" e "Continuar" reaproveitam as chaves da 011.
     final texts = <(String, String, String)>[
       ('typeRound', pt.typeRound, en.typeRound),
+      ('deckActivities', pt.deckActivities, en.deckActivities),
       ('lobbyType', pt.lobbyType, en.lobbyType),
       ('typeHint', pt.typeHint, en.typeHint),
       ('typeCheck', pt.typeCheck, en.typeCheck),
@@ -29,6 +30,7 @@ void main() {
 
     expect([for (final t in texts) (t.$1, t.$2)], [
       ('typeRound', 'Rodada de digitar'),
+      ('deckActivities', 'Atividades'),
       ('lobbyType', 'Digitar'),
       ('typeHint', 'Digite a leitura'),
       ('typeCheck', 'Conferir'),
@@ -45,6 +47,7 @@ void main() {
     ]);
     expect([for (final t in texts) (t.$1, t.$3)], [
       ('typeRound', 'Typing round'),
+      ('deckActivities', 'Activities'),
       ('lobbyType', 'Type'),
       ('typeHint', 'Type the reading'),
       ('typeCheck', 'Check'),

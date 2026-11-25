@@ -273,6 +273,7 @@
   "reminderDenied": "No notification permission. Allow it in Android settings.",
   "reminderNotificationBody": "You haven't studied Japanese today yet.",
   "typeRound": "Typing round",
+  "deckActivities": "Activities",
   "lobbyType": "Type",
   "typeHint": "Type the reading",
   "typeCheck": "Check",

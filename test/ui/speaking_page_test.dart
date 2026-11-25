@@ -21,6 +21,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../support/fake_hearer.dart';
 import '../support/fake_speaker.dart';
 import 'app_harness.dart';
+import 'listening_decks_test.dart' show openRound;
 
 /// `shuffle` com este [Random] mantém a ordem: cada troca é da posição com ela mesma.
 class KeepOrder implements Random {
@@ -514,11 +515,7 @@ void main() {
     final decksBefore = await db.select(db.decks).get();
 
     await pumpApp(tester, db, hearer: FakeHearer([const Heard(['せんせい'])]));
-    await tester.tap(find.descendant(
-      of: find.widgetWithText(ListTile, deck.name),
-      matching: find.byTooltip('Falar'),
-    ));
-    await tester.pumpAndSettle();
+    await openRound(tester, deck.name, 'Rodada de fala');
     for (var i = 0; i < 3; i++) {
       await tester.tap(mic);
       await tester.pumpAndSettle();

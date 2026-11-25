@@ -1026,6 +1026,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get typeRound => 'Typing round';
 
   @override
+  String get deckActivities => 'Activities';
+
+  @override
   String get lobbyType => 'Type';
 
   @override

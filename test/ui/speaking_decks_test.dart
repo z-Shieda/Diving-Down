@@ -7,12 +7,7 @@ import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'app_harness.dart';
-
-/// O botão "Falar" na linha do deck [name].
-Finder speakIn(String name) => find.descendant(
-      of: find.widgetWithText(ListTile, name),
-      matching: find.byTooltip('Falar'),
-    );
+import 'listening_decks_test.dart' show activitiesIn, menuItems, openRound;
 
 void main() {
   setUp(resetPrefs);
@@ -24,10 +19,15 @@ void main() {
     await ReviewService(db).record(card.id, Grade.good);
     await pumpApp(tester, db);
 
-    expect(speakIn('Japonês N5'), findsOneWidget);
-
-    await tester.tap(speakIn('Japonês N5'));
+    // A fala está no menu "Atividades" do deck (AD-014).
+    expect(activitiesIn('Japonês N5'), findsOneWidget);
+    await tester.tap(activitiesIn('Japonês N5'));
     await tester.pumpAndSettle();
+    expect(menuItems(tester), contains('Rodada de fala'));
+    await tester.tap(find.byType(ModalBarrier).last);
+    await tester.pumpAndSettle();
+
+    await openRound(tester, 'Japonês N5', 'Rodada de fala');
     expect(find.byType(SpeakingPage), findsOneWidget);
   });
 
@@ -39,8 +39,8 @@ void main() {
 
     expect(find.widgetWithText(ListTile, 'Deck EN'), findsOneWidget);
     expect(find.widgetWithText(ListTile, 'Deck PT'), findsOneWidget);
-    expect(speakIn('Deck EN'), findsNothing);
-    expect(speakIn('Deck PT'), findsNothing);
+    expect(activitiesIn('Deck EN'), findsNothing);
+    expect(activitiesIn('Deck PT'), findsNothing);
     expect(find.byTooltip('Falar'), findsNothing);
   });
 
@@ -54,8 +54,7 @@ void main() {
     await ReviewService(db).record(romaji.id, Grade.good);
     await pumpApp(tester, db);
 
-    await tester.tap(speakIn('Japonês N5'));
-    await tester.pumpAndSettle();
+    await openRound(tester, 'Japonês N5', 'Rodada de fala');
 
     expect(
       find.text('Revise alguns cartões com japonês deste deck antes de praticar a fala.'),
