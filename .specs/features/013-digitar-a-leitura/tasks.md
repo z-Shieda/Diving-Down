@@ -219,8 +219,8 @@ T09 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Testes de widget: deck com elegíveis abre a rodada com até 10; deck sem elegíveis mostra o aviso exato e não abre
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de widget: deck com elegíveis abre a rodada com até 10; deck sem elegíveis mostra o aviso exato e não abre
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick

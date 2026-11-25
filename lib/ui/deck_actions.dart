@@ -19,6 +19,8 @@ import '../domain/speech/speaker.dart';
 import '../domain/speech/speech_text.dart';
 import '../domain/speech/speaking_round.dart';
 import '../domain/stats/study_days.dart';
+import '../domain/typing/reading_answers.dart';
+import '../domain/typing/typing_round.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
 import 'anki_import_page.dart';
@@ -32,6 +34,7 @@ import 'review_page.dart';
 import 'settings_page.dart';
 import 'speaking_page.dart';
 import 'speech_scope.dart';
+import 'typing_page.dart';
 
 // Ações de deck usadas pela aba Decks e pelo lobby.
 
@@ -282,6 +285,42 @@ Future<void> startListening(
       reviews: ReviewService(db, now: now),
       studyDays: StudyDays(db, now: now),
       platform: platform,
+    ),
+  ));
+}
+
+/// DIG-01, DIG-20: monta a rodada de digitar do [deck] com os cartões
+/// elegíveis (os na data primeiro, kanji do catálogo pelas leituras do
+/// KANJIDIC); sem elegíveis mostra o aviso e não abre.
+Future<void> startTyping(
+  BuildContext context,
+  Deck deck, {
+  required AppDatabase db,
+  required CatalogLoader loadCatalog,
+  Random? random,
+  DateTime Function()? now,
+}) async {
+  final l = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final navigator = Navigator.of(context);
+  final kanji = await catalogKanjiOf(deck, loadCatalog);
+  final eligible = await CardService(db).typeableCards(deck.id, kanji: kanji);
+  if (eligible.isEmpty) {
+    messenger.showSnackBar(SnackBar(content: Text(l.typeNoEligible)));
+    return;
+  }
+  final answers = {
+    for (final c in eligible) c.id: ReadingAnswers.forCard(reading: c.reading, kanji: kanji[c.front]),
+  };
+  final due = await DailyQueueService(db, now: now).dueCardIds(deck.id);
+  final round = TypingRound.start(eligible, due, answers, random: random);
+  if (!context.mounted) return;
+  await navigator.push(MaterialPageRoute<void>(
+    builder: (_) => TypingPage(
+      deck: deck,
+      round: round,
+      reviews: ReviewService(db, now: now),
+      studyDays: StudyDays(db, now: now),
     ),
   ));
 }
