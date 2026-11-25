@@ -103,6 +103,7 @@ O app treina reconhecer o significado (revisão, lições, ouvir) e a pronúncia
 4. IF não existe deck em japonês THEN o atalho "Digitar" SHALL mostrar "Crie ou importe um deck em japonês para usar a rodada de digitar.". <!-- DIG-22 -->
 5. WHILE o app roda no Android o Início SHALL mostrar os 7 atalhos de atividades em 4 linhas, 2-2-2-1. <!-- DIG-23 -->
 6. The app SHALL ter todos os textos novos em português e inglês. <!-- DIG-24 -->
+7. WHERE o app roda no Windows the Início SHALL mostrar os 7 atalhos sem quebrar nenhuma palavra do nome no meio, em janelas de 1280×720 e de 1920×1080; quando não couberem numa linha, em 2 linhas (4 e 3). <!-- DIG-29 -->
 
 **Independent Test**: Pelo atalho "Digitar" com dois decks em japonês, escolher um abre a rodada dele.
 
@@ -149,8 +150,9 @@ O app treina reconhecer o significado (revisão, lições, ouvir) e a pronúncia
 | DIG-26 | Edge | Design | Pending |
 | DIG-27 | Edge | Design | Pending |
 | DIG-28 | Edge | Design | Pending |
+| DIG-29 | P1: Entradas da rodada | Design | Pending |
 
-**Coverage:** 28 total, 0 mapped to tasks.
+**Coverage:** 29 total, 0 mapped to tasks.
 
 ---
 

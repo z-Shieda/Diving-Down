@@ -388,6 +388,9 @@ Proof: run unit | ✅ DIG-28 vogal longa faltando é erro
 **C29** - Com o teclado real do Android e do Windows, digitar "kyou" mostra きょう e confere certo (DIG-05, AC 5)
 Proof: walk - emulador Android (teclado Gboard) e Windows (teclado físico): rodada de um deck com 今日 revisado, digitar "kyou", o campo mostra きょう e "Conferir" dá certo
 
+**C30** - No Windows, os 7 atalhos do Início não quebram palavra no meio em 1280×720 e 1920×1080; sem caber numa linha, ficam em 4 e 3 (DIG-29, AC 7)
+Proof: run unit | ✅ DIG-29 Windows atalhos sem quebrar palavra
+
 ---
 
 ## Phase Execution Map
