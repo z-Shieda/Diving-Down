@@ -2,7 +2,7 @@
 ///
 /// Cada sílaba completa vira hiragana; o que ainda não forma sílaba fica como
 /// digitado (em minúsculas). Hepburn e Kunrei valem; `nn` e `n'` = ん; `n`
-/// antes de consoante que não seja `y` = ん; consoante dobrada (menos `n`) =
+/// antes de consoante que não seja `y` ou de espaço = ん; consoante dobrada (menos `n`) =
 /// っ; `-` = ー; `x`/`l` + vogal, `ya/yu/yo`, `tsu/tu`, `wa`, `ka/ke` = kana
 /// pequeno. Kana e outros caracteres passam sem mudança.
 class RomajiKana {
@@ -31,7 +31,7 @@ class RomajiKana {
           i += 2;
           continue;
         }
-        if (_isLetter(next) && !_vowels.contains(next) && next != 'y') {
+        if ((_isLetter(next) && !_vowels.contains(next) && next != 'y') || _isSpace(next)) {
           out.write('ん');
           i++;
           continue;
@@ -68,6 +68,8 @@ class RomajiKana {
   }
 
   static bool _isLetter(String c) => c.isNotEmpty && RegExp('[a-z]').hasMatch(c);
+
+  static bool _isSpace(String c) => c.isNotEmpty && RegExp(r'\s').hasMatch(c);
 
   static const _vowels = {'a', 'i', 'u', 'e', 'o'};
 

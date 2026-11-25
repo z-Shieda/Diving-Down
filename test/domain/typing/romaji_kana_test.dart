@@ -1,3 +1,4 @@
+import 'package:diving_down/domain/typing/reading_answers.dart';
 import 'package:diving_down/domain/typing/romaji_kana.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -84,5 +85,9 @@ void main() {
     // No meio, o n antes de vogal continua sendo な行.
     expect(RomajiKana.finish('kana'), 'かな');
     expect(RomajiKana.finish('kann'), 'かん');
+    // O n antes de espaço também vira ん, no campo e ao conferir.
+    expect(RomajiKana.convert('hon '), 'ほん ');
+    expect(ReadingAnswers.matches('hon ', ['ほん']), isTrue);
+    expect(ReadingAnswers.matches('kan ji', ['かんじ']), isTrue);
   });
 }

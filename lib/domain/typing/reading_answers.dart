@@ -20,10 +20,10 @@ class ReadingAnswers {
     return answers;
   }
 
-  /// Verdadeiro quando [typed], convertido em kana com o `n` final como ん,
-  /// em hiragana e sem espaços, é igual a uma das [answers] (DIG-07, DIG-08, DIG-27).
+  /// Verdadeiro quando [typed], sem espaços, convertido em kana com o `n` final
+  /// como ん e em hiragana, é igual a uma das [answers] (DIG-07, DIG-08, DIG-27).
   static bool matches(String typed, List<String> answers) {
-    final kana = Romaji.toHiragana(RomajiKana.finish(typed)).replaceAll(RegExp(r'\s'), '');
+    final kana = Romaji.toHiragana(RomajiKana.finish(typed.replaceAll(RegExp(r'\s'), '')));
     return answers.any((a) => Romaji.toHiragana(a) == kana);
   }
 
