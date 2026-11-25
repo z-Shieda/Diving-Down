@@ -273,8 +273,8 @@ T09 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Testes de widget: 7 atalhos na ordem, último sozinho na 4ª linha no Android; tocar chama `onType`
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de widget: 7 atalhos na ordem, último sozinho na 4ª linha no Android; tocar chama `onType`
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick

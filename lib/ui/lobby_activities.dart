@@ -11,8 +11,9 @@ import 'kana_quiz_page.dart';
 import 'kana_quiz_setup_page.dart';
 
 /// Atividades do Início: Lições, Kana, Quiz de kana, Rodada de fala
-/// (LOBBY-20 a LOBBY-22), Escrever (NAV-02) e Ouvir (OUVIR-19). Duas por linha
-/// no celular (2, 2, 2, OUVIR-21), todas numa linha no Windows.
+/// (LOBBY-20 a LOBBY-22), Escrever (NAV-02), Ouvir (OUVIR-19) e Digitar
+/// (DIG-21). Duas por linha no celular (2, 2, 2, 1, DIG-23), todas numa linha
+/// no Windows.
 class LobbyActivities extends StatelessWidget {
   const LobbyActivities({
     super.key,
@@ -22,6 +23,7 @@ class LobbyActivities extends StatelessWidget {
     required this.onSpeak,
     required this.onWriting,
     this.onListen,
+    this.onType,
   });
 
   final VoidCallback onLessons;
@@ -35,6 +37,9 @@ class LobbyActivities extends StatelessWidget {
   /// Nulo enquanto os decks carregam, como [onSpeak].
   final VoidCallback? onListen;
 
+  /// Nulo enquanto os decks carregam, como [onSpeak].
+  final VoidCallback? onType;
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -45,6 +50,7 @@ class LobbyActivities extends StatelessWidget {
       _Activity(icon: const Icon(Icons.mic_none), label: l.lobbySpeakingRound, onTap: onSpeak),
       _Activity(icon: const Icon(Icons.draw_outlined), label: l.writingTitle, onTap: onWriting),
       _Activity(icon: const Icon(Icons.headphones_outlined), label: l.lobbyListen, onTap: onListen),
+      _Activity(icon: const Icon(Icons.keyboard_outlined), label: l.lobbyType, onTap: onType),
     ];
     Widget row(List<Widget> items) => IntrinsicHeight(
           child: Row(
@@ -64,11 +70,10 @@ class LobbyActivities extends StatelessWidget {
           ? row(tiles)
           : Column(
               children: [
-                row(tiles.sublist(0, 2)),
-                const SizedBox(height: 8),
-                row(tiles.sublist(2, 4)),
-                const SizedBox(height: 8),
-                row(tiles.sublist(4, 6)),
+                for (var i = 0; i < tiles.length; i += 2) ...[
+                  if (i > 0) const SizedBox(height: 8),
+                  row(tiles.sublist(i, min(i + 2, tiles.length))),
+                ],
               ],
             ),
     );

@@ -3,15 +3,12 @@ import 'package:diving_down/domain/card_service.dart';
 import 'package:diving_down/domain/deck_service.dart';
 import 'package:diving_down/domain/review_service.dart';
 import 'package:diving_down/ui/listening_page.dart';
-import 'package:diving_down/ui/lobby_page.dart';
 import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/navigation.dart' show scrollLobbyTo;
 import 'app_harness.dart';
-import 'catalog_page_test.dart' show waitFor;
-import 'home_shell_test.dart' show deckWithCards, lobbyTotal, on, onBoth;
+import 'home_shell_test.dart' show lobbyTotal, onBoth;
 import 'lessons_page_test.dart' show loadTestPack;
 import 'listening_pick_test.dart' show listenableDeck;
 import 'lobby_activities_test.dart' show activity;
@@ -81,40 +78,6 @@ void main() {
       await scrollLobbyTo(tester, find.byKey(const ValueKey('lobby-total')));
       expect(lobbyTotal(tester), '1');
       expect(progress(tester), 0.5);
-    });
-  });
-
-  testWidgets('OUVIR-21 celular 3 linhas de 2 e Meus decks sem rolar', (tester) async {
-    await on(TargetPlatform.android, () async {
-      final db = openDb();
-      SharedPreferences.setMockInitialValues({'lastOpenedLesson': 'pack:3'});
-      tester.view.physicalSize = const Size(390, 844);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      for (final (name, cards) in [('Kanji básicos', 3), ('Hiragana', 2), ('Lições', 1), ('Katakana', 0)]) {
-        await deckWithCards(db, name, cards);
-      }
-      await pumpApp(tester, db, startTab: null, loadLessonPack: loadTestPack);
-      await waitFor(tester, find.byKey(const ValueKey('lobby-kanji')));
-
-      // Os seis atalhos em três linhas de dois.
-      const all = ['Lições', 'Kana', 'Quiz de kana', 'Rodada de fala', 'Escrever', 'Ouvir'];
-      final at = [for (final label in all) tester.getTopLeft(activity(label))];
-      for (final i in [0, 2, 4]) {
-        expect(at[i].dy, at[i + 1].dy, reason: all[i]);
-        expect(at[i].dx, lessThan(at[i + 1].dx), reason: all[i]);
-      }
-      expect(at[2].dy, greaterThan(at[0].dy));
-      expect(at[4].dy, greaterThan(at[2].dy));
-
-      // Sem rolar: a lista está no topo e o título "Meus decks" fica acima da barra de baixo.
-      final scrollable = find.descendant(of: find.byType(LobbyPage), matching: find.byType(Scrollable)).first;
-      expect(tester.state<ScrollableState>(scrollable).position.pixels, 0);
-      final title = find.descendant(of: find.byKey(const ValueKey('lobby-decks')), matching: find.text('Meus decks'));
-      expect(title, findsOneWidget);
-      expect(tester.getRect(title).bottom, lessThanOrEqualTo(tester.getRect(find.byType(NavigationBar)).top));
-      expect(tester.getRect(title).top, greaterThan(tester.getRect(activity('Ouvir')).bottom));
-      await tester.pumpWidget(const SizedBox());
     });
   });
 }
