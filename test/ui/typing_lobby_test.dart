@@ -110,7 +110,8 @@ void main() {
     await on(TargetPlatform.windows, () async {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      for (final size in [const Size(1280, 720), const Size(1920, 1080)]) {
+      final layouts = <Size, int>{};
+      for (final size in [const Size(1280, 720), const Size(1920, 1080), const Size(2560, 1440)]) {
         tester.view.physicalSize = size;
         await pumpApp(tester, openDb(), startTab: null, loadLessonPack: loadTestPack);
         await scrollLobbyTo(tester, activity('Digitar'));
@@ -124,8 +125,21 @@ void main() {
             start += word.length + 1;
           }
         }
+        // Uma linha de 7 ou duas linhas, 4 e 3, na ordem.
+        final at = [for (final label in _all) tester.getTopLeft(activity(label))];
+        final rows = [
+          for (final y in {for (final p in at) p.dy}) [for (var i = 0; i < at.length; i++) if (at[i].dy == y) _all[i]],
+        ];
+        expect(rows, anyOf(equals([_all]), equals([_all.sublist(0, 4), _all.sublist(4)])), reason: '$size');
+        for (final row in rows) {
+          final xs = [for (final label in row) at[_all.indexOf(label)].dx];
+          expect(xs, orderedEquals([...xs]..sort()), reason: '$size: $row');
+        }
+        layouts[size] = rows.length;
         await tester.pumpWidget(const SizedBox());
       }
+      // Os dois ramos são exercidos: 4 e 3 (1280×720) e uma linha (2560×1440).
+      expect(layouts.values.toSet(), {1, 2}, reason: '$layouts');
     });
   });
 
