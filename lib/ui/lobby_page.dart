@@ -259,6 +259,17 @@ class _LobbyPageState extends State<LobbyPage> {
                 random: widget.random,
               )),
       onListen: decks == null ? null : () => _listen(decks),
+      // DIG-21: a rodada de digitar; ao voltar, o Início relê os decks.
+      onType: decks == null
+          ? null
+          : () => _reloadAfter(pickJapaneseDeckAndType(
+                context,
+                decks,
+                db: widget.db,
+                loadCatalog: widget.loadCatalog,
+                random: widget.random,
+                now: widget.now,
+              )),
     );
     // LOBBY-32 a LOBBY-34: a última lição aberta e não concluída.
     final continueCard = LobbyContinue(

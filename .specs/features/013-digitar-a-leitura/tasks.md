@@ -291,8 +291,8 @@ T09 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Teste de widget: tocar "Digitar" no Início com dois decks pede o deck e abre a rodada; na volta o Início recarrega
-- [ ] Gate check passes: build gate (fim da fase)
+- [x] Teste de widget: tocar "Digitar" no Início com dois decks pede o deck e abre a rodada; na volta o Início recarrega
+- [x] Gate check passes: build gate (fim da fase)
 
 **Tests**: widget
 **Gate**: build
