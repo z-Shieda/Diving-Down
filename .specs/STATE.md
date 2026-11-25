@@ -106,3 +106,11 @@
 - **Date**: 2026-11-22
 - **Status**: active
 
+### AD-014
+- **Decision**: Na lista de decks, as rodadas de um deck em japonês (fala, ouvir, digitar) ficam num único botão "Atividades" com menu, no lugar de um botão por rodada.
+- **Reason**: Com o 4º botão o nome do deck ficava com ~140 px no celular e o toque no meio da linha abria a fala.
+- **Trade-off**: Um toque a mais para abrir uma rodada pelo deck. Substitui a forma do FALA (010) e do OUVIR-18 (011), que pediam botões separados.
+- **Scope**: 013 e rodadas futuras abertas pelo deck.
+- **Date**: 2026-11-24
+- **Status**: active
+

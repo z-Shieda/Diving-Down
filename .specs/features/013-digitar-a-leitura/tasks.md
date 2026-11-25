@@ -247,15 +247,15 @@ T09 → T10 → T11 → T12 → T13
 
 ### T11: Botão no deck
 
-**What**: Botão `Icons.keyboard` "Rodada de digitar" junto de fala e ouvir nos decks em japonês.
+**What**: Botão "Atividades" na linha do deck em japonês com menu "Rodada de fala", "Rodada de ouvir" e "Rodada de digitar", no lugar dos botões separados de fala e de ouvir (AD-014); testes antigos que tocam o microfone ou o fone do deck passam a abrir pelo menu, sem mudar o que afirmam.
 **Where**: `lib/ui/decks_page.dart`
 **Depends on**: T10
-**Reuses**: botão de ouvir
+**Reuses**: `_speak`, `_listen` de `decks_page.dart`
 **Requirement**: DIG-19
 
 **Done when**:
 
-- [ ] Testes de widget: aparece em deck `ja` e não em outro idioma; tocar abre a rodada
+- [ ] Testes de widget: "Atividades" aparece em deck `ja` e não em outro idioma; o menu tem as 3 rodadas na ordem; cada item abre a sua rodada; tocar no nome do deck em 360 px abre o deck (ANS-01, KANJI-03 seguem verdes)
 - [ ] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
@@ -355,8 +355,8 @@ Proof: run unit | ✅ DIG-17 erro na data grava De novo
 **C18** - Fora da data: sem revisão e o dia fica estudado (DIG-18, AC 3)
 Proof: run unit | ✅ DIG-18 fora da data só grava o dia
 
-**C19** - Botão "Rodada de digitar" só nos decks em japonês (DIG-19, AC 1)
-Proof: run unit | ✅ DIG-19 botão de digitar só em deck japonês
+**C19** - Deck em japonês tem o botão "Atividades" com Rodada de fala, de ouvir e de digitar, e cada item abre a sua rodada (DIG-19, AC 1)
+Proof: run unit | ✅ DIG-19 menu Atividades com as três rodadas
 
 **C20** - Sem elegíveis: "Este deck não tem palavras com kanji já revisadas para digitar." e não abre (DIG-20, AC 2)
 Proof: run unit | ✅ DIG-20 deck sem elegíveis avisa

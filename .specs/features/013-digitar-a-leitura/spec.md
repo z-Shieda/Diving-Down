@@ -36,6 +36,7 @@ O app treina reconhecer o significado (revisão, lições, ouvir) e a pronúncia
 | Comparação | Kana da resposta e da leitura em hiragana, sem espaços; igual = certo | "Mesma leitura em kana" | y |
 | Resultado | "N de T acertos" e a lista das palavras erradas com a leitura | Igual à rodada de ouvir | y |
 | Sair no meio | Sem confirmação; respostas já dadas ficam gravadas | Igual à rodada de ouvir | y |
+| Botões do deck | Um botão "Atividades" com menu no lugar dos botões separados de fala e de ouvir; tocar no nome do deck abre o deck (AD-014) | | y |
 | Atalho no Início | 7º atalho "Digitar" depois de "Ouvir"; no celular 2-2-2-1 e "Meus decks" pode ficar abaixo da dobra (substitui o OUVIR-21) | | y |
 
 **Open questions:** none - all resolved or logged above.
@@ -96,7 +97,7 @@ O app treina reconhecer o significado (revisão, lições, ouvir) e a pronúncia
 
 **Acceptance Criteria**:
 
-1. WHERE o deck é em japonês the app SHALL mostrar na lista de decks um botão "Rodada de digitar" junto dos botões de fala e de ouvir. <!-- DIG-19 -->
+1. WHERE o deck é em japonês the app SHALL mostrar na linha do deck, na lista de decks, um botão "Atividades" que abre um menu com "Rodada de fala", "Rodada de ouvir" e "Rodada de digitar", e cada item abre a sua rodada; os botões separados de fala e de ouvir saem da linha (AD-014). <!-- DIG-19 -->
 2. IF o deck não tem cartões elegíveis THEN o app SHALL mostrar "Este deck não tem palavras com kanji já revisadas para digitar." e não abrir a rodada. <!-- DIG-20 -->
 3. WHEN o usuário toca o atalho "Digitar" no Início THEN o app SHALL pedir o deck em japonês (ou usar o único que existir) e abrir a rodada dele. <!-- DIG-21 -->
 4. IF não existe deck em japonês THEN o atalho "Digitar" SHALL mostrar "Crie ou importe um deck em japonês para usar a rodada de digitar.". <!-- DIG-22 -->
