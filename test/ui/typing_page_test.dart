@@ -125,6 +125,23 @@ Color? _fieldBorder(WidgetTester tester) {
   return border is OutlineInputBorder ? border.borderSide.color : null;
 }
 
+/// As revisões gravadas: (cartão, nota, treino).
+Future<List<(int, Grade, bool)>> _reviews(AppDatabase db) async => [
+      for (final r in await db.select(db.reviews).get()) (r.cardId, r.grade, r.isPractice),
+    ];
+
+/// Os dias gravados em `study_days`.
+Future<List<DateTime>> _days(AppDatabase db) async => [for (final row in await db.select(db.studyDays).get()) row.day];
+
+const _nichi = KanjiEntry(
+  kanji: '日',
+  frequency: 1,
+  meaning: 'dia, sol',
+  on: ['ニチ', 'ジツ'],
+  kun: ['ひ', '-び', '-か'],
+  example: KanjiExample(writing: '今日', kana: 'きょう', translation: 'hoje'),
+);
+
 void main() {
   testWidgets('DIG-04 mostra a frente sem leitura nem significado', (tester) async {
     final db = openDb();
@@ -303,5 +320,121 @@ void main() {
     await _enter(tester);
     expect(round.currentAnswer!.correct, isTrue);
     expect(_shownColor(tester, 'type-typed'), speakGreen);
+  });
+  testWidgets('DIG-16 acerto na data grava Bom', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await _deck(db);
+    await _pump(tester, db, deck, cards, due: {cards[0].id});
+
+    await _type(tester, 'kyou');
+    await _enter(tester);
+
+    expect(await _reviews(db), [(cards[0].id, Grade.good, false)]);
+  });
+
+  testWidgets('DIG-17 erro na data grava De novo', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await _deck(db);
+    await _pump(tester, db, deck, cards, due: {cards[0].id, cards[1].id});
+
+    // Errar pelo Conferir.
+    await _type(tester, 'kyo');
+    await _tap(tester, _check);
+    expect(await _reviews(db), [(cards[0].id, Grade.again, false)]);
+
+    // "Não sei".
+    await _tap(tester, _continue);
+    await _tap(tester, _dontKnow);
+    expect(await _reviews(db), [(cards[0].id, Grade.again, false), (cards[1].id, Grade.again, false)]);
+  });
+
+  testWidgets('DIG-18 fora da data só grava o dia', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await _deck(db);
+    final days = StudyDays(db, now: () => DateTime(2026, 11, 24, 10));
+    await _pump(tester, db, deck, cards, studyDays: days);
+    expect(await _days(db), isEmpty);
+
+    await _type(tester, 'kyou');
+    await _enter(tester);
+    expect(await _reviews(db), isEmpty);
+    expect(await _days(db), [DateTime(2026, 11, 24)]);
+
+    await _tap(tester, _continue);
+    await _tap(tester, _dontKnow);
+    expect(await _reviews(db), isEmpty);
+    expect(await _days(db), [DateTime(2026, 11, 24)]);
+  });
+
+  testWidgets('DIG-14 resultado com acertos e erradas', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await _deck(db, [
+      ('今日', 'hoje', 'きょう'),
+      ('日本', 'Japão', 'にほん、にっぽん'),
+      ('先生', 'professor', 'せんせい'),
+    ]);
+    await _pump(tester, db, deck, cards);
+
+    await _type(tester, 'kyou');
+    await _enter(tester);
+    await _tap(tester, _continue);
+    await _type(tester, 'niho');
+    await _enter(tester);
+    await _tap(tester, _continue);
+    await _tap(tester, _dontKnow);
+    await _tap(tester, _continue);
+
+    expect(_shown(tester, 'type-score'), '1 de 3 acertos');
+    expect(find.text('Palavras erradas'), findsOneWidget);
+    final wrong = find.byWidgetPredicate((w) => w.key is ValueKey<String> &&
+        (w.key! as ValueKey<String>).value.startsWith('type-wrong-'));
+    expect(wrong, findsNWidgets(2));
+    final nihon = find.byKey(ValueKey('type-wrong-${cards[1].id}'));
+    expect(find.descendant(of: nihon, matching: find.text('日本')), findsOneWidget);
+    expect(find.descendant(of: nihon, matching: find.text('にほん、にっぽん')), findsOneWidget);
+    final sensei = find.byKey(ValueKey('type-wrong-${cards[2].id}'));
+    expect(find.descendant(of: sensei, matching: find.text('先生')), findsOneWidget);
+    expect(find.descendant(of: sensei, matching: find.text('せんせい')), findsOneWidget);
+    expect(find.byKey(ValueKey('type-wrong-${cards[0].id}')), findsNothing);
+  });
+
+  testWidgets('DIG-15 sair no meio mantém as respostas', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await _deck(db);
+    await _pump(tester, db, deck, cards, due: {for (final c in cards) c.id}, pushed: true);
+
+    await _type(tester, 'kyou');
+    await _enter(tester);
+    await _tap(tester, _continue);
+    await _tap(tester, _dontKnow);
+    await _tap(tester, _continue);
+    expect(_shown(tester, 'type-counter'), 'Palavra 3 de 3');
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(TypingPage), findsNothing);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text('abrir'), findsOneWidget);
+    expect(await _reviews(db), [(cards[0].id, Grade.good, false), (cards[1].id, Grade.again, false)]);
+  });
+
+  testWidgets('DIG-26 várias leituras aceita qualquer uma', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await _deck(db, [('日', 'dia, sol', null), ('日', 'dia, sol', null)]);
+    final round = await _pump(tester, db, deck, cards, kanji: {'日': _nichi});
+
+    // Uma leitura kun do meio da lista vale e a correção mostra todas.
+    await _type(tester, 'hi');
+    await _enter(tester);
+    expect(round.currentAnswer!.correct, isTrue);
+    expect(_shown(tester, 'type-readings'), 'Leitura: にち、じつ、ひ、び、か');
+
+    // Uma leitura on também vale.
+    await _tap(tester, _continue);
+    await _type(tester, 'jitsu');
+    await _enter(tester);
+    expect(round.currentAnswer!.correct, isTrue);
+    expect(_shown(tester, 'type-readings'), 'Leitura: にち、じつ、ひ、び、か');
   });
 }

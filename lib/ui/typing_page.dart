@@ -54,18 +54,27 @@ class _TypingPageState extends State<TypingPage> {
   bool get _canCheck => widget.round.currentAnswer == null && _controller.text.trim().isNotEmpty;
 
   /// DIG-07: "Conferir" ou Enter.
-  void _check() {
+  Future<void> _check() async {
     if (!_canCheck) return;
+    final card = widget.round.current;
     final answer = widget.round.check(_controller.text);
     if (answer == null) return;
-    setState(() {});
+    await _save(card, answer);
   }
 
   /// DIG-11: "Não sei" conta como errada.
-  void _giveUp() {
+  Future<void> _giveUp() async {
     if (widget.round.currentAnswer != null) return;
-    widget.round.giveUp();
+    final card = widget.round.current;
+    await _save(card, widget.round.giveUp());
+  }
+
+  /// DIG-15 a DIG-18: grava na hora o dia estudado e, para cartão na data,
+  /// a revisão com a nota; sair depois mantém o que já foi gravado.
+  Future<void> _save(Card card, TypingAnswer answer) async {
     setState(() {});
+    await widget.studyDays.markToday();
+    if (answer.grade case final grade?) await widget.reviews.record(card.id, grade);
   }
 
   /// DIG-13: a próxima palavra com o campo vazio, ou o resultado.

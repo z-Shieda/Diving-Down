@@ -201,8 +201,8 @@ T09 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Testes de widget com banco em memória: acerto na data grava Bom; erro e "Não sei" na data gravam De novo; fora da data não grava revisão e grava o dia; resultado "N de T acertos" e erradas com leituras; voltar no meio fecha e mantém as gravadas; kanji com várias leituras mostra todas
-- [ ] Gate check passes: build gate (fim da fase)
+- [x] Testes de widget com banco em memória: acerto na data grava Bom; erro e "Não sei" na data gravam De novo; fora da data não grava revisão e grava o dia; resultado "N de T acertos" e erradas com leituras; voltar no meio fecha e mantém as gravadas; kanji com várias leituras mostra todas
+- [x] Gate check passes: build gate (fim da fase)
 
 **Tests**: widget
 **Gate**: build
