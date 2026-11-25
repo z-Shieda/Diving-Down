@@ -183,8 +183,8 @@ T09 → T10 → T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Testes de widget: frente sem leitura nem significado; "Conferir" desativado vazio; "kyou" + Enter certo em verde com leituras e significado; "kyo" errado em vermelho com o digitado; "Não sei"; "Continuar" limpa o campo e avança
-- [ ] Gate check passes: `flutter test -r github`
+- [x] Testes de widget: frente sem leitura nem significado; "Conferir" desativado vazio; "kyou" + Enter certo em verde com leituras e significado; "kyo" errado em vermelho com o digitado; "Não sei"; "Continuar" limpa o campo e avança
+- [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
 **Gate**: quick
