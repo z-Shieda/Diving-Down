@@ -199,10 +199,11 @@ void main() {
 
       final at = [for (final label in all) tester.getTopLeft(activity(label))];
       if (platform == TargetPlatform.windows) {
-        // Uma linha só, na ordem, com Ouvir por último.
-        expect({for (final p in at) p.dy}.length, 1);
+        // Na ordem de leitura, com Ouvir por último: à direita do anterior na mesma
+        // linha, ou numa linha abaixo (DIG-29 troca a linha única por 4 e 3).
         for (var i = 1; i < at.length; i++) {
-          expect(at[i].dx, greaterThan(at[i - 1].dx), reason: all[i]);
+          final next = at[i].dy == at[i - 1].dy ? at[i].dx > at[i - 1].dx : at[i].dy > at[i - 1].dy;
+          expect(next, isTrue, reason: all[i]);
         }
       } else {
         // Três linhas de dois: (Lições, Kana), (Quiz, Fala), (Escrever, Ouvir).

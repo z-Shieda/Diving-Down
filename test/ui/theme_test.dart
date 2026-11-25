@@ -101,6 +101,12 @@ void main() {
   testWidgets('LOBBY-44 tema claro e escuro usam as cores das capturas', (tester) async {
     await onBoth(tester, (platform, db) async {
       resetPrefs();
+      // Janela de desktop no Windows, como na disposição do Início (LOBBY-44/46).
+      if (platform == TargetPlatform.windows) {
+        tester.view.physicalSize = const Size(1280, 800);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+      }
       await deckWithCards(db, 'Hiragana', 2);
       await pumpApp(tester, db, startTab: null, loadLessonPack: loadTestPack);
       await waitFor(tester, find.byKey(const ValueKey('lobby-kanji')));

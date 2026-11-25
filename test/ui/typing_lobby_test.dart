@@ -6,6 +6,7 @@ import 'package:diving_down/l10n/app_localizations.dart';
 import 'package:diving_down/ui/lobby_activities.dart';
 import 'package:diving_down/ui/typing_page.dart';
 import 'package:flutter/material.dart' hide Card;
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -90,17 +91,41 @@ void main() {
     });
   });
 
-  testWidgets('T12 Digitar no Windows fica por último na linha única', (tester) async {
+  testWidgets('T12 Digitar no Windows fica por último', (tester) async {
     await on(TargetPlatform.windows, () async {
       await _pumpActivities(tester, () {});
+      // Na ordem de leitura: à direita do anterior na mesma linha, ou numa linha abaixo (DIG-29).
       final at = [for (final label in _all) tester.getTopLeft(activity(label))];
-      expect({for (final p in at) p.dy}, hasLength(1));
       for (var i = 1; i < at.length; i++) {
-        expect(at[i].dx, greaterThan(at[i - 1].dx), reason: _all[i]);
+        final next = at[i].dy == at[i - 1].dy ? at[i].dx > at[i - 1].dx : at[i].dy > at[i - 1].dy;
+        expect(next, isTrue, reason: _all[i]);
       }
       final tile = find.ancestor(of: activity('Digitar'), matching: find.byType(InkWell)).first;
       expect(find.descendant(of: tile, matching: find.byIcon(Icons.keyboard_outlined)), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
+    });
+  });
+
+  testWidgets('DIG-29 Windows atalhos sem quebrar palavra', (tester) async {
+    await on(TargetPlatform.windows, () async {
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      for (final size in [const Size(1280, 720), const Size(1920, 1080)]) {
+        tester.view.physicalSize = size;
+        await pumpApp(tester, openDb(), startTab: null, loadLessonPack: loadTestPack);
+        await scrollLobbyTo(tester, activity('Digitar'));
+        for (final label in _all) {
+          // Cada palavra do nome fica inteira numa linha só.
+          final text = tester.renderObject<RenderParagraph>(activity(label));
+          var start = 0;
+          for (final word in label.split(' ')) {
+            final boxes = text.getBoxesForSelection(TextSelection(baseOffset: start, extentOffset: start + word.length));
+            expect({for (final box in boxes) box.top}, hasLength(1), reason: '$size: "$word" de "$label"');
+            start += word.length + 1;
+          }
+        }
+        await tester.pumpWidget(const SizedBox());
+      }
     });
   });
 

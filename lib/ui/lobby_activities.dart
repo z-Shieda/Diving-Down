@@ -12,8 +12,8 @@ import 'kana_quiz_setup_page.dart';
 
 /// Atividades do Início: Lições, Kana, Quiz de kana, Rodada de fala
 /// (LOBBY-20 a LOBBY-22), Escrever (NAV-02), Ouvir (OUVIR-19) e Digitar
-/// (DIG-21). Duas por linha no celular (2, 2, 2, 1, DIG-23), todas numa linha
-/// no Windows.
+/// (DIG-21). Duas por linha no celular (2, 2, 2, 1, DIG-23); no Windows todas
+/// numa linha, ou 4 e 3 quando numa linha alguma palavra quebraria (DIG-29).
 class LobbyActivities extends StatelessWidget {
   const LobbyActivities({
     super.key,
@@ -63,19 +63,27 @@ class LobbyActivities extends StatelessWidget {
             ],
           ),
         );
+    Widget rows(int perRow) => Column(
+          children: [
+            for (var i = 0; i < tiles.length; i += perRow) ...[
+              if (i > 0) const SizedBox(height: 8),
+              row(tiles.sublist(i, min(i + perRow, tiles.length))),
+            ],
+          ],
+        );
     return Padding(
       key: const ValueKey('lobby-activities'),
       padding: EdgeInsets.symmetric(vertical: usesSideNavigation ? 8 : 6),
       child: usesSideNavigation
-          ? row(tiles)
-          : Column(
-              children: [
-                for (var i = 0; i < tiles.length; i += 2) ...[
-                  if (i > 0) const SizedBox(height: 8),
-                  row(tiles.sublist(i, min(i + 2, tiles.length))),
-                ],
-              ],
-            ),
+          // DIG-29: numa linha só se a palavra mais longa dos nomes cabe em cada atalho; senão 4 e 3.
+          ? LayoutBuilder(builder: (context, constraints) {
+              final longest = [for (final tile in tiles) ...tile.label.split(' ')]
+                  .map((word) => _labelWidth(context, word))
+                  .reduce(max);
+              final textWidth = (constraints.maxWidth - 12 * (tiles.length - 1)) / tiles.length - 2 * _tilePadding;
+              return longest <= textWidth ? row(tiles) : rows(4);
+            })
+          : rows(2),
     );
   }
 }
@@ -92,6 +100,25 @@ class _KanaGlyph extends StatelessWidget {
       child: Center(child: Text('あ', style: TextStyle(fontSize: (icon.size ?? 24) * 0.85, color: icon.color))),
     );
   }
+}
+
+/// Respiro interno do atalho no Windows.
+const _tilePadding = 18.0;
+
+/// Estilo do nome do atalho no Windows.
+TextStyle? _labelStyle(BuildContext context) =>
+    Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold);
+
+/// Largura de [text] no estilo do nome do atalho no Windows.
+double _labelWidth(BuildContext context, String text) {
+  final painter = TextPainter(
+    text: TextSpan(text: text, style: _labelStyle(context)),
+    textDirection: Directionality.of(context),
+    textScaler: MediaQuery.textScalerOf(context),
+  )..layout();
+  final width = painter.width;
+  painter.dispose();
+  return width;
 }
 
 class _Activity extends StatelessWidget {
@@ -113,13 +140,13 @@ class _Activity extends StatelessWidget {
         onTap: onTap,
         child: usesSideNavigation
             ? Padding(
-                padding: const EdgeInsets.all(18),
+                padding: const EdgeInsets.all(_tilePadding),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     IconTheme.merge(data: IconThemeData(color: scheme.secondary, size: 24), child: icon),
                     const SizedBox(height: 16),
-                    Text(label, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold)),
+                    Text(label, style: _labelStyle(context)),
                   ],
                 ),
               )
