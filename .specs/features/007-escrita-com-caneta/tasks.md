@@ -10,7 +10,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Design**: `.specs/features/007-escrita-com-caneta/design.md`
 **Status**: Approved
-**Approved**: 2026-11-22 -
+**Approved**: 2026-11-22 - user: "continua a 007, aprovado com sub-agentes"
 **Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build windows --debug; flutter build apk --debug`
 **Run unit**: `flutter test -r github`
 
@@ -218,7 +218,7 @@ T22 → T23 → T24 → T25 → T26
 
 ### T08: GoogleHandwriting
 
-**What**: Cliente do reconhecimento de escrita do Google: monta o JSON dos traços (`language: ja`, área de escrita) e lê `["SUCCESS", .]`.
+**What**: Cliente do reconhecimento de escrita do Google: monta o JSON dos traços (`language: ja`, área de escrita) e lê `["SUCCESS", ...]`.
 **Where**: `lib/data/google_handwriting.dart`
 **Depends on**: T07
 **Reuses**: resposta real gravada em 2026-11-22 como fixture
@@ -351,7 +351,7 @@ T22 → T23 → T24 → T25 → T26
 
 ### T15: WritingHistoryService
 
-**What**: `recordCandidate`, `list(query)` com busca sem acento/maiúscula, `saveSentence` com deduplicação e `sentences`.
+**What**: `recordCandidate`, `list(query)` com busca sem acento/maiúscula, `saveSentence` com deduplicação e `sentences()`.
 **Where**: `lib/domain/writing/writing_history_service.dart`
 **Depends on**: T14
 **Reuses**: `KanjiDictionary` para a busca por leitura e significado
@@ -370,7 +370,7 @@ T22 → T23 → T24 → T25 → T26
 
 ### T16: Deck Kanji escritos
 
-**What**: Extrai `kanjiCardBack` do catálogo e faz `addAllToDeck` (cria ou completa o deck "Kanji escritos", devolve N).
+**What**: Extrai `kanjiCardBack` do catálogo e faz `addAllToDeck()` (cria ou completa o deck "Kanji escritos", devolve N).
 **Where**: `lib/domain/writing/writing_deck.dart`
 **Depends on**: T15
 **Reuses**: `DeckService`, `CardService`, verso do cartão de `lib/domain/catalog/catalog.dart`
@@ -812,14 +812,22 @@ Proof: run unit | ✅ REC-16 Ctrl+Z desfaz o último traço
 
 ---
 
+## Handoff
+
+**Settled mid-build:** sem tradução do app (meanings_pt_app.tsv e pt_app saem); kanji sem PT no KANJIDIC2 mostra o inglês, user: "Vamo fazer o seguinte, tira essa parte da tradução offline, ela é a que ta mais pesando não é?"; kanji fora do conjunto sem ordem dos traços (INFO-07), user: "Aceitar assim (Recomendado)"; T25: cinco abas, com LOBBY-02 e LOBBY-43 esperando Escrever depois de Lições, user: "Sim, 5 abas (Recomendado)"; atalhos do Início compactados só no celular (ícone e nome numa linha) para Meus decks caber sem rolar como antes, user: "Compactar os atalhos"
+**Dispatched:** lote 1 (Phase 1, T01-T05) a partir de HEAD cae728a em 2026-11-22, returned (3161ecf); lote 2 (Phase 2, T06-T11) a partir de HEAD 70355cf em 2026-11-22, returned (8cc9627); lote 3 (Phase 3, T12-T17) em 2026-11-22, returned (ad5356d); lote 4 (Phases 4+5, T18-T26) em 2026-11-22, returned (8806c6f); Verifier em 2026-11-22 sobre HEAD 2c4ebe8 (sem screens: a 007 não tem capturas), returned FAIL 5 findings (b9e5248); correções F1-F5 em 2026-11-22
+**Walked:** 2026-11-22, pela usuária no Android com o APK arm64 release de 4b0a703 (com as correções F1-F5): aba Escrever (barra inferior ou atalho no Início), escrever no quadro com o dedo e tocar um candidato; user: "No apk a escrita deu certo." e "ate o momento, o que eu notei ta certo". Windows não testado com a caneta (usuária fora do PC). Caminhos: tradução = tocar candidato; Ordem dos traços e Praticar dentro da ficha; Histórico pelo ícone na barra da aba Escrever; Créditos em Configurações. Sem dados prévios necessários. Windows com a caneta em 2026-11-22, Release v0.17.0: aba Escrever, ficha, frase com Traduzir frase, ordem dos traços com Praticar, histórico e sem internet; user: "Ok, ta tudo funcionando, notei que ta meio ruim escrever com a caneta, deve ser por conta da pressão, mas depois damos o upgrade nisso."
+
+---
+
 ## Phase Execution Map
 
 ```
 Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5
 
-Phase 1: T01 → T02 → T03 → T04 → T05
-Phase 2: T06 → T07 → T08 → T09 → T10 → T11
-Phase 3: T12 → T13 → T14 → T15 → T16 → T17
-Phase 4: T18 → T19 → T20 → T21
-Phase 5: T22 → T23 → T24 → T25 → T26
+Phase 1:  T01 → T02 → T03 → T04 → T05
+Phase 2:  T06 → T07 → T08 → T09 → T10 → T11
+Phase 3:  T12 → T13 → T14 → T15 → T16 → T17
+Phase 4:  T18 → T19 → T20 → T21
+Phase 5:  T22 → T23 → T24 → T25 → T26
 ```

@@ -151,7 +151,7 @@ class _Activity extends StatelessWidget {
                 ),
               )
             // No celular, ícone e nome numa linha só: as três linhas de atalhos (com Escrever)
-            // cabem no lugar das duas de antes (decisão do usuário: "Compactar os atalhos").
+            // cabem no lugar das duas de antes (decisão da usuária: "Compactar os atalhos").
             : Padding(
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
                 child: Row(

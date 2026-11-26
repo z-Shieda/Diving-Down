@@ -10,7 +10,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Design**: `.specs/features/003-licoes-guiadas/design.md`
 **Status**: Approved
-**Approved**: 2026-11-11 -
+**Approved**: 2026-11-11 - user: "Tudo aprovado."
 **Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build windows --debug; flutter build apk --debug`
 **Run unit**: `flutter test -r github`
 
@@ -617,16 +617,25 @@ Proof: run unit | ✅ LES-05 botão não cobre a última lição
 
 ---
 
+## Handoff
+
+**Settled mid-build:** 2026-11-11 - sub-agentes por lote; push, tag e Release no fim de cada lote (Lote 1 = v0.9.0, Lote 2 = v0.10.0, Lote 3 = v0.11.0); ao final, abrir o app para a usuária ver tudo, user: "Tudo aprovado. Pode fazer os subagentes, upe do github e ao final de tudo abra o programa que eu quero ver tudo que foi feito".
+**Settled mid-build:** 2026-11-11 - decisões após o Verifier: F1 romaji de ん antes de な行 com apóstrofo, user: "kon'nichiha (Recomendado)"; F4 o exercício avança com o botão "Continuar", user: "Botão Continuar (Recomendado)"; escolhas do Lote 3 (exercício mostra escrita/kana/romaji conforme as opções de leitura; conclusão gravada na última resposta e placar no toque seguinte; na revisão, leitura que não é só kana aparece sempre), user: "Aprovo os três"; detalhes do walk: corrigir só o botão que cobre a última lição, user: "Botão cobre a última lição" (kana repetido na revisão e を como "wo" ficam como estão).
+**Dispatched:** 2026-11-11 - Lote 1 (Fases 1+2, T01-T06) - batch worker - returned 2026-11-11, HEAD 5968d65, 227 testes, tag v0.9.0. Lote 2 (Fases 3+4, T07-T14) - batch worker - returned 2026-11-11, HEAD 982f782, 265 testes, tag v0.10.0. Lote 3 (Fase 5, T15-T18) - batch worker - returned 2026-11-11, HEAD 4f174b3, 290 testes, tag v0.11.0. Walk (adb, emulador) - helper sub-agent - sent 2026-11-11, HEAD 16f58cc - returned 2026-11-11. Verifier - sub-agent - returned 2026-11-11, 4 findings. Correções (F1-F4 + botão) - fix sub-agent - returned 2026-11-11, HEAD 5aab4d7
+**Walked:** 2026-11-11, HEAD 16f58cc, por helper sub-agent via adb (uiautomator dump + input tap), emulador Android Medium_Phone_API_37.0, APK debug instalado por cima (`adb install -r`, dados mantidos), modo avião ligado (`cmd connectivity airplane-mode enable`; `settings get global airplane_mode_on` = 1; ping: "Network is unreachable") nas etapas 1-4. Lista de decks → ícone "Lições": "Lição 1 - Cumprimentos" a "Lição 30 - Planos e imprevistos", em ordem, cada uma com "10 palavras" (LES-01, LES-04). Lição 1 → "Palavra 1 de 10": こんにちは / konnichiha / "olá; boa tarde" / こんにちは、トム。 / "Olá, Tom.", sem kana repetido (WORD-01, WORD-02); "Próxima" passa as 10 (気をつける / きをつける / kiwotsukeru) (WORD-03). Lição 9 - Dias e horas, palavra 2: 今日 / きょう / kyou / "hoje" / 今日は日曜日だ。 / "Hoje é domingo.". Configurações → Leitura → desligar "Mostrar romaji" → `am force-stop` + `am start` → continua desligado (READ-04); lição 9: "今日 / きょう / Toque para ver a leitura"; tocar na palavra → "kyou" (READ-01, READ-03). Lição 1 → "Próxima" na palavra 10 → "Exercício", "Palavra 1 de 10", 4 opções (WORD-04, EXE-01); どうぞ → "tomar cuidado": escolhida marcada em vermelho com X e a certa "por favor; fique à vontade" em verde, botão "Continuar" (EXE-04); as outras 9 certas → "Lição concluída", "Acertos: 9, Erros: 1", "Voltar às lições" → "Lição 1 - Cumprimentos / 10 palavras / Concluída" (EXE-05, LES-03). Lição 9 aberta até o exercício e "Voltar": continua sem "Concluída" (SRS-15). Lista de decks: "Lições de japonês / Japonês / 0 para hoje" com os 10 cartões (どうぞ · por favor; fique à vontade, ...) (SRS-11, SRS-13). "Revisar" → "Revisar tudo mesmo assim" → ただいま → "Mostrar verso": com romaji desligado "ただいま / Toque para ver a leitura", tocar → "tadaima"; com romaji ligado de novo: どうぞ → "douzo" direto (READ-06, READ-01 na revisão). Sem responder na revisão. Modo avião desligado (`airplane_mode_on` = 0, ping ok). Lições → "Gerar lição com Claude": "A partir de um PDF", "Sobre um tema", "A partir do meu progresso" (GEN-01) → "Sobre um tema": o Chrome abre (topResumedActivity com.android.chrome, primeira execução) e depois claude.ai/login?...returnTo=/new (GEN-02); área de transferência colada na barra do Chrome: "Crie uma lição de japonês para o meu app de estudo sobre um tema que vou dize..." ... `"kana": "ありがとう", "traducao": "obrigado" } ] }` ... "Entregue o resultado como um arquivo .json para eu baixar e importar no app, com esse formato e nada além dele. Tema:" (GEN-02, GEN-03). O aviso "Prompt copiado..." (GEN-04) não foi visto: o app vai ao fundo antes, e ao voltar não havia aviso. `adb push` de licao_viagem.json (tipo licao, "Viagem teste", 10 palavras) e licao_quebrada.json (palavra 3 com traducao "") para /sdcard/Download. "Importar" → licao_viagem.json: "Lição importada: Viagem teste"; de novo o mesmo arquivo: "Lição importada: Viagem teste (cópia)" (LFILE-04); Lições: "Viagem teste" e "Viagem teste (cópia)" depois da lição 30, abre com 駅 / えき / eki / "estação" (LFILE-01, LES-02). licao_quebrada.json: "Arquivo inválido: palavra 3 sem escrita, kana ou tradução", nada novo na lista (LFILE-02, LFILE-03). Configurações → "Créditos": "JMdict (EDRDG) / Licença: CC BY-SA 4.0 / https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" e "Tatoeba / Licença: CC BY 2.0 FR / https://tatoeba.org" (CRED-01). Romaji religado; app deixado instalado com esses dados.
+
+---
+
 ## Phase Execution Map
 
 ```
 Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5
 
-Phase 1: T01 → T02 → T03 → T04
-Phase 2: T05 → T06
-Phase 3: T07 → T08 → T09 → T10
-Phase 4: T11 → T12 → T13 → T14
-Phase 5: T15 → T16 → T17 → T18
+Phase 1:  T01 → T02 → T03 → T04
+Phase 2:  T05 → T06
+Phase 3:  T07 → T08 → T09 → T10
+Phase 4:  T11 → T12 → T13 → T14
+Phase 5:  T15 → T16 → T17 → T18
 ```
 
 18 tarefas em 3 lotes: Fases 1+2 (6), Fases 3+4 (8), Fase 5 (4).

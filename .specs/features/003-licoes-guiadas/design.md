@@ -1,7 +1,7 @@
 # 003 — Lições guiadas Design
 
 **Spec**: `.specs/features/003-licoes-guiadas/spec.md`
-**Status**: Approved - 2026-11-11 -
+**Status**: Approved - 2026-11-11 - user: "Tudo aprovado. Pode fazer os subagentes, upe do github e ao final de tudo abra o programa que eu quero ver tudo que foi feito"
 
 ---
 
@@ -11,14 +11,14 @@ As lições do pacote vêm de um arquivo JSON embutido no app (asset). As liçõ
 
 ```mermaid
 flowchart LR
- A[assets/lessons/pack_ja_v1.json] --> R[LessonRepository]
- DB[(AppDatabase v3)] --> R
- R --> UI[Telas: lista, apresentação, exercício]
- UI --> X[ExerciseSession]
- UI --> C[LessonCompletionService]
- C --> DB
- F[Arquivo de lição .json] --> I[LessonImportService] --> DB
- G[Gerar com Claude] --> P[LessonPrompts] --> CB[Área de transferência + claude.ai]
+  A[assets/lessons/pack_ja_v1.json] --> R[LessonRepository]
+  DB[(AppDatabase v3)] --> R
+  R --> UI[Telas: lista, apresentação, exercício]
+  UI --> X[ExerciseSession]
+  UI --> C[LessonCompletionService]
+  C --> DB
+  F[Arquivo de lição .json] --> I[LessonImportService] --> DB
+  G[Gerar com Claude] --> P[LessonPrompts] --> CB[Área de transferência + claude.ai]
 ```
 
 ## Formato do arquivo de lição (versão 1)
@@ -27,14 +27,14 @@ O mesmo formato serve para o pacote, para o arquivo que o Claude gera e para a i
 
 ```json
 {
- "tipo": "licao",
- "versao_formato": 1,
- "titulo": "Lição 1 - Cumprimentos",
- "idioma": "ja",
- "palavras": [
- { "escrita": "今日", "kana": "きょう", "traducao": "hoje",
- "exemplo": "今日は暑いです。", "exemplo_traducao": "Hoje está quente." }
- ]
+  "tipo": "licao",
+  "versao_formato": 1,
+  "titulo": "Lição 1 - Cumprimentos",
+  "idioma": "ja",
+  "palavras": [
+    { "escrita": "今日", "kana": "きょう", "traducao": "hoje",
+      "exemplo": "今日は暑いです。", "exemplo_traducao": "Hoje está quente." }
+  ]
 }
 ```
 
@@ -47,8 +47,8 @@ O mesmo formato serve para o pacote, para o arquivo que o Claude gera e para a i
 
 - **Arquivo:** `assets/lessons/pack_ja_v1.json`, com 30 lições de 10 palavras, todas no formato acima, mais `pacote` e `fontes` na raiz.
 - **Montagem:** um script em `tool/lesson_pack/` baixa o JMdict (`JMdict_e.gz`) e os arquivos do Tatoeba e escolhe as palavras pelas marcas de frequência do JMdict (`nf01` a `nf06`, `news1`, `ichi1`, `spec1`), incluindo expressões (`exp`). Ele também acha frases de exemplo em japonês com tradução para o português (`links.tar.bz2`). Os dados baixados ficam fora do git.
-- **Traduções:** o JMdict só tem inglês. As traduções para o português e as traduções das frases sem português no Tatoeba são escritas na montagem, a partir dos significados em inglês, e revisadas por um teste de formato. O usuário confere uma amostra no walk.
-- **Ordem:** das mais frequentes para as menos, em grupos de 10 com um título de tema quando o grupo tiver um (cumprimentos, números.); senão, "Lição N".
+- **Traduções:** o JMdict só tem inglês. As traduções para o português e as traduções das frases sem português no Tatoeba são escritas na montagem, a partir dos significados em inglês, e revisadas por um teste de formato. A usuária confere uma amostra no walk.
+- **Ordem:** das mais frequentes para as menos, em grupos de 10 com um título de tema quando o grupo tiver um (cumprimentos, números...); senão, "Lição N".
 - **Licença:** o pacote é derivado do JMdict, então fica sob CC BY-SA 4.0, com atribuição ao EDRDG e ao Tatoeba (CC BY 2.0 FR). O código do app não muda de licença.
 - **Atualização:** a licença do EDRDG pede dados atualizados. O script regenera o pacote a qualquer momento; o README do `tool/lesson_pack/` diz como.
 
@@ -89,17 +89,17 @@ Na revisão, quando a leitura do cartão é só kana, a tela mostra também o ro
 
 ## Error Handling
 
-| Situação | Tratamento | O que o usuário vê |
+| Situação | Tratamento | O que a usuária vê |
 |---|---|---|
 | Arquivo de lição inválido | `RuleError.invalidImport` com motivo novo | "Arquivo inválido: <motivo>" |
 | Claude não abre | O prompt continua copiado | "Não foi possível abrir o Claude. O prompt está copiado." |
-| Asset do pacote ilegível | Falha de build: um teste lê o asset real | Não chega ao usuário |
+| Asset do pacote ilegível | Falha de build: um teste lê o asset real | Não chega à usuária |
 
 ## Risks & Concerns
 
 | Concern | Location | Impact | Mitigation |
 |---|---|---|---|
-| Tradução escrita na montagem pode ter erro | `assets/lessons/pack_ja_v1.json` | Palavra com tradução errada | Teste de formato; o usuário confere uma amostra no walk; o pacote é regenerável |
+| Tradução escrita na montagem pode ter erro | `assets/lessons/pack_ja_v1.json` | Palavra com tradução errada | Teste de formato; a usuária confere uma amostra no walk; o pacote é regenerável |
 | Obrigação de atualização do EDRDG | `tool/lesson_pack/` | Licença | Script documentado para regenerar; créditos com links |
 | Marcas de frequência do JMdict são aproximadas | Seleção do pacote | Ordem nem sempre ideal | Aceito: é a fonte aberta disponível |
 | `url_launcher` no Windows e no Android | Botão do Claude | Link pode não abrir | GEN-05: o prompt fica copiado e a tela avisa |
@@ -109,7 +109,7 @@ Na revisão, quando a leitura do cartão é só kana, a tela mostra também o ro
 
 | Decision | Choice | Rationale |
 |---|---|---|
-| Pacote como asset, não no banco | Asset | Atualizar o pacote é trocar um arquivo; o banco guarda só o que é do usuário |
+| Pacote como asset, não no banco | Asset | Atualizar o pacote é trocar um arquivo; o banco guarda só o que é da usuária |
 | Romaji calculado | Do kana | Um só jeito de romanizar, inclusive para lições do Claude e cartões antigos |
 | Prompts em português, fora dos `.arb` | Constantes no domínio | São instruções para o Claude, com o formato do arquivo; traduzir mudaria a saída |
 

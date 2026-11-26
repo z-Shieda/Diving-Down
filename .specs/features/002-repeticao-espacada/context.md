@@ -14,12 +14,12 @@ O app escolhe quais cartões revisar em cada dia, a partir de quatro respostas e
 
 ## Implementation Decisions
 
-Respostas às perguntas, em 2026-11-10 -.
+Respostas às perguntas, em 2026-11-10 - user: "1-A 2-B 3-A 4-A 5-A 6-A".
 
 ### Tema (1-A)
 
 - O app abre escuro; as configurações têm a opção Escuro / Claro.
-- Pedido original -
+- Pedido original - user: "Na proxima SPEC eu NECESSITO que seja adicionado o tema escuro, ou que o tema claro vire o tema escuro por completo."
 
 ### Botões da resposta (2-B)
 
@@ -27,7 +27,7 @@ Respostas às perguntas, em 2026-11-10 -.
 
 ### Limite de cartões novos (3-A)
 
-- 20 por dia, por deck, e o usuário pode mudar o número em cada deck.
+- 20 por dia, por deck, e a usuária pode mudar o número em cada deck.
 
 ### Nada para revisar hoje (4-A)
 
@@ -56,7 +56,7 @@ As quatro respostas seguem o modelo do Anki, citado na pergunta 2.
 
 ## Deferred Ideas
 
-- Importar arquivos do Anki para usar uma base maior (spec 006) -
-- Gerar cartões com base no avanço do usuário -
+- Importar arquivos do Anki para usar uma base maior (spec 006) - user: "Existe alguma forma de conseguirmos exportar arquivos que são compativeis com o Anki direto pro nosso projeto? Assim eu uso uma base de conhecimento maior."
+- Gerar cartões com base no avanço da usuária - user: "Ou alguma forma de alimentar seus conhecimentos para que você desenvolva diversos cartões com base no meu avanco em conhecimento"
 - Editar e anotar PDF, estilo Obsidian (spec futura).
 - Escrita com caneta e mesa digitalizadora dentro do app (spec 007).

@@ -29,7 +29,7 @@ void main() {
     final tree = (await loadLibrary()).strokesOf('木')!;
     expect(tree, hasLength(4));
 
-    // A animação estava no traço 2 quando o usuário tocou Próximo: mostra até o 3, "3 de 4".
+    // A animação estava no traço 2 quando a usuária tocou Próximo: mostra até o 3, "3 de 4".
     final stepper = StrokeStepper(tree.length, shown: 2)..next();
     expect(stepper.shown, 3);
     expect(stepper.total, 4);

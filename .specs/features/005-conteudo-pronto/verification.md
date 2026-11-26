@@ -35,15 +35,15 @@
 | C25 | `test/l10n/l10n_test.dart` `CRED-02 textos do catálogo em português e inglês` | yes - valor exato em pt, en diferente valor a valor; a chave `errorCatalogAlreadyAdded` fica coberta por `UI-01 inglês traduz todos os textos` |
 
 Exemplos próprios rodados em `HEAD` (teste descartável, apagado; árvore limpa):
-- Os 208 versos de kana do asset real: todos no estilo de digitação (ぢ "di", づ "du", ちゃ "cha", ヲ "wo".). Correto hoje; só o teste não segura.
+- Os 208 versos de kana do asset real: todos no estilo de digitação (ぢ "di", づ "du", ちゃ "cha", ヲ "wo"...). Correto hoje; só o teste não segura.
 - Segundo dia do Hiragana, depois de responder os 20 primeiros: os 20 novos são exatamente な…り (な, は, ま, や e ら, り). KANA-04 vale além do 1º dia.
-- Hiragana do catálogo renomeado para "Meu" + deck do usuário "Hiragana": o item segue "Já adicionado"; apagado "Meu", adicionar de novo dá "Hiragana (cópia)". Correto.
+- Hiragana do catálogo renomeado para "Meu" + deck da usuária "Hiragana": o item segue "Já adicionado"; apagado "Meu", adicionar de novo dá "Hiragana (cópia)". Correto.
 - A ordem dos 100 kanji do asset confere com a frequência do KANJIDIC (日一国会人年大十二本 … 題下首意法).
 
 ## Findings
 
 | Finding | Evidence | Fix | Closed |
 | --- | --- | --- | --- |
-| F1 - KANJI-01: o teste não segura quais são os 100 kanji; só confere o número `frequencia` que o próprio asset declara e o 1º kanji | `test/assets/catalog_test.dart:94-100` - `kanji.frequency` == 1.100 e `first.kanji == '日'` | fixar no teste a sequência exata dos 100 kanji de frequência 1 a 100 do KANJIDIC, na ordem (日一国会人年大十二本中長出三同時政事自行社見月分議後前民生連五発間対上部東者党地合市業内相方四定今回新場金員九入選立開手米力学問高代明実円関決子動京全目表戦経通外最言氏現理調体化田当八六約主題下首意法), como o KANA-01 faz com o quadro | 5ac5553 - C15 (KANJI-01) confere os 100 kanji na ordem |
-| F2 - KANJI-03: o critério fixa o exemplo de 日 como "日本 (にほん) Japão"; o asset traz "今日 (きょう) hoje" e o teste só confere que o exemplo contém 日 | `test/assets/catalog_test.dart:118-122`; `assets/catalog/catalog_ja_v1.json` (日 → 今日); `spec.md:107` | depende do usuário: (a) trocar o exemplo de 日 para 日本 (にほん) Japão e conferir no teste o verso inteiro de 日 como o critério escreve; ou (b) ela aprovar 今日 e a mudança entrar em `context.md`, com o teste fixando o verso inteiro de 日 com 今日 | 901f777 - C17 (KANJI-03) confere o verso inteiro de 日; spec com o exemplo aprovado |
+| F1 - KANJI-01: o teste não segura quais são os 100 kanji; só confere o número `frequencia` que o próprio asset declara e o 1º kanji | `test/assets/catalog_test.dart:94-100` - `kanji.frequency` == 1..100 e `first.kanji == '日'` | fixar no teste a sequência exata dos 100 kanji de frequência 1 a 100 do KANJIDIC, na ordem (日一国会人年大十二本中長出三同時政事自行社見月分議後前民生連五発間対上部東者党地合市業内相方四定今回新場金員九入選立開手米力学問高代明実円関決子動京全目表戦経通外最言氏現理調体化田当八六約主題下首意法), como o KANA-01 faz com o quadro | 5ac5553 - C15 (KANJI-01) confere os 100 kanji na ordem |
+| F2 - KANJI-03: o critério fixa o exemplo de 日 como "日本 (にほん) Japão"; o asset traz "今日 (きょう) hoje" e o teste só confere que o exemplo contém 日 | `test/assets/catalog_test.dart:118-122`; `assets/catalog/catalog_ja_v1.json` (日 → 今日); `spec.md:107` | depende da usuária: (a) trocar o exemplo de 日 para 日本 (にほん) Japão e conferir no teste o verso inteiro de 日 como o critério escreve; ou (b) ela aprovar 今日 e a mudança entrar em `context.md`, com o teste fixando o verso inteiro de 日 com 今日 | 901f777 - C17 (KANJI-03) confere o verso inteiro de 日; spec com o exemplo aprovado |
 | F3 - KANA-03: "cada cartão" com romaji de digitação é provado em 12 kana de 104; os outros 92 versos de cada deck mudam sem falhar | `test/assets/catalog_test.dart:63-66` - mapa `expected` com 12 entradas | conferir os 104 versos de cada deck contra uma tabela de romaji escrita à mão (a mesma ordem de `basic`, `voiced`, `combined`) | aa5023a - C12 (KANA-03) confere os 104 versos de cada deck |

@@ -11,7 +11,7 @@ import 'listen_buttons.dart';
 import 'speaking_page.dart';
 import 'speech_scope.dart';
 
-/// Rodada de ouvir de um deck: a voz fala a palavra, o usuário escolhe o
+/// Rodada de ouvir de um deck: a voz fala a palavra, a usuária escolhe o
 /// significado entre as opções; no fim, o resultado.
 class ListeningPage extends StatefulWidget {
   const ListeningPage({

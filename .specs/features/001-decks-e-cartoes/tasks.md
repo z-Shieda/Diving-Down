@@ -10,7 +10,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Design**: `.specs/features/001-decks-e-cartoes/design.md`
 **Status**: Approved
-**Approved**: 2026-11-09 -
+**Approved**: 2026-11-09 - user: "Aprovado"
 **Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build windows --debug; flutter build apk --debug`
 **Run unit**: `flutter test -r github`
 
@@ -596,15 +596,23 @@ Proof: run unit | ✅ UI-01 inglês traduz todos os textos
 
 ---
 
+## Handoff
+
+**Settled mid-build:** 2026-11-09 - sub-agentes autorizados a partir da T04, user: "Os subagentes, você ta autorizado a criar quando achar que o escopo já permite, pode ser na T04." Fase 1 (T01-T03) roda inline. `ambiente.txt` e `checar-ambiente.bat` ficam fora do git (arquivos da máquina). Remoto: https://github.com/z-Shieda/Diving-Down.git; push autorizado para subir o ambiente. 2026-11-09 - push no fim de cada lote, cada um com tag e Release no GitHub, user: "Pode subir, mas separe em versões pra eu conseguir acompanhar o que foi feito em cada uma posteriormente. Pode fazer no fim de cada lote sim." Fase 1 = v0.1.0, Lote 1 (T04-T11) = v0.2.0, Lote 2 (T12-T18) = v0.3.0.
+**Dispatched:** 2026-11-09 - Lote 1 (Fases 2+3, T04-T11) - batch worker, base HEAD 362b4d3 - returned 2026-11-10, HEAD f1895b0, 29 testes, tag v0.2.0. 2026-11-10 - Lote 2 (Fase 4, T12-T18) - batch worker, base HEAD f1895b0 - returned 2026-11-10, HEAD d1a158e, 56 testes. 2026-11-10 - Verifier - base HEAD e1d68ff - returned 2026-11-10: fail por F1/F2 (walk Windows pendente da usuária); F3-F5 fechados em 5c2f2ef; round 2: 36 pass. Tag v0.3.0
+**Walked:** 2026-11-10, HEAD d1a158e, pelo orquestrador via adb (uiautomator), emulador Android Medium_Phone_API_37.0 (sistema em inglês) com modo avião ligado (`settings get global airplane_mode_on` = 1, ping sem rede), dados limpos (`pm clear`). Caminho: abrir o app → abre em inglês ("My decks", "No decks yet") = UI-02 → engrenagem "Settings" → "Português" → voltar: textos em português na hora = UI-01. "Criar deck" → Salvar vazio: "O deck precisa de um nome." → nome "Japones N5" sem idioma: "Escolha o idioma do deck." → Japonês + Salvar: deck na lista (DECK-01). Criar "japones n5" Inglês: "Já existe um deck com esse nome." (DECK-04). Tocar no deck → "Nenhum cartão ainda"; "Revisar": "Este deck não tem cartões." (REV-01). "Adicionar cartão" → Salvar vazio: "Frente e verso são obrigatórios." (CARD-02); 3 cartões: arigatou/obrigado, neko/gato com leitura neko-r, inu/cachorro sem leitura (CARD-01, CARD-03). "Revisar" → "Mostrar verso" → Errei no 1º (neko), Acertei nos demais: neko voltou no fim; "Sessão encerrada", "Acertos: 3, Erros: 1" (REV-03, REV-04, REV-06). Menu ⋮ → Exportar → SAVE em Downloads: "Japones N5.json" com versao_formato 1, 3 cartões e 4 revisões (EXP-01, REV-05). "Importar" → o mesmo arquivo: "Japones N5 (cópia)" com os 3 cartões, original intacto (EXP-02, EXP-04). Importar quebrado.json (versao_formato 2): "Arquivo inválido: versão de formato desconhecida: 2", nada criado (EXP-03). ⋮ → Renomear a cópia para "Japones N5": "Já existe um deck com esse nome."; para "Revisao": renomeado (EDIT-04). ⋮ → Apagar: confirmação 'Apagar o deck "Revisao" com os cartões e revisões?' → Cancelar mantém, Apagar remove (EDIT-05). Cartão inu → verso apagado + Salvar: "Frente e verso são obrigatórios." (EDIT-01); lixeira → "Apagar este cartão e as revisões dele?" → Apagar remove só ele (EDIT-02, EDIT-03). `am force-stop` + reabrir: "Japones N5" com arigatou e neko, interface ainda em português (DATA-02, UI-01). Windows: o build d1a158e abre a janela "diving_down"; fluxo interativo no Windows NÃO feito pelo agente. **Walk no Windows pela usuária (build a806eae):** user: "Funcionou como previsto, sem internet. Consegui exportar e importar o arquivo normalmente. No teclado, usei o IME PAD, e ele identificou os caracteres normalmente." C10: escrita à mão pelo IME Pad do Windows. C18 metade Windows: fluxo sem rede, com exportar e importar.
+
+---
+
 ## Phase Execution Map
 
 ```
 Phase 1 → Phase 2 → Phase 3 → Phase 4
 
-Phase 1: T01 → T02 → T03
-Phase 2: T04 → T05 → T06 → T07 → T08 → T09
-Phase 3: T10 → T11
-Phase 4: T12 → T13 → T14 → T15 → T16 → T17 → T18
+Phase 1:  T01 → T02 → T03
+Phase 2:  T04 → T05 → T06 → T07 → T08 → T09
+Phase 3:  T10 → T11
+Phase 4:  T12 → T13 → T14 → T15 → T16 → T17 → T18
 ```
 
 18 tarefas. Na execução, a skill agrupa as fases em lotes de ~7 tarefas (Fase 1+2 = 9, Fase 3+4 = 9) e oferece um sub-agente por lote antes de começar.

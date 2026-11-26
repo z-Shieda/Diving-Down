@@ -9,7 +9,7 @@ class TypingAnswer {
 
   final bool correct;
 
-  /// O que foi digitado; vazio quando o usuário tocou "Não sei".
+  /// O que foi digitado; vazio quando a usuária tocou "Não sei".
   final String typed;
 
   /// As leituras aceitas do cartão, em hiragana.

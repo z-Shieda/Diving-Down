@@ -1,10 +1,10 @@
 # 004 — Sincronização Specification
 
-**Approved**: 2026-11-12 -
+**Approved**: 2026-11-12 - user: "spec aprovada"
 
 ## Problem Statement
 
-O usuário estuda no celular Android e no PC Windows, mas cada aparelho guarda os próprios decks, revisões e lições. Hoje a única ponte é exportar e importar um arquivo à mão, deck por deck. Ela quer o mesmo progresso nos dois aparelhos sem pensar nisso, usando o OneDrive dela e sem servidor próprio (AD-004).
+A usuária estuda no celular Android e no PC Windows, mas cada aparelho guarda os próprios decks, revisões e lições. Hoje a única ponte é exportar e importar um arquivo à mão, deck por deck. Ela quer o mesmo progresso nos dois aparelhos sem pensar nisso, usando o OneDrive dela e sem servidor próprio (AD-004).
 
 ## Goals
 
@@ -18,10 +18,10 @@ O usuário estuda no celular Android e no PC Windows, mas cada aparelho guarda o
 | Feature | Reason |
 | ------- | ------ |
 | Google Drive | Resposta "Só OneDrive"; fica para uma feature futura |
-| Sincronizar as Configurações (idioma, romaji/kana, tema) | Resposta "Juntar; config. por aparelho" |
-| Escolher a versão num conflito | Resposta "A mudança mais recente": sem perguntas |
+| Sincronizar as Configurações (idioma, romaji/kana, tema) | Resposta "Juntar; config. por aparelho (Recomendado)" |
+| Escolher a versão num conflito | Resposta "A mudança mais recente (Recomendado)": sem perguntas |
 | Sincronização em tempo real entre aparelhos abertos | A sincronização acontece em momentos fixos (SYNC-01 a SYNC-03) |
-| Várias contas, compartilhar decks com outras pessoas | Uso pessoal de um usuário |
+| Várias contas, compartilhar decks com outras pessoas | Uso pessoal de uma usuária |
 | Histórico de versões e desfazer uma sincronização | O arquivo exportado (001) continua sendo o backup manual |
 | Lições do pacote embutido | Já estão nos dois aparelhos; só a conclusão delas sincroniza |
 
@@ -29,23 +29,23 @@ O usuário estuda no celular Android e no PC Windows, mas cada aparelho guarda o
 
 ## Assumptions & Open Questions
 
-Respostas de 2026-11-12 —. Detalhes em `context.md`.
+Respostas de 2026-11-12 — user: "Só OneDrive", "Automática + botão (Recomendado)", "A mudança mais recente (Recomendado)", "Juntar; config. por aparelho (Recomendado)". Detalhes em `context.md`.
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --------------------- | -------------- | --------- | ---------- |
-| Nuvem | OneDrive da conta Microsoft do usuário | Resposta "Só OneDrive" | y |
-| Quando sincroniza | Ao abrir o app, ao terminar uma revisão ou lição, e no botão "Sincronizar agora" | Resposta "Automática + botão" | y |
-| Conflito de edição | Vale a mudança mais recente, pelo relógio do aparelho; apagar vence editar | Resposta "A mudança mais recente" | y |
-| Primeira sincronização | Junta os dados; decks com o mesmo nome e idioma viram um só | Resposta "Juntar; config. por aparelho" | y |
+| Nuvem | OneDrive da conta Microsoft da usuária | Resposta "Só OneDrive" | y |
+| Quando sincroniza | Ao abrir o app, ao terminar uma revisão ou lição, e no botão "Sincronizar agora" | Resposta "Automática + botão (Recomendado)" | y |
+| Conflito de edição | Vale a mudança mais recente, pelo relógio do aparelho; apagar vence editar | Resposta "A mudança mais recente (Recomendado)" | y |
+| Primeira sincronização | Junta os dados; decks com o mesmo nome e idioma viram um só | Resposta "Juntar; config. por aparelho (Recomendado)" | y |
 | Configurações | Ficam em cada aparelho | Mesma resposta | y |
-| Cartões iguais em decks juntados | Cartões com a mesma frente, verso e leitura no mesmo deck viram um só, com as revisões dos dois | Sem isso, a primeira sincronização duplica os decks que o usuário copiou à mão pelo arquivo exportado | y - |
-| Lições importadas iguais | Lições importadas com o mesmo título e as mesmas palavras viram uma só | Mesmo motivo | y - |
-| Nome de deck repetido depois de renomear | Se a mudança mais recente deixa dois decks diferentes com o mesmo nome, o mais novo recebe " (cópia)", como na importação (001) | Reaproveita a regra de nome livre que já existe | y - |
-| Desconectar | "Desconectar" para de sincronizar e mantém os dados no aparelho e a cópia no OneDrive | Desconectar não deve apagar estudo | y - |
-| Onde aparece o estado | Em Configurações → Sincronização: conta conectada, última sincronização e o último erro | Um lugar só, sem poluir a tela de estudo | y - |
-| Contas aceitas | Conta Microsoft pessoal (outlook.com, hotmail.com, live.com) | É a conta de uso pessoal; contas de trabalho exigem aprovação do administrador | y - |
-| Registro do app na Microsoft | O usuário cria uma vez o registro gratuito do app no portal Azure, com o passo a passo do agente, antes do walk | O login da Microsoft só funciona com um ID de app registrado | y - |
-| Onde o arquivo fica no OneDrive | Na pasta do app (`Aplicativos/Diving Down`), que o app só pode ver ela | O app não ganha acesso aos outros arquivos do usuário | y |
+| Cartões iguais em decks juntados | Cartões com a mesma frente, verso e leitura no mesmo deck viram um só, com as revisões dos dois | Sem isso, a primeira sincronização duplica os decks que a usuária copiou à mão pelo arquivo exportado | y - user: "spec aprovada" |
+| Lições importadas iguais | Lições importadas com o mesmo título e as mesmas palavras viram uma só | Mesmo motivo | y - user: "spec aprovada" |
+| Nome de deck repetido depois de renomear | Se a mudança mais recente deixa dois decks diferentes com o mesmo nome, o mais novo recebe " (cópia)", como na importação (001) | Reaproveita a regra de nome livre que já existe | y - user: "spec aprovada" |
+| Desconectar | "Desconectar" para de sincronizar e mantém os dados no aparelho e a cópia no OneDrive | Desconectar não deve apagar estudo | y - user: "spec aprovada" |
+| Onde aparece o estado | Em Configurações → Sincronização: conta conectada, última sincronização e o último erro | Um lugar só, sem poluir a tela de estudo | y - user: "spec aprovada" |
+| Contas aceitas | Conta Microsoft pessoal (outlook.com, hotmail.com, live.com) | É a conta de uso pessoal; contas de trabalho exigem aprovação do administrador | y - user: "spec aprovada" |
+| Registro do app na Microsoft | A usuária cria uma vez o registro gratuito do app no portal Azure, com o passo a passo do agente, antes do walk | O login da Microsoft só funciona com um ID de app registrado | y - user: "spec aprovada" |
+| Onde o arquivo fica no OneDrive | Na pasta do app (`Aplicativos/Diving Down`), que o app só pode ver ela | O app não ganha acesso aos outros arquivos da usuária | y |
 | Formato na nuvem | Um arquivo aberto e versionado, como o exportado (AD-003) | Os dados continuam legíveis fora do app | y |
 | Relógios diferentes | A "mudança mais recente" usa o relógio de cada aparelho; uma diferença de minutos entre relógios pode decidir um empate apertado | Sem servidor, não há relógio comum | y |
 | Validação de entrada | O arquivo da nuvem passa pelas mesmas regras da importação (001): versão conhecida, campos obrigatórios | Um arquivo corrompido não pode estragar os dados locais | y |
@@ -56,7 +56,7 @@ Respostas de 2026-11-12 —. Detalhes em `context.md`.
 | Vida dos dados | Itens apagados deixam uma marca de apagado no arquivo da nuvem para o outro aparelho também apagar | Sem a marca, o outro aparelho traria o item de volta | y |
 | Observabilidade | N/A because app local; o último erro aparece em Configurações → Sincronização | — | y |
 
-**Open questions:** none - all resolved or logged above. Os padrões do agente foram confirmados na aprovação.
+**Open questions:** none - all resolved or logged above. Os padrões do agente foram confirmados na aprovação, user: "spec aprovada".
 
 ---
 
@@ -70,12 +70,12 @@ Respostas de 2026-11-12 —. Detalhes em `context.md`.
 
 **Acceptance Criteria**:
 
-1. WHEN o usuário toca em "Conectar ao OneDrive" em Configurações → Sincronização THEN o sistema SHALL abrir o login da Microsoft no navegador <!-- CONN-01 -->
-2. WHEN o login termina com sucesso THEN o sistema SHALL mostrar "Conectado como <e-mail da conta>" e fazer a primeira sincronização <!-- CONN-02 -->
-3. IF o usuário cancela o login ou ele falha THEN o sistema SHALL mostrar "Não foi possível conectar ao OneDrive." e continuar desconectado, sem mudar nenhum dado <!-- CONN-03 -->
-4. WHEN o usuário toca em "Desconectar" e confirma THEN o sistema SHALL parar de sincronizar e manter os dados do aparelho e o arquivo no OneDrive <!-- CONN-04 -->
-5. WHEN o usuário fecha e reabre o app THEN o sistema SHALL continuar conectado sem pedir login de novo <!-- CONN-05 -->
-6. IF a Microsoft recusa o acesso guardado (expirado ou revogado) THEN o sistema SHALL mostrar "Entre de novo no OneDrive." em Configurações → Sincronização e não sincronizar até um novo login <!-- CONN-06 -->
+1. WHEN a usuária toca em "Conectar ao OneDrive" em Configurações → Sincronização THEN o sistema SHALL abrir o login da Microsoft no navegador  <!-- CONN-01 -->
+2. WHEN o login termina com sucesso THEN o sistema SHALL mostrar "Conectado como <e-mail da conta>" e fazer a primeira sincronização  <!-- CONN-02 -->
+3. IF a usuária cancela o login ou ele falha THEN o sistema SHALL mostrar "Não foi possível conectar ao OneDrive." e continuar desconectado, sem mudar nenhum dado  <!-- CONN-03 -->
+4. WHEN a usuária toca em "Desconectar" e confirma THEN o sistema SHALL parar de sincronizar e manter os dados do aparelho e o arquivo no OneDrive  <!-- CONN-04 -->
+5. WHEN a usuária fecha e reabre o app THEN o sistema SHALL continuar conectado sem pedir login de novo  <!-- CONN-05 -->
+6. IF a Microsoft recusa o acesso guardado (expirado ou revogado) THEN o sistema SHALL mostrar "Entre de novo no OneDrive." em Configurações → Sincronização e não sincronizar até um novo login  <!-- CONN-06 -->
 
 **Independent Test**: No Windows, conectar a conta, ver "Conectado como …", fechar e reabrir o app e continuar conectada; desconectar e ver os decks continuarem lá.
 
@@ -89,14 +89,14 @@ Respostas de 2026-11-12 —. Detalhes em `context.md`.
 
 **Acceptance Criteria**:
 
-1. WHILE conectado, WHEN o app abre THEN o sistema SHALL sincronizar <!-- SYNC-01 -->
-2. WHILE conectado, WHEN uma revisão termina ou uma lição é concluída THEN o sistema SHALL sincronizar <!-- SYNC-02 -->
-3. WHEN o usuário toca em "Sincronizar agora" THEN o sistema SHALL sincronizar e mostrar "Sincronizado." ao terminar <!-- SYNC-03 -->
-4. WHEN uma sincronização termina com sucesso THEN o sistema SHALL mostrar em Configurações → Sincronização "Última sincronização: <data e hora local>" <!-- SYNC-04 -->
-5. WHEN uma sincronização traz mudanças do outro aparelho THEN o sistema SHALL mostrar os decks, cartões e lições atualizados na tela aberta sem reiniciar o app <!-- SYNC-05 -->
-6. WHILE uma sincronização está em andamento, the system SHALL deixar o usuário estudar e editar normalmente <!-- SYNC-06 -->
-7. WHILE uma sincronização está em andamento, WHEN outra é pedida THEN o sistema SHALL não iniciar uma segunda ao mesmo tempo <!-- SYNC-07 -->
-8. The system SHALL guardar os dados no OneDrive num único arquivo aberto e versionado, na pasta do app <!-- SYNC-08 -->
+1. WHILE conectado, WHEN o app abre THEN o sistema SHALL sincronizar  <!-- SYNC-01 -->
+2. WHILE conectado, WHEN uma revisão termina ou uma lição é concluída THEN o sistema SHALL sincronizar  <!-- SYNC-02 -->
+3. WHEN a usuária toca em "Sincronizar agora" THEN o sistema SHALL sincronizar e mostrar "Sincronizado." ao terminar  <!-- SYNC-03 -->
+4. WHEN uma sincronização termina com sucesso THEN o sistema SHALL mostrar em Configurações → Sincronização "Última sincronização: <data e hora local>"  <!-- SYNC-04 -->
+5. WHEN uma sincronização traz mudanças do outro aparelho THEN o sistema SHALL mostrar os decks, cartões e lições atualizados na tela aberta sem reiniciar o app  <!-- SYNC-05 -->
+6. WHILE uma sincronização está em andamento, the system SHALL deixar a usuária estudar e editar normalmente  <!-- SYNC-06 -->
+7. WHILE uma sincronização está em andamento, WHEN outra é pedida THEN o sistema SHALL não iniciar uma segunda ao mesmo tempo  <!-- SYNC-07 -->
+8. The system SHALL guardar os dados no OneDrive num único arquivo aberto e versionado, na pasta do app  <!-- SYNC-08 -->
 
 **Independent Test**: Revisar um cartão no Android; abrir o app no Windows e ver a mesma agenda do cartão; tocar em "Sincronizar agora" e ver "Sincronizado.".
 
@@ -110,15 +110,15 @@ Respostas de 2026-11-12 —. Detalhes em `context.md`.
 
 **Acceptance Criteria**:
 
-1. WHEN os dois aparelhos têm revisões novas THEN o sistema SHALL guardar todas as revisões dos dois, sem perder nem duplicar nenhuma <!-- MRG-01 -->
-2. WHEN a sincronização junta as revisões THEN o sistema SHALL calcular a agenda de cada cartão a partir do histórico juntado (AD-008), igual nos dois aparelhos <!-- MRG-02 -->
-3. WHEN o mesmo cartão ou deck foi editado nos dois aparelhos THEN o sistema SHALL manter nos dois a versão inteira do item editada por último (todos os campos dela) <!-- MRG-03 -->
-4. WHEN um item foi apagado em um aparelho e editado no outro THEN o sistema SHALL apagá-lo nos dois <!-- MRG-04 -->
-5. WHEN um deck é apagado em um aparelho THEN o sistema SHALL apagar no outro o deck, os cartões e as revisões dele <!-- MRG-05 -->
-6. WHEN um deck, cartão ou lição importada é criado em um aparelho THEN o sistema SHALL criá-lo no outro na sincronização seguinte <!-- MRG-06 -->
-7. WHEN uma lição é concluída em qualquer aparelho THEN o sistema SHALL mostrá-la concluída nos dois <!-- MRG-07 -->
-8. WHEN a sincronização roda de novo sem mudanças THEN o sistema SHALL deixar os dados exatamente iguais <!-- MRG-08 -->
-9. The system SHALL não enviar nem receber as Configurações do aparelho <!-- MRG-09 -->
+1. WHEN os dois aparelhos têm revisões novas THEN o sistema SHALL guardar todas as revisões dos dois, sem perder nem duplicar nenhuma  <!-- MRG-01 -->
+2. WHEN a sincronização junta as revisões THEN o sistema SHALL calcular a agenda de cada cartão a partir do histórico juntado (AD-008), igual nos dois aparelhos  <!-- MRG-02 -->
+3. WHEN o mesmo cartão ou deck foi editado nos dois aparelhos THEN o sistema SHALL manter nos dois a versão inteira do item editada por último (todos os campos dela)  <!-- MRG-03 -->
+4. WHEN um item foi apagado em um aparelho e editado no outro THEN o sistema SHALL apagá-lo nos dois  <!-- MRG-04 -->
+5. WHEN um deck é apagado em um aparelho THEN o sistema SHALL apagar no outro o deck, os cartões e as revisões dele  <!-- MRG-05 -->
+6. WHEN um deck, cartão ou lição importada é criado em um aparelho THEN o sistema SHALL criá-lo no outro na sincronização seguinte  <!-- MRG-06 -->
+7. WHEN uma lição é concluída em qualquer aparelho THEN o sistema SHALL mostrá-la concluída nos dois  <!-- MRG-07 -->
+8. WHEN a sincronização roda de novo sem mudanças THEN o sistema SHALL deixar os dados exatamente iguais  <!-- MRG-08 -->
+9. The system SHALL não enviar nem receber as Configurações do aparelho  <!-- MRG-09 -->
 
 **Independent Test**: Com o Android em modo avião, revisar o cartão A e renomear o deck; no Windows, revisar o cartão B e editar o cartão A; sincronizar os dois: as duas revisões estão nos dois aparelhos e o deck tem o nome mais recente.
 
@@ -128,14 +128,14 @@ Respostas de 2026-11-12 —. Detalhes em `context.md`.
 
 **User Story**: Como estudante que já tem decks nos dois aparelhos, quero que a primeira sincronização junte tudo sem criar duplicatas.
 
-**Why P1**: O usuário já tem dados nos dois aparelhos (o arquivo exportado da 001 foi a ponte até aqui).
+**Why P1**: A usuária já tem dados nos dois aparelhos (o arquivo exportado da 001 foi a ponte até aqui).
 
 **Acceptance Criteria**:
 
-1. WHEN a primeira sincronização encontra decks com o mesmo nome e idioma nos dois aparelhos THEN o sistema SHALL juntá-los num deck só <!-- FIRST-01 -->
-2. WHEN dois decks juntados têm cartões com a mesma frente, verso e leitura THEN o sistema SHALL juntá-los num cartão só, com as revisões dos dois <!-- FIRST-02 -->
-3. WHEN os dois aparelhos têm lições importadas com o mesmo título e as mesmas palavras THEN o sistema SHALL juntá-las numa lição só <!-- FIRST-03 -->
-4. WHEN o OneDrive ainda não tem o arquivo THEN o sistema SHALL criá-lo com os dados do aparelho <!-- FIRST-04 -->
+1. WHEN a primeira sincronização encontra decks com o mesmo nome e idioma nos dois aparelhos THEN o sistema SHALL juntá-los num deck só  <!-- FIRST-01 -->
+2. WHEN dois decks juntados têm cartões com a mesma frente, verso e leitura THEN o sistema SHALL juntá-los num cartão só, com as revisões dos dois  <!-- FIRST-02 -->
+3. WHEN os dois aparelhos têm lições importadas com o mesmo título e as mesmas palavras THEN o sistema SHALL juntá-las numa lição só  <!-- FIRST-03 -->
+4. WHEN o OneDrive ainda não tem o arquivo THEN o sistema SHALL criá-lo com os dados do aparelho  <!-- FIRST-04 -->
 
 **Independent Test**: Importar o mesmo deck exportado nos dois aparelhos, revisar cartões diferentes em cada um, conectar os dois: um deck só, com as revisões dos dois.
 
@@ -143,14 +143,14 @@ Respostas de 2026-11-12 —. Detalhes em `context.md`.
 
 ## Edge Cases
 
-1. IF não há internet ou o OneDrive não responde THEN o sistema SHALL manter os dados do aparelho sem mudança e mostrar "Sem conexão. Tenta de novo na próxima vez." em Configurações → Sincronização <!-- ERR-01 -->
-2. IF a sincronização falha no meio THEN o sistema SHALL deixar os dados do aparelho exatamente como estavam antes dela <!-- ERR-02 -->
-3. IF o arquivo do OneDrive tem uma versão de formato que o app não conhece THEN o sistema SHALL não mudar nada e mostrar "O arquivo do OneDrive é de uma versão mais nova do app. Atualize o app." <!-- ERR-03 -->
-4. IF o arquivo do OneDrive não é válido THEN o sistema SHALL não mudar nada e mostrar "O arquivo do OneDrive está danificado." <!-- ERR-04 -->
-5. IF o arquivo do OneDrive mudou entre a leitura e a gravação THEN o sistema SHALL ler de novo, juntar e gravar, sem apagar o que o outro aparelho gravou <!-- ERR-05 -->
-6. IF o OneDrive está sem espaço THEN o sistema SHALL mostrar "Seu OneDrive está sem espaço." e manter os dados do aparelho <!-- ERR-06 -->
-7. WHEN a mudança mais recente deixa dois decks diferentes com o mesmo nome THEN o sistema SHALL acrescentar " (cópia)" ao nome do deck criado por último <!-- ERR-07 -->
-8. The system SHALL mostrar todos os textos da sincronização em português e inglês (AD-005) <!-- ERR-08 -->
+1. IF não há internet ou o OneDrive não responde THEN o sistema SHALL manter os dados do aparelho sem mudança e mostrar "Sem conexão. Tenta de novo na próxima vez." em Configurações → Sincronização  <!-- ERR-01 -->
+2. IF a sincronização falha no meio THEN o sistema SHALL deixar os dados do aparelho exatamente como estavam antes dela  <!-- ERR-02 -->
+3. IF o arquivo do OneDrive tem uma versão de formato que o app não conhece THEN o sistema SHALL não mudar nada e mostrar "O arquivo do OneDrive é de uma versão mais nova do app. Atualize o app."  <!-- ERR-03 -->
+4. IF o arquivo do OneDrive não é válido THEN o sistema SHALL não mudar nada e mostrar "O arquivo do OneDrive está danificado."  <!-- ERR-04 -->
+5. IF o arquivo do OneDrive mudou entre a leitura e a gravação THEN o sistema SHALL ler de novo, juntar e gravar, sem apagar o que o outro aparelho gravou  <!-- ERR-05 -->
+6. IF o OneDrive está sem espaço THEN o sistema SHALL mostrar "Seu OneDrive está sem espaço." e manter os dados do aparelho  <!-- ERR-06 -->
+7. WHEN a mudança mais recente deixa dois decks diferentes com o mesmo nome THEN o sistema SHALL acrescentar " (cópia)" ao nome do deck criado por último  <!-- ERR-07 -->
+8. The system SHALL mostrar todos os textos da sincronização em português e inglês (AD-005)  <!-- ERR-08 -->
 
 ---
 
@@ -201,7 +201,7 @@ Respostas de 2026-11-12 —. Detalhes em `context.md`.
 ## Sources
 
 - `.specs/STATE.md` AD-002, AD-003, AD-004, AD-005, AD-007, AD-008 - offline primeiro, arquivo aberto, OneDrive/Drive sem servidor, traduções, SQLite, agenda a partir do histórico
-- `.specs/features/004-sincronizacao/context.md` - respostas do usuário de 2026-11-12
+- `.specs/features/004-sincronizacao/context.md` - respostas da usuária de 2026-11-12
 
 ---
 

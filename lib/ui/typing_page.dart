@@ -9,7 +9,7 @@ import '../l10n/app_localizations.dart';
 import 'romaji_kana_formatter.dart';
 import 'speaking_page.dart';
 
-/// Rodada de digitar de um deck: o usuário vê a palavra, digita a leitura
+/// Rodada de digitar de um deck: a usuária vê a palavra, digita a leitura
 /// (romaji vira kana) e confere; no fim, o resultado.
 class TypingPage extends StatefulWidget {
   const TypingPage({

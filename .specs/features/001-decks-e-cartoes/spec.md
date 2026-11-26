@@ -1,10 +1,10 @@
 # 001 — Decks e cartões Specification
 
-**Approved**: 2026-11-09 -
+**Approved**: 2026-11-09 - user: "Pode autorizar a spec."
 
 ## Problem Statement
 
-O usuário quer criar o próprio material de estudo (foco em japonês, também inglês e português) e revisá-lo sem internet, no celular Android e no PC Windows. Esta feature é a base das outras: decks, cartões, revisão simples e um arquivo para levar os dados de um aparelho para o outro.
+A usuária quer criar o próprio material de estudo (foco em japonês, também inglês e português) e revisá-lo sem internet, no celular Android e no PC Windows. Esta feature é a base das outras: decks, cartões, revisão simples e um arquivo para levar os dados de um aparelho para o outro.
 
 ## Goals
 
@@ -23,13 +23,13 @@ O usuário quer criar o próprio material de estudo (foco em japonês, também i
 | Tela de escrita com caneta dentro do app | Spec 007 |
 | Áudio e imagens nos cartões | Depois da 007 |
 | iOS, macOS, Linux | Fora das plataformas-alvo (AD-001) |
-| Editar e anotar PDF: páginas em branco ou por cima de um PDF existente, no estilo do Obsidian | Spec futura, pedida em 2026-11-09 - |
+| Editar e anotar PDF: páginas em branco ou por cima de um PDF existente, no estilo do Obsidian | Spec futura, pedida em 2026-11-09 - user: "futuramente preciso que no app tambem tenha uma parte onde o usuario pode editar PDF e efetuar anotações (Criando paginas em branco, ou em cima de um PDF ja existente), semelhante ao app Obsidian" |
 
 ---
 
 ## Assumptions & Open Questions
 
-Q1–Q8, textos de erro e limite de tamanho: aceitos em 2026-11-09 —.
+Q1–Q8, textos de erro e limite de tamanho: aceitos em 2026-11-09 — user: "siga todas as suas propostas".
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --------------------- | -------------- | --------- | ---------- |
@@ -37,7 +37,7 @@ Q1–Q8, textos de erro e limite de tamanho: aceitos em 2026-11-09 —.
 | Q2. Exportar leva só os cartões ou também o histórico de revisões? (a história P2 fala em "levar o progresso", o AC-6 fala em "deck idêntico") | Leva cartões e histórico de revisões | Sem o histórico, o export não serve de ponte até a 004 | y |
 | Q3. Idioma do deck | Obrigatório, escolhido entre Japonês, Inglês e Português | Lista fechada evita "japones"/"Japonês" duplicados | y |
 | Q4. Criar deck com nome que já existe (só a importação estava definida) | Recusar com mensagem | Nomes repetidos confundem; a importação continua criando "(cópia)" | y |
-| Q5. Apagar e renomear deck (a regra de importação diz "o usuário apaga um dos dois", mas nenhuma história permite apagar deck) | Incluir apagar e renomear deck na P3 | Sem isso a regra do "(cópia)" não tem saída | y |
+| Q5. Apagar e renomear deck (a regra de importação diz "a usuária apaga um dos dois", mas nenhuma história permite apagar deck) | Incluir apagar e renomear deck na P3 | Sem isso a regra do "(cópia)" não tem saída | y |
 | Q6. Ordem dos cartões na revisão | Aleatória a cada sessão | Evita decorar pela posição | y |
 | Q7. Apagar cartão ou deck | Pede confirmação e apaga também as revisões ligadas | Ação sem volta; revisões órfãs não servem para nada | y |
 | Q8. Idioma da interface na primeira abertura | Idioma do sistema se for pt ou en; senão português | Funciona sem pedir nada no primeiro uso | y |
@@ -46,7 +46,7 @@ Q1–Q8, textos de erro e limite de tamanho: aceitos em 2026-11-09 —.
 | Concorrência / ordem | N/A because um único usuário em um aparelho por vez; sincronização é a 004 | — | y |
 | Login, permissões, limites de uso | N/A because app pessoal sem conta (D1) | — | y |
 | Dependência externa | N/A because nada usa rede nesta feature (AD-002) | — | y |
-| Observabilidade | N/A because app local de um usuário; erros aparecem na tela | — | y |
+| Observabilidade | N/A because app local de uma usuária; erros aparecem na tela | — | y |
 
 **Open questions:** none - all resolved or logged above.
 
@@ -62,11 +62,11 @@ Q1–Q8, textos de erro e limite de tamanho: aceitos em 2026-11-09 —.
 
 **Acceptance Criteria**:
 
-1. WHEN o usuário salva um deck com nome e idioma preenchidos THEN o sistema SHALL mostrar o deck na lista de decks <!-- DECK-01 -->
-2. IF o nome do deck está vazio ou só tem espaços THEN o sistema SHALL recusar e mostrar "O deck precisa de um nome." <!-- DECK-02, era AC-2 -->
-3. IF nenhum idioma foi escolhido THEN o sistema SHALL recusar e mostrar "Escolha o idioma do deck." <!-- DECK-03, Q3 -->
-4. IF já existe um deck com o mesmo nome THEN o sistema SHALL recusar e mostrar "Já existe um deck com esse nome." <!-- DECK-04, Q4 -->
-5. WHEN a lista de decks está vazia THEN o sistema SHALL mostrar "Nenhum deck ainda" e o botão de criar deck <!-- DECK-05 -->
+1. WHEN a usuária salva um deck com nome e idioma preenchidos THEN o sistema SHALL mostrar o deck na lista de decks  <!-- DECK-01 -->
+2. IF o nome do deck está vazio ou só tem espaços THEN o sistema SHALL recusar e mostrar "O deck precisa de um nome."  <!-- DECK-02, era AC-2 -->
+3. IF nenhum idioma foi escolhido THEN o sistema SHALL recusar e mostrar "Escolha o idioma do deck."  <!-- DECK-03, Q3 -->
+4. IF já existe um deck com o mesmo nome THEN o sistema SHALL recusar e mostrar "Já existe um deck com esse nome."  <!-- DECK-04, Q4 -->
+5. WHEN a lista de decks está vazia THEN o sistema SHALL mostrar "Nenhum deck ainda" e o botão de criar deck  <!-- DECK-05 -->
 
 **Independent Test**: Abrir o app sem dados, criar "Japonês N5" com idioma Japonês e vê-lo na lista.
 
@@ -80,11 +80,11 @@ Q1–Q8, textos de erro e limite de tamanho: aceitos em 2026-11-09 —.
 
 **Acceptance Criteria**:
 
-1. WHEN o usuário salva um cartão com frente e verso preenchidos THEN o sistema SHALL mostrá-lo na lista de cartões do deck <!-- CARD-01 -->
-2. IF a frente ou o verso está vazio ou só tem espaços THEN o sistema SHALL recusar e mostrar "Frente e verso são obrigatórios." <!-- CARD-02, era AC-3 -->
-3. WHEN o usuário salva um cartão com o campo Leitura vazio THEN o sistema SHALL aceitar o cartão <!-- CARD-03, Q1 -->
-4. The system SHALL gravar e exibir frente, verso e leitura com os mesmos caracteres digitados, em qualquer escrita Unicode (ex.: "ありがとう", "漢字", "coração") <!-- CARD-04, era AC-4 -->
-5. The system SHALL aceitar em todo campo de texto o texto vindo do teclado de escrita à mão do sistema operacional <!-- CARD-05, era AC-8 -->
+1. WHEN a usuária salva um cartão com frente e verso preenchidos THEN o sistema SHALL mostrá-lo na lista de cartões do deck  <!-- CARD-01 -->
+2. IF a frente ou o verso está vazio ou só tem espaços THEN o sistema SHALL recusar e mostrar "Frente e verso são obrigatórios."  <!-- CARD-02, era AC-3 -->
+3. WHEN a usuária salva um cartão com o campo Leitura vazio THEN o sistema SHALL aceitar o cartão  <!-- CARD-03, Q1 -->
+4. The system SHALL gravar e exibir frente, verso e leitura com os mesmos caracteres digitados, em qualquer escrita Unicode (ex.: "ありがとう", "漢字", "coração")  <!-- CARD-04, era AC-4 -->
+5. The system SHALL aceitar em todo campo de texto o texto vindo do teclado de escrita à mão do sistema operacional  <!-- CARD-05, era AC-8 -->
 
 **Independent Test**: Criar o cartão frente "ありがとう", leitura "arigatou", verso "obrigado"; fechar e reabrir o app; o cartão aparece igual.
 
@@ -98,13 +98,13 @@ Q1–Q8, textos de erro e limite de tamanho: aceitos em 2026-11-09 —.
 
 **Acceptance Criteria**:
 
-1. IF o usuário inicia a revisão de um deck sem cartões THEN o sistema SHALL não iniciar e mostrar "Este deck não tem cartões." <!-- REV-01 -->
-2. WHEN o usuário inicia a revisão THEN o sistema SHALL montar uma fila com todos os cartões do deck em ordem aleatória <!-- REV-02, Q6 -->
-3. WHEN o usuário marca "errei" THEN o sistema SHALL colocar o cartão no fim da fila da sessão atual <!-- REV-03, era AC-5 -->
-4. WHEN o usuário marca "acertei" THEN o sistema SHALL tirar o cartão da fila da sessão atual <!-- REV-04 -->
-5. WHEN o usuário marca "acertei" ou "errei" THEN o sistema SHALL gravar uma revisão com o cartão, o resultado e a data e hora <!-- REV-05, necessário para a 002 -->
-6. WHEN a fila fica vazia THEN o sistema SHALL encerrar a sessão e mostrar o total de acertos e de erros <!-- REV-06 -->
-7. IF o usuário sai da revisão antes do fim THEN o sistema SHALL manter gravadas as revisões já respondidas <!-- REV-07 -->
+1. IF a usuária inicia a revisão de um deck sem cartões THEN o sistema SHALL não iniciar e mostrar "Este deck não tem cartões."  <!-- REV-01 -->
+2. WHEN a usuária inicia a revisão THEN o sistema SHALL montar uma fila com todos os cartões do deck em ordem aleatória  <!-- REV-02, Q6 -->
+3. WHEN a usuária marca "errei" THEN o sistema SHALL colocar o cartão no fim da fila da sessão atual  <!-- REV-03, era AC-5 -->
+4. WHEN a usuária marca "acertei" THEN o sistema SHALL tirar o cartão da fila da sessão atual  <!-- REV-04 -->
+5. WHEN a usuária marca "acertei" ou "errei" THEN o sistema SHALL gravar uma revisão com o cartão, o resultado e a data e hora  <!-- REV-05, necessário para a 002 -->
+6. WHEN a fila fica vazia THEN o sistema SHALL encerrar a sessão e mostrar o total de acertos e de erros  <!-- REV-06 -->
+7. IF a usuária sai da revisão antes do fim THEN o sistema SHALL manter gravadas as revisões já respondidas  <!-- REV-07 -->
 
 **Independent Test**: Deck com 3 cartões; errar 1 e acertar 2; o errado volta antes do fim; ao acertar, a sessão fecha com "Acertos: 3, Erros: 1" e há 4 revisões gravadas.
 
@@ -118,8 +118,8 @@ Q1–Q8, textos de erro e limite de tamanho: aceitos em 2026-11-09 —.
 
 **Acceptance Criteria**:
 
-1. The system SHALL criar, editar, revisar, exportar e importar sem nenhuma conexão de rede <!-- DATA-01, era AC-1 -->
-2. WHEN o usuário fecha e reabre o app THEN o sistema SHALL mostrar os mesmos decks, cartões e revisões <!-- DATA-02 -->
+1. The system SHALL criar, editar, revisar, exportar e importar sem nenhuma conexão de rede  <!-- DATA-01, era AC-1 -->
+2. WHEN a usuária fecha e reabre o app THEN o sistema SHALL mostrar os mesmos decks, cartões e revisões  <!-- DATA-02 -->
 
 **Independent Test**: Em modo avião no Android e com a rede desligada no Windows, fazer o fluxo completo.
 
@@ -133,11 +133,11 @@ Q1–Q8, textos de erro e limite de tamanho: aceitos em 2026-11-09 —.
 
 **Acceptance Criteria**:
 
-1. WHEN o usuário exporta um deck THEN o sistema SHALL gerar um arquivo com a versão do formato, o nome, o idioma, os cartões e as revisões do deck <!-- EXP-01, Q2 -->
-2. WHEN o usuário importa um arquivo exportado pelo app THEN o sistema SHALL criar um deck com o mesmo nome, idioma, cartões e revisões do deck exportado <!-- EXP-02, era AC-6 -->
-3. IF o arquivo está corrompido, tem versão de formato desconhecida ou tem cartão sem frente ou verso THEN o sistema SHALL recusar a importação inteira, mostrar o motivo e não alterar nenhum dado <!-- EXP-03, era AC-7 -->
-4. WHEN o usuário importa um deck cujo nome já existe THEN o sistema SHALL criar um deck separado chamado "<nome> (cópia)" e não alterar o deck existente <!-- EXP-04, era AC-10 -->
-5. WHEN "<nome> (cópia)" também já existe THEN o sistema SHALL usar "<nome> (cópia 2)", "(cópia 3)" e assim por diante <!-- EXP-05 -->
+1. WHEN a usuária exporta um deck THEN o sistema SHALL gerar um arquivo com a versão do formato, o nome, o idioma, os cartões e as revisões do deck  <!-- EXP-01, Q2 -->
+2. WHEN a usuária importa um arquivo exportado pelo app THEN o sistema SHALL criar um deck com o mesmo nome, idioma, cartões e revisões do deck exportado  <!-- EXP-02, era AC-6 -->
+3. IF o arquivo está corrompido, tem versão de formato desconhecida ou tem cartão sem frente ou verso THEN o sistema SHALL recusar a importação inteira, mostrar o motivo e não alterar nenhum dado  <!-- EXP-03, era AC-7 -->
+4. WHEN a usuária importa um deck cujo nome já existe THEN o sistema SHALL criar um deck separado chamado "<nome> (cópia)" e não alterar o deck existente  <!-- EXP-04, era AC-10 -->
+5. WHEN "<nome> (cópia)" também já existe THEN o sistema SHALL usar "<nome> (cópia 2)", "(cópia 3)" e assim por diante  <!-- EXP-05 -->
 
 **Independent Test**: Exportar "Japonês N5" no Android, importar no Windows e comparar cartões e revisões.
 
@@ -151,24 +151,24 @@ Q1–Q8, textos de erro e limite de tamanho: aceitos em 2026-11-09 —.
 
 **Acceptance Criteria**:
 
-1. WHEN o usuário salva a edição de um cartão THEN o sistema SHALL aplicar as mesmas regras de CARD-02 <!-- EDIT-01 -->
-2. WHEN o usuário pede para apagar um cartão THEN o sistema SHALL pedir confirmação antes de apagar <!-- EDIT-02, Q7 -->
-3. WHEN o usuário confirma apagar um cartão THEN o sistema SHALL apagar o cartão e as revisões dele <!-- EDIT-03, Q7 -->
-4. WHEN o usuário renomeia um deck THEN o sistema SHALL aplicar as mesmas regras de DECK-02 e DECK-04 <!-- EDIT-04, Q5 -->
-5. WHEN o usuário confirma apagar um deck THEN o sistema SHALL apagar o deck, os cartões e as revisões dele <!-- EDIT-05, Q5 -->
+1. WHEN a usuária salva a edição de um cartão THEN o sistema SHALL aplicar as mesmas regras de CARD-02  <!-- EDIT-01 -->
+2. WHEN a usuária pede para apagar um cartão THEN o sistema SHALL pedir confirmação antes de apagar  <!-- EDIT-02, Q7 -->
+3. WHEN a usuária confirma apagar um cartão THEN o sistema SHALL apagar o cartão e as revisões dele  <!-- EDIT-03, Q7 -->
+4. WHEN a usuária renomeia um deck THEN o sistema SHALL aplicar as mesmas regras de DECK-02 e DECK-04  <!-- EDIT-04, Q5 -->
+5. WHEN a usuária confirma apagar um deck THEN o sistema SHALL apagar o deck, os cartões e as revisões dele  <!-- EDIT-05, Q5 -->
 
 ---
 
 ### P2: Idioma da interface
 
-**User Story**: Como usuário, quero escolher entre português e inglês na interface, para usar o app na língua que prefiro.
+**User Story**: Como usuária, quero escolher entre português e inglês na interface, para usar o app na língua que prefiro.
 
 **Why P2**: Barato agora, caro depois (AD-005).
 
 **Acceptance Criteria**:
 
-1. WHEN o usuário escolhe português ou inglês nas configurações THEN o sistema SHALL mostrar todos os textos da interface nessa língua <!-- UI-01, era AC-9 -->
-2. WHEN o app abre pela primeira vez THEN o sistema SHALL usar o idioma do sistema operacional se for português ou inglês, e português nos outros casos <!-- UI-02, Q8 -->
+1. WHEN a usuária escolhe português ou inglês nas configurações THEN o sistema SHALL mostrar todos os textos da interface nessa língua  <!-- UI-01, era AC-9 -->
+2. WHEN o app abre pela primeira vez THEN o sistema SHALL usar o idioma do sistema operacional se for português ou inglês, e português nos outros casos  <!-- UI-02, Q8 -->
 
 ---
 

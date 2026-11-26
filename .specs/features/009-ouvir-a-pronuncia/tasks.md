@@ -10,7 +10,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Design**: `.specs/features/009-ouvir-a-pronuncia/design.md`
 **Status**: In Progress
-**Approved**: 2026-11-16 -
+**Approved**: 2026-11-16 - user: "Aprovo, sub-agentes por lote (Recomendado)"
 **Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build windows --debug; flutter build apk --debug`
 **Run unit**: `flutter test -r github`
 
@@ -259,7 +259,7 @@ T17 → T18 → T19
 
 ### T09: App com o Speaker
 
-**What**: `App` recebe `Speaker speaker` (padrão `TtsSpeaker`) e envolve o `MaterialApp` com `SpeechScope`; `app_harness.dart` passa `FakeSpeaker`.
+**What**: `App` recebe `Speaker speaker` (padrão `TtsSpeaker()`) e envolve o `MaterialApp` com `SpeechScope`; `app_harness.dart` passa `FakeSpeaker`.
 **Where**: `lib/ui/app.dart`
 **Depends on**: T08
 **Reuses**: Padrão de dependências injetáveis do `App`
@@ -452,7 +452,7 @@ T17 → T18 → T19
 
 **Done when**:
 
-- [x] Teste `VOZ-25 voz japonesa sem dados instalados conta como sem voz`: vozes com só `ja-jp-x-jad-local` com `features` ".notInstalled." → `noJapaneseVoice` e nenhum `speak`; com outra voz `ja` instalada, essa é escolhida
+- [x] Teste `VOZ-25 voz japonesa sem dados instalados conta como sem voz`: vozes com só `ja-jp-x-jad-local` com `features` "...notInstalled..." → `noJapaneseVoice` e nenhum `speak`; com outra voz `ja` instalada, essa é escolhida
 - [x] Gate check passes: `flutter test -r github`
 - [x] Test count: 465 + pelo menos 1 (466)
 
@@ -598,15 +598,23 @@ Proof: run unit | ✅ VOZ-27 última linha da lista fica tocável
 
 ---
 
+## Handoff
+
+**Settled mid-build:** 2026-11-16, a usuária ouviu a voz no Windows, user: "Consegui ouvir, deu certo." / "Ouvi no windows"
+**Dispatched:** Lote 1 (T01-T06) a partir de 077e8b9 (2026-11-16); returned (T01-T06, 432 testes); Lote 2 (T07-T10) a partir de 3470007; returned (T07-T10, 444 testes); Lote 3 (T11-T16) a partir de ee84e02; returned (T11-T16, 465 testes, HEAD 27db8c0); walk helper a partir de 7ddf16e, returned; Lote 4 (T17-T19, correções do walk) a partir de 7ddf16e; lote 4 returned (T17-T19, 468 testes, HEAD 9928958; re-walk no emulador: aviso sem voz aparece e último cartão tocável); Verifier a partir de 7d48f43 (proofs.md 31 pass, 2026-11-16)
+**Walked:** 2026-11-16, HEAD 7ddf16e, por helper sub-agent via adb (uiautomator dump + input tap/swipe; screenshots só para layout), emulador Android Medium_Phone_API_37.0, APK debug por cima (`adb install -r`, dados da 005/008 mantidos), modo avião ligado (`airplane_mode_on` = 1; ping "Network is unreachable") e desligado no fim. Voz: só o Google TTS (`com.google.android.tts`); ele lista `ja-jp-x-jad-local` mas sem os dados: cada "Ouvir" dá no logcat "Synthesis failure ... -4", sem som e SEM aviso (falha → VOZ-25/VOZ-26). Lista: "Kanji básicos" → cada linha (日, 一, 国…) com "Ouvir", "Ouvir devagar" e "Apagar"; tocar no 日 faz um pedido de fala ja-JP (VOZ-23); "Japones N5" (só romaji) sem botões (VOZ-09); deck "Fila" (Inglês) sem botões na lista e na revisão (VOZ-08, VOZ-24); rolar até o fim: "Adicionar cartão" cobre os botões do último cartão 学 (falha → VOZ-27). Revisão: Kanji básicos → "Revisar" → "一" e "Mostrar verso", sem botões (VOZ-02); "Mostrar verso" → ícones "Ouvir"/"Ouvir devagar" entre o kanji e o verso, acima de Errei/Difícil/Bom/Fácil; nada toca sem toque (VOZ-01, VOZ-07). Lições: "Lições" → "Lição 2 - Desculpas e respostas" → "Palavra 1 de 10 / すみません" com os dois botões; palavra 3 申し訳ありません também (VOZ-16). Exercício: "すみません / Qual é a tradução?" sem botões (VOZ-18); ao responder aparece "Continuar | Ouvir | Ouvir devagar" (VOZ-17); "Continuar" → próxima pergunta sem botões. Aba Kana: あ → folha "あ / Ouvir / Ouvir devagar / a / Aprendendo"; ぴゃ e ファ (Katakana) com botões (VOZ-19); っ, ッ e ー sem botões (VOZ-20). Quiz: "Quiz" → カ行 → "Começar" → "ku" sem botões (VOZ-22); ao acertar ク, "Certo! / Continuar | Ouvir | Ouvir devagar" (VOZ-21). Sem voz: Google TTS desligado (`pm disable-user`, reativado no fim) → "Ouvir" no 日 abre "A voz em japonês não está instalada neste aparelho." com os passos do Android e "OK"; na revisão o mesmo; depois de OK a tela segue tocável (VOZ-11). Windows: vozes ja-JP instaladas (Microsoft Ayumi, Haruka, Ichiro); `flutter build windows --debug` passou e `diving_down.exe` abriu; a fala audível (VOZ-04, VOZ-06, VOZ-13, VOZ-14) e o app em inglês ficam para a usuária conferir no Windows. Dados deixados: nenhum cartão avaliado; lição 2 aberta até a pergunta 2 do exercício; quiz de カ行 com 1 acerto (ク).
+
+---
+
 ## Phase Execution Map
 
 ```
 Phase 1 → Phase 2 → Phase 3 → Phase 4
 
-Phase 1: T01 → T02 → T03 → T04 → T05 → T06
-Phase 2: T07 → T08 → T09 → T10
-Phase 3: T11 → T12 → T13 → T14 → T15 → T16
-Phase 4: T17 → T18 → T19
+Phase 1:  T01 → T02 → T03 → T04 → T05 → T06
+Phase 2:  T07 → T08 → T09 → T10
+Phase 3:  T11 → T12 → T13 → T14 → T15 → T16
+Phase 4:  T17 → T18 → T19
 ```
 
 Lotes (~7 tarefas, fases inteiras): Lote 1 = Fase 1 (6), Lote 2 = Fase 2 (4), Lote 3 = Fase 3 (6), Lote 4 = Fase 4 (3, correções do walk).

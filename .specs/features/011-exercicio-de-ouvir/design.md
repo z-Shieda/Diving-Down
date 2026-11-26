@@ -2,45 +2,45 @@
 
 **Spec**: `.specs/features/011-exercicio-de-ouvir/spec.md`
 **Status**: Approved
-**Approved**: 2026-11-22 -
+**Approved**: 2026-11-22 - user: "Pode continuar"
 
 ---
 
 ## Architecture Overview
 
-A rodada de ouvir copia a forma da Rodada de fala (010): um lançador em `deck_actions.dart` monta a rodada, uma regra pura em `lib/domain/speech/` guarda o estado e uma página mostra uma palavra por vez. As regras que mudam o que o usuário vê (quais cartões entram, em que ordem, as opções, acerto, resultado, o que é gravado) ficam em `ListeningRound` e no lançador, alcançados pelos testes de domínio e de widget. A voz é o `Speaker` da 009 (AD-009); a gravação é o `ReviewService` da revisão normal.
+A rodada de ouvir copia a forma da Rodada de fala (010): um lançador em `deck_actions.dart` monta a rodada, uma regra pura em `lib/domain/speech/` guarda o estado e uma página mostra uma palavra por vez. As regras que mudam o que a usuária vê (quais cartões entram, em que ordem, as opções, acerto, resultado, o que é gravado) ficam em `ListeningRound` e no lançador, alcançados pelos testes de domínio e de widget. A voz é o `Speaker` da 009 (AD-009); a gravação é o `ReviewService` da revisão normal.
 
 ```mermaid
 sequenceDiagram
- participant U as Usuário
- participant L as startListening (deck_actions)
- participant C as CardService / DailyQueueService
- participant S as Speaker (009)
- participant P as ListeningPage
- participant R as ListeningRound
- participant DB as ReviewService
+    participant U as Usuária
+    participant L as startListening (deck_actions)
+    participant C as CardService / DailyQueueService
+    participant S as Speaker (009)
+    participant P as ListeningPage
+    participant R as ListeningRound
+    participant DB as ReviewService
 
- U->>L: "Rodada de ouvir" (deck) ou "Ouvir" (Início → escolhe o deck)
- L->>C: speakableCards(deck), dueCardIds(deck)
- alt nenhum elegível / menos de 2 significados
- L-->>U: aviso (EDGE-01, EDGE-03), não abre
- end
- L->>R: ListeningRound.start(eligible, due, random)
- L->>S: speak(1ª palavra, slow: false)
- alt noJapaneseVoice
- L-->>U: aviso de voz da 009 (EDGE-04), não abre
- end
- L->>P: push(ListeningPage(round))
- U->>P: Ouvir de novo / Ouvir devagar
- P->>S: speak(palavra, slow)
- U->>P: toca uma opção
- P->>R: answer(opção) → ListeningAnswer(correct, grade?)
- alt cartão estava na data
- P->>DB: record(cardId, good | again)
- end
- U->>P: Continuar → R.next; P fala a próxima (OUVIR-03)
- P-->>U: no fim, "N de T acertos" + erradas (OUVIR-12)
- P-->>L: pop → o Início recarrega (OUVIR-17)
+    U->>L: "Rodada de ouvir" (deck) ou "Ouvir" (Início → escolhe o deck)
+    L->>C: speakableCards(deck), dueCardIds(deck)
+    alt nenhum elegível / menos de 2 significados
+        L-->>U: aviso (EDGE-01, EDGE-03), não abre
+    end
+    L->>R: ListeningRound.start(eligible, due, random)
+    L->>S: speak(1ª palavra, slow: false)
+    alt noJapaneseVoice
+        L-->>U: aviso de voz da 009 (EDGE-04), não abre
+    end
+    L->>P: push(ListeningPage(round))
+    U->>P: Ouvir de novo / Ouvir devagar
+    P->>S: speak(palavra, slow)
+    U->>P: toca uma opção
+    P->>R: answer(opção) → ListeningAnswer(correct, grade?)
+    alt cartão estava na data
+        P->>DB: record(cardId, good | again)
+    end
+    U->>P: Continuar → R.next(); P fala a próxima (OUVIR-03)
+    P-->>U: no fim, "N de T acertos" + erradas (OUVIR-12)
+    P-->>L: pop → o Início recarrega (OUVIR-17)
 ```
 
 ### Abordagem
@@ -90,13 +90,13 @@ Rejeitada: generalizar `SpeakingRound` com um "modo". Mistura regras de duas fea
 - **Purpose**: Estado puro da rodada: cartões e ordem, opções por palavra, resposta, o que gravar e o resultado.
 - **Location**: `lib/domain/speech/listening_round.dart`
 - **Interfaces**:
- - `factory ListeningRound.start(List<Card> eligible, Set<int> dueIds, {Random? random, int size = 10})` - na data primeiro (sorteados entre si), depois os outros elegíveis sorteados, até `size`, sem repetir (OUVIR-01, 02, EDGE-05). As opções de cada palavra saem aqui: verso certo + até 3 versos diferentes dos outros elegíveis, em ordem sorteada (OUVIR-07, EDGE-02).
- - `static bool hasEnoughMeanings(List<Card> eligible)` - pelo menos 2 versos diferentes (EDGE-03).
- - `int get index`, `int get total`, `Card get current`, `List<String> get options`, `bool get finished`
- - `ListeningAnswer? answer(String option)` - marca a resposta; devolve `null` se a palavra já foi respondida (OUVIR-10). `ListeningAnswer { bool correct; String correctOption; Grade? grade }` com `grade` = `good`/`again` só para cartão na data, `null` para treino (OUVIR-13 a 15).
- - `ListeningAnswer? get currentAnswer`
- - `void next` - só depois de responder (OUVIR-11).
- - `int get correctCount`, `List<Card> get wrongCards` (OUVIR-12).
+  - `factory ListeningRound.start(List<Card> eligible, Set<int> dueIds, {Random? random, int size = 10})` - na data primeiro (sorteados entre si), depois os outros elegíveis sorteados, até `size`, sem repetir (OUVIR-01, 02, EDGE-05). As opções de cada palavra saem aqui: verso certo + até 3 versos diferentes dos outros elegíveis, em ordem sorteada (OUVIR-07, EDGE-02).
+  - `static bool hasEnoughMeanings(List<Card> eligible)` - pelo menos 2 versos diferentes (EDGE-03).
+  - `int get index`, `int get total`, `Card get current`, `List<String> get options`, `bool get finished`
+  - `ListeningAnswer? answer(String option)` - marca a resposta; devolve `null` se a palavra já foi respondida (OUVIR-10). `ListeningAnswer { bool correct; String correctOption; Grade? grade }` com `grade` = `good`/`again` só para cartão na data, `null` para treino (OUVIR-13 a 15).
+  - `ListeningAnswer? get currentAnswer`
+  - `void next()` - só depois de responder (OUVIR-11).
+  - `int get correctCount`, `List<Card> get wrongCards` (OUVIR-12).
 - **Dependencies**: `Card`, `Grade` (database.dart), `dart:math`.
 - **Reuses**: forma da `SpeakingRound`; regra de opções da 003.
 
@@ -112,8 +112,8 @@ Rejeitada: generalizar `SpeakingRound` com um "modo". Mistura regras de duas fea
 - **Purpose**: Montar e abrir a rodada a partir de um deck, ou pedir o deck no Início.
 - **Location**: `lib/ui/deck_actions.dart`
 - **Interfaces**:
- - `Future<void> startListening(BuildContext, Deck, {required AppDatabase db, required Speaker speaker, Random? random, DateTime Function? now, TargetPlatform? platform})` - EDGE-01 (sem elegível → snackbar), EDGE-03 (menos de 2 significados → snackbar), monta a rodada, fala a 1ª palavra; `noJapaneseVoice` → aviso da 009 e não abre (EDGE-04); senão abre a `ListeningPage` com a 1ª já falada.
- - `Future<void> pickJapaneseDeckAndListen(.)` - mesma escolha de deck da fala (OUVIR-20), pela função comum `pickJapaneseDeck`.
+  - `Future<void> startListening(BuildContext, Deck, {required AppDatabase db, required Speaker speaker, Random? random, DateTime Function()? now, TargetPlatform? platform})` - EDGE-01 (sem elegível → snackbar), EDGE-03 (menos de 2 significados → snackbar), monta a rodada, fala a 1ª palavra; `noJapaneseVoice` → aviso da 009 e não abre (EDGE-04); senão abre a `ListeningPage` com a 1ª já falada.
+  - `Future<void> pickJapaneseDeckAndListen(...)` - mesma escolha de deck da fala (OUVIR-20), pela função comum `pickJapaneseDeck`.
 - **Reuses**: `startSpeaking`, `pickJapaneseDeckAndSpeak`.
 
 ### ListeningPage
@@ -121,16 +121,16 @@ Rejeitada: generalizar `SpeakingRound` com um "modo". Mistura regras de duas fea
 - **Purpose**: Uma palavra por vez: "Palavra N de T", "Ouvir de novo", "Ouvir devagar", 4 opções, revelação e "Continuar"; no fim, o resultado.
 - **Location**: `lib/ui/listening_page.dart`
 - **Interfaces**: `ListeningPage({required Deck deck, required ListeningRound round, required ReviewService reviews, bool firstSpoken = true, TargetPlatform? platform})`
- - Ao entrar numa palavra que ainda não foi falada, fala uma vez (OUVIR-03); a escrita fica escondida até responder.
- - Toque numa opção → `round.answer`; se `grade != null`, `reviews.record` na hora (OUVIR-16: sair não perde nem inventa revisão). Opção certa em verde, errada em vermelho; mostra frente, leitura (`card.reading`) e verso (OUVIR-08, 09).
- - Sair: `speaker.stopIfOwner(this)`, sem confirmação.
+  - Ao entrar numa palavra que ainda não foi falada, fala uma vez (OUVIR-03); a escrita fica escondida até responder.
+  - Toque numa opção → `round.answer`; se `grade != null`, `reviews.record` na hora (OUVIR-16: sair não perde nem inventa revisão). Opção certa em verde, errada em vermelho; mostra frente, leitura (`card.reading`) e verso (OUVIR-08, 09).
+  - Sair: `speaker.stopIfOwner(this)`, sem confirmação.
 - **Dependencies**: `SpeechScope` (Speaker), `ReviewService`, `AppLocalizations`.
 - **Reuses**: layout e cores da `SpeakingPage`, `showNoVoiceDialog`.
 
 ### Entradas
 
 - **Purpose**: OUVIR-18 a 21.
-- **Location**: `lib/ui/decks_page.dart` (botão `Icons.headphones` ao lado do microfone, só decks em japonês, tooltip "Rodada de ouvir"); `lib/ui/lobby_activities.dart` (6º atalho "Ouvir", `onListen`; celular: `row(0.2)`, `row(2.4)`, `row(4.6)`); `lib/ui/lobby_page.dart` (liga `onListen` e recarrega ao voltar).
+- **Location**: `lib/ui/decks_page.dart` (botão `Icons.headphones` ao lado do microfone, só decks em japonês, tooltip "Rodada de ouvir"); `lib/ui/lobby_activities.dart` (6º atalho "Ouvir", `onListen`; celular: `row(0..2)`, `row(2..4)`, `row(4..6)`); `lib/ui/lobby_page.dart` (liga `onListen` e recarrega ao voltar).
 
 ---
 
@@ -140,10 +140,10 @@ Nenhum modelo persistido novo. Em memória:
 
 ```dart
 class ListeningAnswer {
- final bool correct;
- final String chosen;
- final String correctOption; // o verso do cartão
- final Grade? grade; // good/again só para cartão na data; null = treino
+  final bool correct;
+  final String chosen;
+  final String correctOption; // o verso do cartão
+  final Grade? grade;         // good/again só para cartão na data; null = treino
 }
 ```
 
@@ -170,8 +170,8 @@ class ListeningAnswer {
 | ------- | -------------------- | ------ | ---------- |
 | "Na data" calculado em dois lugares | `lib/domain/daily_queue_service.dart:31-42` | Rodada e revisão do dia discordariam | `dueCardIds` e `queueFor` usam o mesmo laço; teste compara os dois para o mesmo deck |
 | Elegível exige revisão (prática conta), mas só revisão de agenda define "na data" | `lib/domain/card_service.dart:27` | Cartão só com treino entra como treino, nunca grava | Correto pela spec (OUVIR-15); teste cobre cartão só com treino |
-| Início não recarrega depois da Rodada de fala | `lib/ui/lobby_page.dart:219` | OUVIR-17 não apareceria até trocar de aba | `onListen` aguarda a rodada e chama `_controller.load` como `_openCatalog` |
-| Capturas da 014 (celular) mostram 5 atalhos | `.specs/features/014-pagina-inicial/captures/` | Divergência visual ao mudar para 2-2-2 | OUVIR-21 prova o "sem rolar" em 390×844 por teste de widget; a 014 já está fechada, e a grade 2-2-2 foi decidida pelo usuário na 011 |
+| Início não recarrega depois da Rodada de fala | `lib/ui/lobby_page.dart:219` | OUVIR-17 não apareceria até trocar de aba | `onListen` aguarda a rodada e chama `_controller.load()` como `_openCatalog` |
+| Capturas da 014 (celular) mostram 5 atalhos | `.specs/features/014-pagina-inicial/captures/` | Divergência visual ao mudar para 2-2-2 | OUVIR-21 prova o "sem rolar" em 390×844 por teste de widget; a 014 já está fechada, e a grade 2-2-2 foi decidida pela usuária na 011 |
 | `_showNoVoice` é privado do `ListenButtons` | `lib/ui/listen_buttons.dart:51` | Copiar o diálogo duplicaria texto | Extrair `showNoVoiceDialog` sem mudar o comportamento da 009 (os testes da 009 seguem verdes) |
 | Windows: `slow` = taxa 0.0 | `lib/data/tts_speaker.dart:19` | Nada novo; já provado na 009 | Reaproveita; OUVIR-06 provado pelo `slow: true` enviado ao `Speaker` falso |
 

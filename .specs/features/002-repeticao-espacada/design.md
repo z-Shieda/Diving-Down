@@ -1,7 +1,7 @@
 # 002 — Repetição espaçada e tema escuro Design
 
 **Spec**: `.specs/features/002-repeticao-espacada/spec.md`
-**Status**: Approved — 2026-11-10 -; abordagem A (SM-2 adaptado) (AD-008)
+**Status**: Approved — 2026-11-10 - user: "Aprovo o design e quero adiantar o Anki"; abordagem A (SM-2 adaptado), user: "Quero a opcao A." (AD-008)
 
 ---
 
@@ -19,7 +19,7 @@ As duas entregam a mesma spec. Diferem em como a próxima data de cada cartão �
 | SRS-06 (Difícil no mínimo 1 dia) | Regra direta | Garantido (`fsrs.dart:885`) |
 | SRS-07 (cada Bom aumenta o intervalo) | Regra direta | Precisa de correção para garantir aumento estrito depois do arredondamento |
 | Testes | Valores exatos, escritos à mão | Valores vindos dos pesos internos do pacote |
-| Ajuste por usuário | Não tem | O pacote aceita pesos, mas otimizá-los exige histórico e não está no escopo |
+| Ajuste por usuária | Não tem | O pacote aceita pesos, mas otimizá-los exige histórico e não está no escopo |
 
 **Recomendação: A.** As regras aprovadas na spec saem diretas, sem camada de correção por cima de outro algoritmo, e cada intervalo pode ser testado com o número exato. A escolha não prende o projeto: a agenda é calculada do histórico (SRS-08), então trocar para FSRS depois recalcula todos os cartões sem migrar dados.
 
@@ -34,12 +34,12 @@ A agenda não é guardada: é calculada do histórico de revisões sempre que um
 
 ```mermaid
 flowchart LR
- UI[Telas] --> DQ[DailyQueueService]
- DQ --> SCH[Scheduler SM-2, função pura]
- DQ --> DB[(AppDatabase v2)]
- UI --> RS[ReviewSession]
- UI --> SV[ReviewService.record]
- SV --> DB
+  UI[Telas] --> DQ[DailyQueueService]
+  DQ --> SCH[Scheduler SM-2, função pura]
+  DQ --> DB[(AppDatabase v2)]
+  UI --> RS[ReviewSession]
+  UI --> SV[ReviewService.record]
+  SV --> DB
 ```
 
 ## Scheduler (SM-2 adaptado)
@@ -87,12 +87,12 @@ Igual à versão 1, com estas diferenças:
 
 ```json
 {
- "versao_formato": 2,
- "deck": { "nome": "Japonês N5", "idioma": "ja", "limite_novos": 20 },
- "cartoes": [ { "frente": "漢字", "verso": "kanji", "leitura": null } ],
- "revisoes": [
- { "cartao": 0, "resposta": "bom", "treino": false, "data": "2026-11-09T17:30:05.000Z" }
- ]
+  "versao_formato": 2,
+  "deck": { "nome": "Japonês N5", "idioma": "ja", "limite_novos": 20 },
+  "cartoes": [ { "frente": "漢字", "verso": "kanji", "leitura": null } ],
+  "revisoes": [
+    { "cartao": 0, "resposta": "bom", "treino": false, "data": "2026-11-09T17:30:05.000Z" }
+  ]
 }
 ```
 

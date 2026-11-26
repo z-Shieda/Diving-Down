@@ -1,12 +1,12 @@
 # 009 Ouvir a pronúncia Specification
 
-**Approved**: 2026-11-16 -
+**Approved**: 2026-11-16 - user: "aprovado"
 
 ## Problem Statement
 
-O usuário estuda japonês lendo cartões, lições e kana, mas não ouve como as palavras soam. Sem o som, ela aprende a leitura pelo romaji e pode fixar uma pronúncia errada. O app precisa falar as palavras em japonês com a voz do próprio aparelho, sem internet (AD-002).
+A usuária estuda japonês lendo cartões, lições e kana, mas não ouve como as palavras soam. Sem o som, ela aprende a leitura pelo romaji e pode fixar uma pronúncia errada. O app precisa falar as palavras em japonês com a voz do próprio aparelho, sem internet (AD-002).
 
-Pedido no roteiro (2026-11-12); fila aprovada: "009 ouvir a pronúncia (voz sintetizada, offline)".
+Pedido no roteiro (2026-11-12), user: "Ouvir a pronúncia"; fila aprovada: "009 ouvir a pronúncia (voz sintetizada, offline)".
 
 ## Goals
 
@@ -18,13 +18,13 @@ Pedido no roteiro (2026-11-12); fila aprovada: "009 ouvir a pronúncia (voz sint
 
 | Feature | Reason |
 | ------- | ------ |
-| Voz em inglês e português | |
-| Tocar sozinho ao mostrar a resposta ou o cartão | |
+| Voz em inglês e português | user: "Só japonês" |
+| Tocar sozinho ao mostrar a resposta ou o cartão | user: "Só no botão (Recomendado)" |
 | Áudio gravado por pessoas (arquivos de áudio) | O pedido é voz sintetizada e offline; áudio gravado exige baixar ou embutir arquivos |
-| Falar e medir a pronúncia do usuário | Feature 010 (atividades com voz) |
+| Falar e medir a pronúncia da usuária | Feature 010 (atividades com voz) |
 | Exercício de ouvir e escolher a palavra | Feature 011 (exercício de ouvir) |
 | Escolher entre vozes ou ajustar o tom | Não pedido; usa a voz japonesa padrão do aparelho |
-| Voz nos extras っ/ッ pequeno e ー do quadro | |
+| Voz nos extras っ/ッ pequeno e ー do quadro | user: "Sem botão neles (Recomendado)" |
 | Instalar a voz japonesa pelo app | O app só explica o caminho; a instalação é do sistema |
 
 ---
@@ -33,14 +33,14 @@ Pedido no roteiro (2026-11-12); fila aprovada: "009 ouvir a pronúncia (voz sint
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --------------------- | -------------- | --------- | ---------- |
-| Telas com botão de ouvir | Revisão, Lições (palavra e exercício), Aba Kana (quadro e quiz), Lista de cartões | | y |
-| Quando toca | Só ao tocar num botão de ouvir | | y |
-| Idiomas | Só decks de japonês e conteúdo japonês (lições, kana) | | y |
-| Velocidade | Botão "Ouvir" (normal) e botão "Ouvir devagar" (tartaruga) | | y |
-| Revisão | Botões só depois de mostrar a resposta | | y |
-| Cartões de kanji do catálogo | Fala on, depois kun, depois a palavra de exemplo: 日 → "にち、じつ。ひ、か。きょう" | | y |
-| Sem voz japonesa | Aviso com o caminho de instalação do sistema atual | | y |
-| っ/ッ pequeno e ー no quadro | Sem botão | | y |
+| Telas com botão de ouvir | Revisão, Lições (palavra e exercício), Aba Kana (quadro e quiz), Lista de cartões | user: "Revisão de cartões,Lições,Aba Kana,Lista de cartões" | y |
+| Quando toca | Só ao tocar num botão de ouvir | user: "Só no botão (Recomendado)" | y |
+| Idiomas | Só decks de japonês e conteúdo japonês (lições, kana) | user: "Só japonês" | y |
+| Velocidade | Botão "Ouvir" (normal) e botão "Ouvir devagar" (tartaruga) | user: "Normal + botão lento (Recomendado)" | y |
+| Revisão | Botões só depois de mostrar a resposta | user: "Só depois da resposta (Recomendado)" | y |
+| Cartões de kanji do catálogo | Fala on, depois kun, depois a palavra de exemplo: 日 → "にち、じつ。ひ、か。きょう" | user: "Leituras e exemplo (Recomendado)" | y |
+| Sem voz japonesa | Aviso com o caminho de instalação do sistema atual | user: "Aviso com passo a passo (Recomendado)" | y |
+| っ/ッ pequeno e ー no quadro | Sem botão | user: "Sem botão neles (Recomendado)" | y |
 | Velocidade de "Ouvir devagar" | Metade da velocidade normal do aparelho | Diferença clara sem distorcer a palavra; ajustável depois | n |
 | Texto falado de um cartão comum | A leitura, quando o cartão tem uma; senão, a frente | A leitura é a pronúncia certa; a frente com kanji deixa a voz escolher | n |
 | Leituras on em katakana | Faladas como estão (ニチ soa igual a にち) | A voz lê katakana e hiragana do mesmo jeito | n |
@@ -53,7 +53,7 @@ Pedido no roteiro (2026-11-12); fila aprovada: "009 ouvir a pronúncia (voz sint
 | Sair da tela durante uma fala | A fala para | Som de uma tela que já fechou confunde | n |
 | Texto do aviso sem voz (pt) | "A voz em japonês não está instalada neste aparelho." + passos. Android: "Configurações > Sistema > Idiomas e entrada > Saída de texto para voz > ⚙ do mecanismo > Instalar dados de voz > Japonês". Windows: "Configurações > Hora e idioma > Fala > Gerenciar vozes > Adicionar vozes > Japonês" | Nomes dos menus variam por fabricante; o texto final segue o que a Design confirmar | n |
 
-**Open questions:** none - all resolved or logged above. Linhas com `n` são padrões do agente para o usuário corrigir.
+**Open questions:** none - all resolved or logged above. Linhas com `n` são padrões do agente para a usuária corrigir.
 
 ---
 
@@ -63,17 +63,17 @@ Pedido no roteiro (2026-11-12); fila aprovada: "009 ouvir a pronúncia (voz sint
 
 **User Story**: Como estudante de japonês, quero ouvir a palavra do cartão depois de ver a resposta, para aprender a pronúncia certa.
 
-**Why P1**: A revisão é onde o usuário passa mais tempo; é a fatia mínima que entrega o som.
+**Why P1**: A revisão é onde a usuária passa mais tempo; é a fatia mínima que entrega o som.
 
 **Acceptance Criteria**:
 
 1. WHILE a resposta de um cartão de deck em japonês está à mostra na revisão the system SHALL mostrar os botões "Ouvir" e "Ouvir devagar" (VOZ-01)
 2. WHILE a resposta do cartão ainda não foi mostrada the system SHALL não mostrar botões de ouvir na revisão (VOZ-02)
-3. WHEN o usuário toca "Ouvir" THEN the system SHALL falar o texto do cartão com a voz japonesa do aparelho na velocidade normal (VOZ-03)
-4. WHEN o usuário toca "Ouvir devagar" THEN the system SHALL falar o mesmo texto na metade da velocidade normal (VOZ-04)
+3. WHEN a usuária toca "Ouvir" THEN the system SHALL falar o texto do cartão com a voz japonesa do aparelho na velocidade normal (VOZ-03)
+4. WHEN a usuária toca "Ouvir devagar" THEN the system SHALL falar o mesmo texto na metade da velocidade normal (VOZ-04)
 5. The system SHALL usar como texto falado de um cartão a leitura, quando o cartão tem uma, e a frente quando não tem (VOZ-05)
 6. WHERE o cartão é de um deck de kanji do catálogo the system SHALL falar as leituras on, depois as kun, depois o kana da palavra de exemplo, no formato "にち、じつ。ひ、か。きょう" para 日 (VOZ-06)
-7. The system SHALL começar uma fala somente quando o usuário toca um botão de ouvir (VOZ-07)
+7. The system SHALL começar uma fala somente quando a usuária toca um botão de ouvir (VOZ-07)
 8. WHERE o deck não é de japonês the system SHALL não mostrar botões de ouvir (VOZ-08)
 9. IF o texto falado do cartão não tem nenhum kana nem kanji THEN the system SHALL não mostrar botões de ouvir (VOZ-09)
 10. The system SHALL falar com a voz instalada no aparelho, sem pedido à internet (VOZ-10)
@@ -92,8 +92,8 @@ Pedido no roteiro (2026-11-12); fila aprovada: "009 ouvir a pronúncia (voz sint
 
 1. IF o aparelho não tem voz japonesa instalada THEN the system SHALL, ao tocar um botão de ouvir, mostrar o aviso "A voz em japonês não está instalada neste aparelho." com os passos de instalação do sistema atual (Android ou Windows) e não tocar som (VOZ-11)
 2. IF o mecanismo de voz do aparelho falha ao falar THEN the system SHALL mostrar o mesmo aviso de VOZ-11 e a tela SHALL continuar utilizável (VOZ-12)
-3. WHEN o usuário toca um botão de ouvir durante uma fala THEN the system SHALL parar a fala atual e começar a nova (VOZ-13)
-4. WHEN o usuário sai da tela durante uma fala THEN the system SHALL parar a fala (VOZ-14)
+3. WHEN a usuária toca um botão de ouvir durante uma fala THEN the system SHALL parar a fala atual e começar a nova (VOZ-13)
+4. WHEN a usuária sai da tela durante uma fala THEN the system SHALL parar a fala (VOZ-14)
 5. The system SHALL mostrar os textos dos botões e do aviso em português e inglês, conforme o idioma do app (VOZ-15)
 
 **Independent Test**: No Windows sem voz japonesa, tocar "Ouvir" e ver o aviso com os passos do Windows; com a voz, tocar duas vezes seguidas e ouvir só uma fala; sair no meio e o som parar.
@@ -124,8 +124,8 @@ Pedido no roteiro (2026-11-12); fila aprovada: "009 ouvir a pronúncia (voz sint
 
 **Acceptance Criteria**:
 
-1. WHEN o usuário toca um kana do quadro que tem som próprio THEN o detalhe do kana SHALL mostrar "Ouvir" e "Ouvir devagar", que falam esse kana, incluindo dakuten, combinações e katakana estendido (ex.: ファ) (VOZ-19)
-2. WHEN o usuário toca っ, ッ pequeno ou ー no quadro THEN o detalhe SHALL não mostrar botões de ouvir (VOZ-20)
+1. WHEN a usuária toca um kana do quadro que tem som próprio THEN o detalhe do kana SHALL mostrar "Ouvir" e "Ouvir devagar", que falam esse kana, incluindo dakuten, combinações e katakana estendido (ex.: ファ) (VOZ-19)
+2. WHEN a usuária toca っ, ッ pequeno ou ー no quadro THEN o detalhe SHALL não mostrar botões de ouvir (VOZ-20)
 3. WHILE uma pergunta do quiz de kana já foi respondida e "Continuar" ainda não foi tocado the system SHALL mostrar "Ouvir" e "Ouvir devagar", que falam o kana ou a palavra da pergunta (VOZ-21)
 4. WHILE uma pergunta do quiz de kana ainda não foi respondida the system SHALL não mostrar botões de ouvir (VOZ-22)
 
@@ -168,7 +168,7 @@ Pedido no roteiro (2026-11-12); fila aprovada: "009 ouvir a pronúncia (voz sint
 
 - IF o aparelho não tem voz japonesa THEN the system SHALL mostrar o aviso de VOZ-11 (coberto por VOZ-11)
 - IF o texto falado não tem kana nem kanji THEN the system SHALL não mostrar botões (coberto por VOZ-09)
-- WHEN o usuário toca rápido várias vezes THEN the system SHALL tocar só a última fala (coberto por VOZ-13)
+- WHEN a usuária toca rápido várias vezes THEN the system SHALL tocar só a última fala (coberto por VOZ-13)
 
 Dimensões implícitas: falha de dependência externa (mecanismo de voz) → VOZ-11, VOZ-12; concorrência/ordem → VOZ-13; ciclo de vida → VOZ-14. Validação de entrada, idempotência, autenticação, observabilidade e integridade de estados: N/A porque a feature só lê textos já gravados e não grava dados.
 
@@ -213,7 +213,7 @@ Dimensões implícitas: falha de dependência externa (mecanismo de voz) → VOZ
 ## Sources
 
 - `.specs/STATE.md` Handoff, "Roteiro aprovado (2026-11-12)" - define a feature: voz sintetizada, offline
-- `.specs/features/009-ouvir-a-pronuncia/context.md` - respostas do usuário de 2026-11-16
+- `.specs/features/009-ouvir-a-pronuncia/context.md` - respostas da usuária de 2026-11-16
 - `lib/domain/catalog/catalog.dart` - formato dos cartões de kanji (frente = kanji, sem leitura; on, kun e exemplo no verso)
 
 ---

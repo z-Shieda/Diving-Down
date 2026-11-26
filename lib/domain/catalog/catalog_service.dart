@@ -6,7 +6,7 @@ import '../import_service.dart';
 import '../rule_error.dart';
 import 'catalog.dart';
 
-/// Decks do catálogo que viram decks do usuário (CAT-02 a CAT-08).
+/// Decks do catálogo que viram decks da usuária (CAT-02 a CAT-08).
 class CatalogService {
   CatalogService(this._db, {DateTime Function()? now}) : _now = now ?? DateTime.now;
 

@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 late StrokeLibrary library;
 late OfflineRecognizer recognizer;
 
-/// Os traços do modelo, como se o usuário tivesse desenhado exatamente o KanjiVG.
+/// Os traços do modelo, como se a usuária tivesse desenhado exatamente o KanjiVG.
 Ink modelInk(String char) => Ink(library.strokesOf(char)!);
 
 /// O modelo com tremor em cada ponto e deslocamento do caractere e de cada traço.

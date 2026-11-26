@@ -99,7 +99,7 @@ void main() {
     await expectLater(service.add(katakana, 'Katakana'), throwsRule(RuleCode.catalogAlreadyAdded));
   });
 
-  test('CAT-06 nome de deck do usuário repetido vira cópia', () async {
+  test('CAT-06 nome de deck da usuária repetido vira cópia', () async {
     await decks.create('Hiragana', DeckLanguage.ja);
     final first = await service.add(hiragana, 'Hiragana');
     expect(first.name, 'Hiragana (cópia)');

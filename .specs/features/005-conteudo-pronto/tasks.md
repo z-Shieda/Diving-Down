@@ -10,7 +10,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Design**: `.specs/features/005-conteudo-pronto/design.md`
 **Status**: Approved
-**Approved**: 2026-11-12 -
+**Approved**: 2026-11-12 - user: "Aprovo + sub-agentes + GitHub (Recomendado)"
 **Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build windows --debug; flutter build apk --debug`
 **Run unit**: `flutter test -r github`
 
@@ -118,7 +118,7 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 ### T03: CatalogService
 
-**What**: `addedIds` e `add(deck, name)` em uma transação, com nome livre, japonês e 20 novos.
+**What**: `addedIds()` e `add(deck, name)` em uma transação, com nome livre, japonês e 20 novos.
 **Where**: `lib/domain/catalog/catalog_service.dart`
 **Depends on**: T02
 **Reuses**: `ImportService.freeName`, `DeckService`, `RuleError`
@@ -126,7 +126,7 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [x] Testes em `test/domain/catalog/catalog_service_test.dart`: `CAT-02` cartões na ordem do catálogo (pelo menos 3); `CAT-03` `addedIds` e segunda chamada recusada com `catalogAlreadyAdded`; `CAT-04` apagar pelo `DeckService.delete` libera; `CAT-05` renomear pelo `DeckService.rename` mantém; `CAT-06` "Hiragana (cópia)" e "Hiragana (cópia 2)" com decks do usuário; `CAT-07 falha no meio não cria deck nem cartão` com gatilho SQL que aborta o 3º cartão (como `anki_import_service_test.dart:522`); `CAT-08 deck do catálogo em japonês com 20 novos`
+- [x] Testes em `test/domain/catalog/catalog_service_test.dart`: `CAT-02` cartões na ordem do catálogo (pelo menos 3); `CAT-03` `addedIds` e segunda chamada recusada com `catalogAlreadyAdded`; `CAT-04` apagar pelo `DeckService.delete` libera; `CAT-05` renomear pelo `DeckService.rename` mantém; `CAT-06` "Hiragana (cópia)" e "Hiragana (cópia 2)" com decks da usuária; `CAT-07 falha no meio não cria deck nem cartão` com gatilho SQL que aborta o 3º cartão (como `anki_import_service_test.dart:522`); `CAT-08 deck do catálogo em japonês com 20 novos`
 - [x] `RuleCode.catalogAlreadyAdded` com mensagem em `rule_messages.dart` (pt/en nos `.arb`)
 - [x] Gate check passes: `flutter test -r github`
 - [x] Test count: contagem anterior + pelo menos 7 (309)
@@ -150,7 +150,7 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [x] Testes em `test/domain/lessons/lesson_repository_test.dart`: dois pacotes de teste (2 + 2 lições) somados dão `pack:1.4` em ordem, importadas no fim (`PACK2-01`); `PACK2-05 lições concluídas de 1 a 30 continuam concluídas` (conclusões gravadas em `pack:1` e `pack:2` antes de somar continuam marcadas, `pack:3` não); fontes repetidas pelo nome aparecem uma vez, na ordem
+- [x] Testes em `test/domain/lessons/lesson_repository_test.dart`: dois pacotes de teste (2 + 2 lições) somados dão `pack:1..4` em ordem, importadas no fim (`PACK2-01`); `PACK2-05 lições concluídas de 1 a 30 continuam concluídas` (conclusões gravadas em `pack:1` e `pack:2` antes de somar continuam marcadas, `pack:3` não); fontes repetidas pelo nome aparecem uma vez, na ordem
 - [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
 - [x] Test count: contagem anterior + pelo menos 3 (312)
 
@@ -174,7 +174,7 @@ T09 → T10 → T11 → T12 → T13 → T14
 **Done when**:
 
 - [x] Script roda com `py -3 -I`, baixa `kanjidic2.xml.gz` só se faltar, recusa `--data` e `--out` dentro do repositório (como `build_pack.py`)
-- [x] Rascunho com `hiragana` (104, ordem do design), `katakana` (os mesmos convertidos), e 100 kanji `freq` 1.100 com `significado` (duas primeiras acepções pt, primeira letra minúscula), `on`, `kun` normalizados pela regra do design, e `exemplo` (`escrita`, `kana`, significados em inglês)
+- [x] Rascunho com `hiragana` (104, ordem do design), `katakana` (os mesmos convertidos), e 100 kanji `freq` 1..100 com `significado` (duas primeiras acepções pt, primeira letra minúscula), `on`, `kun` normalizados pela regra do design, e `exemplo` (`escrita`, `kana`, significados em inglês)
 - [x] README de `tool/lesson_pack/` com fontes (KANJIDIC2 + licença), comando e regras
 - [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
 
@@ -199,14 +199,14 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 - [x] Asset declarado no `pubspec.yaml`; `fontes` com KANJIDIC (EDRDG) e JMdict (EDRDG), nome, licença e site
 - [x] Teste `test/assets/catalog_test.dart` lendo o asset real por `rootBundle`:
- - `KANA-01 Hiragana tem os 104 kana do quadro`: lista exata escrita no teste (46 + 25 + 33)
- - `KANA-02 Katakana tem os 104 equivalentes`: 104, e cada item = o hiragana da mesma posição convertido para katakana
- - `KANA-03 verso do kana é o romaji de digitação`: cartões do asset com し "shi", ち "chi", つ "tsu", ふ "fu", を "wo", ん "n", しゃ "sha", じゃ "ja", e os mesmos em katakana
- - `KANA-04 kana chegam na ordem do quadro`: Hiragana adicionado com `CatalogService` num banco em memória; `CardService.listByDeck` na ordem do asset; a fila do primeiro dia (`DailyQueueService`) tem exatamente os 20 primeiros (あ…と)
- - `KANJI-01 Kanji básicos tem os 100 mais frequentes em ordem`: 100 itens, `frequencia` 1.100 em ordem, kanji sem repetir
- - `KANJI-02 frente do kanji é só o kanji`: todo cartão com frente de um caractere kanji e leitura nula
- - `KANJI-03 verso do kanji tem significado, leituras e exemplo`: 日 com as três primeiras linhas `dia; sol`, `ニチ、ジツ`, `ひ、か` e a última no formato `<escrita com 日> (<kana>) <tradução>`; em todo cartão, on só katakana, kun só hiragana, exemplo contém o kanji
- - `KANJI-04 todo kanji tem significado e leitura`: significado não vazio e pelo menos uma leitura nos 100
+  - `KANA-01 Hiragana tem os 104 kana do quadro`: lista exata escrita no teste (46 + 25 + 33)
+  - `KANA-02 Katakana tem os 104 equivalentes`: 104, e cada item = o hiragana da mesma posição convertido para katakana
+  - `KANA-03 verso do kana é o romaji de digitação`: cartões do asset com し "shi", ち "chi", つ "tsu", ふ "fu", を "wo", ん "n", しゃ "sha", じゃ "ja", e os mesmos em katakana
+  - `KANA-04 kana chegam na ordem do quadro`: Hiragana adicionado com `CatalogService` num banco em memória; `CardService.listByDeck` na ordem do asset; a fila do primeiro dia (`DailyQueueService`) tem exatamente os 20 primeiros (あ…と)
+  - `KANJI-01 Kanji básicos tem os 100 mais frequentes em ordem`: 100 itens, `frequencia` 1..100 em ordem, kanji sem repetir
+  - `KANJI-02 frente do kanji é só o kanji`: todo cartão com frente de um caractere kanji e leitura nula
+  - `KANJI-03 verso do kanji tem significado, leituras e exemplo`: 日 com as três primeiras linhas `dia; sol`, `ニチ、ジツ`, `ひ、か` e a última no formato `<escrita com 日> (<kana>) <tradução>`; em todo cartão, on só katakana, kun só hiragana, exemplo contém o kanji
+  - `KANJI-04 todo kanji tem significado e leitura`: significado não vazio e pelo menos uma leitura nos 100
 - [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
 - [x] Test count: contagem anterior + pelo menos 8 (321)
 
@@ -255,9 +255,9 @@ T09 → T10 → T11 → T12 → T13 → T14
 
 - [x] Asset declarado no `pubspec.yaml`
 - [x] Teste `test/assets/lesson_pack_v2_test.dart` lendo os assets reais:
- - `PACK2-02 pacote 2 tem 30 lições de 10 palavras completas`: títulos "Lição 31 - " a "Lição 60 - " com tema, idioma `ja`, 10 palavras, `kana` só kana, tradução, exemplo e tradução do exemplo não vazios, traduções distintas dentro da lição
- - `PACK2-03 pacote 2 não repete palavra do pacote 1`: nenhum par (escrita, kana) dos 300 do v2 está no v1, e nenhum se repete no v2
- - `PACK2-04 pacote 2 segue a frequência`: `frequencia` de cada palavra (lição por lição, em ordem) nunca é maior que a da anterior, e todas são inteiros > 0
+  - `PACK2-02 pacote 2 tem 30 lições de 10 palavras completas`: títulos "Lição 31 - " a "Lição 60 - " com tema, idioma `ja`, 10 palavras, `kana` só kana, tradução, exemplo e tradução do exemplo não vazios, traduções distintas dentro da lição
+  - `PACK2-03 pacote 2 não repete palavra do pacote 1`: nenhum par (escrita, kana) dos 300 do v2 está no v1, e nenhum se repete no v2
+  - `PACK2-04 pacote 2 segue a frequência`: `frequencia` de cada palavra (lição por lição, em ordem) nunca é maior que a da anterior, e todas são inteiros > 0
 - [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
 - [x] Test count: contagem anterior + pelo menos 3 (324)
 
@@ -305,11 +305,11 @@ T09 → T10 → T11 → T12 → T13 → T14
 **Done when**:
 
 - [x] Testes de widget em `test/ui/catalog_page_test.dart`, com o asset real:
- - `CAT-01 catálogo mostra os três decks com cartões e descrição`: "Hiragana", "Katakana", "Kanji básicos" em ordem, "104 cartões", "104 cartões", "100 cartões" e a frase de cada um
- - `CAT-02 adicionar cria o deck com os cartões em ordem e avisa`: toque em "Adicionar" no Kanji básicos; aviso "Deck adicionado: Kanji básicos"; 100 cartões no banco, o 1º e o 2º na ordem do asset
- - `CAT-03 item adicionado mostra Já adicionado sem botão`: "Já adicionado" no item, nenhum "Adicionar" tocável nele, os outros dois ainda com "Adicionar"
- - `CAT-06 nome repetido vira cópia`: com um deck "Hiragana" do usuário, o aviso é "Deck adicionado: Hiragana (cópia)"
- - falha (gatilho SQL) mostra "Não foi possível adicionar o deck." e "Adicionar" volta
+  - `CAT-01 catálogo mostra os três decks com cartões e descrição`: "Hiragana", "Katakana", "Kanji básicos" em ordem, "104 cartões", "104 cartões", "100 cartões" e a frase de cada um
+  - `CAT-02 adicionar cria o deck com os cartões em ordem e avisa`: toque em "Adicionar" no Kanji básicos; aviso "Deck adicionado: Kanji básicos"; 100 cartões no banco, o 1º e o 2º na ordem do asset
+  - `CAT-03 item adicionado mostra Já adicionado sem botão`: "Já adicionado" no item, nenhum "Adicionar" tocável nele, os outros dois ainda com "Adicionar"
+  - `CAT-06 nome repetido vira cópia`: com um deck "Hiragana" da usuária, o aviso é "Deck adicionado: Hiragana (cópia)"
+  - falha (gatilho SQL) mostra "Não foi possível adicionar o deck." e "Adicionar" volta
 - [x] A 360 px e no tema escuro sem estouro
 - [x] Gate check passes: `flutter test -r github`
 - [x] Test count: contagem anterior + pelo menos 6 (331)
@@ -334,9 +334,9 @@ T09 → T10 → T11 → T12 → T13 → T14
 **Done when**:
 
 - [x] Testes de widget em `test/ui/catalog_flow_test.dart`, com gestos na tela real:
- - abrir pelo ícone "Conteúdo pronto" e voltar com o deck novo na lista
- - `CAT-04 apagar o deck volta Adicionar`: adicionar Hiragana, apagar pela lista de decks (menu, confirmar), abrir o catálogo e ver "Adicionar" no Hiragana
- - `CAT-05 renomear o deck mantém Já adicionado`: adicionar Katakana, renomear para "Meu katakana" pela lista, abrir o catálogo e ver "Já adicionado" no Katakana
+  - abrir pelo ícone "Conteúdo pronto" e voltar com o deck novo na lista
+  - `CAT-04 apagar o deck volta Adicionar`: adicionar Hiragana, apagar pela lista de decks (menu, confirmar), abrir o catálogo e ver "Adicionar" no Hiragana
+  - `CAT-05 renomear o deck mantém Já adicionado`: adicionar Katakana, renomear para "Meu katakana" pela lista, abrir o catálogo e ver "Já adicionado" no Katakana
 - [x] Gate check passes: `flutter test -r github`
 - [x] Test count: contagem anterior + pelo menos 3 (334)
 
@@ -409,8 +409,8 @@ T09 → T10 → T11 → T12 → T13 → T14
 **Done when**:
 
 - [x] Testes de widget em `test/ui/catalog_review_test.dart`:
- - `KANA-05 revisão de kana sem linha de leitura`: deck Hiragana adicionado, revisar, "Mostrar verso": o romaji aparece e nenhuma linha de leitura (nem "Toque para ver a leitura"), com "Mostrar romaji" e "Mostrar kana" ligados e desligados
- - verso de 生 (o kanji com mais leituras) a 360×640 sem erro de layout, com as 4 linhas visíveis ao rolar e os botões de resposta alcançáveis
+  - `KANA-05 revisão de kana sem linha de leitura`: deck Hiragana adicionado, revisar, "Mostrar verso": o romaji aparece e nenhuma linha de leitura (nem "Toque para ver a leitura"), com "Mostrar romaji" e "Mostrar kana" ligados e desligados
+  - verso de 生 (o kanji com mais leituras) a 360×640 sem erro de layout, com as 4 linhas visíveis ao rolar e os botões de resposta alcançáveis
 - [x] Testes da revisão da 002 e da 003 (`review_page_test.dart`, `review_romaji_test.dart`) continuam verdes
 - [x] Gate check passes: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter test -r github; flutter build windows --debug`
 - [x] `flutter build apk --debug` passa
@@ -444,7 +444,7 @@ Proof: run unit | ✅ CAT-04 apagar o deck volta Adicionar
 **C5** - Renomear o deck do catálogo mantém "Já adicionado" (CAT-05, AC 5)
 Proof: run unit | ✅ CAT-05 renomear o deck mantém Já adicionado
 
-**C6** - Com um deck do usuário de mesmo nome, o adicionado vira "<nome> (cópia)" (CAT-06, AC 6)
+**C6** - Com um deck da usuária de mesmo nome, o adicionado vira "<nome> (cópia)" (CAT-06, AC 6)
 Proof: run unit | ✅ CAT-06 nome repetido vira cópia
 
 **C7** - Falha no meio não deixa deck nem cartão (CAT-07, AC 7)
@@ -506,14 +506,22 @@ Proof: run unit | ✅ CRED-02 textos do catálogo em português e inglês
 
 ---
 
+## Handoff
+
+**Settled mid-build:** 2026-11-12 - sub-agentes por lote; push, tag e Release no fim de cada lote (Lote 1 = v0.12.0, Lote 2 = v0.13.0), user: "Aprovo + sub-agentes + GitHub (Recomendado)". Ordem dos kana: a revisão continua embaralhando os cartões do dia; KANA-04 vale para a ordem de chegada, user: "Manter embaralhado (Recomendado)".
+**Dispatched:** 2026-11-12 - Lote 1 (Fases 1+2, T01-T08) - batch worker - returned 2026-11-12, HEAD e5e41a9, 324 testes, tag v0.12.0. Lote 2 (Fase 3, T09-T14) - batch worker - returned 2026-11-12, HEAD 785398d, 339 testes, tag v0.13.0. Walk (adb, emulador) - helper sub-agent - sent 2026-11-12, HEAD c2b4d1a - returned 2026-11-12. Verifier - sub-agent - returned 2026-11-12, 3 findings. Correções (F1-F3) - fix sub-agent - sent 2026-11-12, HEAD 9090e3e - returned 2026-11-12, HEAD aa5023a
+**Walked:** 2026-11-12, HEAD c2b4d1a, por helper sub-agent via adb (uiautomator dump + input tap/text), emulador Android Medium_Phone_API_37.0, APK debug instalado por cima (`adb install -r`, dados da 003 mantidos), modo avião ligado (`cmd connectivity airplane-mode enable`; `settings get global airplane_mode_on` = 1; ping: "Network is unreachable") em todas as etapas, desligado no fim. Migração para o schema 4: ao abrir, a lista de decks mostra os decks antigos ("Fila", "Japones N5", "Lições de japonês", os 3 decks Tofugu) e a lição 1 continua "Concluída" (PACK2-05). Catálogo: lista de decks → ícone "Conteúdo pronto" → "Hiragana / 104 cartões / Aprenda a ler os 104 sons do hiragana.", "Katakana / 104 cartões / Aprenda a ler os 104 sons do katakana.", "Kanji básicos / 100 cartões / Os 100 kanji mais usados, com significado, leituras e exemplo.", cada um com "Adicionar" (CAT-01, CAT-09); "Adicionar" em Hiragana → aviso "Deck adicionado: Hiragana", o item passa a "Já adicionado" sem botão (CAT-02, CAT-03); Voltar → deck "Hiragana / Japonês / 20 para hoje" (a lista mostra "para hoje", não o total); dentro do deck, rolando, 104 cartões: あ/a ... と/to, な ... を/wo, ん/n, が/ga ... ぽ/po, きゃ/kya ... ぴょ/pyo, na ordem do quadro (KANA-01, KANA-04); ち/chi, つ/tsu, ふ/fu, しゃ/sha, じゃ/ja (KANA-03); menu ⋮ → "Cartões novos por dia" = 20 (CAT-08). Kana: Hiragana → Revisar → 20 cartões em ordem aleatória (せ, こ, あ, と, か, ...), exatamente あいうえお かきくけこ さしすせそ たちつてと; "Mostrar verso": あ → "a", し → "shi", só o kana e o romaji, sem linha de leitura (KANA-03, KANA-05); "Sessão encerrada, Acertos: 20, Erros: 0". Katakana: ア/a, イ/i ... シ/shi (KANA-02). Renomear/apagar: menu ⋮ → Renomear → "Hiragana Meu" → catálogo continua "Já adicionado" (CAT-05); menu ⋮ → Apagar → "Apagar o deck "Hiragana Meu" com os cartões e revisões?" → Apagar → catálogo mostra "Adicionar" de novo (CAT-04). Cópia: "Criar deck" "Hiragana" (Japonês) à mão → catálogo → Adicionar → "Deck adicionado: Hiragana (cópia)" (CAT-06); depois o deck vazio foi apagado e a cópia renomeada para "Hiragana" (fica para a usuária). Kanji: "Adicionar" em "Kanji básicos" e "Katakana" → "Deck adicionado: ..."; deck Kanji básicos começa 日 / dia; sol / ニチ、ジツ / ひ、か / 今日 (きょう) hoje, depois 一, 国, 会, 人 (KANJI-01, KANJI-03); Revisar → frente só "十" (KANJI-02) → "Mostrar verso": "dez" / "ジュウ、ジッ、ジュッ" / "とお、と、そ" / "十分 (じゅうぶん) suficiente", uma linha cada, sem rótulos on/kun (KANJI-03, KANJI-04). Lições: ícone "Lições" → rolando, Lição 1 a 60 em ordem, todas "10 palavras", "Lição 30 - Planos e imprevistos" seguida de "Lição 31 - Pessoas e quantidades" ... "Lição 60 - Cidade e preparação", depois as importadas "Viagem teste" e "Viagem teste (cópia)" (PACK2-01); Lição 31 → 10 palavras com kana, romaji, tradução e frase (良い/よい/yoi/"bom"/良くなりました。/"Melhorou." ... 誰も/だれも/daremo/"ninguém; todo mundo"/誰も落第しなかった。) (PACK2-02); exercício 10/10 → "Lição concluída, Acertos: 10, Erros: 0" → lista mostra Lição 31 "Concluída" e Lição 1 "Concluída" (PACK2-05). Créditos: Configurações → Créditos → "JMdict (EDRDG) Licença: CC BY-SA 4.0", "Tatoeba Licença: CC BY 2.0 FR", "KANJIDIC (EDRDG) Licença: CC BY-SA 4.0", JMdict uma vez só (CRED-01). Inglês: Configurações → English → "My decks", ícone "Ready-made content" → "Hiragana / 104 cards / Learn to read the 104 hiragana sounds." + "Add", "Katakana ... Already added", "Basic kanji / 100 cards / The 100 most used kanji, with meaning, readings and an example. / Already added" (CRED-02); voltou para Português.
+
+---
+
 ## Phase Execution Map
 
 ```
 Phase 1 → Phase 2 → Phase 3
 
-Phase 1: T01 → T02 → T03 → T04
-Phase 2: T05 → T06 → T07 → T08
-Phase 3: T09 → T10 → T11 → T12 → T13 → T14
+Phase 1:  T01 → T02 → T03 → T04
+Phase 2:  T05 → T06 → T07 → T08
+Phase 3:  T09 → T10 → T11 → T12 → T13 → T14
 ```
 
 14 tarefas em 2 lotes: Fases 1+2 (8), Fase 3 (6).

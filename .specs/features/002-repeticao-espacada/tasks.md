@@ -10,7 +10,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Design**: `.specs/features/002-repeticao-espacada/design.md`
 **Status**: Approved
-**Approved**: 2026-11-10 -
+**Approved**: 2026-11-10 - user: "Tarefas aprovadas."
 **Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build windows --debug; flutter build apk --debug`
 **Run unit**: `flutter test -r github`
 
@@ -640,16 +640,24 @@ Proof: run unit | ✅ THEME-05 aviso de rodapé usa fundo escuro
 
 ---
 
+## Handoff
+
+**Settled mid-build:** 2026-11-10 - sub-agentes por lote, user: "Sim, pode usar sub agentes". Push, tag e Release no fim de cada lote, user: "Continue com o combinado do github". Lote 1 (Fases 1+2, T01-T08) = v0.4.0, Lote 2 (Fases 3+4, T09-T14) = v0.5.0, Lote 3 (Fase 5, T15-T18) = v0.6.0.
+**Dispatched:** 2026-11-10 - Lote 1 (Fases 1+2, T01-T08) - batch worker - returned 2026-11-10, HEAD ef2d74d, 86 testes, tag v0.4.0. 2026-11-10 - Lote 2 (Fases 3+4, T09-T14) - batch worker, base HEAD ef2d74d - returned 2026-11-10, HEAD 1a9a532, 99 testes, tag v0.5.0. 2026-11-10 - Lote 3 (Fase 5, T15-T18) - batch worker, base HEAD 1a9a532 - returned 2026-11-10, HEAD 251df85, 113 testes. 2026-11-10 - Verifier - base HEAD 05312de - returned 2026-11-10: fail, 5 achados; F2-F5 corrigidos; F1 fechado pelo walk da usuária no Windows; tag v0.6.0
+**Walked:** 2026-11-10, HEAD 251df85, pelo orquestrador via adb, emulador Android Medium_Phone_API_37.0, sistema em modo claro (`cmd uimode night no`). APK instalado por cima do app da v0.3.0, sem limpar dados: o deck "Japones N5" continuou, com a interface em português (MIG-01 com dados reais). Captura 250 ms depois de `am start`: fundo escuro, sem branco (THEME-06, Android). Lista: "0 para hoje", correto porque os cartões foram revisados hoje. Tocar no deck → "Revisar": "Nada para revisar hoje" e "Revisar tudo mesmo assim" (DAY-04) → abre os cartões (DAY-05) → "Mostrar verso" mostra Errei, Difícil, Bom, Fácil (ANS-01); responder Fácil e Bom → "Acertos: 2, Erros: 0"; a lista continua "0 para hoje" (DAY-07). Criar deck "Fila" com 3 cartões: "3 para hoje". ⋮ → "Cartões novos por dia": campo com 20 (NEW-01); 1000 mostra "O limite precisa ser um número de 0 a 999." (NEW-03); 2 salva e a lista mostra "2 para hoje" (NEW-02, DAY-08). "Revisar": entram só "um" e "dois" (NEW-04); dois=Errei, um=Difícil, dois=Fácil: o errado voltou no fim (ANS-02, ANS-03); "Acertos: 2, Erros: 1" (ANS-05). "Revisar" de novo: "Nada para revisar hoje", com "tres" fora (NEW-05); lista "0 para hoje". Configurações → "Claro": troca na hora (THEME-02); `am force-stop` e reabrir: continua claro (THEME-04); "Escuro" volta (THEME-03). Tela de revisão, lista e diálogos escuros (THEME-05). ⋮ → Exportar: `Fila.json` com versao_formato 2, limite_novos 2 e respostas errei, dificil, facil (EXP-06). **Windows, pela usuária (build 4cf58bc):** user: "Não teve fundo branco ao iniciar." e "Tema escuro funcionou corretamente". Android, pela usuária antes da 002: user: "Na versão android deu tudo certo." Aviso de rodapé escuro: pedido pela usuária e provado pelo check C43.
+
+---
+
 ## Phase Execution Map
 
 ```
 Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5
 
-Phase 1: T01 → T02 → T03
-Phase 2: T04 → T05 → T06 → T07 → T08
-Phase 3: T09 → T10
-Phase 4: T11 → T12 → T13 → T14
-Phase 5: T15 → T16 → T17 → T18
+Phase 1:  T01 → T02 → T03
+Phase 2:  T04 → T05 → T06 → T07 → T08
+Phase 3:  T09 → T10
+Phase 4:  T11 → T12 → T13 → T14
+Phase 5:  T15 → T16 → T17 → T18
 ```
 
 18 tarefas em 3 lotes: Fases 1+2 (8), Fases 3+4 (6), Fase 5 (4).

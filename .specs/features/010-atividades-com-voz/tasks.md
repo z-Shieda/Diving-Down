@@ -10,7 +10,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Design**: `.specs/features/010-atividades-com-voz/design.md`
 **Status**: In Progress
-**Approved**: 2026-11-16 -
+**Approved**: 2026-11-16 - user: "pode aprovar tudo"
 **Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build windows --debug; flutter build apk --debug`
 **Run unit**: `flutter test -r github`
 
@@ -70,7 +70,7 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 ### T01: Pacote speech_to_text e permissões
 
-**What**: Adicionar `speech_to_text: 7.5.0` (versão fixa), `RECORD_AUDIO` e `<queries>` com `android.speech.RecognitionService` no manifest; no código do plugin (pub cache) confirmar o nome do canal, os métodos e as strings de erro, e num app de rascunho no Windows (não commitado) confirmar que `initialize` dá verdadeiro e que `locales` lista `ja-JP`; anotar tudo em `design.md` Tech Decisions.
+**What**: Adicionar `speech_to_text: 7.5.0` (versão fixa), `RECORD_AUDIO` e `<queries>` com `android.speech.RecognitionService` no manifest; no código do plugin (pub cache) confirmar o nome do canal, os métodos e as strings de erro, e num app de rascunho no Windows (não commitado) confirmar que `initialize()` dá verdadeiro e que `locales()` lista `ja-JP`; anotar tudo em `design.md` Tech Decisions.
 **Where**: `pubspec.yaml`
 **Depends on**: None
 **Reuses**: Versões fixas como as demais dependências
@@ -80,7 +80,7 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 - [x] `flutter pub get` sem erro; `pubspec.lock` atualizado
 - [x] Canal, métodos e strings de erro anotados em `design.md`, com o arquivo do plugin de onde vieram
-- [x] Windows: resultado de `initialize` e de `locales` anotado; se o japonês não aparecer, PARAR e perguntar ao usuário (abordagem B ou Windows depois) (`initialize` verdadeiro; `locales` só en-US e en-GB, sem `ja`: execução parada, decisão do usuário pendente)
+- [x] Windows: resultado de `initialize()` e de `locales()` anotado; se o japonês não aparecer, PARAR e perguntar à usuária (abordagem B ou Windows depois) (`initialize()` verdadeiro; `locales()` só en-US e en-GB, sem `ja`: execução parada, decisão da usuária pendente)
 - [x] Gate check passes: Build (o `flutter build windows --debug` rodou numa cópia da árvore em `%TEMP%`, porque o `diving_down.exe` do repo estava aberto e travado)
 - [x] Test count: 470 (nenhum muda) (470)
 
@@ -274,7 +274,7 @@ T12 → T13 → T14 → T15 → T16 → T17
 - [x] Teste `FALA-07 ouve em japonês e devolve as alternativas`: `listen` com `localeId` ja-JP e `onDevice` verdadeiro; resultado final com alternates → `Heard` com todas
 - [x] Teste `FALA-20 silêncio vira sem fala`: `error_no_match`, `error_speech_timeout` e texto vazio → `noSpeech`
 - [x] Teste `FALA-21 sem permissão vira aviso do microfone`: `initialize` falso por permissão → `permissionDenied`
-- [x] Teste `FALA-22 sem japonês vira indisponível`: erro de idioma offline e online, ou `ja` fora de `locales` → `unavailable`
+- [x] Teste `FALA-22 sem japonês vira indisponível`: erro de idioma offline e online, ou `ja` fora de `locales()` → `unavailable`
 - [x] Teste `FALA-23 sem modelo offline usa o online`: erro de idioma com `onDevice` verdadeiro, sucesso com falso → `Heard` e `onlineOnly` verdadeiro
 - [x] Teste `FALA-24 erro de rede vira sem internet`: `error_network`, `error_network_timeout`, `error_server_disconnected` → `noInternet`
 - [x] Teste `FALA-25 parar interrompe a escuta`: `stop` chama o método de parar do plugin
@@ -292,7 +292,7 @@ T12 → T13 → T14 → T15 → T16 → T17
 
 ### T10: WinHearer sobre um canal próprio
 
-**What**: `WinHearer` (Windows) sobre o canal `diving_down/speech_recognition` (`hear` → `{alternatives: [.]}` ou erro com código `no_speech`, `unavailable`, `permission`, `failed`; `stop`), devolvendo `HearResult`; `onlineOnly` sempre falso.
+**What**: `WinHearer` (Windows) sobre o canal `diving_down/speech_recognition` (`hear` → `{alternatives: [...]}` ou erro com código `no_speech`, `unavailable`, `permission`, `failed`; `stop`), devolvendo `HearResult`; `onlineOnly` sempre falso.
 **Where**: `lib/data/win_hearer.dart`
 **Depends on**: T09
 **Reuses**: padrão do teste com canal simulado de `stt_hearer_test.dart`
@@ -591,14 +591,22 @@ Proof: walk - no emulador/aparelho Android e no Windows, "Falar" num deck com �
 
 ---
 
+## Handoff
+
+**Settled mid-build:** 2026-11-17, seguir sem o teste offline no Windows e sem o Android, user: "pode continuar com os testes mesmo assim"; lobby fica para a próxima feature. 2026-11-16, Windows com código próprio sobre o reconhecedor japonês do sistema (SAPI), user: "Código próprio p/ Windows (Recomendado)"
+**Dispatched:** Lote 1 (fase 1, T01-T07) a partir de 75b2421 (2026-11-16); returned BLOCKED depois da T01 (6dde5e9): no Windows o speech_to_text_windows 1.0.1 usa SAPI e `locales()` devolve só en-GB/en-US fixos (speech_to_text_windows_plugin.cpp:369-377), ignora localeId; o aparelho tem o reconhecedor SAPI japonês MS-1041-80-DESK. usuária escolheu abordagem B (T10, T11); Lote 1b (T02-T07) a partir de 0482962; returned (T02-T07, 482 testes, HEAD 1678fd9; `SpeakingRound.start` ganhou `kanji: Map<String, KanjiEntry>`, `index`, `current`, `maxAttempts`; a tela deve passar o mapa via `catalogKanjiOf`); Lote 2 (T08-T11) a partir de 1678fd9; returned (T08-T11, 495 testes, HEAD 6d056a2; T11 smoke: silêncio → no_speech em 10,6 s, stop → 2,0 s, Language=999 → unavailable; risco: no Android `locales()` não vazio sem ja → unavailable pode bloquear a queda para o online, conferir no walk C31); Lote 3 (T12-T17) a partir de 6d056a2; returned (T12-T17, 515 testes, HEAD e4efcac; "Falar" é IconButton de microfone com tooltip; cores 0xFF388E3C/0xFFB26A00/0xFFE53935; failed usa a mensagem da FALA-20; Próxima desativada enquanto ouve); Verifier a partir de 3329aee (proofs.md 36 pass, 2026-11-17)
+**Walked:** 2026-11-17, HEAD f5bda7b, pela usuária no Windows (build release `build\windows\x64\runner\Release\diving_down.exe`; o Debug antigo não tinha a 010). Lista de decks → ícone de microfone de um deck japonês já revisado → microfone → falou a palavra: certo deu 100% verde, errado deu 20% vermelho; user: "No windows funcionou, o wifi tava ligado, mas pode continuar com os testes mesmo assim. Quando eu errei a porcentagem foi baixa, 20% e foi vermelha, Mas quando acertei foi 100% e ficou verde." C32 sem internet NÃO conferido (Wi-Fi ligado; o reconhecedor SAPI é local, mas ficou sem prova); a usuária autorizou seguir. Android (C31) NÃO testado em aparelho: APK de teste enviado; o risco de `locales()` sem ja bloquear a queda para o online segue aberto. Retomado em 2026-11-22 com a Release v0.17.0 (8a7960c): a usuária fez a rodada de fala no Windows com o Wi-Fi desligado (C32) e no Android com o APK v0.17.0 (C31), falando せんせい; user: "Ok, ta tudo funcionando" (a % exata não foi informada).
+
+---
+
 ## Phase Execution Map
 
 ```
 Phase 1 → Phase 2 → Phase 3
 
-Phase 1: T01 → T02 → T03 → T04 → T05 → T06 → T07
-Phase 2: T08 → T09 → T10 → T11
-Phase 3: T12 → T13 → T14 → T15 → T16 → T17
+Phase 1:  T01 → T02 → T03 → T04 → T05 → T06 → T07
+Phase 2:  T08 → T09 → T10 → T11
+Phase 3:  T12 → T13 → T14 → T15 → T16 → T17
 ```
 
 Execution is strictly sequential - there is no intra-phase parallelism.

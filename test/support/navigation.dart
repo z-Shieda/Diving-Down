@@ -34,7 +34,7 @@ Future<void> openSettings(WidgetTester tester, {String tooltip = 'Configuraçõe
   await tester.pumpAndSettle();
 }
 
-/// Rola o Início até [finder] ficar à vista, como o usuário faria antes de tocar.
+/// Rola o Início até [finder] ficar à vista, como a usuária faria antes de tocar.
 Future<void> scrollLobbyTo(WidgetTester tester, Finder finder) async {
   final scrollable = find.descendant(of: find.byType(LobbyPage), matching: find.byType(Scrollable)).first;
   await tester.scrollUntilVisible(finder, 100, scrollable: scrollable);

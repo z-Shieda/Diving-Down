@@ -1,7 +1,7 @@
 # 001 — Decks e cartões Design
 
 **Spec**: `.specs/features/001-decks-e-cartoes/spec.md`
-**Status**: Approved — abordagem A (drift), 2026-11-09 - (AD-007)
+**Status**: Approved — abordagem A (drift), 2026-11-09 - user: "Sim, fique com essa opcao" (AD-007)
 
 ---
 
@@ -56,22 +56,22 @@ Escrito antes do Lote 1 (2026-11-09): a T10 citava "o formato do design.md" sem 
 
 ```json
 {
- "versao_formato": 1,
- "deck": { "nome": "Japonês N5", "idioma": "ja" },
- "cartoes": [
- { "frente": "ありがとう", "verso": "obrigado", "leitura": "arigatou" },
- { "frente": "漢字", "verso": "kanji", "leitura": null }
- ],
- "revisoes": [
- { "cartao": 0, "acertou": true, "data": "2026-11-09T17:30:05.000Z" }
- ]
+  "versao_formato": 1,
+  "deck": { "nome": "Japonês N5", "idioma": "ja" },
+  "cartoes": [
+    { "frente": "ありがとう", "verso": "obrigado", "leitura": "arigatou" },
+    { "frente": "漢字", "verso": "kanji", "leitura": null }
+  ],
+  "revisoes": [
+    { "cartao": 0, "acertou": true, "data": "2026-11-09T17:30:05.000Z" }
+  ]
 }
 ```
 
 - `idioma`: `ja`, `en` ou `pt` (o `name` do enum `DeckLanguage`).
 - `leitura`: texto ou `null`.
 - `revisoes[].cartao`: posição (base 0) do cartão em `cartoes`. Ids do banco não saem no arquivo; a importação cria ids novos.
-- `revisoes[].data`: ISO 8601 em UTC (`DateTime.toUtc.toIso8601String`).
+- `revisoes[].data`: ISO 8601 em UTC (`DateTime.toUtc().toIso8601String()`).
 - Datas de criação não saem no arquivo; a importação grava a hora da importação.
 
 **Recusa na importação (EXP-03):** o arquivo inteiro é recusado, em transação, sem gravar nada, quando: não é JSON válido ou a raiz não é um objeto; `versao_formato` é diferente de `1`; `deck.nome` falta ou fica vazio depois de tirar os espaços; `deck.idioma` não é `ja`, `en` ou `pt`; algum cartão não tem `frente` ou `verso`, ou tem só espaços (mesma regra da CARD-02); `leitura` não é texto nem `null`; alguma revisão aponta para uma posição que não existe, `acertou` não é booleano ou `data` não é ISO 8601. O `RuleError` carrega um código e o motivo, que a T18 mostra como "Arquivo inválido: <motivo>".

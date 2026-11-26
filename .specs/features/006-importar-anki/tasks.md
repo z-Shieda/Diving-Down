@@ -10,7 +10,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Design**: `.specs/features/006-importar-anki/design.md`
 **Status**: Approved
-**Approved**: 2026-11-10 -
+**Approved**: 2026-11-10 - user: "As tarefas eu aprovo"
 **Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build windows --debug; flutter build apk --debug`
 **Run unit**: `flutter test -r github`
 
@@ -398,7 +398,7 @@ Proof: run unit | ✅ CONT-01 HTML vira texto
 **C16** - Entidades HTML viram caracteres (CONT-02, AC 2)
 Proof: run unit | ✅ CONT-02 entidades viram caracteres
 
-**C17** - `[sound:.]` e `<img>` são removidos (CONT-03, AC 3)
+**C17** - `[sound:...]` e `<img>` são removidos (CONT-03, AC 3)
 Proof: run unit | ✅ CONT-03 remove som e imagem
 
 **C18** - Unicode é preservado (CONT-04, AC 4)
@@ -466,14 +466,22 @@ Proof: run unit | ✅ IMP-03 resultado usa singular para um cartão e um deck
 
 ---
 
+## Handoff
+
+**Settled mid-build:** 2026-11-10 - sub-agentes por lote, user: "2- Sim, subagentes."; push, tag e Release no fim de cada lote, user: "Pode upar pro github". Lote 1 (Fases 1+2, T01-T08) = v0.7.0, Lote 2 (Fase 3, T09-T12) = v0.8.0.
+**Dispatched:** 2026-11-10 - Lote 1 (Fases 1+2, T01-T08) - batch worker - returned 2026-11-10, HEAD 660c1a6, 166 testes, tag v0.7.0. 2026-11-10 - Lote 2 (Fase 3, T09-T12) - batch worker - returned 2026-11-10, HEAD fd76e25, 194 testes. 2026-11-10 - Verifier - base HEAD fa56493 - returned 2026-11-10: fail, 5 achados; fechados em 39aa60c (2026-11-11); tag v0.8.0
+**Walked:** 2026-11-10, HEAD fd76e25, pelo orquestrador via adb, emulador Android com modo avião ligado (`airplane_mode_on` = 1, ping sem rede), com o arquivo real da usuária `All Decks.apkg`. Meus decks → "Importar" → seletor lista o `.apkg` → escolher: tela "Importar do Anki" com "Kana: あ", "Romaji: a", "Mnemonic Text: Find the capital \nA in あ." sem HTML, Mnemonic Image e Audio vazios (ANKI-01, ANKI-02, MAP-01, CONT-01, CONT-03); sugestão Frente Kana, Verso Romaji, Leitura Mnemonic Text (MAP-02). "Importar cartões" sem idioma: "Escolha o idioma do deck." (MAP-06). Japonês + "Importar cartões": "Importados: 101 cartões em 3 decks. Ignorados: 0." (IMP-03, IMP-04). Lista: "Tofugu Hiragana Anki Deck - 1: Hiragana" 46 para hoje, "- 2: Dakuten Hiragana" 25, "- 3: Combination Hiragana" 25 (5 vencidos + 20 novos do limite), sem "Default" e sem o deck pai (SUB-01, SUB-02, SUB-03, HIS-05, HIS-06). Banco do app copiado e conferido: cartões 46/25/30; 237 revisões, 12 de treino; again 11, hard 4, good 222, igual ao revlog do arquivo (HIS-01, HIS-02); primeiros cartões あ/a, い/i, う/u, sem HTML.
+
+---
+
 ## Phase Execution Map
 
 ```
 Phase 1 → Phase 2 → Phase 3
 
-Phase 1: T01 → T02 → T03 → T04
-Phase 2: T05 → T06 → T07 → T08
-Phase 3: T09 → T10 → T11 → T12
+Phase 1:  T01 → T02 → T03 → T04
+Phase 2:  T05 → T06 → T07 → T08
+Phase 3:  T09 → T10 → T11 → T12
 ```
 
 12 tarefas em 2 lotes: Fases 1+2 (8), Fase 3 (4).

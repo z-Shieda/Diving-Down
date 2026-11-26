@@ -56,7 +56,7 @@ void main() {
     final second = session.current!;
     session.answer(Grade.good);
     await service.record(second.id, Grade.good);
-    // O usuário sai: a sessão é abandonada com cartões ainda na fila.
+    // A usuária sai: a sessão é abandonada com cartões ainda na fila.
     expect(session.finished, isFalse);
 
     final rows = await reviews();

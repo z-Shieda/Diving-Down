@@ -45,10 +45,10 @@ typedef ApkgRead = Future<AnkiCollection> Function(Uint8List bytes);
 /// Escolher e salvar arquivos de deck. A tela recebe esta interface para os
 /// testes simularem o seletor do sistema.
 abstract interface class DeckFiles {
-  /// Arquivo escolhido, ou `null` quando o usuário cancela.
+  /// Arquivo escolhido, ou `null` quando a usuária cancela.
   Future<DeckFile?> open();
 
-  /// Salva [contents]; devolve `false` quando o usuário cancela.
+  /// Salva [contents]; devolve `false` quando a usuária cancela.
   Future<bool> save(String fileName, String contents);
 }
 
@@ -206,7 +206,7 @@ class _DecksPageState extends State<DecksPage> {
   Future<void> _openDeck(Deck deck) => openDeck(context, deck,
       controller: _controller, db: widget.db, reading: widget.reading, now: widget.now, random: widget.random);
 
-  /// EXP-01: grava o arquivo do deck onde o usuário escolher.
+  /// EXP-01: grava o arquivo do deck onde a usuária escolher.
   Future<void> _exportDeck(Deck deck) async {
     final l = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);

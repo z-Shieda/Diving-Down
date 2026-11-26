@@ -59,7 +59,7 @@ class TtsSpeaker with SpeechOwnership {
   final FlutterTts _tts;
   final SpeechRates _rates;
 
-  /// Voz escolhida; procurada de novo enquanto não há, porque o usuário pode
+  /// Voz escolhida; procurada de novo enquanto não há, porque a usuária pode
   /// instalar a voz com o app aberto.
   Map<String, String>? _voice;
 

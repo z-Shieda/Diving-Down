@@ -268,7 +268,7 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             random: widget.random,
             openUrl: widget.openUrl,
           ),
-        // Montada só na primeira entrada: os dados da escrita são carregados quando o usuário vai lá.
+        // Montada só na primeira entrada: os dados da escrita são carregados quando a usuária vai lá.
         HomeTab.writing => _entries[tab]! == 0 && _tab != tab
             ? const SizedBox.shrink()
             : WritingPage(

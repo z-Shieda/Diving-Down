@@ -10,7 +10,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Design**: `.specs/features/013-digitar-a-leitura/design.md`
 **Status**: Done
-**Approved**: 2026-11-24 -
+**Approved**: 2026-11-24 - user: "aprovado"
 **Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build windows --debug; flutter build apk --debug`
 **Run unit**: `flutter test -r github`
 
@@ -393,12 +393,20 @@ Proof: run unit | ✅ DIG-29 Windows atalhos sem quebrar palavra
 
 ---
 
+## Handoff
+
+**Settled mid-build:** botões do deck viram um botão "Atividades" com menu (AD-014), user: "Um botão Atividades (Recomendado)"; publicar no fim (push, tag e Release v0.20.0 com zip do Windows e APKs), pergunta feita junto com a das tarefas: user: "aprovado"
+**Dispatched:** lote 1 (Fases 1-2, T01-T08) em 0b85cc4, returned (6955cc6, 868 testes); lote 2 (Fase 3, T09-T13) em 6955cc6, parou no T11 (decisão AD-014) e foi retomado; returned (657da3a, 877 testes); correção DIG-29 por sub-agente em b0d8117, returned (ec27d1f, 878 testes); Verifier em ec27d1f (provas 34/34), returned FAIL 3 findings (0fa56ab); correções F1-F3 por sub-agente em 0fa56ab, returned (4972685, 29f1a5a, 4b2293d; 879 testes)
+**Walked:** 2026-11-24. Android (emulador Medium_Phone_API_37.0, APK release de 657da3a, Gboard): Início mostra os 7 atalhos em 2-2-2-1; "Digitar" → "Escolha o deck"; "Japones N5" mostra o aviso do DIG-20; "Kanji básicos" abre "Palavra 1 de 1" com 十; tocar j-u-u no Gboard mostrou じゅう; ✓ do teclado conferiu em verde com as leituras e o significado (C29). Windows (release de 657da3a, janela 1280×720, teclas enviadas pelo sistema): atalho "Digitar" → "Lições de japonês" abre 気をつける; "kiwotsukeru" mostrou きをつける; Enter conferiu em verde (C29). Achado no walk: a 1280 px os nomes dos 7 atalhos quebram no meio da palavra ("Rodad a de fala", "Escrev er", "Digita r") → DIG-29 / C30.
+
+---
+
 ## Phase Execution Map
 
 ```
 Phase 1 → Phase 2 → Phase 3
 
-Phase 1: T01 → T02 → T03 → T04
-Phase 2: T05 → T06 → T07 → T08
-Phase 3: T09 → T10 → T11 → T12 → T13
+Phase 1:  T01 → T02 → T03 → T04
+Phase 2:  T05 → T06 → T07 → T08
+Phase 3:  T09 → T10 → T11 → T12 → T13
 ```

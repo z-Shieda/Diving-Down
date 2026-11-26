@@ -78,7 +78,7 @@ class KanaQuizAttempts extends Table {
   DateTimeColumn get answeredAt => dateTime()();
 }
 
-/// Kanji escrito no quadro (HIST-01): quantas vezes o usuário tocou um candidato com ele e quando foi
+/// Kanji escrito no quadro (HIST-01): quantas vezes a usuária tocou um candidato com ele e quando foi
 /// a última. Não sai na exportação de decks: vai com a sincronização (004).
 @DataClassName('WrittenKanjiRow')
 class WrittenKanji extends Table {

@@ -1,22 +1,22 @@
 # 006 — Importar do Anki Design
 
 **Spec**: `.specs/features/006-importar-anki/spec.md`
-**Status**: Approved - 2026-11-10 -
+**Status**: Approved - 2026-11-10 - user: "Ok, tudo aprovado. continue."
 
 ---
 
 ## Architecture Overview
 
-Duas etapas separadas: ler o arquivo (sem tocar no banco do app) e gravar (em uma transação, depois de o usuário escolher os campos). Todas as regras ficam em `lib/domain/anki/`; a tela só mostra e chama.
+Duas etapas separadas: ler o arquivo (sem tocar no banco do app) e gravar (em uma transação, depois de a usuária escolher os campos). Todas as regras ficam em `lib/domain/anki/`; a tela só mostra e chama.
 
 ```mermaid
 flowchart LR
- F[Arquivo .apkg] --> R[ApkgReader]
- R --> C[AnkiCollection em memória]
- C --> UI[AnkiImportPage: campos e idioma]
- UI --> S[AnkiImportService.importWith]
- C --> S
- S --> DB[(AppDatabase, 1 transação)]
+  F[Arquivo .apkg] --> R[ApkgReader]
+  R --> C[AnkiCollection em memória]
+  C --> UI[AnkiImportPage: campos e idioma]
+  UI --> S[AnkiImportService.importWith]
+  C --> S
+  S --> DB[(AppDatabase, 1 transação)]
 ```
 
 ## Formatos do `.apkg`
@@ -31,19 +31,19 @@ Um `.apkg` é um zip. O reader escolhe o banco nesta ordem; a ordem importa porq
 
 Comum aos três: `notes(id, mid, flds)` com campos separados por `\x1f`; `cards(id, nid, did, ord)`; `revlog(id, cid, ease, type)`, em que `id` é a data em milissegundos e `type` 3 é deck filtrado.
 
-Detalhes confirmados no arquivo do usuário:
+Detalhes confirmados no arquivo da usuária:
 
 - O zstd não traz o tamanho no cabeçalho.
 - Colunas como `decks.name` e `fields.name` usam a collation `unicase`: o reader registra essa collation ao abrir o banco.
 - A tabela `fields` tem linhas órfãs (16 das 21): a leitura filtra pelos tipos de nota que existem e têm notas.
 
-Cloze: em `notetypes.config` (protobuf), o campo `kind` vem primeiro quando diferente do padrão, então cloze começa com os bytes `08 01`; no JSON antigo, `type` é 1. O arquivo do usuário confirma o caso normal (começa em `1a`). O caso cloze vem do formato conhecido do Anki, sem arquivo real para conferir: os testes usam um blob sintético.
+Cloze: em `notetypes.config` (protobuf), o campo `kind` vem primeiro quando diferente do padrão, então cloze começa com os bytes `08 01`; no JSON antigo, `type` é 1. O arquivo da usuária confirma o caso normal (começa em `1a`). O caso cloze vem do formato conhecido do Anki, sem arquivo real para conferir: os testes usam um blob sintético.
 
 ## Components
 
 | Componente | Local | Responsabilidade |
 |---|---|---|
-| `AnkiText.clean` | `lib/domain/anki/anki_text.dart` | Remove HTML, `[sound:.]` e `<img>`; decodifica entidades. Função pura |
+| `AnkiText.clean` | `lib/domain/anki/anki_text.dart` | Remove HTML, `[sound:...]` e `<img>`; decodifica entidades. Função pura |
 | `AnkiCollection` e modelos | `lib/domain/anki/anki_collection.dart` | Dados lidos: tipos de nota, notas com caminho do deck e revisões do primeiro cartão |
 | `ApkgReader.read(bytes)` | `lib/domain/anki/apkg_reader.dart` | Abre o zip, escolhe o banco, descomprime, lê para `AnkiCollection` em arquivo temporário e apaga o temporário |
 | `AnkiImportService` | `lib/domain/anki/anki_import_service.dart` | `preview(collection)` e `importWith(collection, mapping, language)`, em uma transação |
@@ -70,7 +70,7 @@ Sem mudança no banco do app nem no formato de exportação.
 
 ## Error Handling
 
-| Situação | Tratamento | O que o usuário vê |
+| Situação | Tratamento | O que a usuária vê |
 |---|---|---|
 | Não é zip, ou zip sem banco do Anki | `RuleError.invalidImport` com motivo novo | "Arquivo inválido: <motivo>" |
 | Banco corrompido ou zstd inválido | Idem | Idem |
@@ -79,7 +79,7 @@ Sem mudança no banco do app nem no formato de exportação.
 
 ## Tests
 
-Os testes geram `.apkg` sintéticos em `test/support/apkg_fixture.dart`, com o `sqlite3` e o `ZstdEncoder`, nos três formatos. O arquivo do usuário não entra no repositório (conteúdo de terceiros): ele é usado só no walk final.
+Os testes geram `.apkg` sintéticos em `test/support/apkg_fixture.dart`, com o `sqlite3` e o `ZstdEncoder`, nos três formatos. O arquivo da usuária não entra no repositório (conteúdo de terceiros): ele é usado só no walk final.
 
 ## Risks & Concerns
 
@@ -96,7 +96,7 @@ Os testes geram `.apkg` sintéticos em `test/support/apkg_fixture.dart`, com o `
 | Decision | Choice | Rationale |
 |---|---|---|
 | Biblioteca de zstd | `archive` | Dart puro, sem código nativo para compilar no Android e no Windows, e já cobre o zip |
-| Ler e gravar em etapas separadas | Sim | O usuário escolhe os campos antes de qualquer gravação; cancelar não muda nada |
+| Ler e gravar em etapas separadas | Sim | A usuária escolhe os campos antes de qualquer gravação; cancelar não muda nada |
 
 ## Sources
 

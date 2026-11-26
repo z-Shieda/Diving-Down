@@ -7,7 +7,7 @@ import 'stroke_library.dart';
 /// Passo a passo da ordem dos traços: quantos traços estão à mostra, de [total] (ORD-03).
 /// A tela mostra "[shown] de [total]".
 class StrokeStepper {
-  /// [shown] é onde a animação estava quando o usuário tocou Próximo ou Anterior.
+  /// [shown] é onde a animação estava quando a usuária tocou Próximo ou Anterior.
   StrokeStepper(this.total, {int? shown}) : shown = (shown ?? total).clamp(1, total);
 
   final int total;
@@ -28,7 +28,7 @@ class PracticeVerdict {
 
   final PracticeResult result;
 
-  /// Em [PracticeResult.outOfOrder], o número (a partir de 1) do traço do modelo que o usuário escreveu.
+  /// Em [PracticeResult.outOfOrder], o número (a partir de 1) do traço do modelo que a usuária escreveu.
   final int? strokeNumber;
 }
 

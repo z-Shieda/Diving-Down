@@ -3,9 +3,9 @@
 **Verifier**: independent sub-agent (author != verifier)
 **Round**: 2
 
-Rodada nova de 2026-11-22, pedida pelo usuário depois da T21, da T22 e da 007. `pictures: author's` — julgadas as quatro `*.running.png` gravadas pelo autor em eb7747e (build release de 511ff5f: Windows 1280×800, Android 390×844 dp @ 3x); não refeitas aqui e o app não foi aberto. O script `validate_verification.py` não aceita round acima de 2, então a linha fica em 2; cada foto foi inventariada de novo por inteiro.
+Rodada nova de 2026-11-22, pedida pela usuária (user: "pode passar e publicar") depois da T21, da T22 e da 007. `pictures: author's` — julgadas as quatro `*.running.png` gravadas pelo autor em eb7747e (build release de 511ff5f: Windows 1280×800, Android 390×844 dp @ 3x); não refeitas aqui e o app não foi aberto. O script `validate_verification.py` não aceita round acima de 2, então a linha fica em 2; cada foto foi inventariada de novo por inteiro.
 
-Aplicado ao julgar: as linhas **Revised** de 2026-11-22 da spec (aba e atalho Escrever da 007; atalhos compactos no celular; Kanji do dia com "Significado", "Leitura" com até 3 on e 3 kun com romaji e "…", "Palavra de exemplo" e a seta da ficha, LOBBY-52/53; "Ver todos" sempre no Windows, LOBBY-54) e a decisão do usuário de 2026-11-22 (família da fonte, cartões de Meus decks no celular). Diferenças só de dados não contam: kanji do dia (通 em vez de 日), data, nomes de decks, contagens, barra de Hoje vazia, cartão Continuar ausente (nenhuma lição iniciada) e "em dia" ausente (nenhum deck com 0).
+Aplicado ao julgar: as linhas **Revised** de 2026-11-22 da spec (aba e atalho Escrever da 007; atalhos compactos no celular; Kanji do dia com "Significado", "Leitura" com até 3 on e 3 kun com romaji e "…", "Palavra de exemplo" e a seta da ficha, LOBBY-52/53; "Ver todos" sempre no Windows, LOBBY-54) e a decisão da usuária de 2026-11-22, user: "Aceito o visual como está" (família da fonte, cartões de Meus decks no celular). Diferenças só de dados não contam: kanji do dia (通 em vez de 日), data, nomes de decks, contagens, barra de Hoje vazia, cartão Continuar ausente (nenhuma lição iniciada) e "em dia" ausente (nenhum deck com 0).
 
 | Screen | Compared with | Verdict | Finding |
 | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ Aplicado ao julgar: as linhas **Revised** de 2026-11-22 da spec (aba e atalho Es
 | Kanji do dia: rótulo "KANJI DO DIA", ouvir redondo à direita, kanji grande centrado | same | nota: alto-falante preenchido |
 | Kanji do dia: significado em negrito, on/kun, divisória, exemplo | same | com os rótulos "Significado", "Leitura" (on 2, kun 3 com "…", romaji) e "Palavra de exemplo" na divisória, seta da ficha à direita (LOBBY-52/53) |
 | cartão Continuar tracejado abaixo do Kanji | same | outro estado (sem lição em andamento) |
-| tipografia | same | nota: família da fonte diferente, aceita pelo usuário |
+| tipografia | same | nota: família da fonte diferente, aceita pela usuária |
 
 ### `captures/lobby-desktop-escuro.running.png`
 

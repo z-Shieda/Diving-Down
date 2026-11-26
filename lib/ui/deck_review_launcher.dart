@@ -16,7 +16,7 @@ import 'settings_page.dart';
 /// treino livre com todos os cartões (DAY-04, DAY-05). REV-01: sem cartões a
 /// [ReviewSession] recusa e a tela mostra o motivo. Usado pela lista de
 /// cartões e pela tela de kana (DECK-03). Devolve `true` só quando a sessão
-/// terminou e o usuário tocou em "Concluir" (LOBBY-12, LOBBY-14).
+/// terminou e a usuária tocou em "Concluir" (LOBBY-12, LOBBY-14).
 Future<bool> startDeckReview(
   BuildContext context, {
   required AppDatabase db,

@@ -35,7 +35,7 @@ class WritingHistoryService {
   final AppDatabase _db;
   final KanjiDictionary _kanji;
 
-  /// O usuário tocou o candidato [text]: cada kanji dele (uma vez por toque) ganha +1 e a data [at];
+  /// A usuária tocou o candidato [text]: cada kanji dele (uma vez por toque) ganha +1 e a data [at];
   /// kana e outros sinais ficam de fora (HIST-01). Com kanji, o dia conta como estudado (SEQ-01).
   Future<void> recordCandidate(String text, DateTime at) => _db.transaction(() async {
         final kanji = {

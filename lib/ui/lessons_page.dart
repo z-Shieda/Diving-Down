@@ -44,12 +44,12 @@ Future<bool> openExternalUrl(Uri url) async {
   }
 }
 
-/// O Claude, onde o usuário cola o prompt (GEN-02).
+/// O Claude, onde a usuária cola o prompt (GEN-02).
 final claudeUrl = Uri.parse('https://claude.ai/new');
 
 /// Abre a apresentação da lição [lessonKey] e, depois dela, o exercício
 /// (WORD-04). Entrar na lição a grava como a última aberta (LOBBY-31).
-/// Termina quando o usuário volta da lição ou do exercício.
+/// Termina quando a usuária volta da lição ou do exercício.
 Future<void> openLesson(
   BuildContext context, {
   required AppDatabase db,

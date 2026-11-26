@@ -53,7 +53,7 @@ class FakeNotifier implements Notifier {
 
   final _taps = StreamController<void>.broadcast();
 
-  /// O usuário toca a notificação com o app aberto.
+  /// A usuária toca a notificação com o app aberto.
   void tap() => _taps.add(null);
 
   @override

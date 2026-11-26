@@ -40,7 +40,7 @@ class _ExercisePageState extends State<ExercisePage> {
   /// Depois da última resposta e de "Continuar": o placar.
   bool _showScore = false;
 
-  /// READ-03: o usuário tocou na palavra para ver a leitura escondida.
+  /// READ-03: a usuária tocou na palavra para ver a leitura escondida.
   bool _revealed = false;
 
   Future<void> _choose(String option) async {

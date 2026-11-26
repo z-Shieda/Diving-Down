@@ -10,11 +10,11 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Design**: `.specs/features/008-aba-de-kana/design.md`
 **Status**: Done
-**Approved**: 2026-11-13 -
+**Approved**: 2026-11-13 - user: "Sim, aprova e executa tudo (Recomendado)"
 **Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build windows --debug; flutter build apk --debug`
 **Run unit**: `flutter test -r github`
 
-A aprovação respondeu, antes de o usuário sair, a "Posso considerar aprovadas [spec e tarefas] se seguirem exatamente estas respostas?"; o texto da opção dizia "Escrevo spec e tasks com suas respostas, registro esta resposta como aprovação, executo (sub-agentes por lote), Verifier e walk no emulador."
+A aprovação respondeu, antes de a usuária sair, a "Posso considerar aprovadas [spec e tarefas] se seguirem exatamente estas respostas?"; o texto da opção dizia "Escrevo spec e tasks com suas respostas, registro esta resposta como aprovação, executo (sub-agentes por lote), Verifier e walk no emulador."
 
 ---
 
@@ -218,7 +218,7 @@ T13 → T14 → T15
 
 ### T07: Início de revisão reaproveitável
 
-**What**: Extrair `CardsPage._startReview` para `startDeckReview(.)` sem mudar o comportamento.
+**What**: Extrair `CardsPage._startReview` para `startDeckReview(...)` sem mudar o comportamento.
 **Where**: `lib/ui/deck_review_launcher.dart`
 **Depends on**: T06
 **Reuses**: `DailyQueueService`, `ReviewSession`, `ReviewPage`
@@ -545,15 +545,23 @@ Proof: run unit | ✅ DECK-04 falha ao adicionar mantém o aviso
 
 ---
 
+## Handoff
+
+**Settled mid-build:** 2026-11-13 - a usuária saiu e autorizou seguir até o fim com as opções recomendadas, user: "Sim, aprova e executa tudo (Recomendado)"; push, tag e Release a cada lote e APK no fim, user: "Sim, como antes (Recomendado)". Lote 1 = v0.14.0 (Fases 1+2), Lote 2 = v0.15.0 (Fases 3+4).
+**Dispatched:** 2026-11-13 - Lote 1 (Fases 1+2, T01-T07) - batch worker - returned 2026-11-13, HEAD 3e549ce, 376 testes, tag v0.14.0. Lote 2 (Fases 3+4, T08-T15) - batch worker - returned 2026-11-13, HEAD 18c1af8, 413 testes, tag v0.15.0. Walk (adb, emulador) - helper sub-agent - sent 2026-11-13, HEAD 3eea34a - returned 2026-11-13. Verifier - sub-agent - sent 2026-11-13, HEAD fc8bee6 - returned 2026-11-13, PASS, 0 findings
+**Walked:** 2026-11-13, HEAD 3eea34a, por helper sub-agent via adb (uiautomator dump + input tap/swipe; screenshots só para cores), emulador Android Medium_Phone_API_37.0, APK debug por cima (`adb install -r`, dados da 005 mantidos), modo avião ligado (`airplane_mode_on` = 1; ping "Network is unreachable") e desligado no fim (NAV-03). Migração para o schema 5: decks antigos intactos; ícones do topo "Lições", "Kana", "Importar", "Conteúdo pronto", "Configurações". "Kana" → tela com abas Hiragana (selecionada) e Katakana, "Revisar deck", "Quiz", seletor Somados (selecionado) / Revisão / Quiz (NAV-01, PROG-05). Somados no hiragana: "Geral 0 aprendidos · 0 aprendendo · de 105", Básicos de 46, "Com ゛ e ゜" de 25, Combinações de 33, Extras de 1; katakana: Geral de 127, Extras de 23; Revisão: Geral de 104 sem barra de Extras; Quiz: de 105 (PROG-01..04). Quadro: "あ, a, Novo" … "ぴょ, pyo, Novo", Extras "っ, Novo"; katakana termina em ッ, ー e ファ fa … フュ fyu (21), até 6 colunas, sem rolagem horizontal (BOARD-01, 02, 05). Toque: し → "し / shi / Novo"; ティ → "ティ / ti / Novo" (BOARD-03); ー → "Alonga a vogal anterior / Exemplos / コーヒー koohii / ケーキ keeki / ルール ruuru / スーパー suupaa"; っ → "Dobra a consoante seguinte / Exemplos / きって kitte / がっこう gakkou / ざっし zasshi / いっぱい ippai" (BOARD-04). Deck: "Revisar deck" (Hiragana) abre a revisão com "て" (DECK-03); deck Katakana sem estudo apagado pela lista → aba Katakana mostra "O deck Katakana ainda não foi adicionado" + "Adicionar deck" (DECK-01, STATE-10) → tocar troca por "Revisar deck" (abre revisão com "オ") e o deck "Katakana / Japonês / 20 para hoje" volta à lista (DECK-02, DECK-03). Quiz: "Quiz" → "Escolha o que treinar" com grupos, linhas (あ行 … ん行, キャ行 … ピャ行, Extras) e "Marcar todo o grupo"; "Começar" desativado sem marcação (QUIZ-01, 02). Só あ行 → "Pergunta 1 de 10", dois sentidos ("i" → も/す/りゃ/い; "お" → o/ha/ka/gyo), 4 alternativas distintas, só あいうえお (QUIZ-03..05); erro proposital: escolhida com borda vermelha e ✕, certa com verde e ✓, "Errado", "Continuar"; demais "Certo!" (QUIZ-07); fim "Acertou 9 de 10 / Errados / い i / Jogar de novo / Voltar" (QUIZ-08); Voltar → "Geral 0 aprendidos · 5 aprendendo · de 105", あ…お Aprendendo; visão Revisão continua 0/0 de 104 (PROG-06, STATE-06, QUIZ-10). Extras do katakana: "ケーキ" → ruuru/keeki/koohii/suupaa, "kappu" → スーパー/ネット/カップ/ロボット (QUIZ-06), "Acertou 10 de 10"; "Jogar de novo", 1 resposta (ヴ vu) e voltar do sistema na pergunta 2 → tela Kana sem diálogo, "Extras 0 aprendidos · 11 aprendendo · de 23" (QUIZ-09). Inglês: "Hiragana", "Review deck", "Quiz", "Combined / Review / Quiz", "Overall 0 learned · 5 learning · of 105", "Basic", "With ゛ and ゜", "Combinations", "Extras", "あ, a, Learning", "Lengthens the previous vowel", "Doubles the next consonant", "Choose what to practice / Select the whole group / Start", "Question 1 of 10", "Correct!" (NAV-02); voltou para Português. Dados deixados: deck Katakana recriado (era sem estudo), あいうえお e 11 extras do katakana Aprendendo pelo quiz. Observação sem critério: a folha de detalhe ocupa ~1/3 da largura no celular.
+
+---
+
 ## Phase Execution Map
 
 ```
 Phase 1 → Phase 2 → Phase 3 → Phase 4
 
-Phase 1: T01 → T02 → T03 → T04 → T05
-Phase 2: T06 → T07
-Phase 3: T08 → T09 → T10 → T11 → T12
-Phase 4: T13 → T14 → T15
+Phase 1:  T01 → T02 → T03 → T04 → T05
+Phase 2:  T06 → T07
+Phase 3:  T08 → T09 → T10 → T11 → T12
+Phase 4:  T13 → T14 → T15
 ```
 
 15 tarefas em 2 lotes: Fases 1+2 (7), Fases 3+4 (8).

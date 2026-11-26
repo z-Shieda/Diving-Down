@@ -10,13 +10,13 @@
 
 Importar decks do Anki para o app, para usar uma base de conhecimento maior.
 
-Pedido -
+Pedido - user: "Existe alguma forma de conseguirmos exportar arquivos que são compativeis com o Anki direto pro nosso projeto? Assim eu uso uma base de conhecimento maior."
 
 ---
 
 ## Implementation Decisions
 
-Respostas às perguntas, em 2026-11-10 - (recomendações 1A, 2A, 3A e as suposições).
+Respostas às perguntas, em 2026-11-10 - user: "Todas aprovadas." (recomendações 1A, 2A, 3A e as suposições).
 
 ### O que importar (1A)
 
@@ -28,11 +28,11 @@ Respostas às perguntas, em 2026-11-10 - (recomendações 1A, 2A, 3A e as suposi
 
 ### Campos dos cartões (3A)
 
-- Ao importar, o app mostra os campos com um exemplo, e o usuário escolhe qual vira Frente, Verso e Leitura.
+- Ao importar, o app mostra os campos com um exemplo, e a usuária escolhe qual vira Frente, Verso e Leitura.
 
 ### Subdecks e datas (segunda rodada)
 
-Respostas em 2026-11-10 -.
+Respostas em 2026-11-10 - user: "1A 2A Pode fazer do jeito q vc falou".
 
 - Cada subdeck com cartões vira um deck no app.
 - O app importa as revisões e recalcula as datas com o SM-2; as datas podem diferir das do Anki.
@@ -47,7 +47,7 @@ Respostas em 2026-11-10 -.
 
 ## Specific References
 
-Arquivo de exemplo do usuário: `<pasta do usuário> Decks.apkg` -. Fica fora do repositório.
+Arquivo de exemplo da usuária: `C:\Users\Shieda\OneDrive\PC\Documentos\All Decks.apkg` - user: "O arquivo ta em C:\Users\Shieda\OneDrive\PC\Documentos\All Decks.apkg". Fica fora do repositório.
 
 ---
 

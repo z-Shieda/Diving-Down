@@ -10,7 +10,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Design**: `.specs/features/012-estatisticas-e-lembrete/design.md`
 **Status**: Done
-**Approved**: 2026-11-23 -
+**Approved**: 2026-11-23 - user: "Td aprovado"
 **Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build windows --debug; flutter build apk --debug`
 **Run unit**: `flutter test -r github`
 
@@ -88,7 +88,7 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 ### T02: Dias estudados
 
-**What**: `StudyDays` com `mark(at)`, `days` (união de revisões e treinos, lições concluídas, quiz de kana, kanji escritos, frases salvas e `study_days`, como dia local) e `studiedToday`.
+**What**: `StudyDays` com `mark(at)`, `days()` (união de revisões e treinos, lições concluídas, quiz de kana, kanji escritos, frases salvas e `study_days`, como dia local) e `studiedToday()`.
 **Where**: `lib/domain/stats/study_days.dart`
 **Depends on**: T01
 **Reuses**: dia local de `Scheduler.fromHistory`, padrão de `DailyProgress`
@@ -143,7 +143,7 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 ### T05: Estado dos cartões
 
-**What**: `StatsService.cardStates({deckId})` e `cardStatesByDeck` com novos, aprendendo (< 21 dias) e maduros (≥ 21 dias).
+**What**: `StatsService.cardStates({deckId})` e `cardStatesByDeck()` com novos, aprendendo (< 21 dias) e maduros (≥ 21 dias).
 **Where**: `lib/domain/stats/stats_service.dart`
 **Depends on**: T04
 **Reuses**: `Scheduler.fromHistory`
@@ -205,7 +205,7 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [x] Teste de widget: com `FakeHearer` que ouve, o dia de hoje aparece em `StudyDays.days`; com falha de reconhecimento, não aparece; nenhuma tabela guarda a %
+- [x] Teste de widget: com `FakeHearer` que ouve, o dia de hoje aparece em `StudyDays.days()`; com falha de reconhecimento, não aparece; nenhuma tabela guarda a %
 - [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
@@ -242,7 +242,7 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 **Done when**:
 
-- [x] Teste: escrever o mesmo kanji em dois dias deixa os dois dias em `StudyDays.days`
+- [x] Teste: escrever o mesmo kanji em dois dias deixa os dois dias em `StudyDays.days()`
 - [x] Gate check passes: `flutter test -r github`
 
 **Tests**: integration
@@ -289,7 +289,7 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 ### T13: Sincronizar o lembrete
 
-**What**: `ReminderSync.refresh`: desligado → `cancelAll`; ligado → `replaceAll(ReminderPlan.fireTimes(.))` com título e texto; erro do plugin não sobe.
+**What**: `ReminderSync.refresh()`: desligado → `cancelAll`; ligado → `replaceAll(ReminderPlan.fireTimes(...))` com título e texto; erro do plugin não sobe.
 **Where**: `lib/domain/stats/reminder_sync.dart`
 **Depends on**: T12
 **Reuses**: `StudyDays.studiedToday`, `ReminderPlan`
@@ -346,7 +346,7 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 **What**: O lobby carrega `Streak` junto com o resto, mostra `LobbyStreak` e abre `StatsPage` no toque; recarrega na volta.
 **Where**: `lib/ui/lobby_page.dart`
 **Depends on**: T15
-**Reuses**: `_controller.load` na volta (linha 91)
+**Reuses**: `_controller.load()` na volta (linha 91)
 **Requirement**: SEQ-08, SEQ-09
 
 **Done when**:
@@ -415,7 +415,7 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 
 ### T20: Lembrete no ciclo do app
 
-**What**: `HomeShell` chama `ReminderSync.refresh` ao abrir, em `resumed`, em `paused` e na volta ao Início; `main.dart` inicia o `LocalNotifier` e o app abre no Início pela notificação.
+**What**: `HomeShell` chama `ReminderSync.refresh()` ao abrir, em `resumed`, em `paused` e na volta ao Início; `main.dart` inicia o `LocalNotifier` e o app abre no Início pela notificação.
 **Where**: `lib/ui/home_shell.dart`
 **Depends on**: T19
 **Reuses**: `didChangeAppLifecycleState` (linha 104)
@@ -429,7 +429,7 @@ T14 → T15 → T16 → T17 → T18 → T19 → T20
 **Tests**: widget
 **Gate**: build
 
-**Commit**: `feat(stats): .` por tarefa
+**Commit**: `feat(stats): ...` por tarefa
 
 ---
 
@@ -548,12 +548,20 @@ Proof: run unit | ✅ LEMB-08 estudo fora do Início reagenda o lembrete
 
 ---
 
+## Handoff
+
+**Settled mid-build:** publicar no fim (push, tag e Release v0.19.0 com zip do Windows e APKs): user: "Td aprovado" / "Ao fim, faz o commit no github"
+**Dispatched:** lote 1 (Fase 1, T01-T07) em 5bcd4fe, returned (3687420, 771 testes); lote 2 (Fase 2, T08-T13) em 832fd26, returned (52132e0, 785 testes); lote 3 (Fase 3, T14-T20) em 076a0c6, returned (4a72d20, 817 testes); Verifier em f25dbf5 (provas 40/40), returned FAIL 3 findings (6f45e6d); correções F1 e F3 por sub-agente em 6f45e6d, returned (813bddb, d5516ca, 818 testes); F2 fechado pela decisão da usuária no Design (7892b72)
+**Walked:** 2026-11-23, emulador Medium_Phone_API_37.0, APK release de 4a72d20, dados de estudo existentes no emulador. P1 Sequência: Início mostra "0 dias seguidos · Recorde: 4 dias"; toque abre "Estatísticas" (Todos os decks, 3 barras nos últimos 30 dias, "29 respostas · Acerto: 90%", estados total e por deck). P1 Lembrete: Configurações (engrenagem do Início, rolar até o fim) mostra "Lembrete diário" desligado e "Horário 20:00"; ligar abriu o pedido de permissão do Android, Allow ligou; horário 21:33 pelo seletor (modo teclado); app em segundo plano sem estudo: às 21:33 a notificação "Diving Down / Você ainda não estudou japonês hoje." apareceu (C32). Horário 21:36, HOME e `am kill` do processo; notificação chegou às 21:37; tocar nela abriu o app no Início (C34). Horário 21:43, emulador desligado (o `adb reboot` derrubou o emulador) e ligado do zero sem abrir o app: o boot receiver do plugin reagendou 24/11 21:43 em diante e mostrou a notificação de 21:43 (C35).
+
+---
+
 ## Phase Execution Map
 
 ```
 Phase 1 → Phase 2 → Phase 3
 
-Phase 1: T01 → T02 → T03 → T04 → T05 → T06 → T07
-Phase 2: T08 → T09 → T10 → T11 → T12 → T13
-Phase 3: T14 → T15 → T16 → T17 → T18 → T19 → T20
+Phase 1:  T01 → T02 → T03 → T04 → T05 → T06 → T07
+Phase 2:  T08 → T09 → T10 → T11 → T12 → T13
+Phase 3:  T14 → T15 → T16 → T17 → T18 → T19 → T20
 ```

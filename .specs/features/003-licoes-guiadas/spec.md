@@ -1,10 +1,10 @@
 # 003 — Lições guiadas Specification
 
-**Approved**: 2026-11-11 -
+**Approved**: 2026-11-11 - user: "Spec aprovada, pode continuar."
 
 ## Problem Statement
 
-O usuário quer aprender palavras e expressões comuns do japonês, de uso prático, com exemplo, tradução, kanji e leitura, e treinar a leitura do kanji sem a romanização. Também quer transformar materiais de estudo, como PDFs de instituições, em atividades no app, usando a assinatura do Claude que já tem.
+A usuária quer aprender palavras e expressões comuns do japonês, de uso prático, com exemplo, tradução, kanji e leitura, e treinar a leitura do kanji sem a romanização. Também quer transformar materiais de estudo, como PDFs de instituições, em atividades no app, usando a assinatura do Claude que já tem.
 
 ## Goals
 
@@ -17,7 +17,7 @@ O usuário quer aprender palavras e expressões comuns do japonês, de uso prát
 
 | Feature | Reason |
 | ------- | ------ |
-| Gerar lições dentro do app com IA (chave de API) | Substituído pelo botão que abre o Claude |
+| Gerar lições dentro do app com IA (chave de API) | Substituído pelo botão que abre o Claude, user: "1-B, confirmo" |
 | Copiar a lista Routledge / Kanshudo | Direitos autorais; o conteúdo vem de fontes abertas |
 | Áudio e pronúncia | O app ainda não toca mídia |
 | Exercício de digitar a leitura | Resposta 2A |
@@ -28,14 +28,14 @@ O usuário quer aprender palavras e expressões comuns do japonês, de uso prát
 
 ## Assumptions & Open Questions
 
-Respostas de 2026-11-11 — e. Detalhes em `context.md`.
+Respostas de 2026-11-11 — user: "1-A 2-A 3_A 3-B ..." e user: "1-B, confirmo". Detalhes em `context.md`.
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --------------------- | -------------- | --------- | ---------- |
 | Conteúdo | Pacote embutido, montado de fontes abertas por frequência de uso | Resposta 1A | y |
 | Formato da lição | ~10 palavras; apresentação, exercício de escolher a tradução, palavras viram cartões | Resposta 2A | y |
 | Leitura | Kanji, kana e romaji; opção esconde o romaji; outra esconde também o kana | Resposta 3A | y |
-| Gerar lição | Botão copia um prompt pronto e abre o Claude; três prompts: PDF, tema, progresso | Ideia do usuário, resposta 1B | y |
+| Gerar lição | Botão copia um prompt pronto e abre o Claude; três prompts: PDF, tema, progresso | Ideia da usuária, resposta 1B | y |
 | Fontes do conteúdo | JMdict (palavras e frequência), KANJIDIC (kanji), Tatoeba (frases), com tela de créditos | Licenças abertas que permitem o uso com atribuição | y |
 | Traduções para o português | Escritas na montagem do pacote, a partir dos significados do JMdict; frases do Tatoeba quando houver tradução em português | O JMdict não tem português | y |
 | Tamanho do primeiro pacote | 300 palavras e expressões, em 30 lições | Começo útil e revisável; mais pacotes depois | y |
@@ -45,12 +45,12 @@ Respostas de 2026-11-11 — e. Detalhes em `context.md`.
 | Onde os cartões ficam | Um deck "Lições de japonês" | Uma revisão diária só para o que veio das lições | y |
 | Abrir o Claude | Link do claude.ai; abre o app do Claude quando o sistema encaminhar | Funciona no Android e no Windows | y |
 | Concorrência | N/A because um único usuário em um aparelho por vez | — | y |
-| Login, permissões, limites de uso | N/A because o app não tem conta; o Claude usa a conta do usuário no app dele | — | y |
+| Login, permissões, limites de uso | N/A because o app não tem conta; o Claude usa a conta da usuária no app dele | — | y |
 | Dependência externa | Só ao tocar em "Gerar lição com Claude"; o resto é offline (AD-002) | — | y |
 | Observabilidade | N/A because app local; erros aparecem na tela | — | y |
-| Leitura no exercício | O exercício mostra escrita, kana e romaji conforme as opções de leitura (READ-01, READ-02), com toque para revelar (READ-03) | Escolha do Lote 3, aprovada em 2026-11-11 | y |
-| Momento da conclusão | A conclusão (EXE-05, SRS-11) é gravada na última resposta; o placar aparece no toque seguinte, em "Continuar" | Escolha do Lote 3, aprovada em 2026-11-11 | y |
-| Leitura na revisão | Na revisão, uma leitura que não é só kana (READ-06) aparece sempre, mesmo com as opções de leitura desligadas | Escolha do Lote 3, aprovada em 2026-11-11 | y |
+| Leitura no exercício | O exercício mostra escrita, kana e romaji conforme as opções de leitura (READ-01, READ-02), com toque para revelar (READ-03) | Escolha do Lote 3, aprovada em 2026-11-11, user: "Aprovo os três" | y |
+| Momento da conclusão | A conclusão (EXE-05, SRS-11) é gravada na última resposta; o placar aparece no toque seguinte, em "Continuar" | Escolha do Lote 3, aprovada em 2026-11-11, user: "Aprovo os três" | y |
+| Leitura na revisão | Na revisão, uma leitura que não é só kana (READ-06) aparece sempre, mesmo com as opções de leitura desligadas | Escolha do Lote 3, aprovada em 2026-11-11, user: "Aprovo os três" | y |
 
 **Open questions:** none - all resolved or logged above.
 
@@ -66,11 +66,11 @@ Respostas de 2026-11-11 — e. Detalhes em `context.md`.
 
 **Acceptance Criteria**:
 
-1. WHEN o usuário abre "Lições" THEN o sistema SHALL mostrar as lições do pacote em ordem, cada uma com título e número de palavras <!-- LES-01 -->
-2. The system SHALL mostrar as lições importadas depois das lições do pacote <!-- LES-02 -->
-3. WHEN uma lição foi concluída THEN o sistema SHALL marcá-la como concluída na lista <!-- LES-03 -->
-4. The system SHALL abrir as lições do pacote sem nenhuma conexão de rede <!-- LES-04 -->
-5. WHEN o usuário rola a lista de lições até o fim THEN o sistema SHALL mostrar a última lição inteira acima do botão "Gerar lição com Claude", também com a barra de navegação do sistema (achado do walk de 2026-11-11) <!-- LES-05 -->
+1. WHEN a usuária abre "Lições" THEN o sistema SHALL mostrar as lições do pacote em ordem, cada uma com título e número de palavras  <!-- LES-01 -->
+2. The system SHALL mostrar as lições importadas depois das lições do pacote  <!-- LES-02 -->
+3. WHEN uma lição foi concluída THEN o sistema SHALL marcá-la como concluída na lista  <!-- LES-03 -->
+4. The system SHALL abrir as lições do pacote sem nenhuma conexão de rede  <!-- LES-04 -->
+5. WHEN a usuária rola a lista de lições até o fim THEN o sistema SHALL mostrar a última lição inteira acima do botão "Gerar lição com Claude", também com a barra de navegação do sistema (achado do walk de 2026-11-11, user: "Botão cobre a última lição")  <!-- LES-05 -->
 
 **Independent Test**: Em modo avião, abrir "Lições" e ver 30 lições em ordem; concluir a primeira e vê-la marcada.
 
@@ -84,10 +84,10 @@ Respostas de 2026-11-11 — e. Detalhes em `context.md`.
 
 **Acceptance Criteria**:
 
-1. WHEN o usuário abre uma lição THEN o sistema SHALL mostrar uma palavra por vez, com a escrita japonesa, o kana, o romaji, a tradução em português, uma frase de exemplo e a tradução da frase <!-- WORD-01 -->
-2. WHEN a palavra não tem kanji THEN o sistema SHALL mostrar o kana como escrita japonesa, sem repetir o kana <!-- WORD-02 -->
-3. WHEN o usuário toca em "Próxima" THEN o sistema SHALL mostrar a palavra seguinte <!-- WORD-03 -->
-4. WHEN a última palavra é mostrada e o usuário toca em "Próxima" THEN o sistema SHALL iniciar o exercício <!-- WORD-04 -->
+1. WHEN a usuária abre uma lição THEN o sistema SHALL mostrar uma palavra por vez, com a escrita japonesa, o kana, o romaji, a tradução em português, uma frase de exemplo e a tradução da frase  <!-- WORD-01 -->
+2. WHEN a palavra não tem kanji THEN o sistema SHALL mostrar o kana como escrita japonesa, sem repetir o kana  <!-- WORD-02 -->
+3. WHEN a usuária toca em "Próxima" THEN o sistema SHALL mostrar a palavra seguinte  <!-- WORD-03 -->
+4. WHEN a última palavra é mostrada e a usuária toca em "Próxima" THEN o sistema SHALL iniciar o exercício  <!-- WORD-04 -->
 
 **Independent Test**: Abrir a lição 1 e ver, por exemplo, "今日", "きょう", "kyou", "hoje", uma frase e a tradução dela.
 
@@ -101,12 +101,12 @@ Respostas de 2026-11-11 — e. Detalhes em `context.md`.
 
 **Acceptance Criteria**:
 
-1. WHEN o usuário desliga "Mostrar romaji" THEN o sistema SHALL esconder o romaji nas lições e na revisão <!-- READ-01 -->
-2. WHEN o usuário desliga "Mostrar kana" THEN o sistema SHALL esconder o kana e o romaji nas lições e na revisão <!-- READ-02 -->
-3. WHILE uma leitura está escondida o sistema SHALL mostrá-la quando o usuário toca na palavra <!-- READ-03 -->
-4. WHEN o usuário fecha e reabre o app THEN o sistema SHALL manter essas escolhas <!-- READ-04 -->
-5. The system SHALL calcular o romaji a partir do kana no estilo de digitação, como "toukyou" para とうきょう e "kitte" para きって; ん antes de vogal, de や行 ou de な行 vira "n'", como "kon'nichiha" para こんにちは e "don'na" para どんな, e antes de outra consoante vira "n", como "sanpo" para さんぽ (decisão de 2026-11-11) <!-- READ-05 -->
-6. WHEN um cartão tem a leitura só em kana THEN o sistema SHALL mostrar também o romaji na revisão, seguindo "Mostrar romaji" <!-- READ-06 -->
+1. WHEN a usuária desliga "Mostrar romaji" THEN o sistema SHALL esconder o romaji nas lições e na revisão  <!-- READ-01 -->
+2. WHEN a usuária desliga "Mostrar kana" THEN o sistema SHALL esconder o kana e o romaji nas lições e na revisão  <!-- READ-02 -->
+3. WHILE uma leitura está escondida o sistema SHALL mostrá-la quando a usuária toca na palavra  <!-- READ-03 -->
+4. WHEN a usuária fecha e reabre o app THEN o sistema SHALL manter essas escolhas  <!-- READ-04 -->
+5. The system SHALL calcular o romaji a partir do kana no estilo de digitação, como "toukyou" para とうきょう e "kitte" para きって; ん antes de vogal, de や行 ou de な行 vira "n'", como "kon'nichiha" para こんにちは e "don'na" para どんな, e antes de outra consoante vira "n", como "sanpo" para さんぽ (decisão de 2026-11-11, user: "kon'nichiha (Recomendado)")  <!-- READ-05 -->
+6. WHEN um cartão tem a leitura só em kana THEN o sistema SHALL mostrar também o romaji na revisão, seguindo "Mostrar romaji"  <!-- READ-06 -->
 
 **Independent Test**: Desligar "Mostrar romaji": a lição mostra só kanji e kana; tocar na palavra mostra o romaji; reabrir o app mantém a escolha.
 
@@ -120,12 +120,12 @@ Respostas de 2026-11-11 — e. Detalhes em `context.md`.
 
 **Acceptance Criteria**:
 
-1. WHEN o exercício começa THEN o sistema SHALL perguntar cada palavra da lição uma vez, em ordem aleatória, com 4 opções de tradução <!-- EXE-01 -->
-2. The system SHALL tirar as 3 opções erradas das traduções de outras palavras da mesma lição, sem repetir opção <!-- EXE-02 -->
-3. WHEN o usuário escolhe a opção certa THEN o sistema SHALL marcar a opção como certa e mostrar a próxima palavra quando o usuário toca em "Continuar"; antes do toque a palavra e a marca ficam na tela (decisão de 2026-11-11) <!-- EXE-03 -->
-4. WHEN o usuário escolhe uma opção errada THEN o sistema SHALL marcar a escolhida como errada, mostrar a certa e mostrar a próxima palavra quando o usuário toca em "Continuar"; antes do toque a palavra e a marca ficam na tela (decisão de 2026-11-11) <!-- EXE-04 -->
-5. WHEN a última palavra é respondida THEN o sistema SHALL mostrar "Acertos: N, Erros: M" e marcar a lição como concluída <!-- EXE-05 -->
-6. IF a lição tem menos de 4 palavras THEN o sistema SHALL mostrar todas as traduções da lição como opções <!-- EXE-06 -->
+1. WHEN o exercício começa THEN o sistema SHALL perguntar cada palavra da lição uma vez, em ordem aleatória, com 4 opções de tradução  <!-- EXE-01 -->
+2. The system SHALL tirar as 3 opções erradas das traduções de outras palavras da mesma lição, sem repetir opção  <!-- EXE-02 -->
+3. WHEN a usuária escolhe a opção certa THEN o sistema SHALL marcar a opção como certa e mostrar a próxima palavra quando a usuária toca em "Continuar"; antes do toque a palavra e a marca ficam na tela (decisão de 2026-11-11, user: "Botão Continuar (Recomendado)")  <!-- EXE-03 -->
+4. WHEN a usuária escolhe uma opção errada THEN o sistema SHALL marcar a escolhida como errada, mostrar a certa e mostrar a próxima palavra quando a usuária toca em "Continuar"; antes do toque a palavra e a marca ficam na tela (decisão de 2026-11-11, user: "Botão Continuar (Recomendado)")  <!-- EXE-04 -->
+5. WHEN a última palavra é respondida THEN o sistema SHALL mostrar "Acertos: N, Erros: M" e marcar a lição como concluída  <!-- EXE-05 -->
+6. IF a lição tem menos de 4 palavras THEN o sistema SHALL mostrar todas as traduções da lição como opções  <!-- EXE-06 -->
 
 **Independent Test**: Fazer o exercício da lição 1, errar uma, e terminar com "Acertos: 9, Erros: 1".
 
@@ -139,11 +139,11 @@ Respostas de 2026-11-11 — e. Detalhes em `context.md`.
 
 **Acceptance Criteria**:
 
-1. WHEN a lição é concluída THEN o sistema SHALL criar no deck "Lições de japonês" um cartão por palavra, com a escrita japonesa na frente, a tradução no verso e o kana na leitura <!-- SRS-11 -->
-2. WHEN a lição é concluída THEN o sistema SHALL gravar a resposta do exercício de cada palavra como revisão, acerto como "Bom" e erro como "Errei" <!-- SRS-12 -->
-3. IF o deck "Lições de japonês" não existe THEN o sistema SHALL criá-lo com idioma Japonês <!-- SRS-13 -->
-4. IF a palavra já tem cartão nesse deck THEN o sistema SHALL não criar outro cartão e SHALL gravar a revisão no cartão existente <!-- SRS-14 -->
-5. WHEN o usuário sai da lição antes do fim do exercício THEN o sistema SHALL não criar cartões e não marcar a lição como concluída <!-- SRS-15 -->
+1. WHEN a lição é concluída THEN o sistema SHALL criar no deck "Lições de japonês" um cartão por palavra, com a escrita japonesa na frente, a tradução no verso e o kana na leitura  <!-- SRS-11 -->
+2. WHEN a lição é concluída THEN o sistema SHALL gravar a resposta do exercício de cada palavra como revisão, acerto como "Bom" e erro como "Errei"  <!-- SRS-12 -->
+3. IF o deck "Lições de japonês" não existe THEN o sistema SHALL criá-lo com idioma Japonês  <!-- SRS-13 -->
+4. IF a palavra já tem cartão nesse deck THEN o sistema SHALL não criar outro cartão e SHALL gravar a revisão no cartão existente  <!-- SRS-14 -->
+5. WHEN a usuária sai da lição antes do fim do exercício THEN o sistema SHALL não criar cartões e não marcar a lição como concluída  <!-- SRS-15 -->
 
 **Independent Test**: Concluir a lição 1 e ver o deck "Lições de japonês" com 10 cartões e a agenda de cada um conforme a resposta.
 
@@ -153,16 +153,16 @@ Respostas de 2026-11-11 — e. Detalhes em `context.md`.
 
 **User Story**: Como estudante, quero criar lições a partir de um PDF, de um tema ou do meu progresso, usando o Claude, para estudar o que eu preciso.
 
-**Why P1**: Ideia do usuário, resposta 1B.
+**Why P1**: Ideia da usuária, resposta 1B.
 
 **Acceptance Criteria**:
 
-1. WHEN o usuário toca em "Gerar lição com Claude" THEN o sistema SHALL oferecer "A partir de um PDF", "Sobre um tema" e "A partir do meu progresso" <!-- GEN-01 -->
-2. WHEN o usuário escolhe uma opção THEN o sistema SHALL copiar o prompt dessa opção para a área de transferência e abrir o Claude <!-- GEN-02 -->
-3. The system SHALL incluir em cada prompt as regras da lição e o formato exato do arquivo de lição, pedindo que o Claude entregue um arquivo para baixar <!-- GEN-03 -->
-4. WHEN o prompt é copiado THEN o sistema SHALL mostrar "Prompt copiado. Cole no Claude e anexe o seu material." <!-- GEN-04 -->
-5. IF o Claude não pode ser aberto THEN o sistema SHALL manter o prompt copiado e mostrar "Não foi possível abrir o Claude. O prompt está copiado." <!-- GEN-05 -->
-6. WHEN o usuário escolhe "A partir do meu progresso" THEN o sistema SHALL pedir no prompt que o Claude priorize as palavras com mais erros no arquivo exportado que o usuário anexar <!-- GEN-06 -->
+1. WHEN a usuária toca em "Gerar lição com Claude" THEN o sistema SHALL oferecer "A partir de um PDF", "Sobre um tema" e "A partir do meu progresso"  <!-- GEN-01 -->
+2. WHEN a usuária escolhe uma opção THEN o sistema SHALL copiar o prompt dessa opção para a área de transferência e abrir o Claude  <!-- GEN-02 -->
+3. The system SHALL incluir em cada prompt as regras da lição e o formato exato do arquivo de lição, pedindo que o Claude entregue um arquivo para baixar  <!-- GEN-03 -->
+4. WHEN o prompt é copiado THEN o sistema SHALL mostrar "Prompt copiado. Cole no Claude e anexe o seu material."  <!-- GEN-04 -->
+5. IF o Claude não pode ser aberto THEN o sistema SHALL manter o prompt copiado e mostrar "Não foi possível abrir o Claude. O prompt está copiado."  <!-- GEN-05 -->
+6. WHEN a usuária escolhe "A partir do meu progresso" THEN o sistema SHALL pedir no prompt que o Claude priorize as palavras com mais erros no arquivo exportado que a usuária anexar  <!-- GEN-06 -->
 
 **Independent Test**: Tocar em "Gerar lição com Claude" → "Sobre um tema": o prompt está na área de transferência e o Claude abre.
 
@@ -176,11 +176,11 @@ Respostas de 2026-11-11 — e. Detalhes em `context.md`.
 
 **Acceptance Criteria**:
 
-1. WHEN o usuário importa um arquivo de lição válido em "Importar" THEN o sistema SHALL adicionar a lição ao fim da lista de lições <!-- LFILE-01 -->
-2. IF o arquivo de lição está fora do formato THEN o sistema SHALL recusar, mostrar "Arquivo inválido: <motivo>" e não alterar nenhum dado <!-- LFILE-02 -->
-3. IF uma palavra do arquivo não tem escrita japonesa, kana ou tradução THEN o sistema SHALL recusar o arquivo inteiro e dizer o número da palavra <!-- LFILE-03 -->
-4. IF já existe uma lição com o mesmo título THEN o sistema SHALL usar as regras EXP-04 e EXP-05 de "(cópia)" <!-- LFILE-04 -->
-5. WHEN o usuário importa um arquivo de deck (`.json` de deck ou `.apkg`) THEN o sistema SHALL importar como antes <!-- LFILE-05 -->
+1. WHEN a usuária importa um arquivo de lição válido em "Importar" THEN o sistema SHALL adicionar a lição ao fim da lista de lições  <!-- LFILE-01 -->
+2. IF o arquivo de lição está fora do formato THEN o sistema SHALL recusar, mostrar "Arquivo inválido: <motivo>" e não alterar nenhum dado  <!-- LFILE-02 -->
+3. IF uma palavra do arquivo não tem escrita japonesa, kana ou tradução THEN o sistema SHALL recusar o arquivo inteiro e dizer o número da palavra  <!-- LFILE-03 -->
+4. IF já existe uma lição com o mesmo título THEN o sistema SHALL usar as regras EXP-04 e EXP-05 de "(cópia)"  <!-- LFILE-04 -->
+5. WHEN a usuária importa um arquivo de deck (`.json` de deck ou `.apkg`) THEN o sistema SHALL importar como antes  <!-- LFILE-05 -->
 
 **Independent Test**: Importar um arquivo de lição com 10 palavras e vê-lo no fim da lista; importar um com uma palavra sem tradução e ver a recusa.
 
@@ -188,13 +188,13 @@ Respostas de 2026-11-11 — e. Detalhes em `context.md`.
 
 ### P2: Créditos das fontes
 
-**User Story**: Como usuário, quero saber de onde vem o conteúdo, para respeitar as licenças.
+**User Story**: Como usuária, quero saber de onde vem o conteúdo, para respeitar as licenças.
 
 **Why P2**: As licenças pedem atribuição.
 
 **Acceptance Criteria**:
 
-1. WHEN o usuário abre "Créditos" nas configurações THEN o sistema SHALL mostrar o nome, a licença e o site de cada fonte do pacote <!-- CRED-01 -->
+1. WHEN a usuária abre "Créditos" nas configurações THEN o sistema SHALL mostrar o nome, a licença e o site de cada fonte do pacote  <!-- CRED-01 -->
 
 ---
 
@@ -255,7 +255,7 @@ Regras que continuam valendo: todo texto novo em português e inglês (AD-005), 
 
 ## Sources
 
-- Pedido e respostas do usuário em 2026-11-11, registrados em `context.md`
+- Pedido e respostas da usuária em 2026-11-11, registrados em `context.md`
 - Spec 002 (agenda, AD-008) e spec 006 (Importar)
 - JMdict, KANJIDIC (EDRDG) e Tatoeba, como fontes de conteúdo; licenças conferidas no Design
 

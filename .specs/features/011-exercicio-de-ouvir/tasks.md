@@ -10,7 +10,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Design**: `.specs/features/011-exercicio-de-ouvir/design.md`
 **Status**: In Progress
-**Approved**: 2026-11-23 -
+**Approved**: 2026-11-23 - user: "execute e faça o update no github"
 **Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build windows --debug; flutter build apk --debug`
 **Run unit**: `flutter test -r github`
 
@@ -123,7 +123,7 @@ T11 → T12 → T13 → T14
 
 ### T04: Resposta, avanço e resultado
 
-**What**: `answer(option)` → `ListeningAnswer(correct, chosen, correctOption, grade)`, `null` se já respondida; `next` só depois de responder; `correctCount`, `wrongCards`.
+**What**: `answer(option)` → `ListeningAnswer(correct, chosen, correctOption, grade)`, `null` se já respondida; `next()` só depois de responder; `correctCount`, `wrongCards`.
 **Where**: `lib/domain/speech/listening_round.dart`
 **Depends on**: T03
 **Reuses**: `Grade` de `lib/data/database.dart`
@@ -131,7 +131,7 @@ T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [x] Testes: certo na data → `Grade.good`; errado na data → `Grade.again`; fora da data → `grade` nulo; segunda resposta → `null` e não muda a contagem; `next` sem resposta não avança; contagem e lista de erradas no fim
+- [x] Testes: certo na data → `Grade.good`; errado na data → `Grade.again`; fora da data → `grade` nulo; segunda resposta → `null` e não muda a contagem; `next()` sem resposta não avança; contagem e lista de erradas no fim
 - [x] Gate check passes: `flutter test -r github`
 
 **Tests**: unit
@@ -232,7 +232,7 @@ T11 → T12 → T13 → T14
 
 ### T10: Lançador da rodada
 
-**What**: `startListening(context, deck, .)`: avisos EDGE-01 e EDGE-03, monta a rodada com `speakableCards` e `dueCardIds`, fala a 1ª palavra; sem voz japonesa mostra o aviso e não abre; senão abre a `ListeningPage`.
+**What**: `startListening(context, deck, ...)`: avisos EDGE-01 e EDGE-03, monta a rodada com `speakableCards` e `dueCardIds`, fala a 1ª palavra; sem voz japonesa mostra o aviso e não abre; senão abre a `ListeningPage`.
 **Where**: `lib/ui/deck_actions.dart`
 **Depends on**: T09
 **Reuses**: `startSpeaking`
@@ -276,7 +276,7 @@ T11 → T12 → T13 → T14
 
 **Done when**:
 
-- [x] Testes: dois decks `ja` → diálogo de escolha e a rodada do escolhido; um deck → abre direto; nenhum → aviso; testes LOBBY-23.25 da fala seguem verdes
+- [x] Testes: dois decks `ja` → diálogo de escolha e a rodada do escolhido; um deck → abre direto; nenhum → aviso; testes LOBBY-23..25 da fala seguem verdes
 - [x] Gate check passes: `flutter test -r github`
 
 **Tests**: widget
@@ -408,12 +408,20 @@ Proof: run unit | ✅ EDGE-05 menos de 10 usa todos
 
 ---
 
+## Handoff
+
+**Settled mid-build:** none
+**Dispatched:** lote 1 (Fase 1, T01-T05) em b158362, returned (dbc6aac); lote 2 (Fase 2, T06-T10) em dbc6aac, returned (f34c448; parou por 529 e foi retomado na T10); lote 3 (Fase 3, T11-T14) em f34c448, returned (2080f06; parou por erro do classificador e foi retomado); Verifier em 4d70a93, returned FAIL 4 findings (271acef); correções F1-F4 em 271acef
+**Walked:** none
+
+---
+
 ## Phase Execution Map
 
 ```
 Phase 1 → Phase 2 → Phase 3
 
-Phase 1: T01 → T02 → T03 → T04 → T05
-Phase 2: T06 → T07 → T08 → T09 → T10
-Phase 3: T11 → T12 → T13 → T14
+Phase 1:  T01 → T02 → T03 → T04 → T05
+Phase 2:  T06 → T07 → T08 → T09 → T10
+Phase 3:  T11 → T12 → T13 → T14
 ```

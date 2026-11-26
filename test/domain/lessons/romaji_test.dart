@@ -13,7 +13,7 @@ void main() {
     expect(Romaji.fromKana('ちょっと'), 'chotto');
     expect(Romaji.fromKana('しゃしん'), 'shashin');
     expect(Romaji.fromKana('つくえ'), 'tsukue');
-    // ん antes de な行 leva apóstrofo, como se digita (decisão do usuário,
+    // ん antes de な行 leva apóstrofo, como se digita (decisão da usuária,
     // "kon'nichiha (Recomendado)"); antes de outra consoante fica "n".
     expect(Romaji.fromKana('こんにちは'), "kon'nichiha");
     expect(Romaji.fromKana('どんな'), "don'na");

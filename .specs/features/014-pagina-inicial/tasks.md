@@ -10,8 +10,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 **Design**: `.specs/features/014-pagina-inicial/design.md`
 **Status**: Approved
-**Approved**: 2026-11-18 -
-**Settled at approval**: execução com sub-agentes por fase; T19 tema laranja vale para o app inteiro
+**Approved**: 2026-11-18 - user: "Aprova e executa (Recomendado)"
+**Settled at approval**: execução com sub-agentes por fase; T19 tema laranja vale para o app inteiro, user: "App inteiro (Recomendado)"
 **Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build windows --debug; flutter build apk --debug`
 **Run unit**: `flutter test -r github`
 
@@ -71,7 +71,7 @@ T11 → T12 → T13 → T14 → T15
 T16 → T17 → T18 → T19 → T20
 ```
 
-### Phase 5: Retorno do usuário (2026-11-22)
+### Phase 5: Retorno da usuária (2026-11-22)
 
 ```
 T21 → T22
@@ -102,7 +102,7 @@ T21 → T22
 
 ### T02: Progresso do dia
 
-**What**: `DailyProgress.reviewedToday` conta os cartões distintos com revisão registrada no dia local, em todos os decks, e `fraction(reviewed, due)` devolve revisados ÷ (revisados + para hoje), 0 quando os dois são 0.
+**What**: `DailyProgress.reviewedToday()` conta os cartões distintos com revisão registrada no dia local, em todos os decks, e `fraction(reviewed, due)` devolve revisados ÷ (revisados + para hoje), 0 quando os dois são 0.
 **Where**: `lib/domain/daily_progress.dart`
 **Depends on**: T01
 **Reuses**: Tabela de revisões e a noção de dia local de `DailyQueueService`
@@ -508,7 +508,7 @@ T11 → T12 → T13 → T14 → T15
 T16 → T17 → T18 → T19 → T20
 ```
 
-### Phase 5: Retorno do usuário (2026-11-22)
+### Phase 5: Retorno da usuária (2026-11-22)
 
 ```
 T21 → T22
@@ -539,7 +539,7 @@ T21 → T22
 
 ### T02: Progresso do dia
 
-**What**: `DailyProgress.reviewedToday` conta os cartões distintos com revisão registrada no dia local, em todos os decks, e `fraction(reviewed, due)` devolve revisados ÷ (revisados + para hoje), 0 quando os dois são 0.
+**What**: `DailyProgress.reviewedToday()` conta os cartões distintos com revisão registrada no dia local, em todos os decks, e `fraction(reviewed, due)` devolve revisados ÷ (revisados + para hoje), 0 quando os dois são 0.
 **Where**: `lib/domain/daily_progress.dart`
 **Depends on**: T01
 **Reuses**: Tabela de revisões e a noção de dia local de `DailyQueueService`
@@ -1090,14 +1090,22 @@ Proof: run unit | ✅ LOBBY-54 Windows mostra Ver todos com poucos decks
 
 ---
 
+## Handoff
+
+**Settled mid-build:** 2026-11-22: visual das 4 telas aceito como está, com as divergências restantes da rodada 2 (livro de Lições, cartões de Meus decks perto da barra inferior, fonte), user: "Aceito o visual como está"; Kanji do dia com rótulos e ficha, user: "essa parte de Kanji do dia ta meio confusa... Tem alguma forma de deixar ela mais facil de entender ? Usar esse kanji em alguma frase, ou ter uma explicação melhor?" / "Rótulos + abrir a ficha (Recomendado)" (T21); "Ver todos" no Windows, user: "Corrigir (Recomendado)" (T22). LOBBY-49 sem treino livre (user: "Só revisões da agenda (Recomendado)", spec ad55781). Decisões do agente com autorização da usuária (user: "pode tomar a decicao q vc precisar"): data do cabeçalho segue a captura ("Quarta, 18 de novembro" em pt, sem "-feira"; "Wednesday, November 18" em en); boas-vindas "Boas-vindas! Por onde você quer começar?" / "Welcome! Where would you like to start?".
+**Dispatched:** lote 1 (Phase 1, T01-T05) a partir de 69aafe4 - returned (36b9d64); lote 2 (Phase 2, T06-T10) a partir de 36b9d64 - returned (d75334f); lote 3 (Phase 3, T11-T15 + filtro LOBBY-49) a partir de ad55781 - returned (b63b1b7); lote 4 (Phase 4, T16-T20 sem as capturas, que ficam para o walk do orquestrador) a partir de b63b1b7; Verifier e screens sub-agent em 8e01e0d (2026-11-20) - returned (cbb5a60, e8cbc28); screens sub-agent round 2 em aceb803; 2026-11-22 a pedido da usuária (user: "pode passar e publicar"): Verifier dos checks C52-C54 e screens sub-agent sobre as 4 fotos de eb7747e
+**Walked:** 2026-11-20, build release em f32f9ff. Windows (`flutter build windows --release`, janela com área cliente 1280×800 via `capwin.ps1`: FindWindow pela classe FLUTTER_RUNNER_WIN32_WINDOW, SetWindowPos e CopyFromScreen; tema pela pref `flutter.interface_theme` em `%APPDATA%/dev.shieda/diving_down/shared_preferences.json`): abre no Início com barra lateral (Início, Decks, Kana, Lições, engrenagem embaixo), Hoje 33 cartões com Revisar e resumo por deck, 4 atividades em linha, Meus decks em lista com "N para hoje", Kanji do dia 首 com ouvir, on/kun e exemplo 首相; claro e escuro gravados. Android (emulador Medium_Phone_API_37.0, `wm size 1170x2532` + `wm density 480` = 390×844 dp, APK release instalado por cima dos dados existentes): abre no Início com barra inferior de 4 abas, engrenagem no topo, Kanji do dia, Hoje 182 cartões com Revisar, atividades 2×2, Meus decks em cartões lado a lado com Ver todos; escuro gravado na abertura, claro depois de Configurações → Tema → Claro e voltar; tema escuro restaurado nos dois. Estado Continuar não aparece nos dados atuais (nenhuma lição iniciada e não concluída): para vê-lo, abrir uma lição em Lições, responder uma questão e voltar ao Início. Regravado em 2026-11-22 em c23ec7c depois da 007 (aba e atalho Escrever). Regravado de novo em 2026-11-22 em 511ff5f (build release, mesmo método; no Windows a cópia de tela de `capwin.ps1`, `*.screen.png`), depois da T21 e da T22: o cartão do Kanji do dia (通 nesse dia) mostra "Significado" com o significado, "Leitura" com on ツウ (tsuu)・ツ (tsu) e kun とおる (tooru)・とおり (toori)・とおす (toosu)…, e "Palavra de exemplo" na linha divisória com 通り (とおり, toori) · rua; avenida e a seta da ficha; tocar no cartão abre a ficha do kanji (leituras, significado, Ordem dos traços). No Windows "Ver todos" aparece ao lado de Meus decks com 3 decks e abre a aba Decks. Android: escuro de verdade na abertura (pref Escuro, fundo marrom quase preto), Configurações → Tema → Escuro e voltar para o escuro, Configurações → Claro e voltar para o claro; restaurado Escuro, `wm size reset`/`wm density reset`, emulador e adb fechados; prefs do Windows restauradas (tema escuro).
+
+---
+
 ## Phase Execution Map
 
 ```
 Phase 1 → Phase 2 → Phase 3 → Phase 4 → Phase 5
 
-Phase 1: T01 → T02 → T03 → T04 → T05
-Phase 2: T06 → T07 → T08 → T09 → T10
-Phase 3: T11 → T12 → T13 → T14 → T15
-Phase 4: T16 → T17 → T18 → T19 → T20
-Phase 5: T21 → T22
+Phase 1:  T01 → T02 → T03 → T04 → T05
+Phase 2:  T06 → T07 → T08 → T09 → T10
+Phase 3:  T11 → T12 → T13 → T14 → T15
+Phase 4:  T16 → T17 → T18 → T19 → T20
+Phase 5:  T21 → T22
 ```
