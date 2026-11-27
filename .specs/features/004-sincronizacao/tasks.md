@@ -343,9 +343,9 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Um teste por critério com banco em memória e falsos; `two_devices_test.dart` roda os Independent Tests das histórias com dois bancos e um `FakeCloudFile`
-- [ ] Teste confere que `SyncState` não guarda token nem trecho do arquivo depois de cada erro
-- [ ] Gate full passa
+- [x] Um teste por critério com banco em memória e falsos; `two_devices_test.dart` roda os Independent Tests das histórias com dois bancos e um `FakeCloudFile`
+- [x] Teste confere que `SyncState` não guarda token nem trecho do arquivo depois de cada erro
+- [x] Gate full passa
 
 **Tests**: integration
 **Gate**: full
