@@ -43,7 +43,8 @@ Nenhuma - aberto a abordagens padrão.
 
 ## Deferred Ideas
 
-- Google Drive como segunda nuvem (feature futura).
+- ~~Google Drive como segunda nuvem~~ entrou na revisão de 2026-11-27.
+- OneDrive como opção visível: quando o usuário fizer o registro no Azure.
 
 ---
 
@@ -56,3 +57,12 @@ Nenhuma - aberto a abordagens padrão.
 ## Pedido vindo da 007 (2026-11-22)
 
 - A sincronização precisa levar também o histórico da escrita (kanji, contagens, datas) e a lista de Frases da 007.
+
+## Revisão (2026-11-27): duas nuvens, Linux e dados novos
+
+- Pedido: sync com as duas nuvens.
+- Duas nuvens, uma por vez: cada aparelho escolhe Google Drive ou OneDrive em Configurações; aparelhos na mesma nuvem sincronizam entre si.
+ Só Google Drive entra agora; o código fica pronto para o OneDrive, mas a opção da Microsoft só aparece quando houver o registro.
+- Dados: todo o estudo - decks, cartões, revisões, lições importadas e concluídas, histórico da escrita e Frases (007), dias estudados e sequência (012), quiz de kana (008), lição do Continuar (014); Configurações e lembrete ficam em cada aparelho.
+- Aparelhos: Android, Windows e Linux.
+- Isso substitui "Só OneDrive" (2026-11-12) e tira o Google Drive de Deferred Ideas; o OneDrive passa a Deferred Ideas até o registro no Azure.
