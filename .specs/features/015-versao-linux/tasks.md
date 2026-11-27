@@ -98,8 +98,8 @@ T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Testes para android, windows e linux em cada função
-- [ ] Gate quick passa
+- [x] Testes para android, windows e linux em cada função
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
