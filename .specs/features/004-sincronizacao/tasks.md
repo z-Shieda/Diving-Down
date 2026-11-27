@@ -380,8 +380,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] `MockClient`: URLs e campos exatos do design; 401, 403 `storageQuotaExceeded`, 403 de limite, 429, 5xx, sem rede; download para acima de 50 MB
-- [ ] Gate quick passa
+- [x] `MockClient`: URLs e campos exatos do design; 401, 403 `storageQuotaExceeded`, 403 de limite, 429, 5xx, sem rede; download para acima de 50 MB
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
