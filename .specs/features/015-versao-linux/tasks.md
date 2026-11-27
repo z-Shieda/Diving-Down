@@ -222,7 +222,7 @@ T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Teste unit: `hear` devolve `unavailable`, `onlineOnly` falso
+- [x] Teste unit: `hear` devolve `unavailable`, `onlineOnly` falso
 
 **Tests**: unit
 **Gate**: quick
