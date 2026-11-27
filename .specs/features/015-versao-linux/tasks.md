@@ -203,8 +203,9 @@ T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Testes com runner falso, um por critério LNX-10.17, LNX-40, LNX-41
-- [ ] Gate quick passa
+- [x] Testes com runner falso, um por critério LNX-10.17, LNX-40, LNX-41
+- [x] Gate quick passa
+- [x] SPEC_DEVIATION (LNX-40): a troca de leitura em branco pela frente já fica acima do speaker, em `SpeechText.forCard`; o `JTalkSpeaker` só garante que o `open_jtalk` nunca recebe texto em branco (não chama nada e devolve `spoken`, como o flutter_tts). O teste do C24 prova as duas partes
 
 **Tests**: unit
 **Gate**: quick
