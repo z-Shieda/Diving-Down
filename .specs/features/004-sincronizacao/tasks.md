@@ -89,9 +89,9 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] `flutter pub get` resolve sem conflito
-- [ ] Gate build passa (inclui `flutter build linux --debug` com `libsecret-1-dev`); 906 testes continuam verdes
-- [ ] Anotar no `## Handoff` que o build do Windows (ATL do C++) e do APK ficam para o PC com Windows
+- [x] `flutter pub get` resolve sem conflito
+- [x] Gate build passa (inclui `flutter build linux --debug` com `libsecret-1-dev`); 906 testes continuam verdes
+- [x] Anotar no `## Handoff` que o build do Windows (ATL do C++) e do APK ficam para o PC com Windows
 
 **Tests**: none
 **Gate**: build
