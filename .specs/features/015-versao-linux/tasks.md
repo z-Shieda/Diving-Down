@@ -291,7 +291,7 @@ T11 → T12 → T13
 
 **Done when**:
 
-- [ ] `bash tool/linux/package.sh` gera o `.tar.gz` com `diving_down-linux-x64/bundle/diving_down` e `diving_down-linux-x64/instalar.sh`
+- [x] `bash tool/linux/package.sh` gera o `.tar.gz` com `diving_down-linux-x64/bundle/diving_down` e `diving_down-linux-x64/instalar.sh`
 
 **Tests**: none
 **Gate**: build
