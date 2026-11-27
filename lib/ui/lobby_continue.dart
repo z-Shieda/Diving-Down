@@ -60,7 +60,7 @@ class _LobbyContinueState extends State<LobbyContinue> {
   }
 
   Future<void> _load() async {
-    final key = widget.lastLesson.key;
+    final key = await widget.lastLesson.key();
     final entry = key == null ? null : continueEntry(key, await LessonRepository(widget.db, await _pack).list());
     if (mounted && entry?.key != _entry?.key) setState(() => _entry = entry);
   }

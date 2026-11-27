@@ -60,7 +60,7 @@ Future<void> pumpApp(
     theme: ThemeController(prefs),
     reading: ReadingSettings(prefs),
     writing: WritingSettings(prefs),
-    lastLesson: LastLessonStore(prefs),
+    lastLesson: LastLessonStore(db, prefs),
     reminder: ReminderSettings(prefs),
     notifier: notifier ?? FakeNotifier(),
     loadWriting: loadWriting ?? FakeWritingKit().load,

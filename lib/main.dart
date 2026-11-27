@@ -12,7 +12,8 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
   final locale = LocaleController(prefs, PlatformDispatcher.instance.locale);
-  runApp(DivingDownApp(db: AppDatabase(), locale: locale, theme: ThemeController(prefs),
-      reading: ReadingSettings(prefs), writing: WritingSettings(prefs), lastLesson: LastLessonStore(prefs),
+  final db = AppDatabase();
+  runApp(DivingDownApp(db: db, locale: locale, theme: ThemeController(prefs),
+      reading: ReadingSettings(prefs), writing: WritingSettings(prefs), lastLesson: LastLessonStore(db, prefs),
       reminder: ReminderSettings(prefs)));
 }

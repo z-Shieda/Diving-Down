@@ -35,7 +35,7 @@ Future<DivingDownApp> defaultApp(AppDatabase db) async {
     theme: ThemeController(prefs),
     reading: ReadingSettings(prefs),
     writing: WritingSettings(prefs),
-    lastLesson: LastLessonStore(prefs),
+    lastLesson: LastLessonStore(db, prefs),
     reminder: ReminderSettings(prefs),
     notifier: FakeNotifier(),
   );

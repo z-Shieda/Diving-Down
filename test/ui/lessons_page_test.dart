@@ -136,16 +136,17 @@ void main() {
   });
 
   testWidgets('LOBBY-31 entrar na lição grava a última aberta', (tester) async {
-    await pumpApp(tester, openDb(), loadLessonPack: loadTestPack);
+    final db = openDb();
+    await pumpApp(tester, db, loadLessonPack: loadTestPack);
     await openLessons(tester);
     final prefs = await SharedPreferences.getInstance();
-    expect(LastLessonStore(prefs).key, isNull);
+    expect(await LastLessonStore(db, prefs).key(), isNull);
 
     // Entrar na lição 2 a grava.
     await tester.tap(find.text('Lição 2 - Números'));
     await tester.pumpAndSettle();
     expect(find.byType(LessonPage), findsOneWidget);
-    expect(LastLessonStore(prefs).key, 'pack:2');
+    expect(await LastLessonStore(db, prefs).key(), 'pack:2');
 
     // Sair sem terminar e entrar na lição 3 substitui a anterior.
     await tester.tap(find.byType(BackButton));
@@ -153,7 +154,7 @@ void main() {
     await tester.tap(find.text('Lição 3 - Tempo'));
     await tester.pumpAndSettle();
     expect(find.descendant(of: find.byType(AppBar), matching: find.text('Lição 3 - Tempo')), findsOneWidget);
-    expect(LastLessonStore(prefs).key, 'pack:3');
+    expect(await LastLessonStore(db, prefs).key(), 'pack:3');
   });
 
   testWidgets('LES-01 tela de lições cabe em 360 px no tema escuro', (tester) async {

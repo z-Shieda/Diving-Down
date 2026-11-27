@@ -143,7 +143,7 @@ void main() {
           reading: ReadingSettings(prefs),
           onSelectTab: (_) {},
           onOpenSettings: () {},
-          lastLesson: LastLessonStore(prefs),
+          lastLesson: LastLessonStore(db, prefs),
         ),
       ));
 

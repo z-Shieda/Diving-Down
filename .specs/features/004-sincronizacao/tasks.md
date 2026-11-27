@@ -181,8 +181,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Testes do Continuar da 014 continuam verdes; teste novo confere `lastLessonAt` ao abrir lição
-- [ ] Gate full passa
+- [x] Testes do Continuar da 014 continuam verdes; teste novo confere `lastLessonAt` ao abrir lição
+- [x] Gate full passa
 
 **Tests**: integration
 **Gate**: full
