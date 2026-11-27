@@ -362,8 +362,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Três pedidos durante uma execução → exatamente duas, nunca sobrepostas; desconectar mantém dados
-- [ ] Gate build passa (fim da fase 3)
+- [x] Três pedidos durante uma execução → exatamente duas, nunca sobrepostas; desconectar mantém dados
+- [x] Gate build passa (fim da fase 3)
 
 **Tests**: integration
 **Gate**: build
