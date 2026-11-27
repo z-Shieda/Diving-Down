@@ -274,7 +274,7 @@ T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Teste roda o script com `HOME` temporário e confere `Name=Diving Down`, `Exec=` e `Icon=` com o caminho da pasta
+- [x] Teste roda o script com `HOME` temporário e confere `Name=Diving Down`, `Exec=` e `Icon=` com o caminho da pasta (o teste usa `skip:` só fora de Linux/macOS: no Windows não há bash garantido)
 
 **Tests**: integration
 **Gate**: full
