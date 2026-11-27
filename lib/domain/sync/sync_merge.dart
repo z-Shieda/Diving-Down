@@ -97,8 +97,9 @@ class SyncMerge {
     required bool firstSync,
   }) {
     final r = remote ?? SyncDocument(writtenBy: deviceId);
-    const remaps = <SyncRemap>[];
-    final l = local;
+    // Regra 1: na primeira sincronização, itens iguais aos do remoto passam a usar o uuid dele.
+    final remaps = firstSync ? _firstSyncRemaps(local, r) : const <SyncRemap>[];
+    final l = _applyRemaps(local, remaps);
 
     // Regra 2: marcas, união.
     final marks = _mergeMarks(l.tombstones, r.tombstones);
@@ -146,6 +147,124 @@ class SyncMerge {
       tombstones: marks,
     );
     return _changes(l, doc, remaps, deviceId);
+  }
+
+  /// Regra 1 (FIRST-01..03): só itens locais cujo `uuid` o remoto não tem nem marcou.
+  static List<SyncRemap> _firstSyncRemaps(SyncDocument l, SyncDocument r) {
+    final remaps = <SyncRemap>[];
+    Set<String> marked(String entity) => {for (final t in r.tombstones) if (t.entity == entity) t.uuid};
+
+    // FIRST-01: deck com o mesmo nome normalizado e idioma.
+    final remoteDecks = {for (final d in r.decks) d.uuid};
+    final localDecks = {for (final d in l.decks) d.uuid};
+    final deckMarks = marked('deck');
+    final freeRemote = [for (final d in r.decks) if (!localDecks.contains(d.uuid)) d];
+    // Decks já com o mesmo uuid (catálogo, lições) também juntam os cartões iguais.
+    final pairs = {for (final d in l.decks) if (remoteDecks.contains(d.uuid)) d.uuid: d.uuid};
+    for (final d in [...l.decks]..sort((a, b) => a.uuid.compareTo(b.uuid))) {
+      if (remoteDecks.contains(d.uuid) || deckMarks.contains(d.uuid)) continue;
+      final key = DeckService.normalizeName(d.name);
+      final match = freeRemote
+          .where((x) => x.language == d.language && DeckService.normalizeName(x.name) == key)
+          .firstOrNull;
+      if (match == null) continue;
+      freeRemote.remove(match);
+      pairs[d.uuid] = match.uuid;
+      remaps.add(SyncRemap(entity: 'deck', from: d.uuid, to: match.uuid));
+    }
+
+    // FIRST-02: nesses decks, cartão com frente, verso e leitura iguais, com as revisões.
+    final remoteCards = {for (final c in r.cards) c.uuid};
+    final localCards = {for (final c in l.cards) c.uuid};
+    final cardMarks = marked('card');
+    final remoteReviews = {for (final v in r.reviews) v.uuid};
+    final localReviews = {for (final v in l.reviews) v.uuid};
+    for (final MapEntry(key: mine, value: theirs) in pairs.entries) {
+      final free = [
+        for (final c in r.cards)
+          if (c.deck == theirs && !localCards.contains(c.uuid)) c,
+      ]..sort((a, b) => a.uuid.compareTo(b.uuid));
+      final candidates = [
+        for (final c in l.cards)
+          if (c.deck == mine && !remoteCards.contains(c.uuid) && !cardMarks.contains(c.uuid)) c,
+      ]..sort((a, b) => a.uuid.compareTo(b.uuid));
+      for (final c in candidates) {
+        final match = free.where((x) => x.front == c.front && x.back == c.back && x.reading == c.reading).firstOrNull;
+        if (match == null) continue;
+        free.remove(match);
+        remaps.add(SyncRemap(entity: 'card', from: c.uuid, to: match.uuid));
+        // A mesma revisão importada nos dois (mesmo exportado): data ao segundo, resposta e treino.
+        final theirReviews = [
+          for (final v in r.reviews)
+            if (v.card == match.uuid && !localReviews.contains(v.uuid)) v,
+        ]
+          ..sort((a, b) => a.uuid.compareTo(b.uuid));
+        final myReviews = [
+          for (final v in l.reviews)
+            if (v.card == c.uuid && !remoteReviews.contains(v.uuid)) v,
+        ]..sort((a, b) => a.uuid.compareTo(b.uuid));
+        for (final v in myReviews) {
+          final same = theirReviews
+              .where((x) => x.at == v.at && x.grade == v.grade && x.practice == v.practice)
+              .firstOrNull;
+          if (same == null) continue;
+          theirReviews.remove(same);
+          remaps.add(SyncRemap(entity: 'review', from: v.uuid, to: same.uuid));
+        }
+      }
+    }
+
+    // FIRST-03: lição importada com o mesmo título normalizado e as mesmas palavras na ordem.
+    final remoteLessons = {for (final x in r.lessons) x.uuid};
+    final localLessons = {for (final x in l.lessons) x.uuid};
+    final freeLessons = [for (final x in r.lessons) if (!localLessons.contains(x.uuid)) x];
+    for (final x in [...l.lessons]..sort((a, b) => a.uuid.compareTo(b.uuid))) {
+      if (remoteLessons.contains(x.uuid)) continue;
+      final key = DeckService.normalizeName(x.title);
+      final words = jsonEncode([for (final w in x.words) w.toJson()]);
+      final match = freeLessons
+          .where((y) =>
+              DeckService.normalizeName(y.title) == key && jsonEncode([for (final w in y.words) w.toJson()]) == words)
+          .firstOrNull;
+      if (match == null) continue;
+      freeLessons.remove(match);
+      remaps.add(SyncRemap(entity: 'lesson', from: x.uuid, to: match.uuid));
+    }
+    return remaps;
+  }
+
+  /// O local com os `uuid` trocados; a chave `imported:` acompanha a lição.
+  static SyncDocument _applyRemaps(SyncDocument l, List<SyncRemap> remaps) {
+    if (remaps.isEmpty) return l;
+    Map<String, String> of(String entity) => {for (final m in remaps) if (m.entity == entity) m.from: m.to};
+    final decks = of('deck'), cards = of('card'), reviews = of('review'), lessons = of('lesson');
+    String key(String k) {
+      final m = RegExp(r'^imported:(.+)$').firstMatch(k);
+      final to = m == null ? null : lessons[m[1]!];
+      return to == null ? k : 'imported:$to';
+    }
+
+    final completed = <String, SyncCompletedLesson>{};
+    for (final c in l.completedLessons) {
+      final moved = SyncCompletedLesson(lessonKey: key(c.lessonKey), at: c.at);
+      final seen = completed[moved.lessonKey];
+      if (seen == null || moved.at.isBefore(seen.at)) completed[moved.lessonKey] = moved;
+    }
+    final last = l.lastLesson;
+    return SyncDocument(
+      writtenBy: l.writtenBy,
+      decks: [for (final d in l.decks) d.copyWith(uuid: decks[d.uuid])],
+      cards: [for (final c in l.cards) c.copyWith(uuid: cards[c.uuid], deck: decks[c.deck])],
+      reviews: [for (final v in l.reviews) v.copyWith(uuid: reviews[v.uuid], card: cards[v.card])],
+      lessons: [for (final x in l.lessons) x.copyWith(uuid: lessons[x.uuid])],
+      completedLessons: completed.values.toList(),
+      writing: l.writing,
+      sentences: l.sentences,
+      studyDays: l.studyDays,
+      kanaAttempts: l.kanaAttempts,
+      lastLesson: last == null ? null : SyncLastLesson(lessonKey: key(last.lessonKey), at: last.at),
+      tombstones: l.tombstones,
+    );
   }
 
   /// O que muda do local [l] até o documento [doc].

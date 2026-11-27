@@ -253,8 +253,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Um teste por critério; fora da primeira sincronização os mesmos documentos não se juntam por nome
-- [ ] Gate quick passa
+- [x] Um teste por critério; fora da primeira sincronização os mesmos documentos não se juntam por nome
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
