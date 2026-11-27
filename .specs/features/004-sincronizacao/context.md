@@ -71,3 +71,4 @@ Nenhuma - aberto a abordagens padrão.
 
 - Login: `google_sign_in` (folha de contas do Android) no celular e navegador com retorno ao app no Windows e no Linux.
 - Gravação: arquivo único, conferindo a `version` do arquivo antes de gravar; corrida rara se resolve na rodada seguinte.
+- Sem senha própria do app; nenhum passo a mais para estudar. O design já não tinha senha do app; a "senha do cadastro" era o `client_secret`, invisível para o usuário. Explicitado no design.

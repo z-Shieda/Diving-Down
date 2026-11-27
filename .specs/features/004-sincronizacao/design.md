@@ -221,6 +221,8 @@ Função pura: `MergeResult merge(SyncDocument local, SyncDocument? remote, {req
 
 ## Login e token
 
+**Sem senha do app**: o usuário nunca cria nem digita senha no Diving Down. Ela entra uma vez por aparelho com a conta Google (no Android, só toca na conta), e depois o app fica conectado sozinho (CONN-05); estudar não ganha nenhum passo. O `client_secret` abaixo é um dado fixo do cadastro do app, dentro do código, invisível para ela, e o token fica guardado em silêncio no cofre do sistema.
+
 ### Escopos e cliente
 
 - Escopos: `https://www.googleapis.com/auth/drive.appdata`, `openid`, `email`. Os três são não sensíveis: o projeto pode ir "Em produção" sem verificação, e o login não expira a cada 7 dias (pesquisa de 2026-11-12 em `context.md`).
