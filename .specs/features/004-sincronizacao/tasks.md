@@ -307,8 +307,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Falha forçada no meio deixa o banco igual; revisão gravada entre `readSnapshot` e `apply` continua lá; snapshot → apply → snapshot igual
-- [ ] Gate full passa
+- [x] Falha forçada no meio deixa o banco igual; revisão gravada entre `readSnapshot` e `apply` continua lá; snapshot → apply → snapshot igual
+- [x] Gate full passa
 
 **Tests**: integration
 **Gate**: full
