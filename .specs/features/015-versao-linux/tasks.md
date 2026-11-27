@@ -256,8 +256,8 @@ T11 → T12 → T13
 
 **Done when**:
 
-- [ ] `flutter build linux --release` termina e gera `build/linux/x64/release/bundle/diving_down`
-- [ ] Gate build passa
+- [x] `flutter build linux --release` termina e gera `build/linux/x64/release/bundle/diving_down`
+- [x] Gate build passa
 
 **Tests**: none
 **Gate**: build
