@@ -1,6 +1,6 @@
 # 004 — Sincronização Specification
 
-**Status**: Draft - revisão de 2026-11-27 (Google Drive, Linux e dados novos), aguardando aprovação. A versão aprovada em 2026-11-12 era só OneDrive.
+**Approved**: 2026-11-27 - (revisão: Google Drive, Linux e dados novos; a versão de 2026-11-12, era só OneDrive)
 
 ## Problem Statement
 
@@ -38,21 +38,21 @@ Respostas de 2026-11-12 —. Respostas de 2026-11-27 —. Detalhes em `context.m
 | Duas nuvens | Uma por vez por aparelho; aparelhos na mesma nuvem sincronizam entre si | Resposta "Uma por vez" | y |
 | Aparelhos | Android, Windows e Linux | Resposta "Android, Windows e Linux" | y |
 | O que sincroniza | Decks, cartões, revisões, lições importadas e concluídas, histórico da escrita, Frases, dias estudados, quiz de kana e a lição do Continuar | Resposta "Todo o estudo" | y |
-| Quando sincroniza | Ao abrir o app, ao terminar uma revisão, lição ou atividade, e no botão "Sincronizar agora" | Resposta "Automática + botão"; "atividade" cobre fala, ouvir, digitar, escrita e quiz, que hoje também marcam o dia estudado | y (atividade: n) |
+| Quando sincroniza | Ao abrir o app, ao terminar uma revisão, lição ou atividade, e no botão "Sincronizar agora" | Resposta "Automática + botão"; "atividade" cobre fala, ouvir, digitar, escrita e quiz, que hoje também marcam o dia estudado | y - |
 | Conflito de edição | Vale a mudança mais recente, pelo relógio do aparelho; apagar vence editar | Resposta "A mudança mais recente" | y |
 | Primeira sincronização | Junta os dados; decks com o mesmo nome e idioma viram um só | Resposta "Juntar; config. por aparelho" | y |
 | Cartões iguais em decks juntados | Mesma frente, verso e leitura no mesmo deck viram um só, com as revisões dos dois | Aprovado em 2026-11-12 | y - |
 | Lições importadas iguais | Mesmo título e mesmas palavras viram uma só | Aprovado em 2026-11-12 | y - |
 | Nome de deck repetido depois de renomear | O mais novo recebe " (cópia)", como na importação (001) | Aprovado em 2026-11-12 | y - |
-| Contagem da escrita | A contagem de cada kanji é a soma do que foi escrito em cada aparelho, sem contar duas vezes; "última vez" é a mais recente | Escrever nos dois aparelhos é estudo dos dois | n |
-| Frases iguais | Frases com o mesmo texto viram uma só; apagar uma apaga em todos | Igual aos outros itens | n |
-| Dias estudados e sequência | União dos dias dos aparelhos; a sequência e o recorde saem dessa união | Um dia estudado em qualquer aparelho conta | n |
-| Lição do Continuar | Vale a última lição aberta em qualquer aparelho | É o "onde parei" mais recente | n |
+| Contagem da escrita | A contagem de cada kanji é a soma do que foi escrito em cada aparelho, sem contar duas vezes; "última vez" é a mais recente | Escrever nos dois aparelhos é estudo dos dois | y - |
+| Frases iguais | Frases com o mesmo texto viram uma só; apagar uma apaga em todos | Igual aos outros itens | y - |
+| Dias estudados e sequência | União dos dias dos aparelhos; a sequência e o recorde saem dessa união | Um dia estudado em qualquer aparelho conta | y - |
+| Lição do Continuar | Vale a última lição aberta em qualquer aparelho | É o "onde parei" mais recente | y - |
 | Desconectar | Para de sincronizar e mantém os dados no aparelho e a cópia na nuvem | Aprovado em 2026-11-12 | y - |
-| Trocar de nuvem | Desconectar e conectar a outra; a nova nuvem recebe os dados do aparelho como numa primeira sincronização | Decorre de "Uma por vez" | n |
+| Trocar de nuvem | Desconectar e conectar a outra; a nova nuvem recebe os dados do aparelho como numa primeira sincronização | Decorre de "Uma por vez" | y - |
 | Onde aparece o estado | Em Configurações → Sincronização: nuvem e conta conectada, última sincronização e o último erro | Aprovado em 2026-11-12 | y - |
-| Contas aceitas | Conta Google pessoal (gmail.com) | Uso pessoal | n |
-| Registro do app no Google | O usuário cria uma vez o projeto gratuito no Google Cloud Console (sem cartão), com o passo a passo do agente, e o publica "Em produção" para o login não expirar a cada 7 dias | O login do Google só funciona com um ID de app registrado; escopo `drive.appdata` não exige verificação (context.md, 2026-11-12) | n |
+| Contas aceitas | Conta Google pessoal (gmail.com) | Uso pessoal | y - |
+| Registro do app no Google | O usuário cria uma vez o projeto gratuito no Google Cloud Console (sem cartão), com o passo a passo do agente, e o publica "Em produção" para o login não expirar a cada 7 dias | O login do Google só funciona com um ID de app registrado; escopo `drive.appdata` não exige verificação (context.md, 2026-11-12) | y - |
 | Onde o arquivo fica no Drive | Na pasta oculta do app (`appDataFolder`), que só o app vê | O app não ganha acesso aos outros arquivos do usuário | y |
 | Formato na nuvem | Um arquivo aberto e versionado, como o exportado (AD-003), igual para qualquer nuvem | Os dados continuam legíveis e a troca de nuvem não muda o formato | y |
 | Relógios diferentes | A "mudança mais recente" usa o relógio de cada aparelho | Sem servidor, não há relógio comum | y |
@@ -64,7 +64,7 @@ Respostas de 2026-11-12 —. Respostas de 2026-11-27 —. Detalhes em `context.m
 | Vida dos dados | Itens apagados deixam uma marca de apagado no arquivo para os outros aparelhos também apagarem | Sem a marca, o outro aparelho traria o item de volta | y |
 | Observabilidade | N/A because app local; o último erro aparece em Configurações → Sincronização | — | y |
 
-**Open questions:** none - as respostas estão acima; os padrões com `n` são do agente e o usuário confirma ou corrige na aprovação.
+**Open questions:** none - as respostas estão acima; os padrões do agente foram confirmados na aprovação.
 
 ---
 
