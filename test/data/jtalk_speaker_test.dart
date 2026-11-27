@@ -261,4 +261,22 @@ void main() {
     expect(runner.runs, isEmpty);
     expect(runner.starts, isEmpty);
   });
+
+  test('LNX-43 quebra de linha vira 、 antes do Open JTalk', () async {
+    for (final (input, expected) in [
+      ('ねこ\nいぬ', 'ねこ、いぬ'),
+      ('\nねこ', 'ねこ'),
+      ('ねこ\r\n\r\nいぬ\n', 'ねこ、いぬ'),
+      (' ねこ \n いぬ ', 'ねこ、いぬ'),
+    ]) {
+      final runner = FakeProcessRunner();
+      expect(await JTalkSpeaker(runner: runner).speak(input, slow: false), SpeakResult.spoken);
+      expect(runner.written, {txt: expected}, reason: input);
+      expect(runner.runs, [jtalkArgs('1.0')], reason: input);
+    }
+    // Só quebras de linha: nada a falar, o open_jtalk não roda.
+    final blank = FakeProcessRunner();
+    expect(await JTalkSpeaker(runner: blank).speak('\n\r\n', slow: false), SpeakResult.spoken);
+    expect(blank.runs, isEmpty);
+  });
 }

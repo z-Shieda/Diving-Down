@@ -125,6 +125,7 @@ O Diving Down roda no Android e no Windows. O usuário usa Linux (Zorin OS) e qu
 - IF o texto a falar tem só espaços THEN o app SHALL falar a frente, como no 009 (F1 da 009). <!-- LNX-40 -->
 - IF a pasta temporária não aceita gravar o WAV THEN o app SHALL mostrar o aviso de falha da voz (VOZ-26). <!-- LNX-41 -->
 - WHEN o app roda em Wayland ou em X11 THEN o app SHALL abrir igual nos dois. <!-- LNX-42 -->
+- IF o texto a falar tem quebras de linha THEN o app SHALL juntar as linhas não vazias com `、` antes de passar ao Open JTalk (achado F3 do Verifier: o `open_jtalk` lê só a primeira linha e sai com 1 se ela é vazia). <!-- LNX-43 -->
 
 ---
 
@@ -158,8 +159,9 @@ O Diving Down roda no Android e no Windows. O usuário usa Linux (Zorin OS) e qu
 | LNX-40 | Edge Cases | Tasks | Implementing |
 | LNX-41 | Edge Cases | Tasks | Implementing |
 | LNX-42 | Edge Cases | Tasks | Implementing |
+| LNX-43 | Edge Cases | Tasks | Implementing |
 
-**Coverage:** 26 total, 26 mapped to tasks, 0 unmapped
+**Coverage:** 27 total, 27 mapped to tasks, 0 unmapped
 
 ---
 

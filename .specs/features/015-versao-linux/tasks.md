@@ -381,6 +381,9 @@ Proof: walk - abrir normal (Wayland) e com `GDK_BACKEND=x11`, ver a aba Início 
 **C27** - Os 3 textos novos em pt e en (LNX-14, LNX-20)
 Proof: run unit | ✅ LNX-14 LNX-20 textos do Linux em pt e en
 
+**C28** - Quebras de linha viram `、` e o `open_jtalk` nunca recebe linha vazia no início (LNX-43)
+Proof: run unit | ✅ LNX-43 quebra de linha vira 、 antes do Open JTalk
+
 ---
 
 ## Phase Execution Map

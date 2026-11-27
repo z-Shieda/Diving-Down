@@ -51,7 +51,10 @@ class JTalkSpeaker with SpeechOwnership {
     // em SpeechText.forCard, que troca a leitura em branco pela frente.
     // Reason: aqui não há frente; o speaker só garante que o open_jtalk nunca
     // recebe texto vazio, e não há o que falar (como o flutter_tts, que aceita).
-    if (text.trim().isEmpty) return SpeakResult.spoken;
+    // LNX-43: o open_jtalk lê só a primeira linha e falha com quebra no início;
+    // as linhas viram uma frase só, separadas por 、.
+    text = text.split(RegExp(r'[\r\n]+')).map((l) => l.trim()).where((l) => l.isNotEmpty).join('、');
+    if (text.isEmpty) return SpeakResult.spoken;
 
     final program = await _runner.which('open_jtalk') ??
         (await _runner.exists(JTalkPaths.program) ? JTalkPaths.program : null);
