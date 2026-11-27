@@ -224,6 +224,36 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: C30 / F3 (test/ui)
 - last seen: 2026-11-25T01:14:21Z
 
+### L-036 - Speaker que chama processos: testar pedido novo e stop no meio da síntese e do start do tocador, com runner falso que espera um Completer.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `lib/data` · harmful: 0
+- features: 015-versao-linux
+- evidence: F1/F2 C11 C12 (lib/data)
+- last seen: 2026-11-27T21:13:22Z
+
+### L-037 - Texto vindo do import (Anki <br> vira \n) pode ter quebras de linha; toda saída para motor externo de voz precisa normalizar quebras.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `lib/data` · harmful: 0
+- features: 015-versao-linux
+- evidence: F3 LNX-43 (lib/data)
+- last seen: 2026-11-27T21:13:22Z
+
+### L-038 - Script que grava .desktop: testar caminho com espaço, % e $ e rodar desktop-file-validate no teste.
+- signal: `weak_test` · recurrence: 1 feature(s) · scope: `tool/linux` · harmful: 0
+- features: 015-versao-linux
+- evidence: F5 C22 (tool/linux)
+- last seen: 2026-11-27T21:13:22Z
+
+### L-039 - check_proofs marca walk como pass com qualquer linha Walked, até 'none'; conferir o conteúdo do Walked antes de aceitar as provas de walk.
+- signal: `gate_fail` · recurrence: 1 feature(s) · harmful: 0
+- features: 015-versao-linux
+- evidence: F6 proofs.md
+- last seen: 2026-11-27T21:13:22Z
+
+### L-040 - Entrega nova (pacote do Linux) precisa entrar no passo de publicação e ter check que confere o asset na Release.
+- signal: `ac_gap` · recurrence: 1 feature(s) · harmful: 0
+- features: 015-versao-linux
+- evidence: F7 C29
+- last seen: 2026-11-27T21:13:22Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

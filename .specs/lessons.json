@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 36,
+  "next_id": 41,
   "lessons": [
     {
       "id": "L-001",
@@ -634,6 +634,96 @@
       ],
       "created": "2026-11-25T01:14:21Z",
       "last_seen": "2026-11-25T01:14:21Z"
+    },
+    {
+      "id": "L-036",
+      "key": "weak_test::speaker que chama processos testar pedido novo e stop no meio da sintese e do start do tocador com runner falso que espera um completer",
+      "text": "Speaker que chama processos: testar pedido novo e stop no meio da síntese e do start do tocador, com runner falso que espera um Completer.",
+      "signal": "weak_test",
+      "scope": "lib/data",
+      "status": "candidate",
+      "features": [
+        "015-versao-linux"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F1/F2 C11 C12 (lib/data)"
+      ],
+      "created": "2026-11-27T21:13:22Z",
+      "last_seen": "2026-11-27T21:13:22Z"
+    },
+    {
+      "id": "L-037",
+      "key": "spec_precision_gap::texto vindo do import anki br vira n pode ter quebras de linha toda saida para motor externo de voz precisa normalizar quebras",
+      "text": "Texto vindo do import (Anki <br> vira \\n) pode ter quebras de linha; toda saída para motor externo de voz precisa normalizar quebras.",
+      "signal": "spec_precision_gap",
+      "scope": "lib/data",
+      "status": "candidate",
+      "features": [
+        "015-versao-linux"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F3 LNX-43 (lib/data)"
+      ],
+      "created": "2026-11-27T21:13:22Z",
+      "last_seen": "2026-11-27T21:13:22Z"
+    },
+    {
+      "id": "L-038",
+      "key": "weak_test::script que grava desktop testar caminho com espaco e e rodar desktop file validate no teste",
+      "text": "Script que grava .desktop: testar caminho com espaço, % e $ e rodar desktop-file-validate no teste.",
+      "signal": "weak_test",
+      "scope": "tool/linux",
+      "status": "candidate",
+      "features": [
+        "015-versao-linux"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F5 C22 (tool/linux)"
+      ],
+      "created": "2026-11-27T21:13:22Z",
+      "last_seen": "2026-11-27T21:13:22Z"
+    },
+    {
+      "id": "L-039",
+      "key": "gate_fail::check proofs marca walk como pass com qualquer linha walked ate none conferir o conteudo do walked antes de aceitar as provas de walk",
+      "text": "check_proofs marca walk como pass com qualquer linha Walked, até 'none'; conferir o conteúdo do Walked antes de aceitar as provas de walk.",
+      "signal": "gate_fail",
+      "scope": "",
+      "status": "candidate",
+      "features": [
+        "015-versao-linux"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F6 proofs.md"
+      ],
+      "created": "2026-11-27T21:13:22Z",
+      "last_seen": "2026-11-27T21:13:22Z"
+    },
+    {
+      "id": "L-040",
+      "key": "ac_gap::entrega nova pacote do linux precisa entrar no passo de publicacao e ter check que confere o asset na release",
+      "text": "Entrega nova (pacote do Linux) precisa entrar no passo de publicação e ter check que confere o asset na Release.",
+      "signal": "ac_gap",
+      "scope": "",
+      "status": "candidate",
+      "features": [
+        "015-versao-linux"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "F7 C29"
+      ],
+      "created": "2026-11-27T21:13:22Z",
+      "last_seen": "2026-11-27T21:13:22Z"
     }
   ]
 }
