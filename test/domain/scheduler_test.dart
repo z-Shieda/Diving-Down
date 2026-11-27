@@ -227,4 +227,35 @@ void main() {
     expect(practiceFirst.state.interval, 3);
     expect(practiceFirst.nextDate, DateTime(2026, 11, 13));
   });
+
+  test('MRG-02 agenda igual com o histórico juntado', () {
+    // As mesmas revisões nos dois aparelhos: mesmo uuid e data, id local diferente e em
+    // outra ordem. Duas no mesmo instante: o desempate decide qual conta no dia (SRS-03).
+    final at = DateTime(2026, 11, 20, 8, 15, 5);
+    Review same(int id, String uuid, Grade grade, DateTime when) =>
+        Review(id: id, cardId: 1, grade: grade, isPractice: false, reviewedAt: when, uuid: uuid);
+    final onA = [
+      same(1, 'b7e0', Grade.easy, at),
+      same(2, '3c1d', Grade.again, at),
+      same(3, 'f00d', Grade.good, DateTime(2026, 11, 22, 9)),
+    ];
+    final onB = [
+      same(40, 'f00d', Grade.good, DateTime(2026, 11, 22, 9)),
+      same(41, '3c1d', Grade.again, at),
+      same(42, 'b7e0', Grade.easy, at),
+    ];
+
+    final a = Scheduler.fromHistory(onA);
+    final b = Scheduler.fromHistory(onB);
+
+    expect((b.state.interval, b.state.ease, b.firstDay, b.nextDate),
+        (a.state.interval, a.state.ease, a.firstDay, a.nextDate));
+    // Conta a de menor uuid ('3c1d', Errei) no dia 20, depois Bom no dia 22.
+    final expected = Scheduler.fromHistory([
+      same(1, 'a', Grade.again, at),
+      same(2, 'b', Grade.good, DateTime(2026, 11, 22, 9)),
+    ]);
+    expect((a.state.interval, a.state.ease, a.nextDate),
+        (expected.state.interval, expected.state.ease, expected.nextDate));
+  });
 }

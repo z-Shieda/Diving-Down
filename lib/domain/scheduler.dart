@@ -47,12 +47,13 @@ abstract final class Scheduler {
   }
 
   /// Agenda de um cartão a partir das revisões dele (SRS-08). Ignora as de
-  /// treino (DAY-07) e as de um dia que já teve resposta contada (SRS-03).
+  /// treino (DAY-07) e as de um dia que já teve resposta contada (SRS-03). Revisões da
+  /// mesma data desempatam pelo `uuid`, igual em todos os aparelhos (MRG-02); o `id` é local.
   static CardSchedule fromHistory(Iterable<Review> reviews) {
     final counted = reviews.where((r) => !r.isPractice).toList()
       ..sort((a, b) {
         final byDate = a.reviewedAt.compareTo(b.reviewedAt);
-        return byDate != 0 ? byDate : a.id.compareTo(b.id);
+        return byDate != 0 ? byDate : a.uuid.compareTo(b.uuid);
       });
 
     var state = const CardState();

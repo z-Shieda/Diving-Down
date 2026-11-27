@@ -199,8 +199,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Teste: as mesmas revisões com `id` locais diferentes (dois aparelhos) dão a mesma agenda
-- [ ] Gate build passa (fim da fase 1)
+- [x] Teste: as mesmas revisões com `id` locais diferentes (dois aparelhos) dão a mesma agenda
+- [x] Gate build passa (fim da fase 1)
 
 **Tests**: unit
 **Gate**: build
