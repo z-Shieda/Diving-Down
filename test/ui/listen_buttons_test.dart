@@ -12,6 +12,8 @@ const _android = 'Configurações > Sistema > Idiomas e entrada > Saída de text
     '⚙ do mecanismo > Instalar dados de voz > Japonês';
 const _windows =
     'Configurações > Hora e idioma > Fala > Gerenciar vozes > Adicionar vozes > Japonês';
+const _linux = 'Instale a voz no terminal: sudo apt install open-jtalk open-jtalk-mecab-naist-jdic '
+    'hts-voice-nitech-jp-atr503-m001';
 
 final _normal = find.byKey(const Key('listen-normal'));
 final _slow = find.byKey(const Key('listen-slow'));
@@ -210,5 +212,17 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(AlertDialog), findsNothing);
     }
+  });
+
+  testWidgets('LNX-14 aviso de voz no Linux mostra o apt install', (tester) async {
+    final speaker = FakeSpeaker()..result = SpeakResult.noJapaneseVoice;
+    await _pump(tester, speaker, platform: TargetPlatform.linux);
+
+    await tester.tap(_normal);
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: find.byType(AlertDialog), matching: find.text(_title)), findsOneWidget);
+    expect(find.descendant(of: find.byType(AlertDialog), matching: find.text(_linux)), findsOneWidget);
+    expect(find.text(_android), findsNothing);
+    expect(find.text(_windows), findsNothing);
   });
 }

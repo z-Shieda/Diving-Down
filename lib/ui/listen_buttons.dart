@@ -3,15 +3,14 @@ import 'package:flutter/material.dart';
 
 import '../domain/speech/speaker.dart';
 import '../l10n/app_localizations.dart';
+import 'platform_kind.dart';
 import 'speech_scope.dart';
 
 /// VOZ-11, EDGE-04 (011): aviso de voz japonesa ausente, com os passos do
 /// [platform] (padrão `defaultTargetPlatform`).
 Future<void> showNoVoiceDialog(BuildContext context, {TargetPlatform? platform}) {
   final l10n = AppLocalizations.of(context);
-  final steps = (platform ?? defaultTargetPlatform) == TargetPlatform.windows
-      ? l10n.speechStepsWindows
-      : l10n.speechStepsAndroid;
+  final steps = voiceSteps(l10n, platform ?? defaultTargetPlatform);
   return showDialog<void>(
     context: context,
     builder: (context) => AlertDialog(

@@ -152,7 +152,7 @@ T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Teste widget com `platform: linux` mostra o título de "sem voz" e o comando do `apt install` exato
+- [x] Teste widget com `platform: linux` mostra o título de "sem voz" e o comando do `apt install` exato
 
 **Tests**: widget
 **Gate**: quick
