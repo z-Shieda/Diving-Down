@@ -1,6 +1,6 @@
 # 015 Versão Linux Specification
 
-**Approved**: (aguardando o usuário)
+**Approved**: 2026-11-27 -
 
 ## Problem Statement
 

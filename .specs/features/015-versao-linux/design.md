@@ -1,7 +1,7 @@
 # 015 Versão Linux Design
 
 **Spec**: `.specs/features/015-versao-linux/spec.md`
-**Status**: Draft
+**Status**: Approved - 2026-11-27 -
 
 ---
 
