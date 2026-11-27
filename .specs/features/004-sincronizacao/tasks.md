@@ -9,8 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/004-sincronizacao/design.md`
-**Status**: Draft
-**Approved**: pendente
+**Status**: Approved
+**Approved**: 2026-11-27 -
 **Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build linux --debug`
 **Run unit**: `flutter test -r github`
 
