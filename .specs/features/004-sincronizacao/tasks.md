@@ -271,8 +271,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Um teste por critério, incluindo Frase salva de novo depois de apagada e escrita do próprio aparelho que nunca vem do remoto
-- [ ] Gate quick passa
+- [x] Um teste por critério, incluindo Frase salva de novo depois de apagada e escrita do próprio aparelho que nunca vem do remoto
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick

@@ -132,6 +132,43 @@ class SyncMerge {
     final cardDeck = {for (final c in allCards) c.uuid: c.deck};
     marks.removeWhere((t) => t.entity == 'card' && deckMarks.contains(cardDeck[t.uuid]));
 
+    // Regra 6 (DATA-01): a linha deste aparelho vem sempre do local; a dos outros, de quem
+    // tiver mais vezes (cada aparelho só escreve a própria, então nada conta duas vezes).
+    final writing = <String, SyncWriting>{
+      for (final w in l.writing)
+        if (w.device == deviceId) '${w.kanji}\u0000${w.device}': w,
+    };
+    for (final w in [...l.writing, ...r.writing]) {
+      if (w.device == deviceId) continue;
+      final key = '${w.kanji}\u0000${w.device}';
+      final seen = writing[key];
+      if (seen == null || w.count > seen.count || (w.count == seen.count && w.lastAt.isAfter(seen.lastAt))) {
+        writing[key] = w;
+      }
+    }
+
+    // Regra 7 (DATA-02): Frase salva antes da marca some; as que ficam, por texto, com a menor
+    // `salva_em`. Salva de novo depois de apagada (`salva_em` > marca) volta.
+    final sentenceMarks = {for (final t in marks) if (t.entity == 'frase') t.uuid: t.at};
+    final sentences = <String, SyncSentence>{};
+    for (final x in [...l.sentences, ...r.sentences]) {
+      final markAt = sentenceMarks[x.text];
+      if (markAt != null && x.savedAt.millisecondsSinceEpoch <= markAt) continue;
+      final seen = sentences[x.text];
+      if (seen == null || x.savedAt.isBefore(seen.savedAt)) sentences[x.text] = x;
+    }
+
+    // Regra 8 (DATA-03): dias estudados, união.
+    final days = {...l.studyDays, ...r.studyDays}.toList()..sort();
+
+    // Regra 9 (DATA-05): última lição de maior `em`.
+    var last = l.lastLesson;
+    final theirs = r.lastLesson;
+    if (theirs != null &&
+        (last == null || theirs.at > last.at || (theirs.at == last.at && theirs.lessonKey.compareTo(last.lessonKey) > 0))) {
+      last = theirs;
+    }
+
     final doc = SyncDocument(
       writtenBy: deviceId,
       decks: decks,
@@ -139,11 +176,11 @@ class SyncMerge {
       reviews: reviews.values.toList(),
       lessons: lessons.values.toList(),
       completedLessons: completed.values.toList(),
-      writing: l.writing,
-      sentences: l.sentences,
-      studyDays: l.studyDays,
+      writing: writing.values.toList(),
+      sentences: sentences.values.toList(),
+      studyDays: days,
       kanaAttempts: kana.values.toList(),
-      lastLesson: l.lastLesson,
+      lastLesson: last,
       tombstones: marks,
     );
     return _changes(l, doc, remaps, deviceId);
