@@ -217,8 +217,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Ida e volta igual byte a byte; chaves só as do design; cada motivo de dano; `versao_formato` 2 → versão nova
-- [ ] Gate quick passa
+- [x] Ida e volta igual byte a byte; chaves só as do design; cada motivo de dano; `versao_formato` 2 → versão nova
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
