@@ -9,9 +9,11 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/015-versao-linux/design.md`
-**Status**: Draft
-**Approved**: (aguardando o usuário)
-**Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze; flutter build linux --debug`
+**Status**: Approved
+**Approved**: 2026-11-27 -
+**Build**: `dart run build_runner build --delete-conflicting-outputs; flutter analyze`
+
+O `flutter build linux` não entra no Build: antes da T11 a pasta `linux/` não existe e o build é vermelho por definição. Ele é provado pelo C1 (prova própria) e é o gate da T11 em diante.
 **Run unit**: `flutter test -r github`
 
 Ambiente desta feature: Linux (Zorin OS 18.1), `export PATH=~/development/flutter/bin:$PATH` antes dos comandos. `flutter build windows` e `flutter build apk` não rodam nesta máquina; o Build do Windows e do Android fica para a próxima vez no Windows (os testes cobrem os ramos de cada sistema com `TargetPlatform` passado).
