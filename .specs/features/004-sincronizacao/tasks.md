@@ -398,8 +398,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Teste faz o pedido HTTP de retorno real ao servidor; `state` errado e `error=access_denied` → cancelado; só escuta em `127.0.0.1`
-- [ ] Gate quick passa
+- [x] Teste faz o pedido HTTP de retorno real ao servidor; `state` errado e `error=access_denied` → cancelado; só escuta em `127.0.0.1`
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
