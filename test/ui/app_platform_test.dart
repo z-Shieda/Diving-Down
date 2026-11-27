@@ -89,6 +89,17 @@ void main() {
     expect(runner.written.values, ['せんせい']);
     expect(runner.runs.map((r) => r.first), ['/usr/bin/open_jtalk']);
     expect(runner.starts.single.first, '/usr/bin/pw-play');
+
+    // Responde e segue: a segunda palavra também sai pelo Open JTalk (F4).
+    final spoken = <String>[runner.written.values.single];
+    await tester.tap(find.byKey(const ValueKey('listen-option-0')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('listen-continue')));
+    await tester.pumpAndSettle();
+    spoken.add(runner.written.values.single);
+    expect(spoken, ['せんせい', 'みず']);
+    expect(runner.runs.map((r) => r.first), ['/usr/bin/open_jtalk', '/usr/bin/open_jtalk']);
+    expect(runner.starts.map((s) => s.first), ['/usr/bin/pw-play', '/usr/bin/pw-play']);
     await tester.pumpWidget(const SizedBox());
   });
 }
