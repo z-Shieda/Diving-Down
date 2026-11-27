@@ -23,10 +23,13 @@ import 'speech_scope.dart';
 import 'writing_page.dart';
 
 /// O kanji grande usa a serifada japonesa do sistema, sem baixar fonte:
-/// Yu Mincho no Windows, a serif do Android nos demais.
-TextStyle kanjiSerif() => defaultTargetPlatform == TargetPlatform.windows
-    ? const TextStyle(fontFamily: 'Yu Mincho', fontFamilyFallback: ['MS Mincho', 'serif'])
-    : const TextStyle(fontFamily: 'serif');
+/// Yu Mincho no Windows, Noto Serif CJK JP no Linux, a serif do Android nos demais.
+TextStyle kanjiSerif() => switch (defaultTargetPlatform) {
+      TargetPlatform.windows =>
+        const TextStyle(fontFamily: 'Yu Mincho', fontFamilyFallback: ['MS Mincho', 'serif']),
+      TargetPlatform.linux => const TextStyle(fontFamily: 'Noto Serif CJK JP', fontFamilyFallback: ['serif']),
+      _ => const TextStyle(fontFamily: 'serif'),
+    };
 
 /// Raiz do app: abre na aba Início (LOBBY-01), na língua escolhida.
 class DivingDownApp extends StatelessWidget {

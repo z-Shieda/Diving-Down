@@ -135,7 +135,7 @@ T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Teste unit com o override de plataforma linux confere `fontFamily` e `fontFamilyFallback`
+- [x] Teste unit com o override de plataforma linux confere `fontFamily` e `fontFamilyFallback`
 
 **Tests**: unit
 **Gate**: quick
