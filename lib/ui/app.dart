@@ -4,7 +4,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../data/database.dart';
+import '../data/jtalk_speaker.dart';
 import '../data/last_lesson_store.dart';
+import '../data/linux_hearer.dart';
 import '../data/notifier.dart';
 import '../data/stt_hearer.dart';
 import '../data/tts_speaker.dart';
@@ -54,9 +56,13 @@ class DivingDownApp extends StatelessWidget {
     Hearer? hearer,
     Notifier? notifier,
   })  : notifier = notifier ?? LocalNotifier(),
-        speaker = speaker ?? TtsSpeaker(),
+        speaker = speaker ?? (defaultTargetPlatform == TargetPlatform.linux ? JTalkSpeaker() : TtsSpeaker()),
         hearer = hearer ??
-            (defaultTargetPlatform == TargetPlatform.windows ? WinHearer() : SttHearer());
+            switch (defaultTargetPlatform) {
+              TargetPlatform.windows => WinHearer(),
+              TargetPlatform.linux => const LinuxHearer(),
+              _ => SttHearer(),
+            };
 
   final AppDatabase db;
   final LocaleController locale;

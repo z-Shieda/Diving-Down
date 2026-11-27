@@ -239,7 +239,7 @@ T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Teste unit com override linux confere os tipos de `speaker` e `hearer`; android e windows sem mudança
+- [x] Teste unit com override linux confere os tipos de `speaker` e `hearer`; android e windows sem mudança
 
 **Tests**: unit
 **Gate**: build
