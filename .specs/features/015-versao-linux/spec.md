@@ -28,23 +28,18 @@ O Diving Down roda no Android e no Windows. O usuário usa Linux (Zorin OS) e qu
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --------------------- | -------------- | --------- | ---------- |
-| Navegação no Linux | Barra lateral, como no Windows (AD-012 passa a valer para PC: Windows e Linux) | Janela larga, mesmo motivo do AD-012 | n (pergunta 1) |
-| Onde fica o Open JTalk | Pacotes do sistema (`apt install open-jtalk open-jtalk-mecab-naist-jdic hts-voice-nitech-jp-atr503-m001`); sem eles, o aviso de "sem voz" mostra esse comando | Igual ao Windows e ao Android, onde a voz japonesa é do sistema (AD-009); o app não cresce 21 MB | n (pergunta 2) |
-| Formato da entrega | `diving_down-linux-x64.tar.gz` com a pasta do build e um `instalar.sh` que cria o atalho no menu de apps (`~/.local/share/applications`) | Sem sudo para instalar; funciona em qualquer distro com GTK 3 | n (pergunta 3) |
+| Navegação no Linux | Barra lateral, como no Windows (AD-012 passa a valer para PC: Windows e Linux) | Janela larga, mesmo motivo do AD-012 | y - |
+| Onde fica o Open JTalk | Pacotes do sistema (`apt install open-jtalk open-jtalk-mecab-naist-jdic hts-voice-nitech-jp-atr503-m001`); sem eles, o aviso de "sem voz" mostra esse comando | Igual ao Windows e ao Android, onde a voz japonesa é do sistema (AD-009); o app não cresce 21 MB | y - |
+| Formato da entrega | `diving_down-linux-x64.tar.gz` com a pasta do build e um `instalar.sh` que cria o atalho no menu de apps (`~/.local/share/applications`) | Sem sudo para instalar; funciona em qualquer distro com GTK 3 | y - |
 | Velocidade da voz | Normal `-r 1.0`; devagar `-r 0.5` (duração dobrada) | Mesma relação normal/metade do 009 (VOZ-04) | y |
 | Tocar o áudio | `pw-play`, depois `paplay`, depois `aplay` (o primeiro que existir); o WAV vai para uma pasta temporária do app | São os tocadores do PipeWire/PulseAudio/ALSA; o Zorin tem `pw-play` e `aplay` | y |
 | Onde a voz roda | No Dart, chamando o `open_jtalk` e o tocador como processos (`Process`), atrás do `Speaker` | Testável com processo falso; sem código C++ no runner (o runner do Windows precisou por causa do SAPI) | y |
-| Fala no Linux | O `Hearer` do Linux responde "indisponível"; ao tocar no microfone aparece o aviso "Reconhecimento de fala indisponível" com o texto "O reconhecimento de fala ainda não funciona no Linux." e a rodada segue aberta | Reaproveita o aviso FALA-22 que já existe; atende "as atividades de falar mostram um aviso" | n (revisar texto) |
+| Fala no Linux | O `Hearer` do Linux responde "indisponível"; ao tocar no microfone aparece o aviso que o 010 já mostra (título "O reconhecimento de fala em japonês não está disponível neste aparelho.", FALA-22) com o texto "O reconhecimento de fala ainda não funciona no Linux." e a rodada segue aberta | Reaproveita o aviso FALA-22 que já existe; atende "as atividades de falar mostram um aviso" | y - |
 | Fonte do kanji grande | `Noto Serif CJK JP`, com `serif` de reserva | É a serifada japonesa instalada no Zorin (fonts-noto-cjk) | y |
 | Pasta dos dados | A padrão do `drift_flutter` no Linux (pasta de suporte do app em `~/.local/share`) | Mesmo código do AD-007; nada a migrar | y |
 | Importar arquivo | Seletor com filtro `.json` e `.apkg`, como no Windows | O `file_picker` do Linux usa o zenity, que filtra por extensão | y |
 
-**Open questions:**
-
-1. No Linux a navegação fica na barra lateral, como no Windows? (recomendo sim)
-2. O Open JTalk vem dos pacotes do sistema (o app avisa com o comando) ou dentro do app (+21 MB, funciona sem instalar nada)? (recomendo pacotes do sistema)
-3. A entrega na Release é o `.tar.gz` com `instalar.sh`, um AppImage ou um `.deb`? (recomendo `.tar.gz`)
-4. O texto do aviso de fala no Linux está bom? "O reconhecimento de fala ainda não funciona no Linux."
+**Open questions:** none - as 4 perguntas foram respondidas em 2026-11-27.
 
 ---
 
@@ -101,7 +96,7 @@ O Diving Down roda no Android e no Windows. O usuário usa Linux (Zorin OS) e qu
 
 **Acceptance Criteria**:
 
-1. WHEN o usuário toca no microfone de uma rodada de fala no Linux THEN o app SHALL mostrar o aviso "Reconhecimento de fala indisponível" com o texto "O reconhecimento de fala ainda não funciona no Linux." <!-- LNX-20 -->
+1. WHEN o usuário toca no microfone de uma rodada de fala no Linux THEN o app SHALL mostrar o aviso que o 010 já mostra (título "O reconhecimento de fala em japonês não está disponível neste aparelho.", FALA-22) com o texto "O reconhecimento de fala ainda não funciona no Linux." <!-- LNX-20 -->
 2. WHEN o usuário fecha esse aviso THEN o app SHALL manter a rodada aberta na mesma palavra. <!-- LNX-21 -->
 3. The app SHALL não marcar o dia como estudado por um toque no microfone que deu esse aviso. <!-- LNX-22 -->
 

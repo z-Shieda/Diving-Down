@@ -18,3 +18,7 @@
 - Open JTalk 1.11 do apt (`open-jtalk`, `open-jtalk-mecab-naist-jdic` 19,9 MB, `hts-voice-nitech-jp-atr503-m001` 0,8 MB, `libhtsengine1`) extraído numa pasta local gerou WAV 48 kHz mono de "こんにちは、今日はいい天気ですね。"; `-r 0.5` dobra a duração (metade da velocidade). Tocar: `pw-play` e `aplay` existem na máquina. Áudio não foi ouvido (o usuário dormia).
 - Fonte serifada japonesa instalada: Noto Serif CJK JP.
 - Pontos do código que testam `TargetPlatform.windows`: `usesSideNavigation` (home_shell, lobby_*), `kanjiSerif` (app.dart), escolha do Hearer (app.dart), passos dos avisos de voz e de microfone (listen_buttons, speaking_page), `SpeechRates.forPlatform` (tts_speaker).
+
+## Decisions (rodada 2, 2026-11-27)
+
+- As 4 recomendações da spec: barra lateral no Linux; Open JTalk dos pacotes do sistema, com o comando no aviso; entrega `.tar.gz` com `instalar.sh`; aviso "O reconhecimento de fala ainda não funciona no Linux."
