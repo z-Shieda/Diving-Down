@@ -1,58 +1,58 @@
 # 004 — Sincronização Design
 
-**Spec**: `.specs/features/004-sincronizacao/spec.md`
-**Status**: Draft
+**Spec**: `.specs/features/004-sincronizacao/spec.md` (revisão aprovada em 2026-11-27)
+**Status**: Draft - revisão de 2026-11-27 para Google Drive, Linux e dados novos; o rascunho de 2026-11-12 era para o OneDrive (Microsoft Graph) e está no histórico do git (14114c4)
 
 ---
 
 ## Abordagens
 
-Duas decisões grandes: como fazer o login nos dois sistemas e como guardar os dados no OneDrive. A recomendação vem primeiro em cada uma. Todas entregam o mesmo escopo do spec.
+Duas decisões novas, porque o Google não funciona como a Microsoft: o login no Android e a gravação sem conflito. A recomendação vem primeiro. Todas entregam o mesmo escopo do spec.
 
-### Login Microsoft no Android e no Windows
+### Login do Google
 
-| | A. `oauth2` + navegador do sistema + retorno próprio (**recomendada**) | B. `flutter_web_auth_2` | C. Device code flow |
+| | A. `google_sign_in` no Android + `oauth2` com retorno local no PC (**recomendada**) | B. `oauth2` com navegador em todos os sistemas | C. Código de dispositivo (digitar um código) |
 |---|---|---|---|
-| Como funciona | `oauth2` 2.0.5 monta a URL com PKCE, troca o código e renova o token. `url_launcher` (já no projeto) abre o navegador. Windows: o app escuta em `http://localhost:<porta>` (`dart:io` `HttpServer`). Android: um esquema próprio no `MainActivity` e `app_links` 7.2.2 entrega o retorno | O pacote abre o navegador e devolve a URL de retorno. Windows com `useWebview: false` exige `http://localhost:{porta}`; Android usa um `CallbackActivity` | O app mostra um código; o usuário abre `microsoft.com/devicelogin` e digita o código |
-| Windows | Confirmado: `oauth2`, `app_links` e `url_launcher` listam Windows no pub.dev | Confirmado na versão 5.1.0 | Sem retorno ao app, funciona em qualquer sistema |
-| Android | `app_links` lista Android e esquema próprio | **Risco**: o pub.dev diz que AGP 9+ precisa da 6.x, que só existe como `6.0.0-alpha.10`; o projeto usa AGP 9.1.0 | Funciona |
-| Código nosso | ~150 linhas: servidor de retorno no Windows e leitura do retorno no Android | Menos código | Chamadas HTTP próprias: o `oauth2` não tem device code |
-| Experiência | Abre o login e volta sozinho (CONN-01) | Igual à A | Pior: digitar um código. Também não confirmei na documentação se `/consumers` aceita device code |
+| Android | `google_sign_in` 7.2.0 (do flutter.dev, usa o Credential Manager do Android): o usuário escolhe a conta numa folha do sistema; o app pede o escopo `drive.appdata` com `authorizationClient` | Navegador + esquema próprio: o Google está desativando o retorno por esquema próprio e por `127.0.0.1` nos clientes do tipo Android (guia "Loopback IP Address flow Migration") | Funciona, mas digitar código é pior (CONN-01 pede "abrir o login") |
+| Windows e Linux | `oauth2` 2.0.5 com PKCE; o app escuta em `http://127.0.0.1:<porta>` (`dart:io`) e o Google volta para ele; cliente do tipo "App para computador", que o Google mantém com retorno local | Igual à A | Funciona |
+| Cadastro no Google | 3 IDs: cliente Android (pacote + SHA-1 da assinatura), cliente Web (exigido pelo `google_sign_in` como `serverClientId`) e cliente de computador | 1 ou 2 IDs | 1 ID; **não confirmei** se o fluxo de dispositivo aceita `drive.appdata` |
+| Risco | SHA-1 errado faz o Android responder "cancelado" sem dizer o motivo (README do `google_sign_in_android`) | Política do Google contra; pode parar de funcionar | Escopo incerto |
 
-**Recomendação: A.** Evita depender de uma versão alfa por causa do AGP 9.1, e as peças são pacotes estáveis ou do próprio Dart (`oauth2` é do publicador `tools.dart.dev`). B vira plano reserva se o retorno no Android der trabalho no walk.
+**Recomendação: A.** É o caminho que o Google mantém em cada sistema. O risco do SHA-1 fica no passo a passo e no walk.
 
-### Granularidade do arquivo na nuvem
+### Gravar sem apagar o que o outro aparelho gravou (ERR-05)
 
-| | A. Um arquivo único com tudo (**recomendada**) | B. Um registro de mudanças por aparelho | C. Arquivo único + registro de mudanças recentes |
-|---|---|---|---|
-| Como funciona | `diving_down_sync.json` com o estado inteiro (decks, cartões, revisões, lições, conclusões, marcas de apagado). Ler, juntar, gravar com `If-Match` | Cada aparelho grava só o próprio arquivo `aparelho-<id>.json` com as mudanças; cada um lê os arquivos dos outros | Um arquivo-base reescrito de vez em quando e arquivos pequenos de mudanças entre eles |
-| Conflito de gravação | Pode acontecer: resolve com `If-Match` → 412 → ler e juntar de novo (ERR-05) | Não acontece: cada aparelho só escreve no seu | Raro |
-| Legível fora do app (AD-003) | Sim: um arquivo, igual ao exportado | Precisa juntar vários arquivos para entender | Médio |
-| Tamanho por sincronização | O arquivo inteiro sobe a cada gravação (ver Riscos: estimativa de alguns MB) | Só as mudanças | Só as mudanças, na maioria das vezes |
-| Complexidade | Uma função de junção pura e um arquivo | Compactação, ordem de aplicação, limpeza de registros antigos | A soma das duas |
-| Spec | Atende SYNC-08 como está | **Muda o spec**: SYNC-08 diz "um único arquivo" | **Muda o spec** |
+A Drive API v3 não tem gravação condicional: o `etag` e o `If-Match` da v2 sumiram na v3 (pesquisa abaixo). O desenho de 2026-11-12 contava com `If-Match` do OneDrive.
 
-**Recomendação: A.** Para um usuário com dois aparelhos, o tamanho do arquivo é o único custo, e ele é medido numa tarefa com os dados reais dela (Riscos). Se um dia passar do limite, a versão 2 do formato pode compactar o arquivo sem mudar o desenho.
+| | A. Arquivo único + conferir a versão antes de gravar (**recomendada**) | B. Um arquivo por aparelho |
+|---|---|---|
+| Como funciona | Lê o `version` do arquivo logo antes de gravar; mudou → baixa, junta e confere de novo (até 3 vezes) | Cada aparelho grava só `aparelho-<id>.json` com o estado inteiro dele e lê os dos outros |
+| Janela de corrida | Fração de segundo entre a conferência e a gravação | Nenhuma |
+| Se a corrida acontecer | Nada se perde de vez: o aparelho sobrescrito ainda tem tudo no banco e manda de novo na sincronização seguinte (a junção é idempotente, MRG-08) | — |
+| Spec | Atende SYNC-08 como está | **Muda o spec**: SYNC-08 diz "um único arquivo" |
+| Tamanho | Um arquivo | N arquivos quase iguais, baixados todos a cada vez |
+
+**Recomendação: A.** Uma usuário com dois ou três aparelhos quase nunca sincroniza dois na mesma fração de segundo, e mesmo assim o dado volta na rodada seguinte. B fica de reserva se o walk mostrar o contrário.
 
 ---
 
 ## Architecture Overview
 
-As regras moram em `lib/domain/sync/`: a junção é uma função pura, o serviço conversa com o banco e com duas interfaces (login e arquivo na nuvem) que os testes trocam por falsos. As telas só chamam o `SyncController` e mostram o estado dele.
+As regras moram em `lib/domain/sync/`: a junção é uma função pura, o serviço conversa com o banco e com duas interfaces (`CloudAuth` e `CloudFile`) que os testes trocam por falsos. O Google Drive é a primeira implementação delas; o OneDrive entra depois com outra implementação das mesmas interfaces, sem mudar a junção nem o formato (CONN-07, SYNC-08). As telas só chamam o `SyncController`.
 
 ```mermaid
 flowchart LR
  UI[Configurações → Sincronização] --> C[SyncController\numa de cada vez]
- T[Gatilhos: abrir o app, fim da revisão, lição concluída] --> C
+ T[Gatilhos: abrir o app, fim de revisão, lição ou atividade] --> C
  C --> S[SyncService.syncOnce]
- S --> A[MicrosoftAuth\noauth2 + PKCE]
- S --> F[CloudFile\nGraph approot]
+ S --> A[CloudAuth\nGoogleAuth: google_sign_in no Android, oauth2 no PC]
+ S --> F[CloudFile\nDriveCloudFile: appDataFolder]
  S --> St[SyncStore\nler e aplicar no banco]
  S --> M[SyncMerge.merge\nfunção pura]
  S --> P[SyncFile\nler e escrever o formato]
- St --> DB[(AppDatabase v4)]
- A --> K[TokenStore\nflutter_secure_storage]
- C -. dataRevision .-> Pages[Decks, Cartões, Lições recarregam]
+ St --> DB[(AppDatabase v8)]
+ A --> K[TokenStore\nflutter_secure_storage, só no PC]
+ C -. dataRevision .-> Pages[telas recarregam]
 ```
 
 ### Fluxo de uma sincronização
@@ -61,204 +61,203 @@ flowchart LR
 sequenceDiagram
  participant C as SyncController
  participant S as SyncService
- participant A as MicrosoftAuth
+ participant A as CloudAuth
  participant F as CloudFile
  participant DB as Banco
  C->>S: syncOnce
  S->>A: accessToken
  A-->>S: token (renova se preciso)
- S->>F: stat(arquivo)
- F-->>S: eTag ou "não existe"
+ S->>F: stat
+ F-->>S: id + version, ou "não existe"
  S->>DB: lerSnapshot
- alt eTag igual ao da última sincronização
+ alt version igual à da última sincronização
  Note over S: a nuvem não mudou: o banco já contém a junção
- else eTag diferente
+ else version diferente
  S->>F: download
  S->>S: SyncFile.parse (ERR-03, ERR-04)
  end
  S->>S: SyncMerge.merge(local, remoto)
  S->>DB: aplicar mudanças numa transação (ERR-02)
  alt documento novo diferente do último enviado
- S->>F: upload(bytes, If-Match: eTag)
- alt 412 ou 409
- S->>S: volta ao stat (até 3 vezes)
+ S->>F: stat de novo
+ alt version mudou desde a leitura
+ S->>S: volta ao download (até 3 vezes, ERR-05)
+ else igual
+ S->>F: upload(bytes)
  end
  end
- S->>DB: guardar eTag, hash, data (SYNC-04)
+ S->>DB: guardar version, hash, data (SYNC-04)
  S-->>C: resultado (mudou dados? erro?)
 ```
 
 ---
 
-## Identidade estável e schema 4
+## Identidade estável e schema 8
 
 ### IDs entre aparelhos
 
-Os IDs inteiros continuam sendo a chave local (as telas e as relações não mudam). Cada linha sincronizável ganha um `uuid` (texto, único, UUID v4) que é a identidade entre aparelhos. O arquivo da nuvem só usa `uuid`.
+Os IDs inteiros continuam sendo a chave local. Cada linha sincronizável ganha um `uuid` (texto, único, UUID v4). O arquivo da nuvem só usa `uuid`.
 
 | Tabela | Colunas novas | Observação |
 |---|---|---|
-| `Decks` | `uuid`, `updatedAt` (inteiro, ms UTC), `updatedBy` (id do aparelho) | `updatedAt` muda ao criar, renomear e mudar o limite de novos |
+| `Decks` | `uuid`, `updatedAt` (inteiro, ms UTC), `updatedBy` (id do aparelho) | muda ao criar, renomear e mudar o limite de novos; `catalogId` viaja junto |
 | `Cards` | `uuid`, `updatedAt`, `updatedBy` | muda ao criar e editar |
-| `Reviews` | `uuid` | revisões nunca são editadas; só criadas ou apagadas junto com o cartão |
-| `Lessons` | `uuid`, `updatedAt`, `updatedBy` | as palavras (`LessonWords`) viajam dentro da lição |
-| `CompletedLessons` | — | a chave `imported:<id>` passa a ser `imported:<uuid>`; `pack:<n>` não muda |
-| `Tombstones` (nova) | `entity` (`deck`/`card`), `uuid`, `deletedAt` (ms) | chave (`entity`, `uuid`) |
-| `SyncState` (nova) | `key`, `value` | `deviceId`, `lastEtag`, `lastUploadHash`, `lastSyncAt`, `lastError` |
+| `Reviews` | `uuid` | nunca editadas; só criadas ou apagadas com o cartão |
+| `Lessons` | `uuid`, `updatedAt`, `updatedBy` | as palavras (`LessonWords`, com exemplo e tradução do exemplo) viajam dentro da lição |
+| `CompletedLessons` | — | `imported:<id>` passa a `imported:<uuid>`; `pack:<n>` não muda |
+| `KanaQuizAttempts` | `uuid` | só criadas (DATA-04) |
+| `WrittenKanji` | — | continua sendo a contagem **deste** aparelho; a escrita da 007 não muda |
+| `OtherWrittenKanji` (nova) | `kanji`, `deviceId`, `count`, `lastWrittenAt` | chave (`kanji`, `deviceId`); contagens dos outros aparelhos, vindas da nuvem (DATA-01) |
+| `WrittenSentences` | `uuid` | a identidade entre aparelhos é o texto (`body` já é único): Frases iguais viram uma só (DATA-02) |
+| `StudyDays` | — | identidade é o dia; só união (DATA-03) |
+| `Tombstones` (nova) | `entity` (`deck`/`card`/`frase`), `uuid`, `deletedAt` (ms) | chave (`entity`, `uuid`); frase usa o texto como `uuid` |
+| `SyncState` (nova) | `key`, `value` | `deviceId`, `cloud` (`google`), `lastVersion`, `lastFileId`, `lastUploadHash`, `lastSyncAt`, `lastError` |
 
-- `updatedAt` é inteiro em milissegundos, não `DateTimeColumn`: o drift do projeto grava datas em segundos (não há `build.yaml`), e um empate de segundo entre aparelhos ficaria comum.
-- Os inserts recebem `uuid` e `updatedAt` por `clientDefault` no drift, então nenhum caminho de criação esquece. As edições escrevem `updatedAt` explicitamente.
-- O deck "Lições de japonês" e os cartões que a conclusão de lição cria usam UUID v5 (`uuid` 4.6.0, `Uuid.v5`): deck = v5(`dd:licoes:ja`), cartão = v5(`<uuid do deck>|<frente>|<leitura>`). Assim dois aparelhos que concluem lições antes de sincronizar criam o mesmo deck e os mesmos cartões, sem "(cópia)".
-- Apagar deck ou cartão grava a marca em `Tombstones` na mesma transação da `DeckService.delete` / `CardService.delete`.
+- `updatedAt` em ms, não `DateTimeColumn`: o drift do projeto grava datas em segundos.
+- Inserts recebem `uuid` e `updatedAt` por `clientDefault`; edições escrevem `updatedAt` explicitamente.
+- Deck "Lições de japonês" e cartões criados por lição usam UUID v5 (`dd:licoes:ja`; `<uuid do deck>|<frente>|<leitura>`), para dois aparelhos criarem os mesmos.
+- Decks do catálogo (005) com o mesmo `catalogId` são o mesmo deck: UUID v5 de `dd:catalogo:<catalogId>`.
+- Apagar deck, cartão ou Frase grava a marca na mesma transação.
 
-### Migração 3 → 4
+### Lição do Continuar (DATA-05)
 
-Segue o padrão de `_migrateTo2`: cada tabela é recriada com `m.alterTable(TableMigration(.))` dentro de uma transação, com `columnTransformer`:
+Hoje fica no `SharedPreferences` (`LastLessonStore`, chave `lastOpenedLesson`) junto das Configurações. Passa para `SyncState` como `lastLesson` (chave da lição) e `lastLessonAt` (ms); o `LastLessonStore` lê e grava ali, e a migração copia o valor que estiver nas preferências. Vale o de maior `lastLessonAt`.
 
-- `uuid` ← expressão SQL que gera um UUID v4 por linha: `lower(hex(randomblob(4)) || '-' || hex(randomblob(2)) || '-4' || substr(hex(randomblob(2)), 2) || '-' || substr('89ab', 1 + (abs(random) % 4), 1) || substr(hex(randomblob(2)), 2) || '-' || hex(randomblob(6)))`
-- `updatedAt` ← `createdAt * 1000` (revisões: não têm)
-- `updatedBy` ← `'migracao'`
-- `CompletedLessons`: `UPDATE completed_lessons SET lesson_key = 'imported:' || (SELECT uuid FROM lessons WHERE id = CAST(substr(lesson_key, 10) AS INTEGER)) WHERE lesson_key LIKE 'imported:%'`
-- Cria `Tombstones`, `SyncState` e um índice único em cada `uuid`.
+### Migração 7 → 8
 
-Teste: um banco real no schema 3 (como `test/data/migration_v3_test.dart`) com decks, cartões, revisões, lição importada concluída; depois da migração, todas as linhas continuam, cada `uuid` é único e no formato v4, e `imported:<uuid>` aponta para a lição certa.
+Segue o padrão de `_migrateTo2` (`alterTable` com `columnTransformer`, `lib/data/database.dart:147`): `uuid` ← expressão SQL que gera UUID v4 por linha (randomblob), `updatedAt` ← `createdAt * 1000`, `updatedBy` ← `'migracao'`, chaves `imported:<id>` → `imported:<uuid>`, decks do catálogo recebem o UUID v5 do `catalogId`. Cria `OtherWrittenKanji`, `Tombstones`, `SyncState` e índices únicos nos `uuid`. Teste com um banco real no schema 7.
 
 ### Marcas de apagado
 
-- Só decks e cartões têm marca. Revisões somem com o cartão; lições importadas não podem ser apagadas no app hoje.
-- A marca de um deck cobre os cartões e as revisões dele (MRG-05), inclusive cartões criados no outro aparelho depois.
-- **Limpeza**: sem um registro de aparelhos não há como saber quando todos viram a marca, então ela fica no arquivo. A única limpeza é a compactação: uma marca de cartão cujo deck também tem marca é descartada. Custo estimado: ~80 bytes por marca. Desconectar não apaga as marcas.
+- Decks, cartões e Frases. Revisões somem com o cartão; lições importadas não se apagam no app hoje.
+- A marca de deck cobre os cartões e revisões dele (MRG-05), inclusive os criados depois no outro aparelho.
+- Frase salva de novo depois de apagada (`savedAt` > `deletedAt`) volta: é uma criação nova, não uma edição.
+- As marcas ficam no arquivo; a única limpeza é descartar marca de cartão cujo deck também tem marca (~80 bytes por marca).
 
 ---
 
 ## Formato do arquivo na nuvem (versão 1)
 
-`Aplicativos/Diving Down/diving_down_sync.json`. JSON aberto como o exportado (AD-003), com `tipo` para não ser confundido com um deck ou lição. Listas ordenadas por `id` e chaves em ordem fixa: o mesmo conteúdo gera os mesmos bytes (MRG-08).
+`diving_down_sync.json` na `appDataFolder` do Drive. JSON aberto como o exportado (AD-003), com `tipo`. Listas ordenadas pela identidade e chaves em ordem fixa: o mesmo conteúdo gera os mesmos bytes (MRG-08). É o mesmo arquivo para qualquer nuvem.
 
 ```json
 {
  "tipo": "sincronizacao",
  "versao_formato": 1,
  "gravado_por": "6b1f…",
- "decks": [
- { "id": "0f8c…", "nome": "Japonês N5", "idioma": "ja", "limite_novos": 20,
- "criado_em": "2026-11-01T12:00:00Z", "alterado_em": 1762000000000, "alterado_por": "6b1f…" }
- ],
- "cartoes": [
- { "id": "a1d2…", "deck": "0f8c…", "frente": "今日", "verso": "hoje", "leitura": "きょう",
- "criado_em": "2026-11-01T12:00:00Z", "alterado_em": 1762000000000, "alterado_por": "6b1f…" }
- ],
- "revisoes": [
- { "id": "77e0…", "cartao": "a1d2…", "resposta": "bom", "treino": false, "data": "2026-11-02T08:15:00Z" }
- ],
- "licoes": [
- { "id": "c3b4…", "titulo": "Lição do Claude", "idioma": "ja", "criado_em": "…", "alterado_em": 1762000000000,
- "alterado_por": "6b1f…", "palavras": [ { "escrita": "今日", "kana": "きょう", "traducao": "hoje" } ] }
- ],
- "licoes_concluidas": [ { "licao": "pack:3", "em": "2026-11-05T20:00:00Z" },
- { "licao": "imported:c3b4…", "em": "…" } ],
+ "decks": [ { "id": "0f8c…", "nome": "Japonês N5", "idioma": "ja", "limite_novos": 20, "catalogo": null,
+ "criado_em": "2026-11-01T12:00:00Z", "alterado_em": 1762000000000, "alterado_por": "6b1f…" } ],
+ "cartoes": [ { "id": "a1d2…", "deck": "0f8c…", "frente": "今日", "verso": "hoje", "leitura": "きょう",
+ "criado_em": "…", "alterado_em": 1762000000000, "alterado_por": "6b1f…" } ],
+ "revisoes": [ { "id": "77e0…", "cartao": "a1d2…", "resposta": "bom", "treino": false, "data": "2026-11-02T08:15:00Z" } ],
+ "licoes": [ { "id": "c3b4…", "titulo": "Lição do Claude", "idioma": "ja", "criado_em": "…", "alterado_em": 1762000000000,
+ "alterado_por": "6b1f…", "palavras": [ { "escrita": "今日", "kana": "きょう", "traducao": "hoje",
+ "exemplo": null, "traducao_exemplo": null } ] } ],
+ "licoes_concluidas": [ { "licao": "pack:3", "em": "2026-11-05T20:00:00Z" } ],
+ "escrita": [ { "kanji": "日", "aparelho": "6b1f…", "vezes": 2, "ultima": "2026-11-20T10:00:00Z" } ],
+ "frases": [ { "texto": "今日はいい天気", "salva_em": "2026-11-21T09:00:00Z" } ],
+ "dias_estudados": [ "2026-11-20", "2026-11-21" ],
+ "quiz_kana": [ { "id": "5d1e…", "kana": "あ", "certo": true, "em": "2026-11-13T18:00:00Z" } ],
+ "ultima_licao": { "licao": "pack:3", "em": 1762000000000 },
  "apagados": [ { "tipo": "deck", "id": "9e9e…", "em": 1762100000000 } ]
 }
 ```
 
-- `resposta` usa os nomes de `gradeFileNames` (`errei`, `dificil`, `bom`, `facil`), como o exportado.
-- Configurações não entram (MRG-09): o teste confere que as chaves do arquivo são só as listadas acima.
-- **Validação** (`SyncFile.parse`, mesmas regras da `ImportService._parse`): não é JSON, não é objeto, `tipo` diferente, campo obrigatório ausente, `id` repetido, cartão apontando para deck inexistente e sem marca, revisão apontando para cartão inexistente e sem marca, resposta desconhecida, data inválida → `SyncFileError.damaged` (ERR-04). `versao_formato` maior que 1 → `SyncFileError.newerVersion` (ERR-03). Nada é gravado em nenhum dos dois casos.
+- `resposta` usa `gradeFileNames` (`errei`, `dificil`, `bom`, `facil`), como o exportado.
+- Configurações e lembrete não entram (MRG-09): o teste confere que as chaves do arquivo são só as acima.
+- **Validação** (`SyncFile.parse`, mesmo estilo do `ImportService._parse`): JSON inválido, `tipo` diferente, campo obrigatório ausente, `id` repetido, referência a item inexistente e sem marca, resposta desconhecida, data inválida → `SyncFileError.damaged` (ERR-04). `versao_formato` > 1 → `SyncFileError.newerVersion` (ERR-03). Nada é gravado.
 
 ---
 
 ## Junção (`SyncMerge.merge`)
 
-Função pura: `MergeResult merge(SyncDocument local, SyncDocument? remote, {required bool firstSync})`. Não lê relógio nem banco. `remote == null` quando o arquivo não existe (FIRST-04) ou não mudou desde a última sincronização.
+Função pura: `MergeResult merge(SyncDocument local, SyncDocument? remote, {required String deviceId, required bool firstSync})`. Não lê relógio nem banco.
 
-Regras, na ordem:
+1. **Primeira sincronização** (este aparelho nunca gravou neste arquivo, ou conectou de novo): para itens locais cujo `uuid` não está no remoto nem nas marcas remotas — deck com o mesmo nome normalizado (`DeckService.normalizeName`) e idioma usa o `uuid` remoto (FIRST-01); nesses decks, cartão com frente, verso e leitura iguais usa o `uuid` remoto e leva as revisões; revisões desse cartão com mesma data ao segundo, resposta e treino viram uma (o mesmo arquivo exportado importado nos dois) (FIRST-02); lição importada com o mesmo título normalizado e as mesmas palavras na ordem usa o `uuid` remoto e a chave `imported:` acompanha (FIRST-03).
+2. **Marcas**: união (fica a mais antiga). Apagar vence editar (MRG-04); some deck marcado, cartão marcado ou de deck marcado, revisão de cartão que sumiu (MRG-05), Frase marcada salva antes da marca.
+3. **Decks, cartões, lições**: mesmo `uuid` → versão inteira com maior `alterado_em`; empate → maior `alterado_por` (MRG-03). Só de um lado → entra (MRG-06).
+4. **Revisões e quiz de kana**: união por `uuid` (MRG-01, DATA-04).
+5. **Lições concluídas**: união por chave, data mais antiga (MRG-07).
+6. **Escrita** (DATA-01): a linha do próprio aparelho vem sempre do banco local; as dos outros aparelhos vêm do remoto (por `aparelho`, maior `vezes` vence se repetida). O histórico mostra, por kanji, a soma de `vezes` de todos os aparelhos e a maior `ultima`. Como cada aparelho só escreve a própria linha, nada é contado duas vezes.
+7. **Frases** (DATA-02): união por texto, menor `salva_em`.
+8. **Dias estudados** (DATA-03): união. A sequência e o recorde continuam saindo de `StudyDays` (`lib/domain/stats/study_days.dart`).
+9. **Última lição** (DATA-05): maior `em`.
+10. **Nome repetido** (ERR-07): o deck de `criado_em` mais recente (empate: maior `uuid`) recebe `ImportService.freeNameBy` (" (cópia)"), com `alterado_em` = maior do par + 1.
+11. **Compactação** das marcas.
 
-1. **Primeira sincronização** (`firstSync`: este aparelho nunca gravou neste arquivo, ou desconectou e conectou de novo). Só para itens locais cujo `uuid` não está no remoto nem nas marcas remotas:
- - deck local com o mesmo nome normalizado (`DeckService.normalizeName`) e o mesmo idioma de um deck remoto → o local passa a usar o `uuid` remoto (FIRST-01);
- - nos decks juntados, cartão com frente, verso e leitura exatamente iguais → usa o `uuid` remoto; as revisões passam para ele (FIRST-02). Duas revisões desse cartão com a mesma data (ao segundo), resposta e marca de treino viram uma: é o caso do mesmo arquivo exportado importado nos dois aparelhos, e sem isso MRG-01 duplicaria revisões;
- - lição importada com o mesmo título normalizado e a mesma lista de palavras (escrita, kana, tradução, na ordem) → usa o `uuid` remoto, e `imported:<uuid local>` vira `imported:<uuid remoto>` (FIRST-03).
-2. **Marcas**: junta as marcas dos dois lados (a mais antiga fica). Apagar vence editar, sem olhar data (MRG-04): some todo deck marcado, todo cartão marcado ou de deck marcado, e toda revisão de cartão que sumiu (MRG-05).
-3. **Decks, cartões, lições**: mesmo `uuid` nos dois lados → fica a versão inteira com o maior `alterado_em`; empate → o maior `alterado_por` (MRG-03). Só de um lado → entra (MRG-06).
-4. **Revisões**: união por `uuid` (MRG-01).
-5. **Lições concluídas**: união por chave; fica a data mais antiga (MRG-07).
-6. **Nome repetido** (ERR-07): se ficaram dois decks vivos com o mesmo nome normalizado, o de `criado_em` mais recente (empate: maior `uuid`) recebe o nome de `ImportService.freeNameBy` (" (cópia)", " (cópia 2)"…), com `alterado_em` = maior `alterado_em` do par + 1, para o outro aparelho aceitar.
-7. **Compactação** das marcas (ver acima).
+`MergeResult` traz o documento final e as mudanças para o banco: `upserts`, `deletes`, `remaps`. Juntar o resultado com ele mesmo não muda nada (MRG-08).
 
-`MergeResult` traz o documento final e a lista de mudanças para o banco local: `upserts` (por entidade), `deletes` (por `uuid`), `remaps` (uuid local → remoto). Juntar o resultado de novo com ele mesmo devolve o mesmo documento e nenhuma mudança (MRG-08, teste de propriedade com exemplos fixos).
-
-**Agenda (MRG-02)**: nada é guardado; a agenda continua saindo do histórico. Para dar o mesmo resultado nos dois aparelhos, o desempate de `Scheduler.fromHistory` passa de `id` (local) para `uuid` (`lib/domain/scheduler.dart:55`).
+**Agenda (MRG-02)**: a agenda continua saindo do histórico; o desempate de `Scheduler.fromHistory` passa de `id` para `uuid` (`lib/domain/scheduler.dart:55`).
 
 ---
 
 ## Aplicar no banco (`SyncStore`)
 
 - `readSnapshot` lê tudo numa transação e devolve um `SyncDocument`.
-- `apply(MergeResult)` roda **uma** transação (ERR-02). Cada mudança é condicional ao estado atual da linha, não ao snapshot, porque o usuário pode estudar durante a sincronização (SYNC-06):
- - upsert: grava só se a linha não existe e não tem marca local, ou se o `updatedAt` que chega é maior que o atual;
- - delete: apaga a linha, os filhos e grava a marca;
- - remap: troca o `uuid` da linha local (os inteiros e as relações não mudam) e a chave em `CompletedLessons`;
- - revisões: insere as que não existem pelo `uuid`, se o cartão existir.
-- Uma mudança local feita durante a sincronização não entra no arquivo enviado nesta rodada; entra na próxima, porque o `SyncController` roda de novo quando houve pedido durante a execução.
+- `apply(MergeResult)` roda **uma** transação (ERR-02), cada mudança condicional ao estado atual da linha (o usuário pode estudar durante a sincronização, SYNC-06): upsert só se a linha não existe e não tem marca, ou se o `updatedAt` que chega é maior; delete apaga filhos e grava marca; remap troca o `uuid` e a chave em `CompletedLessons`; revisões e quiz entram se não existem; `OtherWrittenKanji` é substituída pelas linhas dos outros aparelhos.
+- Mudança local durante a sincronização sobe na próxima rodada (o `SyncController` roda de novo quando houve pedido durante a execução).
 
 ## Serviço (`SyncService.syncOnce`)
 
-1. Sem conta conectada → nada. Token recusado (`invalid_grant`, ou 401 depois de renovar) → `SyncOutcome.needsLogin` (CONN-06).
-2. `stat` do arquivo. Não existe → remoto vazio, criação (FIRST-04). eTag igual ao `lastEtag` → não baixa (o banco já tem a junção). Senão baixa e valida.
+1. Sem conta → nada. Token recusado → `SyncOutcome.needsLogin` (CONN-06).
+2. `stat`. Não existe → remoto vazio, criação (FIRST-04). `version` igual a `lastVersion` → não baixa. Senão baixa e valida.
 3. Junta, aplica, codifica.
-4. Se o hash dos bytes é igual ao `lastUploadHash` e o eTag não mudou → não envia.
-5. Envia com `If-Match: <eTag lido>`; na criação, com `conflictBehavior: fail`. 412 ou 409 → volta ao passo 2, até 3 tentativas (ERR-05); na quarta, erro de conexão.
-6. Sucesso → grava `lastEtag`, `lastUploadHash`, `lastSyncAt`, limpa `lastError` (SYNC-04).
+4. Hash igual a `lastUploadHash` e `version` sem mudança → não envia.
+5. `stat` de novo; `version` mudou → volta ao passo 2, até 3 vezes (ERR-05); na quarta, erro de conexão. Igual → envia.
+6. Sucesso → grava `lastVersion` (a que o upload devolve), `lastUploadHash`, `lastSyncAt`, limpa `lastError` (SYNC-04).
 
-**Falha da nuvem depois de gravar no banco**: o banco já tem a junção, que é válida por si só; a nuvem fica com a versão antiga. A próxima sincronização refaz a junção e envia, e como a junção não duplica nada (MRG-08), repetir é seguro. A tela mostra o erro da nuvem (ERR-01 ou ERR-06).
+**Dois arquivos com o mesmo nome**: o Drive aceita nomes repetidos, e dois aparelhos podem criar o arquivo ao mesmo tempo na primeira vez. O `stat` lista todos; o serviço junta os conteúdos, grava no de `createdTime` mais antigo e apaga os outros.
+
+**Falha da nuvem depois de gravar no banco**: o banco tem a junção, válida por si só; a próxima rodada refaz e envia (MRG-08 torna isso seguro). A tela mostra ERR-01 ou ERR-06.
 
 ## Controle (`SyncController`)
 
-- `ChangeNotifier` com `status` (`disconnected`, `idle`, `running`, `needsLogin`), `account` (e-mail), `lastSyncAt`, `lastError`, `dataRevision`.
-- `request` (SYNC-07): se nada roda, roda. Se já roda, marca "mais uma" e devolve o mesmo `Future`; ao terminar roda **uma** vez mais. Teste: três pedidos durante uma execução → exatamente duas execuções, nunca sobrepostas (o falso da nuvem conta chamadas simultâneas).
-- Gatilhos: `main.dart` chama `request` depois de restaurar a conta (SYNC-01, CONN-05); `ReviewPage` quando a sessão termina e `ExercisePage` depois de `complete` (SYNC-02); o botão (SYNC-03) espera o resultado e mostra "Sincronizado.".
-- **SYNC-05**: quando `apply` muda alguma linha, `dataRevision` sobe. `DecksPage`, `CardsPage` e `LessonsPage` escutam e chamam o `load` que já têm. É explícito e testável com widget test (o falso traz um deck novo → a lista mostra o deck sem reabrir a tela). O stream `tableUpdates` do drift foi descartado porque também dispara com as escritas da própria tela.
+- `ChangeNotifier` com `status` (`disconnected`, `idle`, `running`, `needsLogin`), `cloud`, `account` (e-mail), `lastSyncAt`, `lastError`, `dataRevision`.
+- `request` (SYNC-07): se nada roda, roda; se roda, marca "mais uma" e devolve o mesmo `Future`; ao terminar roda **uma** vez mais.
+- Gatilhos: `main.dart` depois de restaurar a conta (SYNC-01, CONN-05); fim da revisão, conclusão de lição e o fim de cada atividade - fala, ouvir, digitar, escrita, quiz de kana (SYNC-02). As atividades já chamam `StudyDays.markToday` (012); o gatilho vai no mesmo ponto, por um callback `onStudied` passado pela raiz do app. O botão (SYNC-03) espera e mostra "Sincronizado.".
+- **SYNC-05**: quando `apply` muda alguma linha, `dataRevision` sobe; as telas que mostram dados (Início, Decks, Cartões, Lições, Kana, Escrever/histórico, Estatísticas) escutam e chamam o `load` que já têm.
 
 ---
 
 ## Login e token
 
-### Endpoints e escopos
+### Escopos e cliente
 
-- Autorização: `https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize`; token: `./consumers/oauth2/v2.0/token`.
-- Escopos: `Files.ReadWrite.AppFolder offline_access User.Read`. `offline_access` traz o refresh token.
-- `oauth2` 2.0.5: `AuthorizationCodeGrant(clientId, authorizeUri, tokenUri, basicAuth: false, codeVerifier: <gerado>, onCredentialsRefreshed: salvar)`. Cliente público, sem segredo. O pacote gera o `code_verifier` se não passarmos um (documentado).
-- O refresh token dura 90 dias e é trocado a cada uso (doc. Microsoft): o callback `onCredentialsRefreshed` grava o novo e apaga o velho.
-- E-mail para "Conectado como …": `GET https://graph.microsoft.com/v1.0/me`, campo `userPrincipalName` (cai para `mail`). **Incerto** para contas pessoais: confirmar no walk.
+- Escopos: `https://www.googleapis.com/auth/drive.appdata`, `openid`, `email`. Os três são não sensíveis: o projeto pode ir "Em produção" sem verificação, e o login não expira a cada 7 dias (pesquisa de 2026-11-12 em `context.md`).
+- E-mail para "Conectado ao Google Drive como …": no Android vem do `GoogleSignInAccount.email`; no PC, do `id_token` (campo `email`) devolvido na troca do código.
 
-### Retorno do navegador
+### Android (`google_sign_in` 7.2.0)
 
-| Plataforma | Redirect URI | Como o app recebe |
-|---|---|---|
-| Windows | `http://localhost` (a porta é ignorada pela Microsoft para localhost, doc. "Redirect URI best practices") | `HttpServer.bind` em `127.0.0.1` porta 0 (e `::1` na mesma porta); a URL usa `http://localhost:<porta>`; responde uma página "Pode voltar ao app"; fecha o servidor |
-| Android | `msal<CLIENT_ID>://auth` (esquema próprio, minúsculas, como pede a RFC 3986) | `intent-filter` `VIEW`/`BROWSABLE` com esse esquema no `MainActivity` (já é `singleTop`); `app_links` entrega a URL |
+- `GoogleSignIn.instance.initialize(serverClientId: <ID do cliente Web>)`; `authenticate` no toque de "Conectar" (CONN-01); depois `authorizationClient.authorizeScopes([drive.appdata])` (precisa vir de um toque do usuário, doc. do pacote).
+- `accessToken`: `authorizationClient.authorizationForScopes(.)` sem interface; nulo → `needsLogin` (CONN-06). O Android guarda a sessão; o app guarda só que está conectado.
+- CONN-05: `attemptLightweightAuthentication` ao abrir.
+- Desconectar: `disconnect` (revoga o acesso deste app).
+- Cancelar ou erro de configuração chegam como `GoogleSignInException` (`canceled`) → CONN-03.
 
-- O `state` é conferido; `error=access_denied` ou o usuário tocar "Cancelar" na espera → CONN-03, nada muda. A espera tem limite de 5 minutos.
-- Interface `AuthRedirect` com `Future<Uri> waitFor(Uri authorizeUrl)`; duas implementações (loopback e app_links) e um falso nos testes.
+### Windows e Linux (`oauth2` 2.0.5)
 
-### Onde fica o token
-
-`flutter_secure_storage` 11.2.0 (Android, Windows confirmados no pub.dev). Android: RSA OAEP + AES-GCM por padrão, minSdk 23. Windows: segundo a página do `flutter_secure_storage_windows`, AES-GCM com a chave no Gerenciador de Credenciais e o valor num arquivo `.secure` na pasta de suporte do app; o build exige as bibliotecas ATL do C++ no Visual Studio Build Tools. Guarda um JSON com `accessToken`, `refreshToken`, `expiration` e o e-mail. Interface `TokenStore` com falso em memória.
+- `AuthorizationCodeGrant(clientId, https://accounts.google.com/o/oauth2/v2/auth, https://oauth2.googleapis.com/token, secret: <segredo do cliente de computador>, codeVerifier: <gerado>)`. O Google trata app de computador como cliente público e pede PKCE; relatos no fórum do Google dizem que a troca falha sem o `client_secret` mesmo com PKCE, então ele vai junto (não é segredo de verdade num app instalado, doc. "OAuth 2.0 for Desktop Apps").
+- Retorno: `HttpServer.bind` em `127.0.0.1` porta 0; URL de retorno `http://127.0.0.1:<porta>`; a página responde "Pode voltar ao app"; o `state` é conferido; `access_type=offline` e `prompt=consent` para vir o refresh token. Espera de até 5 minutos; "Cancelar" na tela → CONN-03.
+- Token: `flutter_secure_storage` 11.2.0 (Windows: arquivo cifrado com a chave no Gerenciador de Credenciais; Linux: `libsecret`, o chaveiro do GNOME). Guarda `refreshToken`, `accessToken`, `expiration` e o e-mail. Refresh recusado (`invalid_grant`) → `needsLogin`.
+- Interface `AuthRedirect` (`Future<Uri> waitFor(Uri authorizeUrl)`) com o servidor local e um falso nos testes.
 
 ---
 
-## OneDrive (Microsoft Graph)
+## Google Drive (REST v3, `http` 1.6.0)
 
-Interface `CloudFile`, implementação `GraphCloudFile` com `http` 1.6.0:
+Interface `CloudFile`, implementação `DriveCloudFile`:
 
-| Método | Chamada | Confirmado |
-|---|---|---|
-| `stat` | `GET /me/drive/special/approot:/diving_down_sync.json` → `eTag`, `@microsoft.graph.downloadUrl`; 404 → não existe | Endereçamento por caminho no approot: doc. "App Folder" |
-| `download` | `GET` no `downloadUrl` | sim |
-| `upload(bytes, ifMatch)` | `POST /me/drive/special/approot:/diving_down_sync.json:/createUploadSession` com `If-Match` (ou `item.@microsoft.graph.conflictBehavior: fail` na criação), depois um `PUT` único no `uploadUrl` **sem** `Authorization` | `if-match` → 412 documentado em createUploadSession; `PUT` em partes < 60 MiB |
+| Método | Chamada |
+|---|---|
+| `stat` | `GET https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name='diving_down_sync.json' and trashed=false&fields=files(id,version,createdTime)` |
+| `download(id)` | `GET ./drive/v3/files/<id>?alt=media` |
+| `create(bytes)` | `POST https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,version` com metadados `{name, parents:["appDataFolder"]}` |
+| `update(id, bytes)` | `PATCH https://www.googleapis.com/upload/drive/v3/files/<id>?uploadType=media&fields=id,version` |
+| `delete(id)` | `DELETE ./drive/v3/files/<id>` (só para duplicados) |
 
-- O `PUT ./content` simples aceitaria até 250 MB, mas a página dele não lista `If-Match`; por isso o envio usa a sessão, onde o cabeçalho está documentado.
-- A pasta do app é criada na primeira chamada e recebe o nome do registro no Azure ("Diving Down").
-- Erros (página "Error responses" do OneDrive): 401 → renova o token uma vez; 412 / 409 `nameAlreadyExists` → ERR-05; 507 ou `quotaLimitReached` → ERR-06; 429, 503, 5xx, sem rede, tempo esgotado → ERR-01 (sem nova tentativa agora, como o spec pede); outros → ERR-01.
+- `version` é o número que o Drive aumenta a cada mudança do arquivo; é a base da conferência do ERR-05. **A confirmar na tarefa da Drive**: que ele sobe a cada `PATCH` de conteúdo (teste contra a API real no walk).
+- Erros: 401 → renova o token uma vez; 403 `storageQuotaExceeded` → ERR-06; 403 `rateLimitExceeded`/`userRateLimitExceeded`, 429, 5xx, sem rede, tempo esgotado → ERR-01; outros → ERR-01.
+- Pasta oculta: a `appDataFolder` não aparece no Drive do usuário; ela vê o espaço usado em Drive → Configurações → Gerenciar apps. O arquivo só é legível fora do app baixando pela API — aceito: SYNC-08 pede o formato aberto, e o mesmo conteúdo é o arquivo exportado (001).
 
 ---
 
@@ -271,21 +270,25 @@ Interface `CloudFile`, implementação `GraphCloudFile` com `http` 1.6.0:
 | `ImportService.freeNameBy` | `lib/domain/import_service.dart` | " (cópia)" do ERR-07 |
 | `DeckService.normalizeName` | `lib/domain/deck_service.dart` | Comparar nomes no FIRST-01 e ERR-07 |
 | `gradeFileNames` | `lib/domain/export_service.dart` | Nome das respostas no arquivo |
-| Validação do `_parse` | `lib/domain/import_service.dart` | Mesmo estilo de motivos para `SyncFile.parse` |
-| `RuleError` / `rule_messages.dart` | `lib/domain/rule_error.dart`, `lib/l10n/` | Mensagens traduzidas (ERR-08) |
-| Padrão de migração | `lib/data/database.dart` `_migrateTo2` | `alterTable` com `columnTransformer` |
-| Injeção de dependências pela raiz | `lib/ui/app.dart` (`files`, `openUrl`, `now`) | Passar `SyncController` às telas e trocar por falsos nos testes |
-| `url_launcher` | `pubspec.yaml` | Abrir o login |
+| Validação do `_parse` | `lib/domain/import_service.dart` | Estilo de `SyncFile.parse` |
+| `StudyDays` | `lib/domain/stats/study_days.dart` | Sequência e recorde a partir dos dias juntados; ponto do gatilho das atividades |
+| `WritingHistoryService` | `lib/domain/writing/writing_history_service.dart` | Passa a somar `WrittenKanji` + `OtherWrittenKanji` |
+| `LastLessonStore` | `lib/data/last_lesson_store.dart` | Passa a ler e gravar em `SyncState` |
+| `isDesktop` | `lib/ui/platform_kind.dart` (015) | Escolher login do Android ou do PC |
+| `RuleError` / l10n | `lib/domain/rule_error.dart`, `lib/l10n/` | Textos em pt e en (ERR-08) |
+| Padrão de migração | `lib/data/database.dart:147` | `alterTable` com `columnTransformer` |
+| Injeção pela raiz | `lib/ui/app.dart` | `SyncController` e falsos nos testes |
 | `test/ui/app_harness.dart` | testes | Montar o app com falsos |
 
 ### Integration Points
 
 | System | Integration Method |
 |---|---|
-| Banco | Schema 4; todos os caminhos de escrita carimbam `uuid`/`updatedAt`; apagar grava marca |
-| Telas | `SettingsPage` ganha a seção "Sincronização"; `DecksPage`, `CardsPage`, `LessonsPage` escutam `dataRevision`; `ReviewPage` e `ExercisePage` pedem sincronização |
-| Android | `intent-filter` do esquema `msal<CLIENT_ID>` no `AndroidManifest.xml`; permissão `INTERNET` no manifest principal (hoje não aparece no `src/main`) |
-| Windows | Nada no `runner`; o servidor de retorno é Dart |
+| Banco | Schema 8; inserts carimbam `uuid`/`updatedAt`; apagar grava marca |
+| Telas | `SettingsPage` ganha "Sincronização"; telas de dados escutam `dataRevision`; revisão, lição e atividades pedem sincronização |
+| Android | `google_sign_in`; permissão `INTERNET` no manifest principal (hoje só no debug) |
+| Windows | Nada no `runner`; retorno local em Dart; build pede as ATL do C++ (`flutter_secure_storage`) |
+| Linux | `libsecret-1-dev` no build (apt, o usuário roda com sudo) e um chaveiro na sessão (GNOME já tem) |
 
 ---
 
@@ -294,46 +297,41 @@ Interface `CloudFile`, implementação `GraphCloudFile` com `http` 1.6.0:
 ### SyncFile
 - **Purpose**: Ler e escrever o formato versão 1.
 - **Location**: `lib/domain/sync/sync_file.dart`
-- **Interfaces**: `SyncDocument parse(String text)` (lança `SyncFileError`), `String encode(SyncDocument doc)` (ordem fixa)
-- **Reuses**: `gradeFileNames`, estilo do `ImportService._parse`
+- **Interfaces**: `SyncDocument parse(String text)` (lança `SyncFileError`), `String encode(SyncDocument doc)`
 
 ### SyncMerge
-- **Purpose**: Juntar local e remoto (MRG, FIRST, ERR-07).
+- **Purpose**: Juntar local e remoto (MRG, FIRST, DATA, ERR-07).
 - **Location**: `lib/domain/sync/sync_merge.dart`
-- **Interfaces**: `MergeResult merge(SyncDocument local, SyncDocument? remote, {required bool firstSync})`
-- **Reuses**: `DeckService.normalizeName`, `ImportService.freeNameBy` (versão síncrona ou pré-calculada, porque a função é pura)
+- **Interfaces**: `MergeResult merge(SyncDocument local, SyncDocument? remote, {required String deviceId, required bool firstSync})`
 
 ### SyncStore
 - **Purpose**: Ler o banco como `SyncDocument` e aplicar `MergeResult` numa transação.
 - **Location**: `lib/domain/sync/sync_store.dart`
-- **Interfaces**: `Future<SyncDocument> readSnapshot`, `Future<bool> apply(MergeResult r)` (true se mudou alguma linha), `SyncState` get/set
+- **Interfaces**: `readSnapshot`, `apply(MergeResult)` → `bool` (mudou algo), get/set de `SyncState`
 
-### CloudFile / GraphCloudFile
-- **Purpose**: O arquivo no approot.
-- **Location**: `lib/domain/sync/cloud_file.dart` (interface), `lib/data/graph_cloud_file.dart`
-- **Interfaces**: `Future<CloudStat?> stat`, `Future<String> download(CloudStat s)`, `Future<String> upload(List<int> bytes, {String? ifMatch})` → novo eTag; lança `CloudError(kind: conflict | noSpace | unauthorized | offline)`
-- **Teste**: `test/support/fake_cloud_file.dart` em memória, com eTag que muda a cada gravação, gancho para "outro aparelho grava entre a leitura e a gravação" e falhas programadas
+### CloudFile / DriveCloudFile
+- **Purpose**: O arquivo na pasta do app.
+- **Location**: `lib/domain/sync/cloud_file.dart` (interface), `lib/data/drive_cloud_file.dart`
+- **Interfaces**: `stat` → `List<CloudStat>` (id, version, createdTime), `download(id)`, `create(bytes)` / `update(id, bytes)` → nova `version`, `delete(id)`; lança `CloudError(kind: noSpace | unauthorized | offline)`
+- **Teste**: `test/support/fake_cloud_file.dart` em memória, `version` que sobe a cada gravação, gancho "outro aparelho grava entre a leitura e a gravação", duplicados e falhas programadas
 
-### MicrosoftAuth
+### CloudAuth / GoogleAuth
 - **Purpose**: Login, token válido, sair.
-- **Location**: `lib/domain/sync/microsoft_auth.dart` (interface), `lib/data/oauth_microsoft_auth.dart`, `lib/data/auth_redirect.dart` (loopback e app_links)
-- **Interfaces**: `Future<Account?> restore`, `Future<Account> signIn` (lança `AuthCancelled`/`AuthFailed`), `Future<String> accessToken` (lança `AuthExpired`), `Future<void> signOut`
-- **Dependencies**: `oauth2`, `http`, `url_launcher`, `app_links`, `TokenStore`
+- **Location**: `lib/domain/sync/cloud_auth.dart` (interface), `lib/data/google_auth_android.dart`, `lib/data/google_auth_desktop.dart`, `lib/data/auth_redirect.dart`
+- **Interfaces**: `restore` → `Account?`, `signIn` (lança `AuthCancelled`/`AuthFailed`), `accessToken` (lança `AuthExpired`), `signOut`
+- **Dependencies**: `google_sign_in` (Android), `oauth2` + `http` + `url_launcher` + `flutter_secure_storage` (PC)
 
 ### SyncService
-- **Purpose**: Uma rodada completa (fluxo acima).
 - **Location**: `lib/domain/sync/sync_service.dart`
 - **Interfaces**: `Future<SyncOutcome> syncOnce`
 
 ### SyncController
-- **Purpose**: Uma de cada vez, estado para a tela, gatilhos.
 - **Location**: `lib/domain/sync/sync_controller.dart`
-- **Interfaces**: `connect`, `disconnect`, `request`, getters de estado, `dataRevision`
+- **Interfaces**: `connect(cloud)`, `disconnect`, `request`, getters de estado, `dataRevision`
 
 ### Seção Sincronização
-- **Location**: `lib/ui/settings_page.dart` (modifica) ou `lib/ui/sync_section.dart`
-- **Mostra**: "Conectar ao OneDrive" / "Conectado como <e-mail>", "Sincronizar agora", "Última sincronização: <data e hora local>", o último erro, "Desconectar" com confirmação, "Entre de novo no OneDrive."
-- Textos em `app_pt.arb` e `app_en.arb` (ERR-08).
+- **Location**: `lib/ui/sync_section.dart`, usada por `lib/ui/settings_page.dart`
+- **Mostra**: desconectado → um botão por nuvem disponível (nesta versão só "Conectar ao Google Drive", CONN-07); conectado → "Conectado ao Google Drive como <e-mail>", "Sincronizar agora", "Última sincronização: …", último erro, "Desconectar" com confirmação, "Entre de novo no Google Drive.". A lista de nuvens disponíveis é uma constante (`availableClouds`); o OneDrive entra nela quando houver o registro no Azure.
 
 ---
 
@@ -341,18 +339,19 @@ Interface `CloudFile`, implementação `GraphCloudFile` com `http` 1.6.0:
 
 | Critérios | Camada | Teste |
 |---|---|---|
-| MRG-01.08, FIRST-01.03, ERR-07 | `SyncMerge` (puro) | `test/domain/sync/sync_merge_test.dart` |
+| MRG-01.08, FIRST-01.03, DATA-01.05, ERR-07 | `SyncMerge` (puro) | `test/domain/sync/sync_merge_test.dart` |
 | SYNC-08, MRG-09, ERR-03, ERR-04 | `SyncFile` | `test/domain/sync/sync_file_test.dart` |
-| ERR-01, ERR-02, ERR-05, ERR-06, FIRST-04, CONN-06 | `SyncService` com banco em memória + falsos | `test/domain/sync/sync_service_test.dart` |
+| ERR-01, ERR-02, ERR-05, ERR-06, FIRST-04, CONN-06, CONN-08 | `SyncService` com banco em memória + falsos | `test/domain/sync/sync_service_test.dart` |
 | Dois aparelhos (Independent Tests) | dois `AppDatabase` em memória e **um** `FakeCloudFile` | `test/domain/sync/two_devices_test.dart` |
 | SYNC-06, SYNC-07 | `SyncController` | `test/domain/sync/sync_controller_test.dart` |
 | MRG-02 | `Scheduler` com revisões de dois aparelhos | `test/domain/scheduler_test.dart` |
-| Migração | banco real no schema 3 | `test/data/migration_v4_test.dart` |
-| CONN-01.06, SYNC-03, SYNC-04, SYNC-05, ERR-08 | widget tests com `FakeAuth`/`FakeCloudFile` | `test/ui/sync_settings_test.dart`, `test/ui/sync_refresh_test.dart` |
-| SYNC-01, SYNC-02 | widget tests: abrir o app, terminar revisão, concluir lição → o falso conta um pedido | `test/ui/sync_triggers_test.dart` |
-| URL de login, PKCE, escopos, leitura do retorno | `OAuthMicrosoftAuth` com `http` falso e `AuthRedirect` falso | `test/data/oauth_microsoft_auth_test.dart` |
+| Migração 7 → 8 | banco real no schema 7 | `test/data/migration_v8_test.dart` |
+| CONN-01.07, CONN-09, SYNC-03.05, ERR-08 | widget tests com `FakeCloudAuth`/`FakeCloudFile` e `TargetPlatform` de cada sistema | `test/ui/sync_settings_test.dart`, `test/ui/sync_refresh_test.dart` |
+| SYNC-01, SYNC-02 | widget tests: abrir, terminar revisão, lição e cada atividade → o falso conta um pedido | `test/ui/sync_triggers_test.dart` |
+| URL de login, PKCE, escopos, retorno, troca com segredo | `GoogleAuthDesktop` com `http` e `AuthRedirect` falsos | `test/data/google_auth_desktop_test.dart` |
+| Chamadas da Drive (URLs, campos, erros) | `DriveCloudFile` com `http` falso | `test/data/drive_cloud_file_test.dart` |
 
-O login real e o Graph real só passam no walk, nos dois aparelhos.
+O login real e a Drive real só passam no walk: Linux (aqui), Windows e Android.
 
 ---
 
@@ -360,33 +359,32 @@ O login real e o Graph real só passam no walk, nos dois aparelhos.
 
 | Error Scenario | Handling | User Impact |
 |---|---|---|
-| Login cancelado, negado ou tempo esgotado | `AuthCancelled` / `AuthFailed`; nada gravado | "Não foi possível conectar ao OneDrive." (CONN-03) |
-| Refresh recusado ou 401 depois de renovar | `status = needsLogin`; sem sincronizar | "Entre de novo no OneDrive." (CONN-06) |
-| Sem rede, 429, 5xx, tempo esgotado | Para; dados locais intactos | "Sem conexão. Tenta de novo na próxima vez." (ERR-01) |
-| Arquivo com versão maior | `SyncFileError.newerVersion`; nada aplicado | "O arquivo do OneDrive é de uma versão mais nova do app. Atualize o app." (ERR-03) |
-| Arquivo inválido | `SyncFileError.damaged`; nada aplicado | "O arquivo do OneDrive está danificado." (ERR-04) |
-| 412 / 409 | Lê, junta e grava de novo, até 3 vezes | Nada (ERR-05) |
-| 507 / `quotaLimitReached` | Banco já tem a junção; nuvem fica como estava | "Seu OneDrive está sem espaço." (ERR-06) |
+| Login cancelado, negado, erro de configuração ou tempo esgotado | `AuthCancelled` / `AuthFailed`; nada gravado | "Não foi possível conectar ao Google Drive." (CONN-03) |
+| Refresh recusado, ou sem autorização silenciosa no Android | `status = needsLogin` | "Entre de novo no Google Drive." (CONN-06) |
+| Sem rede, 429, 5xx, limite de chamadas, tempo esgotado | Para; dados locais intactos | "Sem conexão. Tenta de novo na próxima vez." (ERR-01) |
+| Arquivo com versão maior | `SyncFileError.newerVersion` | "O arquivo na nuvem é de uma versão mais nova do app. Atualize o app." (ERR-03) |
+| Arquivo inválido | `SyncFileError.damaged` | "O arquivo na nuvem está danificado." (ERR-04) |
+| `version` mudou antes de gravar | Lê, junta e confere de novo, até 3 vezes | Nada (ERR-05) |
+| 403 `storageQuotaExceeded` | Banco tem a junção; nuvem fica como estava | "Seu Google Drive está sem espaço." (ERR-06) |
 | Falha no meio da transação | Rollback | Dados como antes (ERR-02) |
 | Revisão de um cartão que a sincronização acabou de apagar | `ReviewService.record` não grava se o cartão não existe | A sessão segue |
 
 ---
 
-## Registro no Azure (passo a passo do usuário)
+## Cadastro no Google Cloud (passo a passo do usuário)
 
-**Mudança desde o spec**: desde junho de 2024 a Microsoft só aceita registros de app dentro de um diretório (tenant). Uma conta pessoal precisa criar um diretório antes, "entrando no Microsoft 365 Developer Program ou fazendo a inscrição no Azure" (doc. "Updates and breaking changes", junho de 2024). o registro de app em si não cobra.
+Sem cartão. O agente escreve o passo a passo detalhado antes do walk; resumo:
 
-1. Entrar em https://portal.azure.com com a conta Microsoft pessoal. Se aparecer o diretório "Microsoft Services" e o registro falhar, criar um diretório pela inscrição gratuita no Azure (https://aka.ms/signUpForAzure).
-2. **Microsoft Entra ID → Registros de aplicativo → Novo registro.**
- - Nome: `Diving Down` (vira o nome da pasta no OneDrive).
- - Tipos de conta: **Somente contas pessoais da Microsoft**.
- - URI de redirecionamento: plataforma **Cliente público/nativo (celular e desktop)**, valor `http://localhost`.
-3. Copiar o **ID do aplicativo (cliente)** e passar ao agente.
-4. **Autenticação → Adicionar plataforma → Aplicativos móveis e de desktop** → URI personalizado `msal<ID copiado>://auth`.
-5. **Autenticação → Permitir fluxos de cliente público: Sim.**
-6. **Permissões de API**: Microsoft Graph, delegadas: `Files.ReadWrite.AppFolder`, `User.Read` (`offline_access` vem pelo escopo pedido no login). Sem consentimento de administrador.
+1. Em https://console.cloud.google.com, criar o projeto "Diving Down" com a conta Google dela.
+2. **APIs e serviços → Biblioteca → Google Drive API → Ativar.**
+3. **Google Auth Platform → Branding**: nome "Diving Down", e-mail de suporte dela. **Público: Externo.** **Acesso a dados**: escopos `drive.appdata`, `openid`, `email`.
+4. **Clientes → Criar cliente**, três vezes:
+ - "App para computador" → copiar ID e segredo (Windows e Linux).
+ - "Aplicativo da Web" → copiar ID (vira o `serverClientId` do Android).
+ - "Android" → pacote `dev.shieda.diving_down` (conferir no `android/app/build.gradle.kts`) e o SHA-1 da chave que assina o APK (`keytool -list -v -keystore ~/.android/debug.keystore`, senha `android`, no PC com Windows onde os APKs são gerados).
+5. **Público → Publicar app** ("Em produção"), para o login não expirar a cada 7 dias.
 
-O ID do cliente não é segredo (cliente público com PKCE) e fica numa constante do app.
+Os IDs e o segredo do computador ficam numa constante do app (`lib/data/google_ids.dart`); não são segredos num app instalado.
 
 ---
 
@@ -394,19 +392,20 @@ O ID do cliente não é segredo (cliente público com PKCE) e fica numa constant
 
 | Concern | Location (file:line) | Impact | Mitigation |
 |---|---|---|---|
-| Registro exige um diretório; a inscrição no Azure pode pedir cartão | Pré-requisito do usuário | Bloqueia o walk | Passo a passo acima; perguntar ao usuário antes das tarefas; alternativa: Microsoft 365 Developer Program |
-| AGP 9.1 e plugins novos (`app_links`, `flutter_secure_storage`) | `android/settings.gradle.kts:22` | Build do APK quebra | Primeira tarefa só adiciona os pacotes e roda `flutter build apk --debug` e `flutter build windows --debug` |
-| `flutter_secure_storage` no Windows precisa das ATL do C++ | Build do Windows | Build quebra na máquina do usuário | Mesma primeira tarefa; se faltar, instalar o componente "C++ ATL" no Visual Studio Installer |
-| Tamanho do arquivo: ~130 bytes por revisão; 50 mil revisões ≈ 6,5 MB enviados a cada sincronização com mudança | `diving_down_sync.json` | Lento no celular | Medir com os dados reais (deck do Anki importado) numa tarefa; envio só quando o hash muda; acima de 10 MB, versão 2 compacta |
-| Desempate da agenda pelo `id` local | `lib/domain/scheduler.dart:55` | Agenda diferente entre aparelhos num empate de data | Desempatar por `uuid` |
-| Chave `imported:<id>` presa ao inteiro local | `lib/domain/lessons/lesson_repository.dart:84`, `lesson_import_service.dart:45` | Lição concluída errada no outro aparelho | `imported:<uuid>` e migração das chaves |
-| Deck das lições achado pelo nome | `lib/domain/lessons/lesson_completion_service.dart:57` | Dois decks "Lições de japonês" | UUID v5 fixo para o deck e os cartões |
-| Muitos caminhos de escrita (7 serviços, incluindo `anki_import_service.dart:103`) | `lib/domain/**` | Um caminho sem `updatedAt` ou sem marca não sincroniza | `clientDefault` para `uuid`/`updatedAt` nos inserts; um teste por serviço que edita ou apaga |
-| Revisão gravada num cartão apagado pela sincronização | `lib/domain/review_service.dart:14` | Erro de chave estrangeira na revisão | `record` confere o cartão na mesma instrução |
-| `If-Match` no `PUT ./content` não documentado | Graph | ERR-05 sem garantia | Envio por sessão de upload, onde está documentado |
-| `localhost` resolvido para IPv6 | Retorno no Windows | Login não volta | Escutar em `127.0.0.1` e `::1` na mesma porta |
-| Relógios diferentes entre aparelhos | MRG-03 | Empate apertado decidido pelo relógio errado | Aceito no spec |
-| Marcas de apagado nunca expiram | arquivo | Arquivo cresce ~80 bytes por item apagado | Compactação de marcas de cartão sob deck apagado |
+| Drive v3 sem gravação condicional | Drive REST | Corrida entre dois aparelhos na mesma fração de segundo | Conferir `version` antes de gravar; o aparelho sobrescrito manda de novo na rodada seguinte (abordagem A) |
+| `version` pode não subir como esperado | Drive REST | ERR-05 sem base | Confirmar contra a API real na tarefa da Drive; se falhar, usar `md5Checksum` + `modifiedTime` |
+| SHA-1 da assinatura: o APK "release" é assinado com a chave de debug da máquina onde é gerado | `android/app/build.gradle.kts` | Login no Android responde "cancelado" sem motivo | Registrar o SHA-1 do PC com Windows; se gerar APK em outra máquina, registrar outro cliente Android |
+| Troca de código no PC exige `client_secret` (relato do fórum, sem doc. oficial) | `GoogleAuthDesktop` | Login no PC falha | Mandar o segredo do cliente de computador; teste do `http` falso confere |
+| Linux precisa de `libsecret-1-dev` para compilar | `linux/` build | Build do Linux quebra | Primeira tarefa adiciona os pacotes e roda os 3 builds; o usuário roda o `sudo apt install libsecret-1-dev` |
+| `flutter_secure_storage` no Windows precisa das ATL do C++ | Build do Windows | Build quebra no PC dela | Mesma primeira tarefa no Windows; instalar o componente no Visual Studio Installer se faltar |
+| Não dá para gerar APK nem EXE nesta máquina Linux | ambiente | Walk do Android e do Windows depende do PC com Windows | Lote do código aqui; walks do Android e do Windows no PC com Windows |
+| Tamanho do arquivo: ~130 bytes por revisão | `diving_down_sync.json` | Lento no celular com dezenas de milhares de revisões | Medir com os dados reais numa tarefa; envio só quando o hash muda; acima de 10 MB, versão 2 compacta |
+| Desempate da agenda pelo `id` local | `lib/domain/scheduler.dart:55` | Agenda diferente entre aparelhos | Desempatar por `uuid` |
+| Chave `imported:<id>` presa ao inteiro local | `lib/domain/lessons/lesson_repository.dart`, `lesson_import_service.dart` | Lição concluída errada no outro aparelho | `imported:<uuid>` e migração |
+| Muitos caminhos de escrita (decks, cartões, Anki, catálogo, lições, quiz, escrita, Frases) | `lib/domain/**` | Um caminho sem `updatedAt` ou marca não sincroniza | `clientDefault` nos inserts; um teste por serviço que edita ou apaga |
+| Última lição no `SharedPreferences`, junto das Configurações | `lib/data/last_lesson_store.dart:7` | Não sincronizaria (MRG-09 exclui as preferências) | Mover para `SyncState` com migração |
+| Revisão gravada num cartão apagado pela sincronização | `lib/domain/review_service.dart` | Erro de chave estrangeira | `record` confere o cartão na mesma instrução |
+| Relógios diferentes entre aparelhos | MRG-03 | Empate apertado decidido pelo relógio | Aceito no spec |
 
 ---
 
@@ -414,27 +413,27 @@ O ID do cliente não é segredo (cliente público com PKCE) e fica numa constant
 
 | Decision | Choice | Rationale |
 |---|---|---|
-| Login | `oauth2` 2.0.5 + `url_launcher` + `app_links` 7.2.2 + loopback em Dart | Funciona em Android e Windows sem versão alfa |
-| Token | `flutter_secure_storage` 11.2.0 | Android e Windows confirmados |
-| HTTP | `http` 1.6.0 | Já é dependência do `oauth2`; versão fixa como as outras |
-| IDs | `uuid` 4.6.0, v4 e v5 | v5 dá o mesmo ID ao deck das lições nos dois aparelhos |
-| Identidade | `uuid` ao lado do inteiro local | As telas e relações continuam iguais |
-| `updatedAt` | inteiro em ms | O drift do projeto grava datas em segundos |
-| Envio | Sessão de upload com `If-Match` | Escrita condicional documentada |
+| Login Android | `google_sign_in` 7.2.0 | Caminho que o Google mantém no Android |
+| Login PC | `oauth2` 2.0.5 + retorno em `127.0.0.1` + PKCE + segredo | O Google mantém o retorno local para app de computador |
+| Token no PC | `flutter_secure_storage` 11.2.0 | Windows e Linux confirmados no pub.dev |
+| HTTP | `http` 1.6.0 | Já é dependência do `oauth2` |
+| IDs | `uuid` 4.6.0, v4 e v5 | v5 dá o mesmo ID ao deck das lições e aos decks do catálogo |
+| Nuvem atrás de interface | `CloudAuth` + `CloudFile` | OneDrive entra depois sem mexer na junção (resposta "Só Google por agora") |
+| Conflito de gravação | Conferir `version` antes de gravar | Drive v3 não tem `If-Match` |
+| Escrita por aparelho | Linha por aparelho, soma na tela | Soma sem contar duas vezes (DATA-01) |
 | Atualizar telas | `dataRevision` no `SyncController` | Só dispara quando a sincronização muda dados |
-| Pedido durante uma execução | Junta numa execução seguinte | Uma revisão terminada durante a sincronização ainda sobe |
 
-> Candidata a decisão de projeto (AD-009) na aprovação: "Itens sincronizáveis têm `uuid` estável e `updatedAt` em ms; apagar grava marca". Toda feature futura que cria tabela de dados do usuário precisa seguir.
+> Candidata a decisão de projeto (AD-015) na aprovação: "Itens sincronizáveis têm `uuid` estável e `updatedAt` em ms; apagar grava marca; dados de estudo não ficam no `SharedPreferences`". Toda feature futura que cria dados do usuário segue.
 
 ---
 
 ## Sources
 
-- pub.dev: `flutter_appauth` 13.0.0 (só Android, iOS, macOS); `flutter_web_auth_2` 5.1.0 (Windows com `http://localhost:{port}`; AGP 9+ só na 6.x alfa); `oauth2` 2.0.5 (`codeVerifier` PKCE); `app_links` 7.2.2; `flutter_secure_storage` 11.2.0; `flutter_secure_storage_windows` 4.2.2; `uuid` 4.6.0; `http` 1.6.0
-- https://learn.microsoft.com/en-us/entra/identity-platform/reply-url — porta ignorada em localhost; `http` só em localhost; sem query em redirect de conta pessoal
-- https://learn.microsoft.com/en-us/entra/identity-platform/reference-breaking-changes — registro só em diretório (junho de 2024)
-- https://learn.microsoft.com/en-us/entra/identity-platform/refresh-tokens — 90 dias, troca a cada uso
-- https://learn.microsoft.com/en-us/onedrive/developer/rest-api/concepts/special-folders-appfolder — approot, criação na primeira chamada, nome da pasta
-- https://learn.microsoft.com/en-us/graph/api/driveitem-put-content — 250 MB, sem `If-Match` na página
-- https://learn.microsoft.com/en-us/graph/api/driveitem-createuploadsession — `if-match` → 412, `conflictBehavior`, `PUT` sem `Authorization`
-- https://learn.microsoft.com/en-us/onedrive/developer/rest-api/concepts/errors — 412, 429, 507, `quotaLimitReached`, `resourceModified`
+- pub.dev (consultado em 2026-11-27): `google_sign_in` 7.2.0 (android, ios, macos, web); `google_sign_in_android` 7.2.19 (README: `serverClientId` com o ID do cliente Web; SHA errado aparece como `canceled`); `oauth2` 2.0.5; `flutter_secure_storage` 11.2.0 (android, ios, macos, linux, web, windows); `uuid` 4.6.0; `http` 1.6.0
+- https://developers.google.com/identity/protocols/oauth2/native-app — app de computador é cliente público; PKCE sempre; retorno local
+- https://developers.google.com/identity/protocols/oauth2/resources/loopback-migration — retorno local desativado para clientes Android, iOS e Chrome, mantido para app de computador
+- https://discuss.google.dev/t/desktop-oauth-pkce-exchange-returns-invalid-request-after-successful-loopback-callback-with-no-client-secret/390526 — relato: troca sem `client_secret` falha
+- https://developers.google.com/workspace/drive/api/reference/rest/v3/files/update — `PATCH` de conteúdo
+- https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/41307155/google-drive-file-etag-in-v3 — `etag` não existe na v3
+- https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/21793871/detect-conflict-when-uploading-document-to-google-drive — `If-Match` e 412 só na v2
+- `.specs/features/004-sincronizacao/context.md` — `drive.appdata` não sensível, modo Teste expira em 7 dias
