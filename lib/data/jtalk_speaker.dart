@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../domain/speech/speaker.dart';
 import 'process_runner.dart';
 
@@ -37,6 +39,10 @@ class JTalkSpeaker with SpeechOwnership {
   /// durante a síntese não inicia o tocador.
   int _turn = 0;
 
+  /// Síntese em curso: um pedido novo espera ela terminar antes de gravar os
+  /// mesmos arquivos (F1 da 015), e o pedido antigo, já trocado, não toca.
+  Future<void>? _synthesis;
+
   @override
   Future<SpeakResult> speakText(String text, {required bool slow}) async {
     await stopSpeaking(); // LNX-12: a fala anterior para antes da nova.
@@ -55,6 +61,20 @@ class JTalkSpeaker with SpeechOwnership {
       return SpeakResult.noJapaneseVoice;
     }
 
+    final previous = _synthesis;
+    if (previous != null) await previous;
+    if (turn != _turn) return SpeakResult.spoken; // Trocado enquanto esperava.
+    final done = Completer<void>();
+    _synthesis = done.future;
+    try {
+      return await _synthesize(text, slow: slow, program: program, turn: turn);
+    } finally {
+      if (identical(_synthesis, done.future)) _synthesis = null;
+      done.complete();
+    }
+  }
+
+  Future<SpeakResult> _synthesize(String text, {required bool slow, required String program, required int turn}) async {
     final dir = _runner.tempDir;
     final txt = '$dir/fala.txt';
     final wav = '$dir/fala.wav';
@@ -82,6 +102,11 @@ class JTalkSpeaker with SpeechOwnership {
       if (turn != _turn) return SpeakResult.spoken;
 
       final process = await _runner.start(player.$1, [...player.$2, wav]);
+      // Parado enquanto o tocador iniciava (F2 da 015): o tocador não segue.
+      if (turn != _turn) {
+        process.kill();
+        return SpeakResult.spoken;
+      }
       _player = process;
       process.exitCode.then((code) {
         if (!identical(_player, process)) return; // Parado por nós.

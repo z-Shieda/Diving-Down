@@ -96,6 +96,24 @@ void main() {
     expect(runner.processes[1].killed, isFalse);
     // O tocador morto por nós não conta como falha.
     expect(failures, 0);
+
+    // Fala nova durante a síntese da anterior (F1): espera o open_jtalk anterior
+    // terminar antes de gravar os mesmos arquivos, e só a nova toca.
+    final busy = FakeProcessRunner();
+    final during = JTalkSpeaker(runner: busy);
+    final pending = Completer<int>();
+    busy.pendingRun = pending;
+    final first = during.speak('いぬ', slow: false);
+    await pumpEventQueue();
+    final second = during.speak('ねこ', slow: false);
+    await pumpEventQueue();
+    expect(busy.runs, hasLength(1), reason: 'a segunda síntese esperou a primeira');
+    expect(busy.written[txt], 'いぬ');
+    pending.complete(0);
+    expect(await first, SpeakResult.spoken);
+    expect(await second, SpeakResult.spoken);
+    expect(busy.events, ['run /usr/bin/open_jtalk', 'run /usr/bin/open_jtalk', 'start /usr/bin/pw-play']);
+    expect(busy.written[txt], 'ねこ');
   });
 
   test('LNX-13 stop mata o tocador em curso', () async {
@@ -122,6 +140,19 @@ void main() {
     pending.complete(0);
     await speaking;
     expect(runner.starts, hasLength(1));
+
+    // Parar enquanto o tocador inicia (F2): o tocador que chega é morto.
+    final starting = Completer<void>();
+    runner.pendingStart = starting;
+    final late = speaker.speak('みず', slow: false, owner: owner);
+    await pumpEventQueue();
+    expect(runner.starts, hasLength(2));
+    await speaker.stopIfOwner(owner);
+    starting.complete();
+    expect(await late, SpeakResult.spoken);
+    await pumpEventQueue();
+    expect(runner.processes.last.killed, isTrue);
+    expect(failures, 0);
   });
 
   testWidgets('LNX-14 falta do Open JTalk vira sem voz japonesa', (tester) async {

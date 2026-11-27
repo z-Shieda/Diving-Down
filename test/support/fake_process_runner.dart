@@ -58,6 +58,9 @@ class FakeProcessRunner implements ProcessRunner {
   /// Quando posto, o próximo `run` espera por ele.
   Completer<int>? pendingRun;
 
+  /// Quando posto, o próximo `start` espera por ele antes de devolver o processo.
+  Completer<void>? pendingStart;
+
   /// `writeText` falha como numa pasta sem permissão (LNX-41).
   bool writeFails = false;
 
@@ -85,6 +88,11 @@ class FakeProcessRunner implements ProcessRunner {
   Future<RunningProcess> start(String exe, List<String> args) async {
     events.add('start $exe');
     starts.add([exe, ...args]);
+    final pending = pendingStart;
+    if (pending != null) {
+      pendingStart = null;
+      await pending.future;
+    }
     final process = FakeProcess(events, processes.length);
     processes.add(process);
     return process;
