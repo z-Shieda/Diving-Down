@@ -1,9 +1,9 @@
 # 015-versao-linux proofs
 
-**HEAD**: 3200750
+**HEAD**: c5ceabb
 **Tree**: clean
 **Shell**: /bin/sh
-**Result**: 29 pass, 0 fail
+**Result**: 31 pass, 0 fail
 
 | Check | Proof | Result |
 | --- | --- | --- |
@@ -34,6 +34,8 @@
 | C25 | `run unit / ✅ LNX-41 erro ao gravar o texto vira falha` | pass |
 | C26 | `walk - abrir normal (Wayland) e com GDK_BACKEND=x11, ver a aba Início nos dois` | pass (Walked) |
 | C27 | `run unit / ✅ LNX-14 LNX-20 textos do Linux em pt e en` | pass |
+| C28 | `run unit / ✅ LNX-43 quebra de linha vira 、 antes do Open JTalk` | pass |
+| C29 | `walk - na publicação autorizada pelo usuário, gh release view <tag> lista diving_down-linux-x64.tar.gz` | pass (Walked) |
 | Build | `dart run build_runner build --delete-conflicting-outputs` | pass |
 | Build | `flutter analyze` | pass |
 
@@ -42,34 +44,34 @@
 `Run unit` - exit 0
 
 ```
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/jtalk_speaker_test.dart: LNX-15 sem tocador ou erro do Open JTalk vira falha
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/jtalk_speaker_test.dart: LNX-16 Open JTalk instalado depois fala no pedido seguinte
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-04 devagar usa metade da velocidade normal
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/jtalk_speaker_test.dart: LNX-17 voz do Linux só chama open_jtalk e o tocador
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-10 voz japonesa que exige rede não é escolhida
 ✅ /home/shieda/Claude_projetos/Diving-Down/test/data/jtalk_speaker_test.dart: LNX-40 texto em branco não chama o Open JTalk vazio
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-25 voz japonesa sem dados instalados conta como sem voz
+✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-11 getVoices que lança ou volta nulo conta como sem voz
 ✅ /home/shieda/Claude_projetos/Diving-Down/test/data/jtalk_speaker_test.dart: LNX-41 erro ao gravar o texto vira falha
+✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-12 speak que devolve 0 ou lança falha
+✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-13 nova fala para a anterior
+✅ /home/shieda/Claude_projetos/Diving-Down/test/data/jtalk_speaker_test.dart: LNX-43 quebra de linha vira 、 antes do Open JTalk
+✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-04 devagar usa metade da velocidade normal
+✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-10 voz japonesa que exige rede não é escolhida
+✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-25 voz japonesa sem dados instalados conta como sem voz
 ✅ /home/shieda/Claude_projetos/Diving-Down/test/ui/lessons_page_test.dart: PACK2-05 lição 1 continua concluída e a 31 não
 ✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-26 erro de síntese depois do início mostra aviso
 ✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-10 fala sem pedido à internet
-✅ /home/shieda/Claude_projetos/Diving-Down/test/ui/home_shell_test.dart: LNX-04 Linux usa a barra lateral
 ::endgroup::
 
-🎉 905 tests passed.
+🎉 906 tests passed.
 ```
 
 `flutter build linux --release && test -x build/linux/x64/release/bundle/diving_down` - exit 0
 
 ```
-Building Linux application...                                   
+Building Linux application.
 ✓ Built build/linux/x64/release/bundle/diving_down
 ```
 
 `bash tool/linux/package.sh && tar tzf build/diving_down-linux-x64.tar.gz / grep -q 'diving_down-linux-x64/bund` - exit 0
 
 ```
-Building Linux application...                                   
+Building Linux application.
 ✓ Built build/linux/x64/release/bundle/diving_down
 Pacote gerado em /home/shieda/Claude_projetos/Diving-Down/build/diving_down-linux-x64.tar.gz
 ```
