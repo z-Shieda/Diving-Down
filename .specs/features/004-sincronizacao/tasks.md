@@ -235,8 +235,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Um teste por critério com documentos montados à mão; juntar o resultado com ele mesmo não muda nada
-- [ ] Gate quick passa
+- [x] Um teste por critério com documentos montados à mão; juntar o resultado com ele mesmo não muda nada
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
