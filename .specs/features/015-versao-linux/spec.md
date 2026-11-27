@@ -132,34 +132,34 @@ O Diving Down roda no Android e no Windows. O usuário usa Linux (Zorin OS) e qu
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| LNX-01 | P1: O app no Linux | Design | Pending |
-| LNX-02 | P1: O app no Linux | Design | Pending |
-| LNX-03 | P1: O app no Linux | Design | Pending |
-| LNX-04 | P1: O app no Linux | Design | Pending |
-| LNX-05 | P1: O app no Linux | Design | Pending |
-| LNX-06 | P1: O app no Linux | Design | Pending |
-| LNX-07 | P1: O app no Linux | Design | Pending |
-| LNX-08 | P1: O app no Linux | Design | Pending |
-| LNX-10 | P1: Ouvir em japonês no Linux | Design | Pending |
-| LNX-11 | P1: Ouvir em japonês no Linux | Design | Pending |
-| LNX-12 | P1: Ouvir em japonês no Linux | Design | Pending |
-| LNX-13 | P1: Ouvir em japonês no Linux | Design | Pending |
-| LNX-14 | P1: Ouvir em japonês no Linux | Design | Pending |
-| LNX-15 | P1: Ouvir em japonês no Linux | Design | Pending |
-| LNX-16 | P1: Ouvir em japonês no Linux | Design | Pending |
-| LNX-17 | P1: Ouvir em japonês no Linux | Design | Pending |
-| LNX-18 | P1: Ouvir em japonês no Linux | Design | Pending |
-| LNX-20 | P1: Fala no Linux avisa | Design | Pending |
-| LNX-21 | P1: Fala no Linux avisa | Design | Pending |
-| LNX-22 | P1: Fala no Linux avisa | Design | Pending |
-| LNX-30 | P2: App do Linux na Release | Design | Pending |
-| LNX-31 | P2: App do Linux na Release | Design | Pending |
-| LNX-32 | P2: App do Linux na Release | Design | Pending |
-| LNX-40 | Edge Cases | Design | Pending |
-| LNX-41 | Edge Cases | Design | Pending |
-| LNX-42 | Edge Cases | Design | Pending |
+| LNX-01 | P1: O app no Linux | Tasks | Implementing |
+| LNX-02 | P1: O app no Linux | Tasks | Implementing |
+| LNX-03 | P1: O app no Linux | Tasks | Implementing |
+| LNX-04 | P1: O app no Linux | Tasks | Implementing |
+| LNX-05 | P1: O app no Linux | Tasks | Implementing |
+| LNX-06 | P1: O app no Linux | Tasks | Implementing |
+| LNX-07 | P1: O app no Linux | Tasks | Implementing |
+| LNX-08 | P1: O app no Linux | Tasks | Implementing |
+| LNX-10 | P1: Ouvir em japonês no Linux | Tasks | Implementing |
+| LNX-11 | P1: Ouvir em japonês no Linux | Tasks | Implementing |
+| LNX-12 | P1: Ouvir em japonês no Linux | Tasks | Implementing |
+| LNX-13 | P1: Ouvir em japonês no Linux | Tasks | Implementing |
+| LNX-14 | P1: Ouvir em japonês no Linux | Tasks | Implementing |
+| LNX-15 | P1: Ouvir em japonês no Linux | Tasks | Implementing |
+| LNX-16 | P1: Ouvir em japonês no Linux | Tasks | Implementing |
+| LNX-17 | P1: Ouvir em japonês no Linux | Tasks | Implementing |
+| LNX-18 | P1: Ouvir em japonês no Linux | Tasks | Implementing |
+| LNX-20 | P1: Fala no Linux avisa | Tasks | Implementing |
+| LNX-21 | P1: Fala no Linux avisa | Tasks | Implementing |
+| LNX-22 | P1: Fala no Linux avisa | Tasks | Implementing |
+| LNX-30 | P2: App do Linux na Release | Tasks | Implementing |
+| LNX-31 | P2: App do Linux na Release | Tasks | Implementing |
+| LNX-32 | P2: App do Linux na Release | Tasks | Implementing |
+| LNX-40 | Edge Cases | Tasks | Implementing |
+| LNX-41 | Edge Cases | Tasks | Implementing |
+| LNX-42 | Edge Cases | Tasks | Implementing |
 
-**Coverage:** 26 total, 0 mapped to tasks, 26 unmapped ⚠️
+**Coverage:** 26 total, 26 mapped to tasks, 0 unmapped
 
 ---
 
