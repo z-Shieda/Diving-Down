@@ -1,7 +1,7 @@
 # 004 — Sincronização Design
 
 **Spec**: `.specs/features/004-sincronizacao/spec.md` (revisão aprovada em 2026-11-27)
-**Status**: Draft - revisão de 2026-11-27 para Google Drive, Linux e dados novos; o rascunho de 2026-11-12 era para o OneDrive (Microsoft Graph) e está no histórico do git (14114c4)
+**Status**: Approved - 2026-11-27 - (revisão para Google Drive, Linux, dados novos e segurança; o rascunho de 2026-11-12 para o OneDrive está em 14114c4)
 
 ---
 
@@ -456,7 +456,7 @@ Os IDs e o segredo do computador ficam fora do git (flag 11, abaixo): o reposit�
 | Escrita por aparelho | Linha por aparelho, soma na tela | Soma sem contar duas vezes (DATA-01) |
 | Atualizar telas | `dataRevision` no `SyncController` | Só dispara quando a sincronização muda dados |
 
-> Candidata a decisão de projeto (AD-016) na aprovação: "Itens sincronizáveis têm `uuid` estável e `updatedAt` em ms; apagar grava marca; dados de estudo não ficam no `SharedPreferences`". Toda feature futura que cria dados do usuário segue.
+> Registrada como AD-016 na aprovação: "Itens sincronizáveis têm `uuid` estável e `updatedAt` em ms; apagar grava marca; dados de estudo não ficam no `SharedPreferences`". Toda feature futura que cria dados do usuário segue.
 
 ---
 

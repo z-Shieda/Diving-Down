@@ -121,3 +121,10 @@
 - **Scope**: Todas as features a partir da 004.
 - **Date**: 2026-11-27
 
+### AD-016
+- **Decision**: Itens sincronizáveis têm `uuid` estável e `updatedAt` em ms; apagar grava marca (`Tombstones`); dados de estudo não ficam no `SharedPreferences`.
+- **Reason**: Design da 004 aprovado; sem isso a sincronização não acha o mesmo item entre aparelhos nem sabe o que foi apagado.
+- **Trade-off**: Toda tabela nova de dados do usuário precisa dessas colunas, da marca ao apagar e de entrar no `SyncFile`.
+- **Scope**: 004 e todas as features seguintes que criam dados de estudo.
+- **Date**: 2026-11-27
+
