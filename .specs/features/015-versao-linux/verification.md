@@ -38,7 +38,7 @@ Walks de 2026-11-27 registrados em `**Walked:**` de tasks.md: C2, C3, C8, C23 e 
 | C26 | walk - Wayland e `GDK_BACKEND=x11` | teste manual em 2026-11-27 (normal e X11) |
 | C27 | `test/l10n/linux_l10n_test.dart` `LNX-14 LNX-20 textos do Linux em pt e en` | yes - valores exatos nas duas línguas |
 | C28 | `test/data/jtalk_speaker_test.dart` `LNX-43 quebra de linha vira 、 antes do Open JTalk` | yes - julgado pelo orquestrador depois do Verifier: 4 entradas com `\n`/`\r\n` no início, no meio e no fim gravam texto sem quebra e um só `open_jtalk`; só quebras não roda nada |
-| C29 | walk - `gh release view <tag>` lista o `.tar.gz` | walk pendente até a publicação, que espera o OK do usuário; o passo está no CLAUDE.md (c5ceabb) e o pacote é gerado pelo `package.sh` (C21) |
+| C29 | walk - `gh release view <tag>` lista o `.tar.gz` | walk feito em 2026-11-27: `gh release view v0.21.0` lista `DivingDown-v0.21.0-linux-x64.tar.gz`; EXE e APK entram depois, do PC com Windows |
 
 ## Findings
 
