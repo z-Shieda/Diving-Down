@@ -325,8 +325,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Acima do limite o arquivo existe antes do apagamento e importa de volta; abaixo não grava; a 4ª pasta apaga a mais velha
-- [ ] Gate full passa
+- [x] Acima do limite o arquivo existe antes do apagamento e importa de volta; abaixo não grava; a 4ª pasta apaga a mais velha
+- [x] Gate full passa
 
 **Tests**: integration
 **Gate**: full
