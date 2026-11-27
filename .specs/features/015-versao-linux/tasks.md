@@ -384,6 +384,9 @@ Proof: run unit | ✅ LNX-14 LNX-20 textos do Linux em pt e en
 **C28** - Quebras de linha viram `、` e o `open_jtalk` nunca recebe linha vazia no início (LNX-43)
 Proof: run unit | ✅ LNX-43 quebra de linha vira 、 antes do Open JTalk
 
+**C29** - A Release do GitHub traz o `diving_down-linux-x64.tar.gz` junto do EXE e do APK (LNX-30, AC 1; achado F7)
+Proof: walk - na publicação autorizada pelo usuário, `gh release view <tag>` lista `diving_down-linux-x64.tar.gz`
+
 ---
 
 ## Phase Execution Map
