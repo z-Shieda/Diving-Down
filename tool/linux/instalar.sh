@@ -7,11 +7,22 @@ pasta="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 destino="$HOME/.local/share/applications"
 atalho="$destino/diving-down.desktop"
 
+# Linha Exec pela especificação Desktop Entry: % vira %%; caminho com caractere
+# reservado vai entre aspas, com \ " ` $ escapados (\ e o escape duplicados,
+# porque o valor também passa pelo escape de string).
 exec_path="$pasta/bundle/diving_down"
-# Caminho com espaço precisa de aspas na linha Exec.
-if [[ "$exec_path" == *" "* ]]; then
+exec_path="${exec_path//%/%%}"
+reservados='[[:space:]"'"'"'\\><~|&;$*?#`]'
+if [[ "$exec_path" =~ $reservados ]]; then
+ exec_path="${exec_path//\\/\\\\\\\\}"
+ exec_path="${exec_path//\"/\\\\\"}"
+ exec_path="${exec_path//\`/\\\\\`}"
+ exec_path="${exec_path//\$/\\\\\$}"
  exec_path="\"$exec_path\""
 fi
+# Icon é string: só a barra invertida é escapada.
+icon_path="$pasta/diving-down.png"
+icon_path="${icon_path//\\/\\\\}"
 
 mkdir -p "$destino"
 cat > "$atalho" <<EOF
@@ -19,7 +30,7 @@ cat > "$atalho" <<EOF
 Type=Application
 Name=Diving Down
 Exec=$exec_path
-Icon=$pasta/diving-down.png
+Icon=$icon_path
 Categories=Education;
 Terminal=false
 StartupWMClass=dev.shieda.diving_down

@@ -38,6 +38,28 @@ void main() {
       expect(linhas, contains('Categories=Education;'));
       expect(linhas, contains('Terminal=false'));
       expect(result.stdout, contains(desktop.path));
+
+      // Pasta com espaço, % e $ (F5): Exec entre aspas e escapado pela
+      // especificação Desktop Entry, e o validador do sistema aceita.
+      for (final (nome, exec) in [
+        ('Meus Apps', (String c) => 'Exec="$c/bundle/diving_down"'),
+        (r'a%b$c', (String c) => 'Exec="${c.replaceAll('%', '%%').replaceAll(r'$', r'\\$')}/bundle/diving_down"'),
+      ]) {
+        final outra = Directory('${tmp.path}/$nome/diving_down-linux-x64');
+        await Directory('${outra.path}/bundle').create(recursive: true);
+        await File('tool/linux/instalar.sh').copy('${outra.path}/instalar.sh');
+        final outroHome = await Directory('${tmp.path}/home-$nome').create();
+        final r = await Process.run('bash', ['instalar.sh'],
+            workingDirectory: outra.path, environment: {'HOME': outroHome.path});
+        expect(r.exitCode, 0, reason: '${r.stderr}');
+        final arquivo = File('${outroHome.path}/.local/share/applications/diving-down.desktop');
+        final c = outra.absolute.path;
+        expect(arquivo.readAsLinesSync(), containsAll([exec(c), 'Icon=$c/diving-down.png']), reason: nome);
+        if (File('/usr/bin/desktop-file-validate').existsSync()) {
+          final v = await Process.run('desktop-file-validate', [arquivo.path]);
+          expect(v.exitCode, 0, reason: '$nome: ${v.stdout}${v.stderr}');
+        }
+      }
     },
     // No Windows não há bash garantido.
     skip: !Platform.isLinux && !Platform.isMacOS,
