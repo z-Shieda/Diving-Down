@@ -364,6 +364,55 @@ void main() {
     }
   });
 
+  testWidgets('LNX-20 Linux avisa que a fala não funciona', (tester) async {
+    final (deck, cards) = await japaneseDeck(openDb(), tenWords);
+    await pumpSpeaking(tester, deck, cards, FakeHearer([const HearFailure(HearFailureKind.unavailable)]),
+        platform: TargetPlatform.linux);
+    await tester.tap(mic);
+    await tester.pumpAndSettle();
+
+    final dialog = find.byType(AlertDialog);
+    expect(dialog, findsOneWidget);
+    expect(
+        find.descendant(
+            of: dialog,
+            matching: find.text('O reconhecimento de fala em japonês não está disponível neste aparelho.')),
+        findsOneWidget);
+    expect(find.descendant(of: dialog, matching: find.text('O reconhecimento de fala ainda não funciona no Linux.')),
+        findsOneWidget);
+  });
+
+  testWidgets('LNX-21 rodada segue na mesma palavra depois do aviso', (tester) async {
+    final (deck, cards) = await japaneseDeck(openDb(), tenWords);
+    await pumpSpeaking(tester, deck, cards, FakeHearer([const HearFailure(HearFailureKind.unavailable)]),
+        platform: TargetPlatform.linux);
+    await tester.tap(mic);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byType(SpeakingPage), findsOneWidget);
+    expect(find.text('Palavra 1 de 10'), findsOneWidget);
+    expect(find.text('先生'), findsOneWidget);
+    expect(tester.widget<IconButton>(mic).onPressed, isNotNull);
+  });
+
+  testWidgets('LNX-22 aviso do Linux não marca o dia', (tester) async {
+    final db = openDb();
+    final (deck, cards) = await japaneseDeck(db, tenWords);
+    final days = StudyDays(db, now: () => DateTime(2026, 11, 23, 10));
+    await pumpSpeaking(tester, deck, cards, FakeHearer([const HearFailure(HearFailureKind.unavailable)]),
+        platform: TargetPlatform.linux, studyDays: days);
+    await tester.tap(mic);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+
+    expect(await days.days(), isEmpty);
+    expect(await db.select(db.studyDays).get(), isEmpty);
+  });
+
   testWidgets('FALA-23 tela avisa o reconhecimento online', (tester) async {
     final (deck, cards) = await japaneseDeck(openDb(), tenWords);
     const online = 'Usando o reconhecimento online: precisa de internet.';

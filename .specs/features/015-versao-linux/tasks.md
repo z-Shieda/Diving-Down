@@ -169,7 +169,7 @@ T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Teste widget com `platform: linux` e Hearer "indisponível": aviso com título e texto exatos; ao fechar, a mesma palavra; `study_days` sem o dia
+- [x] Teste widget com `platform: linux` e Hearer "indisponível": aviso com título e texto exatos; ao fechar, a mesma palavra; `study_days` sem o dia
 
 **Tests**: widget
 **Gate**: quick

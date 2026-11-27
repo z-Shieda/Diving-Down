@@ -10,6 +10,7 @@ import '../domain/speech/speaking_round.dart';
 import '../l10n/app_localizations.dart';
 import 'hearer_scope.dart';
 import 'listen_buttons.dart';
+import 'platform_kind.dart';
 import 'review_page.dart';
 import 'settings_page.dart';
 
@@ -101,13 +102,12 @@ class _SpeakingPageState extends State<SpeakingPage> {
       if (!mounted) return;
     }
     final l = AppLocalizations.of(context);
-    final windows = (widget.platform ?? defaultTargetPlatform) == TargetPlatform.windows;
+    final platform = widget.platform ?? defaultTargetPlatform;
     switch (_failure) {
       case HearFailureKind.permissionDenied:
-        await _warn(l.speakMicTitle, windows ? l.speakMicStepsWindows : l.speakMicStepsAndroid);
+        await _warn(l.speakMicTitle, micSteps(l, platform));
       case HearFailureKind.unavailable:
-        await _warn(l.speakUnavailableTitle,
-            windows ? l.speakRecognizerStepsWindows : l.speakRecognizerStepsAndroid);
+        await _warn(l.speakUnavailableTitle, recognizerSteps(l, platform));
       default:
     }
   }
