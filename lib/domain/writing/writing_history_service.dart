@@ -56,17 +56,27 @@ class WritingHistoryService {
 
   /// Cada kanji uma vez, do mais recente para o mais antigo (HIST-02); com [query], só os que têm o texto
   /// no caractere, nas leituras em kana ou romaji ou no significado, sem maiúsculas e acentos (HIST-03).
+  /// A contagem soma este aparelho e os outros (`OtherWrittenKanji`), e a data é a mais recente (DATA-01).
   Future<List<WrittenKanjiEntry>> list({String query = ''}) async {
-    final rows = await (_db.select(_db.writtenKanji)
-          ..orderBy([
-            (w) => OrderingTerm.desc(w.lastWrittenAt),
-            (w) => OrderingTerm.asc(w.kanji),
-          ]))
-        .get();
+    final totals = <String, (int, DateTime)>{};
+    void add(String kanji, int count, DateTime at) {
+      final seen = totals[kanji];
+      totals[kanji] = seen == null ? (count, at) : (seen.$1 + count, at.isAfter(seen.$2) ? at : seen.$2);
+    }
+
+    for (final r in await _db.select(_db.writtenKanji).get()) {
+      add(r.kanji, r.count, r.lastWrittenAt);
+    }
+    for (final r in await _db.select(_db.otherWrittenKanji).get()) {
+      add(r.kanji, r.count, r.lastWrittenAt);
+    }
     final entries = [
-      for (final r in rows)
-        WrittenKanjiEntry(kanji: r.kanji, count: r.count, lastWrittenAt: r.lastWrittenAt, info: _kanji.lookup(r.kanji)),
-    ];
+      for (final MapEntry(key: kanji, value: (count, at)) in totals.entries)
+        WrittenKanjiEntry(kanji: kanji, count: count, lastWrittenAt: at, info: _kanji.lookup(kanji)),
+    ]..sort((a, b) {
+        final byDate = b.lastWrittenAt.compareTo(a.lastWrittenAt);
+        return byDate != 0 ? byDate : a.kanji.compareTo(b.kanji);
+      });
     final q = _fold(query.trim());
     if (q.isEmpty) return entries;
     return [for (final e in entries) if (_searchText(e).contains(q)) e];

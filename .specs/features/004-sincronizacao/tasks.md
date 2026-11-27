@@ -289,8 +289,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Teste: 2 vezes aqui + 1 em outro aparelho = 3, data mais recente; dia de ontem vindo do outro aparelho faz sequência de 2
-- [ ] Gate build passa (fim da fase 2)
+- [x] Teste: 2 vezes aqui + 1 em outro aparelho = 3, data mais recente; dia de ontem vindo do outro aparelho faz sequência de 2
+- [x] Gate build passa (fim da fase 2)
 
 **Tests**: integration
 **Gate**: build
