@@ -1088,6 +1088,12 @@ abstract class AppLocalizations {
   /// **'Configurações > Hora e idioma > Fala > Gerenciar vozes > Adicionar vozes > Japonês'**
   String get speechStepsWindows;
 
+  /// No description provided for @speechStepsLinux.
+  ///
+  /// In pt, this message translates to:
+  /// **'Instale a voz no terminal: sudo apt install open-jtalk open-jtalk-mecab-naist-jdic hts-voice-nitech-jp-atr503-m001'**
+  String get speechStepsLinux;
+
   /// No description provided for @speak.
   ///
   /// In pt, this message translates to:
@@ -1154,6 +1160,12 @@ abstract class AppLocalizations {
   /// **'Configurações > Privacidade e segurança > Microfone'**
   String get speakMicStepsWindows;
 
+  /// No description provided for @speakMicStepsLinux.
+  ///
+  /// In pt, this message translates to:
+  /// **'O reconhecimento de fala ainda não funciona no Linux.'**
+  String get speakMicStepsLinux;
+
   /// No description provided for @speakUnavailableTitle.
   ///
   /// In pt, this message translates to:
@@ -1171,6 +1183,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Configurações > Hora e idioma > Idioma e região > Japonês > Opções de idioma > Reconhecimento de fala'**
   String get speakRecognizerStepsWindows;
+
+  /// No description provided for @speakRecognizerStepsLinux.
+  ///
+  /// In pt, this message translates to:
+  /// **'O reconhecimento de fala ainda não funciona no Linux.'**
+  String get speakRecognizerStepsLinux;
 
   /// No description provided for @speakOnline.
   ///

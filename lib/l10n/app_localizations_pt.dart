@@ -604,6 +604,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Configurações > Hora e idioma > Fala > Gerenciar vozes > Adicionar vozes > Japonês';
 
   @override
+  String get speechStepsLinux =>
+      'Instale a voz no terminal: sudo apt install open-jtalk open-jtalk-mecab-naist-jdic hts-voice-nitech-jp-atr503-m001';
+
+  @override
   String get speak => 'Falar';
 
   @override
@@ -644,6 +648,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Configurações > Privacidade e segurança > Microfone';
 
   @override
+  String get speakMicStepsLinux =>
+      'O reconhecimento de fala ainda não funciona no Linux.';
+
+  @override
   String get speakUnavailableTitle =>
       'O reconhecimento de fala em japonês não está disponível neste aparelho.';
 
@@ -654,6 +662,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get speakRecognizerStepsWindows =>
       'Configurações > Hora e idioma > Idioma e região > Japonês > Opções de idioma > Reconhecimento de fala';
+
+  @override
+  String get speakRecognizerStepsLinux =>
+      'O reconhecimento de fala ainda não funciona no Linux.';
 
   @override
   String get speakOnline =>

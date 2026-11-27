@@ -80,8 +80,8 @@ T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Teste de l10n confere os 3 valores em pt e en
-- [ ] Gate quick passa; contagem de testes ≥ 879 + novos
+- [x] Teste de l10n confere os 3 valores em pt e en
+- [x] Gate quick passa; contagem de testes ≥ 879 + novos
 
 **Tests**: unit
 **Gate**: quick
