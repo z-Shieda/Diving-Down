@@ -252,7 +252,7 @@ Interface `CloudFile`, implementação `DriveCloudFile`:
 
 | Método | Chamada |
 |---|---|
-| `stat` | `GET https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name='diving_down_sync.json' and trashed=false&fields=files(id,version,createdTime)` |
+| `stat` | `GET https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name='diving_down_sync.json' and trashed=false&fields=files(id,version,createdTime,size)` |
 | `download(id)` | `GET ./drive/v3/files/<id>?alt=media` |
 | `create(bytes)` | `POST https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,version` com metadados `{name, parents:["appDataFolder"]}` |
 | `update(id, bytes)` | `PATCH https://www.googleapis.com/upload/drive/v3/files/<id>?uploadType=media&fields=id,version` |
@@ -312,10 +312,16 @@ Interface `CloudFile`, implementação `DriveCloudFile`:
 - **Location**: `lib/domain/sync/sync_store.dart`
 - **Interfaces**: `readSnapshot`, `apply(MergeResult)` → `bool` (mudou algo), get/set de `SyncState`
 
+### SyncBackup
+- **Purpose**: Backup do ERR-09 antes de uma junção que apaga muito.
+- **Location**: `lib/domain/sync/sync_backup.dart`
+- **Interfaces**: `Future<bool> beforeApply(MergeResult r)` (grava se passar do limite; mantém 3 pastas)
+- **Reuses**: `ExportService.exportDeck`
+
 ### CloudFile / DriveCloudFile
 - **Purpose**: O arquivo na pasta do app.
 - **Location**: `lib/domain/sync/cloud_file.dart` (interface), `lib/data/drive_cloud_file.dart`
-- **Interfaces**: `stat` → `List<CloudStat>` (id, version, createdTime), `download(id)`, `create(bytes)` / `update(id, bytes)` → nova `version`, `delete(id)`; lança `CloudError(kind: noSpace | unauthorized | offline)`
+- **Interfaces**: `stat` → `List<CloudStat>` (id, version, createdTime, size), `download(id)`, `create(bytes)` / `update(id, bytes)` → nova `version`, `delete(id)`; lança `CloudError(kind: noSpace | unauthorized | offline)`
 - **Teste**: `test/support/fake_cloud_file.dart` em memória, `version` que sobe a cada gravação, gancho "outro aparelho grava entre a leitura e a gravação", duplicados e falhas programadas
 
 ### CloudAuth / GoogleAuth
@@ -344,7 +350,7 @@ Interface `CloudFile`, implementação `DriveCloudFile`:
 |---|---|---|
 | MRG-01.08, FIRST-01.03, DATA-01.05, ERR-07 | `SyncMerge` (puro) | `test/domain/sync/sync_merge_test.dart` |
 | SYNC-08, MRG-09, ERR-03, ERR-04 | `SyncFile` | `test/domain/sync/sync_file_test.dart` |
-| ERR-01, ERR-02, ERR-05, ERR-06, FIRST-04, CONN-06, CONN-08 | `SyncService` com banco em memória + falsos | `test/domain/sync/sync_service_test.dart` |
+| ERR-01, ERR-02, ERR-05, ERR-06, ERR-09, ERR-10, FIRST-04, CONN-06, CONN-08 | `SyncService` com banco em memória + falsos | `test/domain/sync/sync_service_test.dart` |
 | Dois aparelhos (Independent Tests) | dois `AppDatabase` em memória e **um** `FakeCloudFile` | `test/domain/sync/two_devices_test.dart` |
 | SYNC-06, SYNC-07 | `SyncController` | `test/domain/sync/sync_controller_test.dart` |
 | MRG-02 | `Scheduler` com revisões de dois aparelhos | `test/domain/scheduler_test.dart` |
@@ -369,8 +375,31 @@ O login real e a Drive real só passam no walk: Linux (aqui), Windows e Android.
 | Arquivo inválido | `SyncFileError.damaged` | "O arquivo na nuvem está danificado." (ERR-04) |
 | `version` mudou antes de gravar | Lê, junta e confere de novo, até 3 vezes | Nada (ERR-05) |
 | 403 `storageQuotaExceeded` | Banco tem a junção; nuvem fica como estava | "Seu Google Drive está sem espaço." (ERR-06) |
+| Arquivo da nuvem acima de 50 MB | Não baixa; nada aplicado | "O arquivo na nuvem está danificado." (ERR-10) |
+| Junção apaga um deck ou mais de 20% dos cartões | `SyncBackup` grava antes o exportado de cada deck afetado | "Backup salvo antes de sincronizar: …" (ERR-09) |
 | Falha no meio da transação | Rollback | Dados como antes (ERR-02) |
 | Revisão de um cartão que a sincronização acabou de apagar | `ReviewService.record` não grava se o cartão não existe | A sessão segue |
+
+---
+
+## Segurança
+
+Flags levantadas em 2026-11-27 e aceitas pelo usuário. O repositório vai ser aberto no GitHub como open source (AD-015), o que pesa nos itens 11 e 13.
+
+| # | Flag | Correção | Prova |
+|---|---|---|---|
+| 1 | Segredo do cliente de computador vai dentro do app | Aceito: o Google trata app de computador como cliente público; PKCE + escopo mínimo | — |
+| 2 | Acesso roubado | Escopo mínimo: só `drive.appdata`, `openid`, `email`; não lê o resto do Drive | teste confere os escopos da URL de login |
+| 3 | Retorno do login interceptado no PC | Escuta só em `127.0.0.1`, porta sorteada, `state` conferido, PKCE | `google_auth_desktop_test.dart` |
+| 4 | Arquivo adulterado ou corrompido | Validação do `SyncFile.parse` (ERR-03, ERR-04) | `sync_file_test.dart` |
+| 5 | Desconectar sem revogar | `signOut` revoga no Google; offline, `pendingRevoke` (seção Login) | `google_auth_desktop_test.dart` |
+| 6 | Cofre do Linux/Windows legível por qualquer programa do usuário | O access token (1 h) fica só na memória; o cofre guarda só refresh token, e-mail e `pendingRevoke`. O resto do risco fica limitado por 2 e 5 | teste: depois do login, o `TokenStore` falso não contém o access token |
+| 7 | Arquivo que apaga tudo (adulterado ou bug) | Antes de `apply`, se a junção apaga um deck ou mais de 20% dos cartões de um deck, `SyncBackup` grava `ExportService.exportDeck` de cada deck afetado em `<suporte do app>/backups_sincronizacao/<data>/`; ficam as 3 pastas mais novas; `SyncState.lastBackupAt` aparece na tela (ERR-09). Restaurar = Importar o arquivo | `sync_service_test.dart` (backup existe antes do apagamento; abaixo do limite não grava) |
+| 8 | Arquivo gigante trava o celular | `stat` pede `size`; acima de 50 MB não baixa → `SyncFileError.damaged` (ERR-10); o download também para se passar do limite | `sync_service_test.dart`, `drive_cloud_file_test.dart` |
+| 9 | Token ou conteúdo em mensagens e logs | `lastError` guarda só o tipo (`offline`, `noSpace`, `damaged`, `newerVersion`, `needsLogin`); `CloudError` não carrega corpo da resposta nem cabeçalhos; nenhum `print`/`debugPrint` no código de sync | teste provoca cada erro e confere que `SyncState` não contém o token nem trechos do arquivo; `grep` de `print(` em `lib/domain/sync` e `lib/data/*google*`/`drive*` vazio |
+| 11 | IDs e segredo do Google no repositório aberto | `google_ids.json` fora do git (`.gitignore`), lido no build com `--dart-define-from-file=google_ids.json`; `google_ids.example.json` versionado com campos vazios; sem os valores, a seção mostra a nuvem como indisponível em vez de quebrar. Quem clonar cria o próprio projeto no Google Cloud (passo a passo no README) | teste: sem `--dart-define`, `availableClouds` vem vazio e a tela mostra o aviso; `git check-ignore google_ids.json` |
+| 12 | Arquivo legível na conta Google, sem criptografia | Aceito: só dados de estudo e formato aberto (AD-003); criptografar traria uma senha, que o usuário não quer | — |
+| 13 | Repositório aberto: outras pessoas usando o mesmo cadastro | Quem baixa a Release usa o cadastro do usuário (é o normal de app instalado); a cota da Drive é por usuário final, não por app. Antes de abrir o repositório: conferir o histórico do git sem segredos (os IDs nunca entram, item 11) | walk antes de tornar público |
 
 ---
 
@@ -387,7 +416,7 @@ Sem cartão. O agente escreve o passo a passo detalhado antes do walk; resumo:
  - "Android" → pacote `dev.shieda.diving_down` (conferir no `android/app/build.gradle.kts`) e o SHA-1 da chave que assina o APK (`keytool -list -v -keystore ~/.android/debug.keystore`, senha `android`, no PC com Windows onde os APKs são gerados).
 5. **Público → Publicar app** ("Em produção"), para o login não expirar a cada 7 dias.
 
-Os IDs e o segredo do computador ficam numa constante do app (`lib/data/google_ids.dart`); não são segredos num app instalado.
+Os IDs e o segredo do computador ficam fora do git (flag 11, abaixo): o repositório vai virar open source.
 
 ---
 
@@ -427,7 +456,7 @@ Os IDs e o segredo do computador ficam numa constante do app (`lib/data/google_i
 | Escrita por aparelho | Linha por aparelho, soma na tela | Soma sem contar duas vezes (DATA-01) |
 | Atualizar telas | `dataRevision` no `SyncController` | Só dispara quando a sincronização muda dados |
 
-> Candidata a decisão de projeto (AD-015) na aprovação: "Itens sincronizáveis têm `uuid` estável e `updatedAt` em ms; apagar grava marca; dados de estudo não ficam no `SharedPreferences`". Toda feature futura que cria dados do usuário segue.
+> Candidata a decisão de projeto (AD-016) na aprovação: "Itens sincronizáveis têm `uuid` estável e `updatedAt` em ms; apagar grava marca; dados de estudo não ficam no `SharedPreferences`". Toda feature futura que cria dados do usuário segue.
 
 ---
 

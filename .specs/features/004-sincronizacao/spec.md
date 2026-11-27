@@ -1,6 +1,6 @@
 # 004 — Sincronização Specification
 
-**Approved**: 2026-11-27 - (revisão: Google Drive, Linux e dados novos; a versão de 2026-11-12, era só OneDrive)
+**Approved**: 2026-11-27 -; ERR-09 e ERR-10 acrescentados pelas flags de segurança (revisão: Google Drive, Linux e dados novos; a versão de 2026-11-12, era só OneDrive)
 
 ## Problem Statement
 
@@ -62,6 +62,8 @@ Respostas de 2026-11-12 —. Respostas de 2026-11-27 —. Detalhes em `context.m
 | Login e limites | Login OAuth do Google; o token fica só no aparelho; a nuvem limita chamadas e o app tenta de novo na próxima vez | Exigência do Google | y |
 | Dois aparelhos ao mesmo tempo | Se o arquivo da nuvem mudou desde a leitura, o app lê de novo e junta antes de gravar | Nenhum lado apaga o que o outro acabou de gravar | y |
 | Vida dos dados | Itens apagados deixam uma marca de apagado no arquivo para os outros aparelhos também apagarem | Sem a marca, o outro aparelho traria o item de volta | y |
+| Backup antes de apagar muito | Arquivo exportado (001) de cada deck afetado, guardado no aparelho; ficam os das 3 últimas sincronizações que apagaram; restaura pelo Importar | Flag de segurança 7 (arquivo adulterado ou bug apagando tudo); sem perguntas, como a resposta "A mudança mais recente" | y - |
+| Limite de tamanho do arquivo | 50 MB | Flag 8 (arquivo gigante trava o celular); o uso real fica em poucos MB | y - |
 | Observabilidade | N/A because app local; o último erro aparece em Configurações → Sincronização | — | y |
 
 **Open questions:** none - as respostas estão acima; os padrões do agente foram confirmados na aprovação.
@@ -180,6 +182,8 @@ Respostas de 2026-11-12 —. Respostas de 2026-11-27 —. Detalhes em `context.m
 6. IF a nuvem está sem espaço THEN o sistema SHALL mostrar "Seu Google Drive está sem espaço." e manter os dados do aparelho <!-- ERR-06 -->
 7. WHEN a mudança mais recente deixa dois decks diferentes com o mesmo nome THEN o sistema SHALL acrescentar " (cópia)" ao nome do deck criado por último <!-- ERR-07 -->
 8. The system SHALL mostrar todos os textos da sincronização em português e inglês (AD-005) <!-- ERR-08 -->
+9. WHEN uma sincronização vai apagar um deck inteiro ou mais de 20% dos cartões de um deck THEN o sistema SHALL salvar antes, no aparelho, o arquivo exportado (001) de cada deck afetado e mostrar em Configurações → Sincronização "Backup salvo antes de sincronizar: <data e hora local>" <!-- ERR-09 -->
+10. IF o arquivo da nuvem passa de 50 MB THEN o sistema SHALL não baixá-lo, não mudar nada e mostrar "O arquivo na nuvem está danificado." <!-- ERR-10 -->
 
 ---
 
@@ -230,8 +234,10 @@ Respostas de 2026-11-12 —. Respostas de 2026-11-27 —. Detalhes em `context.m
 | ERR-06 | Edge Cases | Design | Pending |
 | ERR-07 | Edge Cases | Design | Pending |
 | ERR-08 | Edge Cases | Design | Pending |
+| ERR-09 | Edge Cases | Design | Pending |
+| ERR-10 | Edge Cases | Design | Pending |
 
-**Coverage:** 43 total, 0 mapped to tasks, 43 unmapped ⚠️ (tarefas ainda não escritas)
+**Coverage:** 45 total, 0 mapped to tasks, 45 unmapped ⚠️ (tarefas ainda não escritas)
 
 ---
 

@@ -114,3 +114,10 @@
 - **Date**: 2026-11-24
 - **Status**: active
 
+### AD-015
+- **Decision**: O app não vai para a Play Store; é distribuído pelas Releases do GitHub e o repositório vai virar open source quando o usuário quiser.
+- **Reason**:
+- **Trade-off**: Nada de segredo pode entrar no git (IDs e segredos de serviços ficam em arquivo ignorado, lidos no build); planos ligados à Play Store saem do roteiro.
+- **Scope**: Todas as features a partir da 004.
+- **Date**: 2026-11-27
+

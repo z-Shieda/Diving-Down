@@ -73,3 +73,5 @@ Nenhuma - aberto a abordagens padrão.
 - Gravação: arquivo único, conferindo a `version` do arquivo antes de gravar; corrida rara se resolve na rodada seguinte.
 - Sem senha própria do app; nenhum passo a mais para estudar. O design já não tinha senha do app; a "senha do cadastro" era o `client_secret`, invisível para o usuário. Explicitado no design.
 - Desconectar no PC revoga o acesso no Google (refresh token), não só apaga a cópia local; offline, tenta na abertura seguinte.
+- Flags de segurança 6, 7, 8, 9, 11 viram correções no design; ERR-09 e ERR-10 no spec.
+- Sem Play Store; o repositório vai ser open source no GitHub (AD-015); tudo que era da Play Store sai (a chave de assinatura própria, flag 10, saiu do design).
