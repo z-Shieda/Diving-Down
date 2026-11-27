@@ -12,6 +12,9 @@ Card card(int id) => Card(
       back: 'significado $id',
       reading: 'ことば',
       createdAt: DateTime(2026),
+      uuid: 'c$id',
+      updatedAt: 0,
+      updatedBy: '',
     );
 
 List<Card> cards(int n) => [for (var i = 1; i <= n; i++) card(i)];

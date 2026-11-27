@@ -105,7 +105,7 @@ void main() {
     expect(await db.select(db.kanaQuizAttempts).get(), isEmpty);
 
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 7);
+    expect(version.read<int>('user_version'), 8);
   });
 
   test('QUIZ-07 tabela do schema 5 grava kana, acerto e hora da resposta', () async {

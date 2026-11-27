@@ -5,7 +5,8 @@ import 'package:diving_down/domain/speech/speaking_round.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Card card(int id, {String front = 'せんせい', String? reading}) =>
-    Card(id: id, deckId: 1, front: front, back: 'x', reading: reading, createdAt: DateTime(2026));
+    Card(id: id, deckId: 1, front: front, back: 'x', reading: reading, createdAt: DateTime(2026),
+        uuid: 'c$id', updatedAt: 0, updatedBy: '');
 
 List<Card> cards(int n) => [for (var i = 1; i <= n; i++) card(i)];
 

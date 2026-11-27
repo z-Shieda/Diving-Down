@@ -11,6 +11,9 @@ void main() {
         language: language,
         createdAt: DateTime(2026, 11, 1),
         newCardsPerDay: 20,
+        uuid: 'd$nextId',
+        updatedAt: 0,
+        updatedBy: '',
       );
 
   List<String> names(List<Deck> decks) => [for (final d in decks) d.name];

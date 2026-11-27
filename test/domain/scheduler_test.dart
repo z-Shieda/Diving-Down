@@ -12,6 +12,7 @@ Review review(int id, DateTime at, Grade grade, {bool practice = false}) => Revi
       grade: grade,
       isPractice: practice,
       reviewedAt: at,
+      uuid: 'r${id.toString().padLeft(6, '0')}',
     );
 
 void main() {

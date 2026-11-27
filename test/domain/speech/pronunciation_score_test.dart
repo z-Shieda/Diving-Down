@@ -5,7 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'speech_text_test.dart' show catalogKanji;
 
 Card card(String front, String? reading) =>
-    Card(id: 1, deckId: 1, front: front, back: 'x', reading: reading, createdAt: DateTime(2026));
+    Card(id: 1, deckId: 1, front: front, back: 'x', reading: reading, createdAt: DateTime(2026),
+        uuid: 'c1', updatedAt: 0, updatedBy: '');
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

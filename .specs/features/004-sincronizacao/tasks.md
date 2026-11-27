@@ -108,8 +108,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Teste com banco real no schema 7 (decks, cartões, revisões, lição importada concluída, deck do catálogo, quiz, Frase): depois da migração todas as linhas continuam, cada `uuid` é único e v4 (catálogo v5), `imported:<uuid>` aponta para a lição certa
-- [ ] Gate build passa
+- [x] Teste com banco real no schema 7 (decks, cartões, revisões, lição importada concluída, deck do catálogo, quiz, Frase): depois da migração todas as linhas continuam, cada `uuid` é único e v4 (catálogo v5), `imported:<uuid>` aponta para a lição certa
+- [x] Gate build passa
 
 **Tests**: integration
 **Gate**: build

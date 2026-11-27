@@ -12,6 +12,9 @@ Card card(int id) => Card(
       back: 'verso $id',
       reading: null,
       createdAt: DateTime(2026, 11, 9),
+      uuid: 'c$id',
+      updatedAt: 0,
+      updatedBy: '',
     );
 
 void main() {

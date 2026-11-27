@@ -114,12 +114,13 @@ void main() {
     ]);
     final done = await (db.select(db.completedLessons)..orderBy([(c) => OrderingTerm(expression: c.lessonKey)])).get();
     expect(done.map((c) => (c.lessonKey, c.completedAt)), [
-      ('imported:2', completedAt),
+      // 004 (schema 8): a chave da lição importada passa a `imported:<uuid>`.
+      ('imported:${lessons.single.uuid}', completedAt),
       ('pack:1', completedAt),
     ]);
 
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 7);
+    expect(version.read<int>('user_version'), 8);
   });
 
   test('CAT-03 coluna catalog_id do schema 4 grava a origem do catálogo', () async {

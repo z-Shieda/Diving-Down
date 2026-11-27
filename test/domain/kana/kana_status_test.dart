@@ -12,6 +12,7 @@ Review review(Grade grade, int day, {int hour = 9, bool practice = false}) => Re
       grade: grade,
       isPractice: practice,
       reviewedAt: DateTime(2026, 11, day, hour),
+      uuid: 'r$_id',
     );
 
 /// Resposta do quiz no dia [day] de novembro de 2026, às [hour] horas.
@@ -20,6 +21,7 @@ KanaQuizAttempt attempt(bool correct, int day, {int hour = 9}) => KanaQuizAttemp
       kana: 'あ',
       correct: correct,
       answeredAt: DateTime(2026, 11, day, hour),
+      uuid: 'q$_id',
     );
 
 int interval(List<Review> reviews) => Scheduler.fromHistory(reviews).state.interval;

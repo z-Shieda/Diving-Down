@@ -79,7 +79,7 @@ void main() {
     expect(await db.select(db.studyDays).get(), isEmpty);
 
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 7);
+    expect(version.read<int>('user_version'), 8);
   });
 
   test('T01 banco novo já tem study_days', () async {
