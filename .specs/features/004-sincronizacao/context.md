@@ -66,3 +66,8 @@ Nenhuma - aberto a abordagens padrão.
 - Dados: todo o estudo - decks, cartões, revisões, lições importadas e concluídas, histórico da escrita e Frases (007), dias estudados e sequência (012), quiz de kana (008), lição do Continuar (014); Configurações e lembrete ficam em cada aparelho.
 - Aparelhos: Android, Windows e Linux.
 - Isso substitui "Só OneDrive" (2026-11-12) e tira o Google Drive de Deferred Ideas; o OneDrive passa a Deferred Ideas até o registro no Azure.
+
+## Design (revisão de 2026-11-27)
+
+- Login: `google_sign_in` (folha de contas do Android) no celular e navegador com retorno ao app no Windows e no Linux.
+- Gravação: arquivo único, conferindo a `version` do arquivo antes de gravar; corrida rara se resolve na rodada seguinte.
