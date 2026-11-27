@@ -186,7 +186,7 @@ T11 → T12 → T13
 
 **Done when**:
 
-- [ ] Teste do `which` com PATH temporário (achado e não achado)
+- [x] Teste do `which` com PATH temporário (achado e não achado)
 
 **Tests**: unit
 **Gate**: quick
