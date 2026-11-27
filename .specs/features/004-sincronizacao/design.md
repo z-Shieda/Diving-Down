@@ -233,7 +233,7 @@ Função pura: `MergeResult merge(SyncDocument local, SyncDocument? remote, {req
 - `GoogleSignIn.instance.initialize(serverClientId: <ID do cliente Web>)`; `authenticate` no toque de "Conectar" (CONN-01); depois `authorizationClient.authorizeScopes([drive.appdata])` (precisa vir de um toque do usuário, doc. do pacote).
 - `accessToken`: `authorizationClient.authorizationForScopes(.)` sem interface; nulo → `needsLogin` (CONN-06). O Android guarda a sessão; o app guarda só que está conectado.
 - CONN-05: `attemptLightweightAuthentication` ao abrir.
-- Desconectar: `disconnect` (revoga o acesso deste app).
+- Desconectar: `disconnect`, que já revoga o acesso deste app no Google.
 - Cancelar ou erro de configuração chegam como `GoogleSignInException` (`canceled`) → CONN-03.
 
 ### Windows e Linux (`oauth2` 2.0.5)
@@ -242,6 +242,7 @@ Função pura: `MergeResult merge(SyncDocument local, SyncDocument? remote, {req
 - Retorno: `HttpServer.bind` em `127.0.0.1` porta 0; URL de retorno `http://127.0.0.1:<porta>`; a página responde "Pode voltar ao app"; o `state` é conferido; `access_type=offline` e `prompt=consent` para vir o refresh token. Espera de até 5 minutos; "Cancelar" na tela → CONN-03.
 - Token: `flutter_secure_storage` 11.2.0 (Windows: arquivo cifrado com a chave no Gerenciador de Credenciais; Linux: `libsecret`, o chaveiro do GNOME). Guarda `refreshToken`, `accessToken`, `expiration` e o e-mail. Refresh recusado (`invalid_grant`) → `needsLogin`.
 - Interface `AuthRedirect` (`Future<Uri> waitFor(Uri authorizeUrl)`) com o servidor local e um falso nos testes.
+- **Desconectar revoga** (CONN-04): `signOut` chama `POST https://oauth2.googleapis.com/revoke` com o refresh token, para o Google invalidar a chave e qualquer cópia dela, e só então apaga o token do cofre. Sem internet: apaga o token do aparelho, guarda o refresh token num item `pendingRevoke` do cofre e tenta revogar na próxima vez que o app abrir com conexão; a desconexão não espera. Teste: o `http` falso recebe o `revoke` com o token certo; offline, o `revoke` sai na abertura seguinte.
 
 ---
 
@@ -407,6 +408,7 @@ Os IDs e o segredo do computador ficam numa constante do app (`lib/data/google_i
 | Muitos caminhos de escrita (decks, cartões, Anki, catálogo, lições, quiz, escrita, Frases) | `lib/domain/**` | Um caminho sem `updatedAt` ou marca não sincroniza | `clientDefault` nos inserts; um teste por serviço que edita ou apaga |
 | Última lição no `SharedPreferences`, junto das Configurações | `lib/data/last_lesson_store.dart:7` | Não sincronizaria (MRG-09 exclui as preferências) | Mover para `SyncState` com migração |
 | Revisão gravada num cartão apagado pela sincronização | `lib/domain/review_service.dart` | Erro de chave estrangeira | `record` confere o cartão na mesma instrução |
+| Desconectar só apagando o token deixa a chave válida no Google (até ~6 meses sem uso) | `GoogleAuthDesktop.signOut` | Cópia antiga do refresh token continua abrindo a pasta do app | Revogar no `signOut`; offline, `pendingRevoke` tenta na abertura seguinte |
 | Relógios diferentes entre aparelhos | MRG-03 | Empate apertado decidido pelo relógio | Aceito no spec |
 
 ---
