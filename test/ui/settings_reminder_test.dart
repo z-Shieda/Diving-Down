@@ -68,6 +68,19 @@ void main() {
     });
   });
 
+  testWidgets('LNX-07 Linux sem lembrete diário', (tester) async {
+    await on(TargetPlatform.linux, () async {
+      await pumpApp(tester, openDb(), startTab: null, now: () => now, notifier: FakeNotifier());
+      await openSettings(tester);
+
+      expect(find.byType(SettingsPage), findsOneWidget);
+      expect(find.text('Lembrete diário'), findsNothing);
+      expect(reminderSwitch, findsNothing);
+      expect(reminderTime, findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+  });
+
   testWidgets('LEMB-03 ligar pede permissão e agenda', (tester) async {
     await on(TargetPlatform.android, () async {
       final notifier = FakeNotifier(grant: true);

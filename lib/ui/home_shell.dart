@@ -21,14 +21,15 @@ import 'decks_page.dart';
 import 'kana_page.dart';
 import 'lessons_page.dart';
 import 'lobby_page.dart';
+import 'platform_kind.dart';
 import 'settings_page.dart';
 import 'writing_page.dart';
 
 /// As abas da navegação principal, nesta ordem (LOBBY-02, LOBBY-43); Escrever depois de Lições (NAV-01).
 enum HomeTab { home, decks, kana, lessons, writing }
 
-/// AD-012: no Windows a navegação fica numa barra lateral; nos demais, embaixo.
-bool get usesSideNavigation => defaultTargetPlatform == TargetPlatform.windows;
+/// AD-012: no PC (Windows e Linux) a navegação fica numa barra lateral; no Android, embaixo.
+bool get usesSideNavigation => isDesktop(defaultTargetPlatform);
 
 /// Moldura do app: abas Início, Decks, Kana e Lições, o voltar do Android e a
 /// recarga dos números de hoje (LOBBY-01 a LOBBY-06, LOBBY-16, LOBBY-43).

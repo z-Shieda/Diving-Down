@@ -331,4 +331,19 @@ void main() {
       expect(find.byType(SettingsPage), findsOneWidget);
     });
   });
+
+  testWidgets('LNX-04 Linux usa a barra lateral', (tester) async {
+    await on(TargetPlatform.linux, () async {
+      await pumpShell(tester, openDb());
+
+      expect(find.byType(NavigationBar), findsNothing);
+      final rail = find.byType(NavigationRail);
+      expect(rail, findsOneWidget);
+      expect(tester.getTopLeft(rail).dx, 0);
+      final labels = [for (final d in tester.widget<NavigationRail>(rail).destinations) (d.label as Text).data];
+      expect(labels, tabLabels);
+      expect(find.descendant(of: rail, matching: find.byTooltip('Configurações')), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+  });
 }

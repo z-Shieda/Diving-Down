@@ -112,12 +112,13 @@ T11 → T12 → T13
 **Where**: `lib/ui/home_shell.dart`
 **Depends on**: T02
 **Reuses**: AD-012
-**Requirement**: LNX-04
+**Requirement**: LNX-04, LNX-07
 
 **Done when**:
 
-- [ ] Teste widget com `debugDefaultTargetPlatformOverride = linux` mostra o `NavigationRail` e não a `NavigationBar`
-- [ ] Testes do Windows e do Android seguem verdes
+- [x] Teste widget com `debugDefaultTargetPlatformOverride = linux` mostra o `NavigationRail` e não a `NavigationBar`
+- [x] Testes do Windows e do Android seguem verdes
+- [x] Teste widget das Configurações com override linux sem "Lembrete diário" (C7, LNX-07). O código já escondia o lembrete fora do Android; faltava só o teste, posto aqui por ser a tarefa mais próxima
 
 **Tests**: widget
 **Gate**: quick
