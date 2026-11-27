@@ -55,7 +55,7 @@ class LessonPack {
 class LessonEntry {
   const LessonEntry({required this.key, required this.title, required this.wordCount, required this.completed});
 
-  /// `pack:<n>` (n a partir de 1) ou `imported:<id>`.
+  /// `pack:<n>` (n a partir de 1) ou `imported:<uuid>`.
   final String key;
   final String title;
   final int wordCount;
@@ -86,7 +86,7 @@ class LessonRepository {
     return [
       for (var i = 0; i < _pack.lessons.length; i++)
         entry('pack:${i + 1}', _pack.lessons[i].title, _pack.lessons[i].words.length),
-      for (final l in imported) entry('imported:${l.id}', l.title, counts[l.id] ?? 0),
+      for (final l in imported) entry('imported:${l.uuid}', l.title, counts[l.id] ?? 0),
     ];
   }
 
@@ -98,11 +98,12 @@ class LessonRepository {
       if (n < 1 || n > _pack.lessons.length) throw ArgumentError.value(key, 'key');
       return _pack.lessons[n - 1];
     }
-    final imported = RegExp(r'^imported:(\d+)$').firstMatch(key);
+    final imported = RegExp(r'^imported:(.+)$').firstMatch(key);
     if (imported == null) throw ArgumentError.value(key, 'key');
-    final id = int.parse(imported.group(1)!);
-    final lesson = await (_db.select(_db.lessons)..where((l) => l.id.equals(id))).getSingleOrNull();
+    final lesson =
+        await (_db.select(_db.lessons)..where((l) => l.uuid.equals(imported.group(1)!))).getSingleOrNull();
     if (lesson == null) throw ArgumentError.value(key, 'key');
+    final id = lesson.id;
     final words = await (_db.select(_db.lessonWords)
           ..where((w) => w.lessonId.equals(id))
           ..orderBy([(w) => OrderingTerm(expression: w.position)]))

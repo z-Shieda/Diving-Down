@@ -16,7 +16,7 @@ class LessonImportService {
 
   /// Lê [file] com [LessonFile.parse] e grava a lição, tudo ou nada.
   /// Arquivo inválido lança o [RuleError] da leitura e não grava nada (LFILE-02, LFILE-03).
-  /// Devolve a chave `imported:<id>` e o título gravado.
+  /// Devolve a chave `imported:<uuid>` e o título gravado.
   Future<({String key, String title})> importLesson(String file) async {
     final lesson = LessonFile.parse(file);
     return _db.transaction(() async {
@@ -25,11 +25,14 @@ class LessonImportService {
         for (final l in await _db.select(_db.lessons).get()) _key(l.title),
       };
       final title = await ImportService.freeNameBy(lesson.title.trim(), (t) async => titles.contains(_key(t)));
-      final id = await _db.into(_db.lessons).insert(LessonsCompanion.insert(
+      final created = await _db.into(_db.lessons).insertReturning(LessonsCompanion.insert(
             title: title,
             language: lesson.language,
             createdAt: _now(),
+            updatedAt: Value(_now().millisecondsSinceEpoch),
+            updatedBy: Value(await _db.deviceId()),
           ));
+      final id = created.id;
       for (var i = 0; i < lesson.words.length; i++) {
         final w = lesson.words[i];
         await _db.into(_db.lessonWords).insert(LessonWordsCompanion.insert(
@@ -42,7 +45,7 @@ class LessonImportService {
               exampleTranslation: Value(w.exampleTranslation),
             ));
       }
-      return (key: 'imported:$id', title: title);
+      return (key: 'imported:${created.uuid}', title: title);
     });
   }
 

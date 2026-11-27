@@ -29,13 +29,23 @@ class CatalogService {
         throw const RuleError(RuleCode.catalogAlreadyAdded);
       }
       final createdAt = _now();
+      final device = await _db.deviceId();
+      final deckUuid = await _db.unusedUuid(stableUuid('dd:catalogo:${deck.id}'), entity: 'deck');
       final created = await _db.into(_db.decks).insertReturning(DecksCompanion.insert(
             name: await ImportService.freeName(DeckService(_db), name),
             language: DeckLanguage.ja,
             createdAt: createdAt,
             newCardsPerDay: const Value(20),
             catalogId: Value(deck.id),
+            uuid: Value(deckUuid),
+            updatedAt: Value(createdAt.millisecondsSinceEpoch),
+            updatedBy: Value(device),
           ));
+      // SPEC_DEVIATION: o design dá UUID v5 só ao deck do catálogo; os cartões também ganham
+      // v5 (`<uuid do deck>|<posição no catálogo>`).
+      // Reason: com v4 nos cartões, o mesmo deck adicionado em dois aparelhos juntaria cartões
+      // repetidos (mesmo deck, cartões com uuid diferentes).
+      var position = 0;
       // Mesmo createdAt em todos: a fila de novos segue a ordem de inserção (id).
       for (final c in deck.cards()) {
         await _db.into(_db.cards).insert(CardsCompanion.insert(
@@ -44,6 +54,9 @@ class CatalogService {
               back: c.back,
               reading: Value(c.reading),
               createdAt: createdAt,
+              uuid: Value(await _db.unusedUuid(stableUuid('$deckUuid|${position++}'), entity: 'card')),
+              updatedAt: Value(createdAt.millisecondsSinceEpoch),
+              updatedBy: Value(device),
             ));
       }
       return created;

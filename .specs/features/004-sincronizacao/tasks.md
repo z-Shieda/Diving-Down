@@ -144,9 +144,9 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Dois bancos em memória concluem a mesma lição e geram o mesmo `uuid` de deck e de cartões
-- [ ] Adicionar o mesmo deck do catálogo em dois bancos gera o mesmo `uuid`
-- [ ] Gate full passa
+- [x] Dois bancos em memória concluem a mesma lição e geram o mesmo `uuid` de deck e de cartões
+- [x] Adicionar o mesmo deck do catálogo em dois bancos gera o mesmo `uuid`
+- [x] Gate full passa
 
 **Tests**: integration
 **Gate**: full

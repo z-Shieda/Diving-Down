@@ -39,12 +39,14 @@ String testPack() => jsonEncode({
 final createdAt = DateTime(2026, 11, 11, 10);
 
 /// Grava uma lição importada com as palavras em [positions] fora de ordem.
-Future<int> insertImported(AppDatabase db, String title, List<(int, String, String, String)> words) async {
-  final id = await db.into(db.lessons).insert(LessonsCompanion.insert(
+/// Devolve o uuid da lição: a chave é `imported:<uuid>` desde a 004.
+Future<String> insertImported(AppDatabase db, String title, List<(int, String, String, String)> words) async {
+  final lesson = await db.into(db.lessons).insertReturning(LessonsCompanion.insert(
         title: title,
         language: 'ja',
         createdAt: createdAt,
       ));
+  final id = lesson.id;
   for (final (position, writing, kana, translation) in words) {
     await db.into(db.lessonWords).insert(LessonWordsCompanion.insert(
           lessonId: id,
@@ -54,7 +56,7 @@ Future<int> insertImported(AppDatabase db, String title, List<(int, String, Stri
           translation: translation,
         ));
   }
-  return id;
+  return lesson.uuid;
 }
 
 Future<void> complete(AppDatabase db, String key) =>
@@ -136,7 +138,7 @@ void main() {
 
     await expectLater(repo.load('pack:4'), throwsArgumentError);
     await expectLater(repo.load('pack:0'), throwsArgumentError);
-    await expectLater(repo.load('imported:${id + 1}'), throwsArgumentError);
+    await expectLater(repo.load('imported:${newUuid()}'), throwsArgumentError);
     await expectLater(repo.load('outra'), throwsArgumentError);
   });
 

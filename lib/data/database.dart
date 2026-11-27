@@ -215,6 +215,21 @@ class AppDatabase extends _$AppDatabase {
   @override
   int get schemaVersion => 8;
 
+  /// [preferred] (um UUID v5 fixo) se nenhum deck ou cartão o usa e ele não tem marca de
+  /// apagado; senão um v4 novo. Reusar o uuid de um item apagado faria a junção apagá-lo de novo.
+  Future<String> unusedUuid(String preferred, {required String entity}) async {
+    final (TableInfo table, GeneratedColumn<String> column) =
+        entity == 'deck' ? (decks, decks.uuid) : (cards, cards.uuid);
+    final taken = await (selectOnly(table)
+          ..addColumns([column])
+          ..where(column.equals(preferred)))
+        .getSingleOrNull();
+    final marked = await (select(tombstones)
+          ..where((t) => t.entity.equals(entity) & t.uuid.equals(preferred)))
+        .getSingleOrNull();
+    return taken == null && marked == null ? preferred : newUuid();
+  }
+
   /// Id deste aparelho (UUID v4), criado em [SyncState] na primeira vez que é pedido.
   Future<String> deviceId() => transaction(() async {
         final row = await (select(syncState)..where((s) => s.key.equals('deviceId'))).getSingleOrNull();
