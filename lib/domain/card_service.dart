@@ -65,6 +65,8 @@ class CardService {
           back: back,
           reading: Value(_reading(reading)),
           createdAt: DateTime.now(),
+          updatedAt: Value(nowMs()),
+          updatedBy: Value(await _db.deviceId()),
         ));
   }
 
@@ -75,6 +77,8 @@ class CardService {
       front: Value(front),
       back: Value(back),
       reading: Value(_reading(reading)),
+      updatedAt: Value(nowMs()),
+      updatedBy: Value(await _db.deviceId()),
     ));
   }
 

@@ -215,6 +215,15 @@ class AppDatabase extends _$AppDatabase {
   @override
   int get schemaVersion => 8;
 
+  /// Id deste aparelho (UUID v4), criado em [SyncState] na primeira vez que é pedido.
+  Future<String> deviceId() => transaction(() async {
+        final row = await (select(syncState)..where((s) => s.key.equals('deviceId'))).getSingleOrNull();
+        if (row != null) return row.value;
+        final id = newUuid();
+        await into(syncState).insert(SyncStateCompanion.insert(key: 'deviceId', value: id));
+        return id;
+      });
+
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onUpgrade: (m, from, to) async {

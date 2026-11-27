@@ -126,8 +126,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Um teste por caminho de escrita (criar deck, renomear, limite, criar cartão, editar cartão, importar arquivo 001, importar Anki) confere `uuid` e `updatedAt` novos
-- [ ] Gate full passa
+- [x] Um teste por caminho de escrita (criar deck, renomear, limite, criar cartão, editar cartão, importar arquivo 001, importar Anki) confere `uuid` e `updatedAt` novos
+- [x] Gate full passa
 
 **Tests**: integration
 **Gate**: full

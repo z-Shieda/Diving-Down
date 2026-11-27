@@ -26,6 +26,8 @@ class DeckService {
           name: trimmed,
           language: language,
           createdAt: DateTime.now(),
+          updatedAt: Value(nowMs()),
+          updatedBy: Value(await _db.deviceId()),
         ));
   }
 
@@ -38,7 +40,7 @@ class DeckService {
       throw const RuleError(RuleCode.deckNameTaken);
     }
     await (_db.update(_db.decks)..where((d) => d.id.equals(id)))
-        .write(DecksCompanion(name: Value(trimmed)));
+        .write(DecksCompanion(name: Value(trimmed), updatedAt: Value(nowMs()), updatedBy: Value(await _db.deviceId())));
   }
 
   /// NEW-02/NEW-03: [text] é o que foi digitado; só aceita inteiro de 0 a 999.
@@ -50,7 +52,8 @@ class DeckService {
           RuleCode.newCardsLimitInvalid, 'O limite precisa ser um número de 0 a 999.');
     }
     await (_db.update(_db.decks)..where((d) => d.id.equals(id)))
-        .write(DecksCompanion(newCardsPerDay: Value(limit)));
+        .write(DecksCompanion(
+            newCardsPerDay: Value(limit), updatedAt: Value(nowMs()), updatedBy: Value(await _db.deviceId())));
   }
 
   /// EDIT-05: apaga o deck, os cartões e as revisões dele, tudo ou nada.
