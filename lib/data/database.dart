@@ -230,6 +230,13 @@ class AppDatabase extends _$AppDatabase {
     return taken == null && marked == null ? preferred : newUuid();
   }
 
+  /// Grava a marca de apagado de [entity]/[uuid] (MRG-04); a mais antiga fica.
+  Future<void> markDeleted(String entity, String uuid, {int? at}) =>
+      into(tombstones).insert(
+        TombstonesCompanion.insert(entity: entity, uuid: uuid, deletedAt: at ?? nowMs()),
+        mode: InsertMode.insertOrIgnore,
+      );
+
   /// Id deste aparelho (UUID v4), criado em [SyncState] na primeira vez que é pedido.
   Future<String> deviceId() => transaction(() async {
         final row = await (select(syncState)..where((s) => s.key.equals('deviceId'))).getSingleOrNull();

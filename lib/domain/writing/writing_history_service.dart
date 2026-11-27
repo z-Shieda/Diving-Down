@@ -89,6 +89,19 @@ class WritingHistoryService {
     });
   }
 
+  /// Apaga a frase [sentence] e grava a marca com a data [at] (DATA-02): a Frase usa o texto
+  /// como identidade entre aparelhos.
+  Future<void> deleteSentence(String sentence, DateTime at) => _db.transaction(() async {
+        final body = sentence.trim();
+        final removed = await (_db.delete(_db.writtenSentences)..where((s) => s.body.equals(body))).go();
+        // A Frase pode voltar e ser apagada de novo: a marca passa à data desta vez, senão a
+        // junção a traria de volta (`salva_em` > marca antiga).
+        if (removed > 0) {
+          await _db.into(_db.tombstones).insertOnConflictUpdate(
+              TombstonesCompanion.insert(entity: 'frase', uuid: body, deletedAt: at.millisecondsSinceEpoch));
+        }
+      });
+
   /// As frases da mais recente para a mais antiga (FRASE-12).
   Future<List<WrittenSentence>> sentences() => (_db.select(_db.writtenSentences)
         ..orderBy([

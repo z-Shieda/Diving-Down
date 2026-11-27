@@ -56,9 +56,12 @@ class DeckService {
             newCardsPerDay: Value(limit), updatedAt: Value(nowMs()), updatedBy: Value(await _db.deviceId())));
   }
 
-  /// EDIT-05: apaga o deck, os cartões e as revisões dele, tudo ou nada.
+  /// EDIT-05: apaga o deck, os cartões e as revisões dele, tudo ou nada. A marca do deck
+  /// (MRG-05) cobre os cartões e as revisões nos outros aparelhos.
   Future<void> delete(int id) {
     return _db.transaction(() async {
+      final deck = await (_db.select(_db.decks)..where((d) => d.id.equals(id))).getSingleOrNull();
+      if (deck != null) await _db.markDeleted('deck', deck.uuid);
       final cardIds = _db.selectOnly(_db.cards)
         ..addColumns([_db.cards.id])
         ..where(_db.cards.deckId.equals(id));

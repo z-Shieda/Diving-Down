@@ -82,9 +82,11 @@ class CardService {
     ));
   }
 
-  /// EDIT-03: apaga o cartão e as revisões dele, tudo ou nada.
+  /// EDIT-03: apaga o cartão e as revisões dele, tudo ou nada, com a marca de apagado (MRG-04).
   Future<void> delete(int id) {
     return _db.transaction(() async {
+      final card = await (_db.select(_db.cards)..where((c) => c.id.equals(id))).getSingleOrNull();
+      if (card != null) await _db.markDeleted('card', card.uuid);
       await (_db.delete(_db.reviews)..where((r) => r.cardId.equals(id))).go();
       await (_db.delete(_db.cards)..where((c) => c.id.equals(id))).go();
     });

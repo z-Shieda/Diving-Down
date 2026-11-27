@@ -163,8 +163,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Teste por caminho de apagar confere a marca; revisão num cartão apagado não lança e não grava
-- [ ] Gate full passa
+- [x] Teste por caminho de apagar confere a marca; revisão num cartão apagado não lança e não grava
+- [x] Gate full passa
 
 **Tests**: integration
 **Gate**: full
