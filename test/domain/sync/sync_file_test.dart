@@ -1,13 +1,10 @@
 import 'dart:convert';
 
 import 'package:diving_down/data/database.dart' show DeckLanguage, Grade;
-import 'package:diving_down/data/drive_cloud_file.dart';
 import 'package:diving_down/domain/sync/sync_file.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 
-/// Documento com um item de cada lista do formato (design, "Formato do arquivo na nuvem").
+/// Documento com um item de cada lista do formato (design, "Formato do arquivo").
 SyncDocument sample() => SyncDocument(
       writtenBy: 'aparelho-a',
       decks: [
@@ -69,7 +66,7 @@ String broken(void Function(Map<String, dynamic> json) change) {
 }
 
 void main() {
-  test('SYNC-08 arquivo único versionado na pasta do app', () async {
+  test('SYNC-08 arquivo de sincronização aberto e versionado', () async {
     final text = SyncFile.encode(sample());
     final json = jsonDecode(text) as Map<String, Object?>;
 
@@ -87,36 +84,6 @@ void main() {
       'treino': false,
       'data': '2026-11-02T08:15:00Z',
     });
-
-    // Na pasta oculta do app (appDataFolder): o Drive procura, cria e grava ali um só arquivo,
-    // com esse nome, e cada gravação devolve a version nova.
-    final requests = <http.Request>[];
-    final drive = DriveCloudFile(MockClient((r) async {
-      requests.add(r);
-      final body = switch (r.method) {
-        'GET' => {'files': <Object>[]},
-        'POST' => {'id': 'novo', 'version': '1'},
-        _ => {'id': 'novo', 'version': '2'},
-      };
-      return http.Response(jsonEncode(body), 200, headers: {'content-type': 'application/json'});
-    }), ({bool refresh = false}) async => 'token');
-    expect(DriveCloudFile.fileName, syncFileName);
-
-    expect(await drive.stat(), isEmpty);
-    final created = await drive.create(utf8.encode(text));
-    final updated = await drive.update(created.id, utf8.encode(text));
-
-    final [stat, create, update] = requests;
-    expect(stat.url.queryParameters['spaces'], 'appDataFolder');
-    expect(stat.url.queryParameters['q'], "name='$syncFileName' and trashed=false");
-    final multipart = utf8.decode(create.bodyBytes);
-    expect(multipart, contains('{"name":"$syncFileName","parents":["appDataFolder"]}'));
-    expect(multipart, contains(text));
-    expect(update.method, 'PATCH');
-    expect(update.url.path, '/upload/drive/v3/files/novo');
-    expect(utf8.decode(update.bodyBytes), text);
-    expect((created.id, created.version), ('novo', 1));
-    expect((updated.id, updated.version), ('novo', 2));
   });
 
   test('SYNC-08 o mesmo conteúdo em outra ordem gera os mesmos bytes', () {

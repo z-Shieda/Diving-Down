@@ -1,5 +1,7 @@
 # 004 Sincronização Tasks
 
+> **Revisão 3 (2026-11-28)**: este arquivo registra a revisão 2 (Google Drive com login OAuth), implementada e depois retirada pelo AD-017. A revisão em vigor está em `spec.md` e `design.md`; as regras de junção registradas aqui continuam valendo.
+
 ## Execution Protocol (MANDATORY -- do not skip)
 
 Implement these tasks with the `tlc-spec-driven` skill: **activate it by name and follow its Execute flow and Critical Rules.** Do not search for skill files by filesystem path. The skill is the source of truth for the full flow (per-task cycle, sub-agent delegation, the walk, check_proofs, the Verifier and the screens sub-agent).

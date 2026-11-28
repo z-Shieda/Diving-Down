@@ -17,7 +17,7 @@ import '../domain/stats/reminder_sync.dart';
 import '../domain/stats/study_days.dart';
 import '../l10n/app_localizations.dart';
 import 'catalog_page.dart';
-import 'app_sync.dart';
+import '../domain/sync/sync_controller.dart';
 import 'data_revision.dart';
 import 'decks_page.dart';
 import 'kana_page.dart';
@@ -76,8 +76,8 @@ class HomeShell extends StatefulWidget {
   final Random? random;
   final UrlOpener openUrl;
 
-  /// Sincronização (004): a seção nas Configurações.
-  final AppSync? sync;
+  /// Sincronização manual (004): a seção nas Configurações.
+  final SyncController? sync;
 
   @override
   State<HomeShell> createState() => HomeShellState();
@@ -137,11 +137,6 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver, Reloa
           db.studyDays,
         ]))
         .listen((_) => _refreshReminder());
-    // SYNC-01, CONN-05: ao abrir, continua conectado sem login e sincroniza.
-    // SPEC_DEVIATION: o pedido fica aqui, não no main.dart (design "Controle").
-    // Reason: o main.dart só monta o app; aqui o widget test abre o app e vê a sincronização.
-    final sync = widget.sync?.controller;
-    if (sync != null) sync.restore().then((_) => sync.request());
     widget.notifier.launchedFromNotification().then((launched) {
       if (launched) _openHomeFromNotification();
     });
@@ -232,9 +227,8 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver, Reloa
             notifier: widget.notifier,
             loadLessonPack: widget.loadLessonPack,
             loadCatalog: widget.loadCatalog,
-            sync: widget.sync?.controller,
-            syncClouds: widget.sync?.clouds ?? const [],
-            cancelSyncConnect: widget.sync?.cancelConnect,
+            sync: widget.sync,
+            files: widget.files,
           ),
         ),
       );
@@ -296,7 +290,6 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver, Reloa
                 loadKit: widget.loadWriting,
                 now: widget.now,
                 openUrl: widget.openUrl,
-                active: _tab == HomeTab.writing,
               ),
       };
 

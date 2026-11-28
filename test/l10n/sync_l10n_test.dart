@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:diving_down/domain/sync/sync_service.dart';
+import 'package:diving_down/domain/sync/manual_sync.dart';
 import 'package:diving_down/l10n/app_localizations.dart';
 import 'package:diving_down/l10n/sync_messages.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,70 +10,52 @@ void main() {
     final pt = lookupAppLocalizations(const Locale('pt'));
     final en = lookupAppLocalizations(const Locale('en'));
 
-    // (chave, português, inglês), valor a valor.
+    // (chave, texto), valor a valor.
     List<(String, String)> texts(AppLocalizations l) => [
           ('syncTitle', l.syncTitle),
-          ('syncConnectGoogle', l.syncConnectGoogle),
-          ('syncConnecting', l.syncConnecting),
-          ('syncConnectedAs', l.syncConnectedAs('estudante@gmail.com')),
-          ('syncNow', l.syncNow),
+          ('syncHelp', l.syncHelp),
+          ('syncExport', l.syncExport),
+          ('syncImport', l.syncImport),
+          ('syncExported', l.syncExported),
+          ('syncImported', l.syncImported),
+          ('syncImportedNothing', l.syncImportedNothing),
           ('syncRunning', l.syncRunning),
-          ('syncDone', l.syncDone),
-          ('syncLast', l.syncLast('27/11/2026 14:05')),
-          ('syncDisconnect', l.syncDisconnect),
-          ('syncDisconnectTitle', l.syncDisconnectTitle),
-          ('syncDisconnectBody', l.syncDisconnectBody),
-          ('syncConnectFailed', l.syncConnectFailed),
-          ('syncNeedsLogin', l.syncNeedsLogin),
-          ('syncUnavailable', l.syncUnavailable),
+          ('syncLastExport', l.syncLastExport('27/11/2026 14:05')),
+          ('syncLastImport', l.syncLastImport('27/11/2026 14:05')),
           ('syncBackupSaved', l.syncBackupSaved('27/11/2026 14:05')),
           for (final e in SyncError.values) ('error.${e.name}', syncErrorMessage(l, e)),
         ];
 
     expect(texts(pt), [
       ('syncTitle', 'Sincronização'),
-      ('syncConnectGoogle', 'Conectar ao Google Drive'),
-      ('syncConnecting', 'Abrindo o login do Google…'),
-      ('syncConnectedAs', 'Conectado ao Google Drive como estudante@gmail.com'),
-      ('syncNow', 'Sincronizar agora'),
+      ('syncHelp', 'Para levar o progresso a outro aparelho: gere o arquivo aqui e salve numa pasta que chegue até ele (a do Google Drive ou do OneDrive, por exemplo). No outro aparelho, leia o arquivo. Ler junta os dados dos dois; nada se perde.'),
+      ('syncExport', 'Gerar arquivo de sincronização'),
+      ('syncImport', 'Ler arquivo de sincronização'),
+      ('syncExported', 'Arquivo de sincronização salvo.'),
+      ('syncImported', 'Arquivo lido. Os dados foram juntados.'),
+      ('syncImportedNothing', 'Arquivo lido. Este aparelho já estava em dia.'),
       ('syncRunning', 'Sincronizando…'),
-      ('syncDone', 'Sincronizado.'),
-      ('syncLast', 'Última sincronização: 27/11/2026 14:05'),
-      ('syncDisconnect', 'Desconectar'),
-      ('syncDisconnectTitle', 'Desconectar do Google Drive?'),
-      ('syncDisconnectBody', 'O app para de sincronizar. Os dados deste aparelho e o arquivo na nuvem continuam.'),
-      ('syncConnectFailed', 'Não foi possível conectar ao Google Drive.'),
-      ('syncNeedsLogin', 'Entre de novo no Google Drive.'),
-      ('syncUnavailable', 'O Google Drive não está disponível nesta versão do app.'),
+      ('syncLastExport', 'Último arquivo gerado: 27/11/2026 14:05'),
+      ('syncLastImport', 'Último arquivo lido: 27/11/2026 14:05'),
       ('syncBackupSaved', 'Backup salvo antes de sincronizar: 27/11/2026 14:05'),
-      ('error.offline', 'Sem conexão. Tenta de novo na próxima vez.'),
-      ('error.noSpace', 'Seu Google Drive está sem espaço.'),
-      ('error.damaged', 'O arquivo na nuvem está danificado.'),
-      ('error.newerVersion', 'O arquivo na nuvem é de uma versão mais nova do app. Atualize o app.'),
-      ('error.needsLogin', 'Entre de novo no Google Drive.'),
+      ('error.damaged', 'Este arquivo não é um arquivo de sincronização válido.'),
+      ('error.newerVersion', 'O arquivo é de uma versão mais nova do app. Atualize o app.'),
     ]);
 
     expect(texts(en), [
       ('syncTitle', 'Sync'),
-      ('syncConnectGoogle', 'Connect to Google Drive'),
-      ('syncConnecting', 'Opening Google sign-in…'),
-      ('syncConnectedAs', 'Connected to Google Drive as estudante@gmail.com'),
-      ('syncNow', 'Sync now'),
+      ('syncHelp', 'To take your progress to another device: create the file here and save it to a folder that reaches it (your Google Drive or OneDrive folder, for example). On the other device, read the file. Reading merges the data of both; nothing is lost.'),
+      ('syncExport', 'Create sync file'),
+      ('syncImport', 'Read sync file'),
+      ('syncExported', 'Sync file saved.'),
+      ('syncImported', 'File read. The data was merged.'),
+      ('syncImportedNothing', 'File read. This device was already up to date.'),
       ('syncRunning', 'Syncing…'),
-      ('syncDone', 'Synced.'),
-      ('syncLast', 'Last sync: 27/11/2026 14:05'),
-      ('syncDisconnect', 'Disconnect'),
-      ('syncDisconnectTitle', 'Disconnect from Google Drive?'),
-      ('syncDisconnectBody', 'The app stops syncing. The data on this device and the file in the cloud stay.'),
-      ('syncConnectFailed', 'Could not connect to Google Drive.'),
-      ('syncNeedsLogin', 'Sign in to Google Drive again.'),
-      ('syncUnavailable', 'Google Drive is not available in this build of the app.'),
+      ('syncLastExport', 'Last file created: 27/11/2026 14:05'),
+      ('syncLastImport', 'Last file read: 27/11/2026 14:05'),
       ('syncBackupSaved', 'Backup saved before syncing: 27/11/2026 14:05'),
-      ('error.offline', 'No connection. Will try again next time.'),
-      ('error.noSpace', 'Your Google Drive is out of space.'),
-      ('error.damaged', 'The file in the cloud is damaged.'),
-      ('error.newerVersion', 'The file in the cloud is from a newer version of the app. Update the app.'),
-      ('error.needsLogin', 'Sign in to Google Drive again.'),
+      ('error.damaged', 'This is not a valid sync file.'),
+      ('error.newerVersion', 'The file is from a newer version of the app. Update the app.'),
     ]);
   });
 }

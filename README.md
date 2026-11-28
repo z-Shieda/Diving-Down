@@ -28,11 +28,9 @@ tudo no aparelho e com os dados num arquivo aberto.
 | **Digitar** | romaji vira hiragana enquanto você digita (Hepburn e Kunrei, `nn`, consoante dobrada); aceita qualquer leitura válida |
 | **Kana** | aba própria de hiragana e katakana |
 | **Estatísticas e lembrete** | progresso do dia e notificação de revisão |
-| **Exportar / importar** | arquivo aberto e versionado, para ter seus dados fora do app |
+| **Sincronização** | gera um arquivo com todo o estudo e lê o de outro aparelho, juntando os dois sem perder nem duplicar nada; o arquivo viaja pela pasta do Google Drive ou do OneDrive, ou como preferir |
+| **Exportar / importar** | arquivo aberto e versionado de cada deck, para ter seus dados fora do app |
 | **Interface** | português e inglês; tema claro e escuro; barra lateral no PC e barra inferior no celular |
-
-**Em andamento:** sincronização do progresso pelo Google Drive ou OneDrive do próprio usuário, sem servidor
-(spec e design aprovados em [`.specs/features/004-sincronizacao`](.specs/features/004-sincronizacao)).
 
 ## Decisões de arquitetura
 
@@ -42,12 +40,12 @@ As decisões ficam registradas com motivo e trade-off em [`.specs/STATE.md`](.sp
 |---|---|---|
 | **Flutter** para Android, Windows e Linux (AD-001) | um código e uma UI para todos | Kotlin/Compose, Tauri, MAUI e React Native avaliados e rejeitados |
 | **Offline primeiro** (AD-002) | sem servidor próprio, sem custo de infraestrutura | a sincronização vira uma feature à parte, com regra de conflito |
+| **Sincronização manual por arquivo** (AD-017) | sem login, sem cadastro em serviço externo e sem segredo no build; a junção resolve conflitos pela versão mais recente | o usuário gera e lê o arquivo; a versão pelo Google Drive foi feita e retirada |
 | **SQLite via drift** (AD-007) | erros de consulta na compilação e transação "tudo ou nada" na importação | passo extra de geração de código |
 | **SM-2 próprio, calculado do histórico** (AD-008) | regras exatas e testáveis, sem dependência | menos preciso que o FSRS, mas dá para trocar depois sem migrar dados |
 | **Voz do sistema** atrás da interface `Speaker` (AD-009) | offline e sem aumentar o app | a voz japonesa precisa estar instalada (o app avisa) |
 | **Reconhecimento de fala nativo no Windows** (AD-011) | o plugin do Windows só aceitava inglês | código C++ próprio no runner (SAPI) para manter |
 | **Escrita online com reserva offline** (AD-013) | menos erro de reconhecimento, sem perder o uso offline | serviço gratuito pode mudar sem aviso; a reserva cobre isso |
-| **Sem segredos no git** (AD-015) | o projeto vai ser open source | IDs de serviços ficam num arquivo ignorado, lido no build |
 
 Cada recurso que depende do sistema fica atrás de uma interface (`Speaker`, `Hearer`), com uma
 implementação por plataforma em `lib/data/` (`tts_speaker`, `jtalk_speaker` no Linux, `stt_hearer`, `win_hearer`,
@@ -70,7 +68,7 @@ no GitHub.
 ## Estrutura
 
 ```
-lib/domain/ regras puras: agenda, revisão, importação do Anki, kana, escrita, fala, digitação, estatísticas
+lib/domain/ regras puras: agenda, revisão, sincronização, importação do Anki, kana, escrita, fala, digitação, estatísticas
 lib/data/ banco (drift), voz, reconhecimento de fala e de escrita, notificações
 lib/ui/ telas
 lib/l10n/ textos em português e inglês
@@ -94,10 +92,6 @@ flutter build apk # Android
 flutter build windows # Windows
 bash tool/linux/package.sh # Linux -> build/diving_down-linux-x64.tar.gz
 ```
-
-A sincronização com o Google Drive precisa de um cadastro no Google Cloud e do arquivo
-`google_ids.json` (fora do git), passado com `--dart-define-from-file=google_ids.json`: veja
-[`docs/sincronizacao-google.md`](docs/sincronizacao-google.md).
 
 Para regenerar as lições e os dados de escrita, veja [`tool/lesson_pack/README.md`](tool/lesson_pack/README.md)
 e [`tool/writing_data/README.md`](tool/writing_data/README.md).

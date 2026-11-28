@@ -13,7 +13,6 @@ import 'listen_buttons.dart';
 import 'platform_kind.dart';
 import 'review_page.dart';
 import 'settings_page.dart';
-import 'studied_scope.dart';
 
 /// FALA-11: cor da % por faixa; tons que se leem no tema claro e no escuro.
 const speakGreen = Color(0xFF388E3C);
@@ -56,8 +55,6 @@ class SpeakingPage extends StatefulWidget {
 }
 
 class _SpeakingPageState extends State<SpeakingPage> {
-  /// A gravação da última resposta; o pedido do fim da rodada espera por ela (SYNC-02).
-  Future<void> _saved = Future.value();
   late Hearer _hearer;
 
   /// FALA-07: entre o toque no microfone e o fim do reconhecimento.
@@ -101,7 +98,7 @@ class _SpeakingPageState extends State<SpeakingPage> {
     });
     // SEQ-02: palavra ouvida conta o dia; a % fica só na tela.
     if (result case Heard(:final alternatives) when alternatives.isNotEmpty) {
-      await (_saved = widget.studyDays.markToday());
+      await widget.studyDays.markToday();
       if (!mounted) return;
     }
     final l = AppLocalizations.of(context);
@@ -139,8 +136,6 @@ class _SpeakingPageState extends State<SpeakingPage> {
       _failure = null;
       _readingRevealed = false;
     });
-    // SYNC-02: um pedido de sincronização no fim da rodada.
-    if (widget.round.finished) StudiedScope.notifyAfter(context, _saved);
   }
 
   @override

@@ -1,40 +1,42 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:diving_down/data/database.dart';
+import 'package:diving_down/domain/sync/manual_sync.dart';
 import 'package:diving_down/domain/sync/sync_backup.dart';
 import 'package:diving_down/domain/sync/sync_file.dart';
-import 'package:diving_down/domain/sync/sync_service.dart';
 import 'package:diving_down/domain/sync/sync_store.dart';
 import 'package:drift/native.dart';
 
-import '../../support/fake_cloud_auth.dart';
-import '../../support/fake_cloud_file.dart';
+/// A pasta que os aparelhos compartilham (a do Google Drive ou do OneDrive, um pendrive...):
+/// guarda o último arquivo de sincronização salvo nela.
+class SharedFolder {
+  List<int>? file;
+}
 
-/// Um aparelho de teste: banco em memória, login falso já conectado e o serviço ligado a [cloud].
+/// Um aparelho de teste: banco em memória e a sincronização manual ligada a [folder].
 class TestDevice {
-  TestDevice(this.cloud, {DateTime Function()? now})
+  TestDevice(this.folder, {DateTime Function()? now})
       : db = AppDatabase(NativeDatabase.memory()),
-        auth = FakeCloudAuth().signedIn(),
         backupDir = Directory.systemTemp.createTempSync('dd_sync_') {
     store = SyncStore(db);
-    service = SyncService(db,
-        clouds: [CloudConnection(auth, cloud)], backup: SyncBackup(db, () async => backupDir), now: now);
+    service = ManualSync(db, backup: SyncBackup(db, () async => backupDir), now: now);
   }
 
-  final FakeCloudFile cloud;
+  final SharedFolder folder;
   final AppDatabase db;
-  final FakeCloudAuth auth;
   final Directory backupDir;
   late final SyncStore store;
-  late final SyncService service;
+  late final ManualSync service;
 
-  /// Grava `cloud = google`, como o `connect` do controlador.
-  Future<TestDevice> connected() async {
-    await store.write('cloud', 'google');
-    return this;
+  /// O que o usuário faz para pôr o aparelho em dia: lê o arquivo da pasta, se houver, e
+  /// salva lá o arquivo novo deste aparelho.
+  Future<SyncOutcome> sync() async {
+    final existing = folder.file;
+    final outcome = existing == null ? const SyncOutcome() : await service.importFile(existing);
+    if (outcome.ok) folder.file = utf8.encode(await service.exportFile());
+    return outcome;
   }
-
-  Future<SyncOutcome> sync() => service.syncOnce();
 
   /// O banco inteiro como texto, para comparar antes e depois.
   Future<String> dump() async => SyncFile.encode(await store.readSnapshot());

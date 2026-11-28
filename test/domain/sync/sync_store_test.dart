@@ -97,7 +97,7 @@ void main() {
     }
   });
 
-  test('SYNC-06 revisão durante a sincronização é mantida', () async {
+  test('ERR-02 revisão gravada durante a leitura é mantida', () async {
     final (d, c) = await seed();
     final result = await mergeWith(remoteWith(d, c));
     // Depois da leitura e antes de aplicar, o usuário revisa e edita o mesmo cartão.

@@ -1083,62 +1083,45 @@ class AppLocalizationsPt extends AppLocalizations {
   String get syncTitle => 'Sincronização';
 
   @override
-  String get syncConnectGoogle => 'Conectar ao Google Drive';
+  String get syncHelp =>
+      'Para levar o progresso a outro aparelho: gere o arquivo aqui e salve numa pasta que chegue até ele (a do Google Drive ou do OneDrive, por exemplo). No outro aparelho, leia o arquivo. Ler junta os dados dos dois; nada se perde.';
 
   @override
-  String get syncConnecting => 'Abrindo o login do Google…';
+  String get syncExport => 'Gerar arquivo de sincronização';
 
   @override
-  String syncConnectedAs(String email) {
-    return 'Conectado ao Google Drive como $email';
-  }
+  String get syncImport => 'Ler arquivo de sincronização';
 
   @override
-  String get syncNow => 'Sincronizar agora';
+  String get syncExported => 'Arquivo de sincronização salvo.';
+
+  @override
+  String get syncImported => 'Arquivo lido. Os dados foram juntados.';
+
+  @override
+  String get syncImportedNothing =>
+      'Arquivo lido. Este aparelho já estava em dia.';
 
   @override
   String get syncRunning => 'Sincronizando…';
 
   @override
-  String get syncDone => 'Sincronizado.';
-
-  @override
-  String syncLast(String when) {
-    return 'Última sincronização: $when';
+  String syncLastExport(String when) {
+    return 'Último arquivo gerado: $when';
   }
 
   @override
-  String get syncDisconnect => 'Desconectar';
-
-  @override
-  String get syncDisconnectTitle => 'Desconectar do Google Drive?';
-
-  @override
-  String get syncDisconnectBody =>
-      'O app para de sincronizar. Os dados deste aparelho e o arquivo na nuvem continuam.';
-
-  @override
-  String get syncConnectFailed => 'Não foi possível conectar ao Google Drive.';
-
-  @override
-  String get syncNeedsLogin => 'Entre de novo no Google Drive.';
-
-  @override
-  String get syncUnavailable =>
-      'O Google Drive não está disponível nesta versão do app.';
-
-  @override
-  String get syncErrorOffline => 'Sem conexão. Tenta de novo na próxima vez.';
+  String syncLastImport(String when) {
+    return 'Último arquivo lido: $when';
+  }
 
   @override
   String get syncErrorNewerVersion =>
-      'O arquivo na nuvem é de uma versão mais nova do app. Atualize o app.';
+      'O arquivo é de uma versão mais nova do app. Atualize o app.';
 
   @override
-  String get syncErrorDamaged => 'O arquivo na nuvem está danificado.';
-
-  @override
-  String get syncErrorNoSpace => 'Seu Google Drive está sem espaço.';
+  String get syncErrorDamaged =>
+      'Este arquivo não é um arquivo de sincronização válido.';
 
   @override
   String syncBackupSaved(String when) {

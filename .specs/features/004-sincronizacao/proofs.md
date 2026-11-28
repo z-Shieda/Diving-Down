@@ -1,5 +1,7 @@
 # 004-sincronizacao proofs
 
+> **Revisão 3 (2026-11-28)**: este arquivo registra a revisão 2 (Google Drive com login OAuth), implementada e depois retirada pelo AD-017. A revisão em vigor está em `spec.md` e `design.md`; as regras de junção registradas aqui continuam valendo.
+
 **HEAD**: 62224d0
 **Tree**: clean
 **Shell**: /bin/sh

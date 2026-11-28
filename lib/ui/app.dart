@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../data/database.dart';
 import '../data/jtalk_speaker.dart';
@@ -16,7 +17,9 @@ import '../domain/anki/apkg_reader.dart';
 import '../domain/speech/hearer.dart';
 import '../domain/speech/speaker.dart';
 import '../l10n/app_localizations.dart';
-import 'app_sync.dart';
+import '../domain/sync/manual_sync.dart';
+import '../domain/sync/sync_backup.dart';
+import '../domain/sync/sync_controller.dart';
 import 'data_revision.dart';
 import 'decks_page.dart';
 import 'hearer_scope.dart';
@@ -24,7 +27,6 @@ import 'home_shell.dart';
 import 'lessons_page.dart';
 import 'settings_page.dart';
 import 'speech_scope.dart';
-import 'studied_scope.dart';
 import 'writing_page.dart';
 
 /// O kanji grande usa a serifada japonesa do sistema, sem baixar fonte:
@@ -58,10 +60,9 @@ class DivingDownApp extends StatelessWidget {
     Speaker? speaker,
     Hearer? hearer,
     Notifier? notifier,
-    AppSync? sync,
-    this.onStudied,
+    SyncController? sync,
   })  : notifier = notifier ?? LocalNotifier(),
-        sync = sync ?? AppSync.forPlatform(db, defaultTargetPlatform),
+        sync = sync ?? SyncController(db, ManualSync(db, backup: SyncBackup(db, getApplicationSupportDirectory))),
         speaker = speaker ?? (defaultTargetPlatform == TargetPlatform.linux ? JTalkSpeaker() : TtsSpeaker()),
         hearer = hearer ??
             switch (defaultTargetPlatform) {
@@ -104,11 +105,8 @@ class DivingDownApp extends StatelessWidget {
   /// Android; os testes passam um falso.
   final Hearer hearer;
 
-  /// Sincronização com a nuvem (004); os testes passam falsos.
-  final AppSync sync;
-
-  /// Fim de revisão, lição ou atividade (SYNC-02); padrão: pede uma sincronização.
-  final VoidCallback? onStudied;
+  /// Sincronização manual por arquivo (004).
+  final SyncController sync;
 
   /// LOBBY-44 a LOBBY-47: papel e laranja, com as cores tiradas das capturas.
   static ColorScheme scheme(Brightness brightness) {
@@ -215,10 +213,8 @@ class DivingDownApp extends StatelessWidget {
     return ListenableBuilder(
       listenable: Listenable.merge([locale, theme]),
       builder: (context, _) => DataRevisionScope(
-        sync: sync.controller,
-        child: StudiedScope(
-          onStudied: onStudied ?? sync.controller.request,
-          child: SpeechScope(
+        sync: sync,
+        child: SpeechScope(
             speaker: speaker,
             child: HearerScope(
               hearer: hearer,
@@ -252,7 +248,6 @@ class DivingDownApp extends StatelessWidget {
               ),
             ),
           ),
-        ),
       ),
     );
   }

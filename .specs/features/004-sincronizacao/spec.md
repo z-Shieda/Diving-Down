@@ -1,117 +1,73 @@
 # 004 — Sincronização Specification
 
-**Approved**: 2026-11-27 -; ERR-09 e ERR-10 acrescentados pelas flags de segurança (revisão: Google Drive, Linux e dados novos; a versão de 2026-11-12, era só OneDrive)
+**Revisão 3**: 2026-11-28. Sincronização manual por arquivo (AD-017). Substitui a revisão 2, de 2026-11-27, que sincronizava sozinha pelo Google Drive com login OAuth. Os critérios de junção (MRG, DATA, FIRST) e de segurança dos dados (ERR-02, ERR-03, ERR-04, ERR-07 a ERR-10) continuam com os mesmos IDs. Os de conexão (CONN-01 a CONN-09) e os de rede (ERR-01, ERR-05, ERR-06) saem.
 
 ## Problem Statement
 
-O usuário estuda no celular Android, no PC Windows e agora no Linux, mas cada aparelho guarda os próprios decks, revisões, lições, escrita e sequência de estudo. Hoje a única ponte é exportar e importar um arquivo à mão, deck por deck. Ela quer o mesmo progresso em todos os aparelhos sem pensar nisso, pela nuvem dela e sem servidor próprio (AD-004). Nesta feature a nuvem é o Google Drive; o OneDrive fica preparado para quando houver o registro no Azure.
+O usuário estuda no Android, no Windows e no Linux, e cada aparelho guarda os próprios decks, revisões, lições, escrita e sequência de estudo. Antes desta feature, a única ponte era exportar e importar deck por deck, o que perde as lições, a escrita e a sequência e duplica o que já existe dos dois lados.
+
+A revisão 2 resolvia isso com o Google Drive. Ela exigia um cadastro no Google Cloud, IDs e segredo fora do git, login OAuth em três sistemas e um serviço de terceiros que pode mudar. Para um projeto open source, esse custo de manutenção cai sobre quem mantém o repositório e sobre quem quiser compilar o app. A revisão 3 tira o app da conversa com a nuvem: ele gera e lê um arquivo. O transporte entre os aparelhos fica com o usuário, pela pasta já sincronizada do Google Drive, do OneDrive, por cabo ou como preferir.
 
 ## Goals
 
-- [ ] Conectar o app ao Google Drive uma vez em cada aparelho (Android, Windows, Linux)
-- [ ] Estudar em um aparelho e encontrar o mesmo progresso no outro, sem ação manual
-- [ ] Nunca perder uma revisão, nem quando dois aparelhos mudam antes de sincronizar
-- [ ] Continuar estudando offline; a sincronização acontece quando houver internet
+- [ ] Gerar num aparelho um único arquivo com todo o estudo
+- [ ] Ler esse arquivo em outro aparelho e juntar os dados dos dois, sem perder nem duplicar nada
+- [ ] Funcionar igual no Android, no Windows e no Linux, sem login, sem internet e sem cadastro em serviço externo
 
 ## Out of Scope
 
 | Feature | Reason |
 | ------- | ------ |
-| Opção OneDrive visível no app | Resposta "Só Google por agora": entra quando o usuário fizer o registro no Azure |
-| Gravar nas duas nuvens ao mesmo tempo | Resposta "Uma por vez" |
-| Sincronizar as Configurações (idioma, romaji/kana, tema) e o lembrete diário | Respostas "Juntar; config. por aparelho" e "Todo o estudo" |
-| Escolher a versão num conflito | Resposta "A mudança mais recente": sem perguntas |
-| Sincronização em tempo real entre aparelhos abertos | A sincronização acontece em momentos fixos (SYNC-01 a SYNC-03) |
-| Várias contas, compartilhar decks com outras pessoas | Uso pessoal de um usuário |
-| Histórico de versões e desfazer uma sincronização | O arquivo exportado (001) continua sendo o backup manual |
-| Lições do pacote embutido | Já estão em todos os aparelhos; só a conclusão delas sincroniza |
+| Login em nuvem, acesso direto ao Google Drive ou OneDrive | AD-017: manutenção alta para um projeto open source; a pasta sincronizada do próprio sistema já leva o arquivo |
+| Sincronizar sozinho (ao abrir o app, ao fim de uma atividade) | Sem acesso à nuvem não há onde ler e gravar sem o usuário escolher o arquivo |
+| Sincronizar as Configurações (idioma, romaji/kana, tema) e o lembrete diário | São de cada aparelho |
+| Escolher a versão num conflito | Vale a mudança mais recente, sem perguntas |
+| Criptografar o arquivo | Só dados de estudo em formato aberto (AD-003); criptografar traria uma senha |
+| Lições do pacote embutido | Já estão em todos os aparelhos; só a conclusão delas viaja no arquivo |
 
 ---
 
-## Assumptions & Open Questions
-
-Respostas de 2026-11-12 —. Respostas de 2026-11-27 —. Detalhes em `context.md`.
+## Assumptions & Decisions
 
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --------------------- | -------------- | --------- | ---------- |
-| Nuvem | Google Drive da conta Google do usuário; o OneDrive só aparece depois do registro no Azure | Resposta "Só Google por agora" | y |
-| Duas nuvens | Uma por vez por aparelho; aparelhos na mesma nuvem sincronizam entre si | Resposta "Uma por vez" | y |
-| Aparelhos | Android, Windows e Linux | Resposta "Android, Windows e Linux" | y |
-| O que sincroniza | Decks, cartões, revisões, lições importadas e concluídas, histórico da escrita, Frases, dias estudados, quiz de kana e a lição do Continuar | Resposta "Todo o estudo" | y |
-| Quando sincroniza | Ao abrir o app, ao terminar uma revisão, lição ou atividade, e no botão "Sincronizar agora" | Resposta "Automática + botão"; "atividade" cobre fala, ouvir, digitar, escrita e quiz, que hoje também marcam o dia estudado | y - |
-| Conflito de edição | Vale a mudança mais recente, pelo relógio do aparelho; apagar vence editar | Resposta "A mudança mais recente" | y |
-| Primeira sincronização | Junta os dados; decks com o mesmo nome e idioma viram um só | Resposta "Juntar; config. por aparelho" | y |
-| Cartões iguais em decks juntados | Mesma frente, verso e leitura no mesmo deck viram um só, com as revisões dos dois | Aprovado em 2026-11-12 | y - |
-| Lições importadas iguais | Mesmo título e mesmas palavras viram uma só | Aprovado em 2026-11-12 | y - |
-| Nome de deck repetido depois de renomear | O mais novo recebe " (cópia)", como na importação (001) | Aprovado em 2026-11-12 | y - |
-| Contagem da escrita | A contagem de cada kanji é a soma do que foi escrito em cada aparelho, sem contar duas vezes; "última vez" é a mais recente | Escrever nos dois aparelhos é estudo dos dois | y - |
-| Frases iguais | Frases com o mesmo texto viram uma só; apagar uma apaga em todos | Igual aos outros itens | y - |
-| Dias estudados e sequência | União dos dias dos aparelhos; a sequência e o recorde saem dessa união | Um dia estudado em qualquer aparelho conta | y - |
-| Lição do Continuar | Vale a última lição aberta em qualquer aparelho | É o "onde parei" mais recente | y - |
-| Desconectar | Para de sincronizar e mantém os dados no aparelho e a cópia na nuvem | Aprovado em 2026-11-12 | y - |
-| Trocar de nuvem | Desconectar e conectar a outra; a nova nuvem recebe os dados do aparelho como numa primeira sincronização | Decorre de "Uma por vez" | y - |
-| Onde aparece o estado | Em Configurações → Sincronização: nuvem e conta conectada, última sincronização e o último erro | Aprovado em 2026-11-12 | y - |
-| Contas aceitas | Conta Google pessoal (gmail.com) | Uso pessoal | y - |
-| Registro do app no Google | O usuário cria uma vez o projeto gratuito no Google Cloud Console (sem cartão), com o passo a passo do agente, e o publica "Em produção" para o login não expirar a cada 7 dias | O login do Google só funciona com um ID de app registrado; escopo `drive.appdata` não exige verificação (context.md, 2026-11-12) | y - |
-| Onde o arquivo fica no Drive | Na pasta oculta do app (`appDataFolder`), que só o app vê | O app não ganha acesso aos outros arquivos do usuário | y |
-| Formato na nuvem | Um arquivo aberto e versionado, como o exportado (AD-003), igual para qualquer nuvem | Os dados continuam legíveis e a troca de nuvem não muda o formato | y |
-| Relógios diferentes | A "mudança mais recente" usa o relógio de cada aparelho | Sem servidor, não há relógio comum | y |
-| Validação de entrada | O arquivo da nuvem passa pelas regras da importação (001) | Um arquivo corrompido não pode estragar os dados locais | y |
+| Como o arquivo chega ao outro aparelho | O usuário salva numa pasta que alcança o outro aparelho (Google Drive, OneDrive, pendrive, cabo) | AD-017 | y |
+| Onde fica a ação | Configurações → Sincronização: "Gerar arquivo de sincronização" e "Ler arquivo de sincronização" | Mesmo lugar da revisão 2 | y |
+| Nome do arquivo | `diving_down_sync.json`, sugerido no seletor | Nome fixo: salvar de novo na mesma pasta substitui o anterior | y |
+| Escolher onde salvar e o que ler | Seletor de arquivos do sistema (`file_picker`), o mesmo da importação de decks | No Android, o seletor já mostra o Google Drive e o OneDrive instalados | y |
+| O que viaja no arquivo | Decks, cartões, revisões, lições importadas e concluídas, histórico da escrita, Frases, dias estudados, quiz de kana e a lição do Continuar | Todo o estudo | y |
+| Ler junta ou substitui | Junta, pelas regras da revisão 2 | Nada se perde dos dois lados; ler duas vezes não muda nada | y |
+| Itens iguais criados nos dois aparelhos | Toda leitura aplica as regras da primeira sincronização (FIRST-01 a FIRST-03) | Sem conexão fixa, cada leitura pode ser a primeira entre dois aparelhos | y |
+| Conflito de edição | A versão inteira editada por último, pelo relógio do aparelho; apagar vence editar | Sem servidor, não há relógio comum | y |
+| Formato | Um arquivo aberto e versionado (AD-003), validado antes de mudar qualquer dado | Arquivo corrompido não estraga os dados locais | y |
 | Falha no meio | Tudo ou nada, numa transação (AD-007) | Igual à importação | y |
-| Repetição | Sincronizar de novo sem mudanças não altera nada nem duplica revisões | Itens têm identificador próprio | y |
-| Login e limites | Login OAuth do Google; o token fica só no aparelho; a nuvem limita chamadas e o app tenta de novo na próxima vez | Exigência do Google | y |
-| Dois aparelhos ao mesmo tempo | Se o arquivo da nuvem mudou desde a leitura, o app lê de novo e junta antes de gravar | Nenhum lado apaga o que o outro acabou de gravar | y |
-| Vida dos dados | Itens apagados deixam uma marca de apagado no arquivo para os outros aparelhos também apagarem | Sem a marca, o outro aparelho traria o item de volta | y |
-| Backup antes de apagar muito | Arquivo exportado (001) de cada deck afetado, guardado no aparelho; ficam os das 3 últimas sincronizações que apagaram; restaura pelo Importar | Flag de segurança 7 (arquivo adulterado ou bug apagando tudo); sem perguntas, como a resposta "A mudança mais recente" | y - |
-| Limite de tamanho do arquivo | 50 MB | Flag 8 (arquivo gigante trava o celular); o uso real fica em poucos MB | y - |
-| Observabilidade | N/A because app local; o último erro aparece em Configurações → Sincronização | — | y |
+| Backup antes de apagar muito | Exportado (001) de cada deck afetado, no aparelho; ficam os 3 mais recentes | Arquivo adulterado ou errado não apaga o estudo sem volta | y |
+| Limite de tamanho | 50 MB | Arquivo gigante não trava o celular; o uso real fica em poucos MB | y |
 
-**Open questions:** none - as respostas estão acima; os padrões do agente foram confirmados na aprovação.
+**Open questions:** none.
 
 ---
 
 ## User Stories
 
-### P1: Conectar a nuvem ⭐ MVP
+### P1: Gerar e ler o arquivo ⭐ MVP
 
-**User Story**: Como estudante, quero ligar o app à minha conta Google uma vez em cada aparelho, para que ele guarde meu progresso no meu Google Drive.
-
-**Why P1**: Sem conexão não há sincronização.
-
-**Acceptance Criteria**:
-
-1. WHEN o usuário toca em "Conectar ao Google Drive" em Configurações → Sincronização THEN o sistema SHALL abrir o login do Google <!-- CONN-01 -->
-2. WHEN o login termina com sucesso THEN o sistema SHALL mostrar "Conectado ao Google Drive como <e-mail da conta>" e fazer a primeira sincronização <!-- CONN-02 -->
-3. IF o usuário cancela o login ou ele falha THEN o sistema SHALL mostrar "Não foi possível conectar ao Google Drive." e continuar desconectado, sem mudar nenhum dado <!-- CONN-03 -->
-4. WHEN o usuário toca em "Desconectar" e confirma THEN o sistema SHALL parar de sincronizar e manter os dados do aparelho e o arquivo na nuvem <!-- CONN-04 -->
-5. WHEN o usuário fecha e reabre o app THEN o sistema SHALL continuar conectado sem pedir login de novo <!-- CONN-05 -->
-6. IF o Google recusa o acesso guardado (expirado ou revogado) THEN o sistema SHALL mostrar "Entre de novo no Google Drive." em Configurações → Sincronização e não sincronizar até um novo login <!-- CONN-06 -->
-7. WHILE nenhuma nuvem está conectada, the system SHALL oferecer em Configurações → Sincronização só as nuvens disponíveis no app (nesta versão, o Google Drive) <!-- CONN-07 -->
-8. WHILE uma nuvem está conectada, the system SHALL sincronizar só com ela <!-- CONN-08 -->
-9. The system SHALL oferecer a conexão no Android, no Windows e no Linux <!-- CONN-09 -->
-
-**Independent Test**: No Windows, conectar a conta, ver "Conectado ao Google Drive como …", fechar e reabrir o app e continuar conectada; desconectar e ver os decks continuarem lá.
-
----
-
-### P1: Sincronizar sozinho e no botão ⭐ MVP
-
-**User Story**: Como estudante, quero que o progresso vá e venha da nuvem sem eu lembrar, e poder forçar quando quiser.
+**User Story**: Como estudante, quero gerar um arquivo com meu progresso num aparelho e lê-lo no outro, para continuar de onde parei sem depender de conta nem de internet.
 
 **Why P1**: É o motivo da feature.
 
 **Acceptance Criteria**:
 
-1. WHILE conectado, WHEN o app abre THEN o sistema SHALL sincronizar <!-- SYNC-01 -->
-2. WHILE conectado, WHEN uma revisão termina, uma lição é concluída ou uma atividade (fala, ouvir, digitar, escrita, quiz de kana) termina THEN o sistema SHALL sincronizar <!-- SYNC-02 -->
-3. WHEN o usuário toca em "Sincronizar agora" THEN o sistema SHALL sincronizar e mostrar "Sincronizado." ao terminar <!-- SYNC-03 -->
-4. WHEN uma sincronização termina com sucesso THEN o sistema SHALL mostrar em Configurações → Sincronização "Última sincronização: <data e hora local>" <!-- SYNC-04 -->
-5. WHEN uma sincronização traz mudanças de outro aparelho THEN o sistema SHALL mostrar os dados atualizados na tela aberta sem reiniciar o app <!-- SYNC-05 -->
-6. WHILE uma sincronização está em andamento, the system SHALL deixar o usuário estudar e editar normalmente <!-- SYNC-06 -->
-7. WHILE uma sincronização está em andamento, WHEN outra é pedida THEN o sistema SHALL não iniciar uma segunda ao mesmo tempo <!-- SYNC-07 -->
-8. The system SHALL guardar os dados na nuvem num único arquivo aberto e versionado, na pasta oculta do app, no mesmo formato para qualquer nuvem <!-- SYNC-08 -->
+1. WHEN o usuário toca em "Gerar arquivo de sincronização" THEN o sistema SHALL abrir o seletor para salvar `diving_down_sync.json` com todo o estudo do aparelho e, salvo, mostrar "Arquivo de sincronização salvo." <!-- SYNC-01 -->
+2. WHEN o usuário toca em "Ler arquivo de sincronização" e escolhe um arquivo válido THEN o sistema SHALL juntá-lo com os dados do aparelho e mostrar "Arquivo lido. Os dados foram juntados." ou, sem mudanças, "Arquivo lido. Este aparelho já estava em dia." <!-- SYNC-02 -->
+3. IF o usuário cancela o seletor THEN o sistema SHALL não mudar nenhum dado nem mostrar mensagem <!-- SYNC-03 -->
+4. WHEN um arquivo é gerado ou lido THEN o sistema SHALL mostrar "Último arquivo gerado: <data e hora local>" e "Último arquivo lido: <data e hora local>" <!-- SYNC-04 -->
+5. WHEN a leitura traz mudanças THEN o sistema SHALL mostrar os dados atualizados na tela aberta sem reiniciar o app <!-- SYNC-05 -->
+6. The system SHALL explicar na seção como levar o arquivo a outro aparelho (a pasta do Google Drive ou do OneDrive, por exemplo) <!-- SYNC-06 -->
+7. The system SHALL oferecer as duas ações no Android, no Windows e no Linux, sem login e sem internet <!-- SYNC-07 -->
+8. The system SHALL gravar o arquivo num único formato aberto e versionado <!-- SYNC-08 -->
 
-**Independent Test**: Revisar um cartão no Android; abrir o app no Windows e ver a mesma agenda do cartão; tocar em "Sincronizar agora" e ver "Sincronizado.".
+**Independent Test**: Revisar um cartão no Android, gerar o arquivo na pasta do Google Drive; no Windows, ler o arquivo dessa pasta e ver a mesma agenda do cartão.
 
 ---
 
@@ -123,135 +79,102 @@ Respostas de 2026-11-12 —. Respostas de 2026-11-27 —. Detalhes em `context.m
 
 **Acceptance Criteria**:
 
-1. WHEN dois aparelhos têm revisões novas THEN o sistema SHALL guardar todas as revisões dos dois, sem perder nem duplicar nenhuma <!-- MRG-01 -->
-2. WHEN a sincronização junta as revisões THEN o sistema SHALL calcular a agenda de cada cartão a partir do histórico juntado (AD-008), igual nos dois aparelhos <!-- MRG-02 -->
-3. WHEN o mesmo cartão ou deck foi editado em dois aparelhos THEN o sistema SHALL manter nos dois a versão inteira do item editada por último (todos os campos dela) <!-- MRG-03 -->
-4. WHEN um item foi apagado em um aparelho e editado no outro THEN o sistema SHALL apagá-lo nos dois <!-- MRG-04 -->
-5. WHEN um deck é apagado em um aparelho THEN o sistema SHALL apagar no outro o deck, os cartões e as revisões dele <!-- MRG-05 -->
-6. WHEN um deck, cartão ou lição importada é criado em um aparelho THEN o sistema SHALL criá-lo no outro na sincronização seguinte <!-- MRG-06 -->
-7. WHEN uma lição é concluída em qualquer aparelho THEN o sistema SHALL mostrá-la concluída nos dois <!-- MRG-07 -->
-8. WHEN a sincronização roda de novo sem mudanças THEN o sistema SHALL deixar os dados exatamente iguais <!-- MRG-08 -->
-9. The system SHALL não enviar nem receber as Configurações nem o lembrete diário do aparelho <!-- MRG-09 -->
+1. WHEN os dois aparelhos têm revisões novas THEN o sistema SHALL guardar todas as revisões dos dois, sem perder nem duplicar nenhuma <!-- MRG-01 -->
+2. WHEN a leitura junta as revisões THEN o sistema SHALL calcular a agenda de cada cartão a partir do histórico juntado (AD-008), igual nos dois aparelhos <!-- MRG-02 -->
+3. WHEN o mesmo cartão ou deck foi editado nos dois aparelhos THEN o sistema SHALL manter a versão inteira do item editada por último <!-- MRG-03 -->
+4. WHEN um item foi apagado num aparelho e editado no outro THEN o sistema SHALL apagá-lo <!-- MRG-04 -->
+5. WHEN um deck foi apagado no aparelho que gerou o arquivo THEN o sistema SHALL apagar o deck, os cartões e as revisões dele no aparelho que lê <!-- MRG-05 -->
+6. WHEN um deck, cartão ou lição importada foi criado no aparelho que gerou o arquivo THEN o sistema SHALL criá-lo no aparelho que lê <!-- MRG-06 -->
+7. WHEN uma lição foi concluída em qualquer aparelho THEN o sistema SHALL mostrá-la concluída depois da leitura <!-- MRG-07 -->
+8. WHEN o mesmo arquivo é lido de novo THEN o sistema SHALL deixar os dados exatamente iguais <!-- MRG-08 -->
+9. The system SHALL não gravar no arquivo nem ler dele as Configurações e o lembrete diário <!-- MRG-09 -->
 
-**Independent Test**: Com o Android em modo avião, revisar o cartão A e renomear o deck; no Windows, revisar o cartão B e editar o cartão A; sincronizar os dois: as duas revisões estão nos dois aparelhos e o deck tem o nome mais recente.
+**Independent Test**: No Android, revisar o cartão A e renomear o deck; no Windows, revisar o cartão B e editar o cartão A; gerar no Android e ler no Windows, gerar no Windows e ler no Android: as duas revisões nos dois aparelhos e o deck com o nome mais recente.
 
 ---
 
 ### P1: Escrita, sequência e o resto do estudo
 
-**User Story**: Como estudante, quero que a escrita, as Frases, a sequência de dias e o quiz de kana também venham comigo, para ver o mesmo progresso em qualquer aparelho.
+**User Story**: Como estudante, quero que a escrita, as Frases, a sequência de dias e o quiz de kana também venham comigo.
 
-**Why P1**: Resposta "Todo o estudo"; o histórico da escrita já foi pedido na 007.
+**Why P1**: Todo o estudo viaja no arquivo.
 
 **Acceptance Criteria**:
 
-1. WHEN o mesmo kanji foi escrito em dois aparelhos THEN o sistema SHALL mostrar no histórico a soma das vezes escritas em cada aparelho, sem contar duas vezes, e a data mais recente <!-- DATA-01 -->
-2. WHEN uma Frase é salva ou apagada em um aparelho THEN o sistema SHALL salvá-la ou apagá-la no outro; Frases com o mesmo texto viram uma só <!-- DATA-02 -->
-3. WHEN dias foram estudados em aparelhos diferentes THEN o sistema SHALL mostrar nos dois a sequência e o recorde calculados com os dias dos dois <!-- DATA-03 -->
-4. WHEN o quiz de kana foi respondido em dois aparelhos THEN o sistema SHALL mostrar nos dois o quadro de kana com as respostas dos dois, sem duplicar nenhuma <!-- DATA-04 -->
-5. WHEN uma lição foi aberta por último em outro aparelho THEN o sistema SHALL mostrar essa lição no "Continuar" do Início <!-- DATA-05 -->
+1. WHEN o mesmo kanji foi escrito nos dois aparelhos THEN o sistema SHALL mostrar no histórico a soma das vezes escritas em cada aparelho, sem contar duas vezes, e a data mais recente <!-- DATA-01 -->
+2. WHEN uma Frase foi salva ou apagada num aparelho THEN o sistema SHALL salvá-la ou apagá-la no outro; Frases com o mesmo texto viram uma só <!-- DATA-02 -->
+3. WHEN dias foram estudados em aparelhos diferentes THEN o sistema SHALL mostrar a sequência e o recorde calculados com os dias dos dois <!-- DATA-03 -->
+4. WHEN o quiz de kana foi respondido nos dois aparelhos THEN o sistema SHALL mostrar o quadro de kana com as respostas dos dois, sem duplicar nenhuma <!-- DATA-04 -->
+5. WHEN uma lição foi aberta por último no outro aparelho THEN o sistema SHALL mostrar essa lição no "Continuar" do Início <!-- DATA-05 -->
 
-**Independent Test**: Escrever 日 duas vezes no Android e uma no Windows, estudar ontem só no Android e hoje só no Windows; sincronizar: 日 com 3 vezes e a sequência de 2 dias nos dois.
+**Independent Test**: Escrever 日 duas vezes no Android e uma no Windows, estudar ontem só no Android e hoje só no Windows; levar o arquivo do Android ao Windows: 日 com 3 vezes e sequência de 2 dias.
 
 ---
 
-### P1: Primeira sincronização ⭐ MVP
+### P1: Dados que já existem nos dois aparelhos ⭐ MVP
 
-**User Story**: Como estudante que já tem decks nos aparelhos, quero que a primeira sincronização junte tudo sem criar duplicatas.
+**User Story**: Como estudante que já tem decks nos aparelhos, quero que a leitura junte tudo sem criar duplicatas.
 
-**Why P1**: O usuário já tem dados em mais de um aparelho (o arquivo exportado da 001 foi a ponte até aqui).
+**Why P1**: O usuário já tem dados em mais de um aparelho (o exportado da 001 foi a ponte até aqui).
 
 **Acceptance Criteria**:
 
-1. WHEN a primeira sincronização encontra decks com o mesmo nome e idioma no aparelho e na nuvem THEN o sistema SHALL juntá-los num deck só <!-- FIRST-01 -->
+1. WHEN o arquivo e o aparelho têm decks com o mesmo nome e idioma THEN o sistema SHALL juntá-los num deck só <!-- FIRST-01 -->
 2. WHEN dois decks juntados têm cartões com a mesma frente, verso e leitura THEN o sistema SHALL juntá-los num cartão só, com as revisões dos dois <!-- FIRST-02 -->
-3. WHEN o aparelho e a nuvem têm lições importadas com o mesmo título e as mesmas palavras THEN o sistema SHALL juntá-las numa lição só <!-- FIRST-03 -->
-4. WHEN a nuvem ainda não tem o arquivo THEN o sistema SHALL criá-lo com os dados do aparelho <!-- FIRST-04 -->
+3. WHEN o arquivo e o aparelho têm lições importadas com o mesmo título e as mesmas palavras THEN o sistema SHALL juntá-las numa lição só <!-- FIRST-03 -->
+4. WHEN o aparelho ainda não tem dados THEN o sistema SHALL trazer tudo do arquivo <!-- FIRST-04 -->
 
-**Independent Test**: Importar o mesmo deck exportado em dois aparelhos, revisar cartões diferentes em cada um, conectar os dois: um deck só, com as revisões dos dois.
+**Independent Test**: Importar o mesmo deck exportado nos dois aparelhos, revisar cartões diferentes em cada um, levar o arquivo de um ao outro: um deck só, com as revisões dos dois.
 
 ---
 
 ## Edge Cases
 
-1. IF não há internet ou a nuvem não responde THEN o sistema SHALL manter os dados do aparelho sem mudança e mostrar "Sem conexão. Tenta de novo na próxima vez." em Configurações → Sincronização <!-- ERR-01 -->
-2. IF a sincronização falha no meio THEN o sistema SHALL deixar os dados do aparelho exatamente como estavam antes dela <!-- ERR-02 -->
-3. IF o arquivo da nuvem tem uma versão de formato que o app não conhece THEN o sistema SHALL não mudar nada e mostrar "O arquivo na nuvem é de uma versão mais nova do app. Atualize o app." <!-- ERR-03 -->
-4. IF o arquivo da nuvem não é válido THEN o sistema SHALL não mudar nada e mostrar "O arquivo na nuvem está danificado." <!-- ERR-04 -->
-5. IF o arquivo da nuvem mudou entre a leitura e a gravação THEN o sistema SHALL ler de novo, juntar e gravar, sem apagar o que o outro aparelho gravou <!-- ERR-05 -->
-6. IF a nuvem está sem espaço THEN o sistema SHALL mostrar "Seu Google Drive está sem espaço." e manter os dados do aparelho <!-- ERR-06 -->
-7. WHEN a mudança mais recente deixa dois decks diferentes com o mesmo nome THEN o sistema SHALL acrescentar " (cópia)" ao nome do deck criado por último <!-- ERR-07 -->
-8. The system SHALL mostrar todos os textos da sincronização em português e inglês (AD-005) <!-- ERR-08 -->
-9. WHEN uma sincronização vai apagar um deck inteiro ou mais de 20% dos cartões de um deck THEN o sistema SHALL salvar antes, no aparelho, o arquivo exportado (001) de cada deck afetado e mostrar em Configurações → Sincronização "Backup salvo antes de sincronizar: <data e hora local>" <!-- ERR-09 -->
-10. IF o arquivo da nuvem passa de 50 MB THEN o sistema SHALL não baixá-lo, não mudar nada e mostrar "O arquivo na nuvem está danificado." <!-- ERR-10 -->
+1. IF a leitura falha no meio THEN o sistema SHALL deixar os dados do aparelho exatamente como estavam antes dela <!-- ERR-02 -->
+2. IF o arquivo tem uma versão de formato que o app não conhece THEN o sistema SHALL não mudar nada e mostrar "O arquivo é de uma versão mais nova do app. Atualize o app." <!-- ERR-03 -->
+3. IF o arquivo não é um arquivo de sincronização válido (incluindo um deck exportado na 001) THEN o sistema SHALL não mudar nada e mostrar "Este arquivo não é um arquivo de sincronização válido." <!-- ERR-04 -->
+4. WHEN a mudança mais recente deixa dois decks diferentes com o mesmo nome THEN o sistema SHALL acrescentar " (cópia)" ao nome do deck criado por último <!-- ERR-07 -->
+5. The system SHALL mostrar todos os textos da sincronização em português e inglês (AD-005) <!-- ERR-08 -->
+6. WHEN a leitura vai apagar um deck inteiro ou mais de 20% dos cartões de um deck THEN o sistema SHALL salvar antes, no aparelho, o exportado (001) de cada deck afetado e mostrar "Backup salvo antes de sincronizar: <data e hora local>" <!-- ERR-09 -->
+7. IF o arquivo passa de 50 MB THEN o sistema SHALL não lê-lo, não mudar nada e mostrar "Este arquivo não é um arquivo de sincronização válido." <!-- ERR-10 -->
 
 ---
 
 ## Requirement Traceability
 
-| Requirement ID | Story | Phase | Status |
-| -------------- | ----- | ----- | ------ |
-| CONN-01 | P1: Conectar a nuvem | Design | Pending |
-| CONN-02 | P1: Conectar a nuvem | Design | Pending |
-| CONN-03 | P1: Conectar a nuvem | Design | Pending |
-| CONN-04 | P1: Conectar a nuvem | Design | Pending |
-| CONN-05 | P1: Conectar a nuvem | Design | Pending |
-| CONN-06 | P1: Conectar a nuvem | Design | Pending |
-| CONN-07 | P1: Conectar a nuvem | Design | Pending |
-| CONN-08 | P1: Conectar a nuvem | Design | Pending |
-| CONN-09 | P1: Conectar a nuvem | Design | Pending |
-| SYNC-01 | P1: Sincronizar sozinho e no botão | Design | Pending |
-| SYNC-02 | P1: Sincronizar sozinho e no botão | Design | Pending |
-| SYNC-03 | P1: Sincronizar sozinho e no botão | Design | Pending |
-| SYNC-04 | P1: Sincronizar sozinho e no botão | Design | Pending |
-| SYNC-05 | P1: Sincronizar sozinho e no botão | Design | Pending |
-| SYNC-06 | P1: Sincronizar sozinho e no botão | Design | Pending |
-| SYNC-07 | P1: Sincronizar sozinho e no botão | Design | Pending |
-| SYNC-08 | P1: Sincronizar sozinho e no botão | Design | Pending |
-| MRG-01 | P1: Juntar sem perder nada | Design | Pending |
-| MRG-02 | P1: Juntar sem perder nada | Design | Pending |
-| MRG-03 | P1: Juntar sem perder nada | Design | Pending |
-| MRG-04 | P1: Juntar sem perder nada | Design | Pending |
-| MRG-05 | P1: Juntar sem perder nada | Design | Pending |
-| MRG-06 | P1: Juntar sem perder nada | Design | Pending |
-| MRG-07 | P1: Juntar sem perder nada | Design | Pending |
-| MRG-08 | P1: Juntar sem perder nada | Design | Pending |
-| MRG-09 | P1: Juntar sem perder nada | Design | Pending |
-| DATA-01 | P1: Escrita, sequência e o resto do estudo | Design | Pending |
-| DATA-02 | P1: Escrita, sequência e o resto do estudo | Design | Pending |
-| DATA-03 | P1: Escrita, sequência e o resto do estudo | Design | Pending |
-| DATA-04 | P1: Escrita, sequência e o resto do estudo | Design | Pending |
-| DATA-05 | P1: Escrita, sequência e o resto do estudo | Design | Pending |
-| FIRST-01 | P1: Primeira sincronização | Design | Pending |
-| FIRST-02 | P1: Primeira sincronização | Design | Pending |
-| FIRST-03 | P1: Primeira sincronização | Design | Pending |
-| FIRST-04 | P1: Primeira sincronização | Design | Pending |
-| ERR-01 | Edge Cases | Design | Pending |
-| ERR-02 | Edge Cases | Design | Pending |
-| ERR-03 | Edge Cases | Design | Pending |
-| ERR-04 | Edge Cases | Design | Pending |
-| ERR-05 | Edge Cases | Design | Pending |
-| ERR-06 | Edge Cases | Design | Pending |
-| ERR-07 | Edge Cases | Design | Pending |
-| ERR-08 | Edge Cases | Design | Pending |
-| ERR-09 | Edge Cases | Design | Pending |
-| ERR-10 | Edge Cases | Design | Pending |
+| Requirement ID | Story | Test | Status |
+| -------------- | ----- | ---- | ------ |
+| SYNC-01 | Gerar e ler o arquivo | `test/ui/sync_settings_test.dart`, `test/domain/sync/manual_sync_test.dart` | Verified |
+| SYNC-02 | Gerar e ler o arquivo | `test/ui/sync_settings_test.dart` | Verified |
+| SYNC-03 | Gerar e ler o arquivo | `test/ui/sync_settings_test.dart` | Verified |
+| SYNC-04 | Gerar e ler o arquivo | `test/ui/sync_settings_test.dart` | Verified |
+| SYNC-05 | Gerar e ler o arquivo | `test/ui/sync_refresh_test.dart` | Verified |
+| SYNC-06 | Gerar e ler o arquivo | `test/l10n/sync_l10n_test.dart` | Verified |
+| SYNC-07 | Gerar e ler o arquivo | Teste manual nos três sistemas | Pending |
+| SYNC-08 | Gerar e ler o arquivo | `test/domain/sync/sync_file_test.dart` | Verified |
+| MRG-01 a MRG-09 | Juntar sem perder nada | `test/domain/sync/sync_merge_test.dart`, `two_devices_test.dart`, `manual_sync_test.dart` | Verified |
+| DATA-01 a DATA-05 | Escrita, sequência e o resto do estudo | `test/domain/sync/sync_merge_data_test.dart`, `two_devices_test.dart` | Verified |
+| FIRST-01 a FIRST-03 | Dados que já existem nos dois aparelhos | `test/domain/sync/sync_merge_first_test.dart` | Verified |
+| FIRST-04 | Dados que já existem nos dois aparelhos | `test/domain/sync/manual_sync_test.dart` | Verified |
+| ERR-02 | Edge Cases | `test/domain/sync/sync_store_test.dart` | Verified |
+| ERR-03, ERR-04, ERR-09, ERR-10 | Edge Cases | `test/domain/sync/manual_sync_test.dart`, `test/ui/sync_settings_test.dart` | Verified |
+| ERR-07 | Edge Cases | `test/domain/sync/sync_merge_test.dart` | Verified |
+| ERR-08 | Edge Cases | `test/l10n/sync_l10n_test.dart`, `test/ui/sync_settings_test.dart` | Verified |
 
-**Coverage:** 45 total, 0 mapped to tasks, 45 unmapped ⚠️ (tarefas ainda não escritas)
+**Coverage:** 36 critérios; 35 com teste automatizado; SYNC-07 depende do teste manual no Android, Windows e Linux.
 
 ---
 
 ## Sources
 
-- `.specs/STATE.md` AD-002, AD-003, AD-004, AD-005, AD-007, AD-008 - offline primeiro, arquivo aberto, nuvem sem servidor, traduções, SQLite, agenda a partir do histórico
-- `.specs/features/004-sincronizacao/context.md` - respostas do usuário de 2026-11-12 e 2026-11-27
-- `.specs/features/007-escrita-com-caneta/context.md` - pedido do histórico da escrita na sincronização
-- `lib/data/database.dart` (schema 7) - tabelas `WrittenKanji`, `WrittenSentences`, `StudyDays`, `KanaQuizAttempts`, `CompletedLessons`
+- `.specs/STATE.md` AD-002, AD-003, AD-005, AD-007, AD-008, AD-016, AD-017
+- `.specs/features/004-sincronizacao/context.md`: decisões da revisão 2, que continuam valendo para a junção
+- `lib/data/database.dart` (schema 8): tabelas `WrittenKanji`, `OtherWrittenKanji`, `WrittenSentences`, `StudyDays`, `KanaQuizAttempts`, `CompletedLessons`, `Tombstones`, `SyncState`
 
 ---
 
 ## Success Criteria
 
-- [ ] Uma revisão feita num aparelho aparece no outro depois de abrir o app, sem ação manual
-- [ ] Nenhuma revisão se perde quando dois aparelhos mudam antes de sincronizar
-- [ ] Estudar offline funciona igual a hoje
+- [ ] Uma revisão feita num aparelho aparece no outro depois de gerar e ler o arquivo
+- [ ] Nenhuma revisão se perde quando os dois aparelhos mudaram antes da troca do arquivo
+- [ ] O app compila e roda sem nenhum cadastro em serviço externo

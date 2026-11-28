@@ -1814,29 +1814,41 @@ abstract class AppLocalizations {
   /// **'Sincronização'**
   String get syncTitle;
 
-  /// No description provided for @syncConnectGoogle.
+  /// No description provided for @syncHelp.
   ///
   /// In pt, this message translates to:
-  /// **'Conectar ao Google Drive'**
-  String get syncConnectGoogle;
+  /// **'Para levar o progresso a outro aparelho: gere o arquivo aqui e salve numa pasta que chegue até ele (a do Google Drive ou do OneDrive, por exemplo). No outro aparelho, leia o arquivo. Ler junta os dados dos dois; nada se perde.'**
+  String get syncHelp;
 
-  /// No description provided for @syncConnecting.
+  /// No description provided for @syncExport.
   ///
   /// In pt, this message translates to:
-  /// **'Abrindo o login do Google…'**
-  String get syncConnecting;
+  /// **'Gerar arquivo de sincronização'**
+  String get syncExport;
 
-  /// No description provided for @syncConnectedAs.
+  /// No description provided for @syncImport.
   ///
   /// In pt, this message translates to:
-  /// **'Conectado ao Google Drive como {email}'**
-  String syncConnectedAs(String email);
+  /// **'Ler arquivo de sincronização'**
+  String get syncImport;
 
-  /// No description provided for @syncNow.
+  /// No description provided for @syncExported.
   ///
   /// In pt, this message translates to:
-  /// **'Sincronizar agora'**
-  String get syncNow;
+  /// **'Arquivo de sincronização salvo.'**
+  String get syncExported;
+
+  /// No description provided for @syncImported.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arquivo lido. Os dados foram juntados.'**
+  String get syncImported;
+
+  /// No description provided for @syncImportedNothing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arquivo lido. Este aparelho já estava em dia.'**
+  String get syncImportedNothing;
 
   /// No description provided for @syncRunning.
   ///
@@ -1844,77 +1856,29 @@ abstract class AppLocalizations {
   /// **'Sincronizando…'**
   String get syncRunning;
 
-  /// No description provided for @syncDone.
+  /// when é a data e a hora local.
   ///
   /// In pt, this message translates to:
-  /// **'Sincronizado.'**
-  String get syncDone;
+  /// **'Último arquivo gerado: {when}'**
+  String syncLastExport(String when);
 
   /// when é a data e a hora local.
   ///
   /// In pt, this message translates to:
-  /// **'Última sincronização: {when}'**
-  String syncLast(String when);
-
-  /// No description provided for @syncDisconnect.
-  ///
-  /// In pt, this message translates to:
-  /// **'Desconectar'**
-  String get syncDisconnect;
-
-  /// No description provided for @syncDisconnectTitle.
-  ///
-  /// In pt, this message translates to:
-  /// **'Desconectar do Google Drive?'**
-  String get syncDisconnectTitle;
-
-  /// No description provided for @syncDisconnectBody.
-  ///
-  /// In pt, this message translates to:
-  /// **'O app para de sincronizar. Os dados deste aparelho e o arquivo na nuvem continuam.'**
-  String get syncDisconnectBody;
-
-  /// No description provided for @syncConnectFailed.
-  ///
-  /// In pt, this message translates to:
-  /// **'Não foi possível conectar ao Google Drive.'**
-  String get syncConnectFailed;
-
-  /// No description provided for @syncNeedsLogin.
-  ///
-  /// In pt, this message translates to:
-  /// **'Entre de novo no Google Drive.'**
-  String get syncNeedsLogin;
-
-  /// No description provided for @syncUnavailable.
-  ///
-  /// In pt, this message translates to:
-  /// **'O Google Drive não está disponível nesta versão do app.'**
-  String get syncUnavailable;
-
-  /// No description provided for @syncErrorOffline.
-  ///
-  /// In pt, this message translates to:
-  /// **'Sem conexão. Tenta de novo na próxima vez.'**
-  String get syncErrorOffline;
+  /// **'Último arquivo lido: {when}'**
+  String syncLastImport(String when);
 
   /// No description provided for @syncErrorNewerVersion.
   ///
   /// In pt, this message translates to:
-  /// **'O arquivo na nuvem é de uma versão mais nova do app. Atualize o app.'**
+  /// **'O arquivo é de uma versão mais nova do app. Atualize o app.'**
   String get syncErrorNewerVersion;
 
   /// No description provided for @syncErrorDamaged.
   ///
   /// In pt, this message translates to:
-  /// **'O arquivo na nuvem está danificado.'**
+  /// **'Este arquivo não é um arquivo de sincronização válido.'**
   String get syncErrorDamaged;
-
-  /// No description provided for @syncErrorNoSpace.
-  ///
-  /// In pt, this message translates to:
-  /// **'Seu Google Drive está sem espaço.'**
-  String get syncErrorNoSpace;
 
   /// when é a data e a hora local.
   ///

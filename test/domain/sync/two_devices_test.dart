@@ -10,19 +10,18 @@ import 'package:diving_down/domain/writing/kanji_dictionary.dart';
 import 'package:diving_down/domain/writing/writing_history_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../support/fake_cloud_file.dart';
 import 'sync_device.dart';
 
-/// Os Independent Tests das histórias da spec, com dois bancos e um só arquivo na nuvem.
+/// Os Independent Tests das histórias da spec, com dois bancos e um só arquivo na pasta compartilhada.
 void main() {
-  late FakeCloudFile cloud;
+  late SharedFolder folder;
   late TestDevice android;
   late TestDevice windows;
 
   setUp(() async {
-    cloud = FakeCloudFile();
-    android = await TestDevice(cloud).connected();
-    windows = await TestDevice(cloud).connected();
+    folder = SharedFolder();
+    android = TestDevice(folder);
+    windows = TestDevice(folder);
   });
   tearDown(() async {
     await android.close();
@@ -45,7 +44,7 @@ void main() {
     await ReviewService(android.db, now: () => DateTime(2026, 11, 21, 9)).record(card.id, Grade.easy);
     expect((await android.sync()).ok, isTrue);
 
-    // Abrir o app no Windows sincroniza e traz a mesma agenda.
+    // Ler o arquivo no Windows traz a mesma agenda.
     final outcome = await windows.sync();
 
     expect(outcome.ok, isTrue);

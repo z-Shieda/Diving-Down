@@ -1,5 +1,7 @@
 # 004 Sincronização verification
 
+> **Revisão 3 (2026-11-28)**: este arquivo registra a revisão 2 (Google Drive com login OAuth), implementada e depois retirada pelo AD-017. A revisão em vigor está em `spec.md` e `design.md`; as regras de junção registradas aqui continuam valendo.
+
 **Verdict**: FAIL
 **Proofs**: `proofs.md` at abd430f (HEAD 5b5713e só acrescenta `.specs/`; suíte inteira rodada de novo pelo Verifier em 5b5713e: 1054 testes verdes)
 **Verifier**: independent sub-agent (author != verifier)

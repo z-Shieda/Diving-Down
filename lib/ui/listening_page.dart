@@ -10,7 +10,6 @@ import '../l10n/app_localizations.dart';
 import 'listen_buttons.dart';
 import 'speaking_page.dart';
 import 'speech_scope.dart';
-import 'studied_scope.dart';
 
 /// Rodada de ouvir de um deck: a voz fala a palavra, o usuário escolhe o
 /// significado entre as opções; no fim, o resultado.
@@ -45,8 +44,6 @@ class ListeningPage extends StatefulWidget {
 }
 
 class _ListeningPageState extends State<ListeningPage> {
-  /// A gravação da última resposta; o pedido do fim da rodada espera por ela (SYNC-02).
-  Future<void> _saved = Future.value();
   late Speaker _speaker;
   bool _started = false;
 
@@ -92,7 +89,7 @@ class _ListeningPageState extends State<ListeningPage> {
     final answer = widget.round.answer(option);
     if (answer == null) return;
     setState(() {});
-    await (_saved = _record(card, answer.grade));
+    await _record(card, answer.grade);
   }
 
   Future<void> _record(Card card, Grade? grade) async {
@@ -103,8 +100,6 @@ class _ListeningPageState extends State<ListeningPage> {
   /// OUVIR-11: a próxima palavra, falada ao aparecer (OUVIR-03).
   void _next() {
     setState(widget.round.next);
-    // SYNC-02: um pedido de sincronização no fim da rodada.
-    if (widget.round.finished) StudiedScope.notifyAfter(context, _saved);
     _speak(slow: false);
   }
 

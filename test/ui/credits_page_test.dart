@@ -16,6 +16,8 @@ void main() {
     await pumpApp(tester, openDb());
     await openSettings(tester);
     await tester.scrollUntilVisible(find.text('Créditos'), 100);
+    await tester.ensureVisible(find.text('Créditos'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Créditos'));
     await tester.pump();
     // Os assets são lidos de verdade, fora do relógio falso.
@@ -55,6 +57,8 @@ void main() {
       await pumpApp(tester, db);
       await openSettings(tester);
       await tester.scrollUntilVisible(find.text('Créditos'), 100);
+      await tester.ensureVisible(find.text('Créditos'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Créditos'));
       await tester.pump();
       for (var i = 0; i < 80 && find.text('KanjiVG').evaluate().isEmpty; i++) {

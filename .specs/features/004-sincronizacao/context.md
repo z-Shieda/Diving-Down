@@ -1,5 +1,7 @@
 # 004 — Sincronização Context
 
+> **Revisão 3 (2026-11-28)**: este arquivo registra a revisão 2 (Google Drive com login OAuth), implementada e depois retirada pelo AD-017. A revisão em vigor está em `spec.md` e `design.md`; as regras de junção registradas aqui continuam valendo.
+
 **Gathered:** 2026-11-12
 **Spec:** `.specs/features/004-sincronizacao/spec.md`
 **Status:** Ready for design

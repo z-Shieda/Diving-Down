@@ -142,6 +142,8 @@ void main() {
     await pumpApp(tester, openDb());
     await openSettings(tester);
     await tester.scrollUntilVisible(find.text('Créditos'), 100);
+    await tester.ensureVisible(find.text('Créditos'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Créditos'));
     await tester.pump();
     // O asset é lido de verdade, fora do relógio falso.

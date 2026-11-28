@@ -8,7 +8,6 @@ import '../domain/typing/typing_round.dart';
 import '../l10n/app_localizations.dart';
 import 'romaji_kana_formatter.dart';
 import 'speaking_page.dart';
-import 'studied_scope.dart';
 
 /// Rodada de digitar de um deck: o usuário vê a palavra, digita a leitura
 /// (romaji vira kana) e confere; no fim, o resultado.
@@ -35,8 +34,6 @@ class TypingPage extends StatefulWidget {
 }
 
 class _TypingPageState extends State<TypingPage> {
-  /// A gravação da última resposta; o pedido do fim da rodada espera por ela (SYNC-02).
-  Future<void> _saved = Future.value();
   final _controller = TextEditingController();
   final _focus = FocusNode();
 
@@ -76,7 +73,7 @@ class _TypingPageState extends State<TypingPage> {
   /// a revisão com a nota; sair depois mantém o que já foi gravado.
   Future<void> _save(Card card, TypingAnswer answer) async {
     setState(() {});
-    await (_saved = _record(card, answer.grade));
+    await _record(card, answer.grade);
   }
 
   Future<void> _record(Card card, Grade? grade) async {
@@ -87,8 +84,6 @@ class _TypingPageState extends State<TypingPage> {
   /// DIG-13: a próxima palavra com o campo vazio, ou o resultado.
   void _next() {
     setState(widget.round.next);
-    // SYNC-02: um pedido de sincronização no fim da rodada.
-    if (widget.round.finished) StudiedScope.notifyAfter(context, _saved);
     _controller.clear();
     if (!widget.round.finished) _focus.requestFocus();
   }

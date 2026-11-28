@@ -34,7 +34,7 @@ Registro das decisões de arquitetura (ADR) do Diving Down. Cada decisão traz o
 - **Trade-off**: Exige login OAuth com Google/Microsoft e uma regra de conflito.
 - **Scope**: 004.
 - **Date**: 2026-11-09
-- **Status**: active
+- **Status**: superseded by AD-017 (2026-11-28)
 
 ### AD-005
 - **Decision**: Todo texto de interface fica em arquivos de tradução (português e inglês) desde a feature 001.
@@ -119,7 +119,7 @@ Registro das decisões de arquitetura (ADR) do Diving Down. Cada decisão traz o
 ### AD-015
 - **Decision**: O app não vai para a Play Store; é distribuído pelas Releases do GitHub e o repositório vai virar open source quando o usuário quiser.
 - **Reason**: Projeto pessoal e de portfólio, sem objetivo comercial; o GitHub já entrega os instaladores de cada versão.
-- **Trade-off**: Nada de segredo pode entrar no git (IDs e segredos de serviços ficam em arquivo ignorado, lidos no build); planos ligados à Play Store saem do roteiro.
+- **Trade-off**: Nada de segredo pode entrar no git; planos ligados à Play Store saem do roteiro.
 - **Scope**: Todas as features a partir da 004.
 - **Date**: 2026-11-27
 
@@ -130,3 +130,10 @@ Registro das decisões de arquitetura (ADR) do Diving Down. Cada decisão traz o
 - **Scope**: 004 e todas as features seguintes que criam dados de estudo.
 - **Date**: 2026-11-27
 
+### AD-017
+- **Decision**: A sincronização entre aparelhos é manual: o app gera um arquivo com todo o estudo e lê um arquivo escolhido pelo usuário, juntando os dados pelas regras da 004. O app não acessa nenhuma nuvem; o usuário leva o arquivo pela pasta do Google Drive ou do OneDrive já sincronizada no aparelho, ou como preferir.
+- **Reason**: A sincronização pelo Google Drive exigia cadastro no Google Cloud, IDs e segredo fora do git, login OAuth em três sistemas e um cofre de token. Num projeto open source, esse custo de manutenção recai sobre o mantenedor e sobre quem compila o app. A junção, o formato e o banco já estavam prontos e independem do transporte.
+- **Trade-off**: Sem sincronização automática: o usuário gera e lê o arquivo. Saem as dependências `google_sign_in`, `oauth2`, `flutter_secure_storage` e `http`.
+- **Scope**: 004; substitui AD-004.
+- **Date**: 2026-11-28
+- **Status**: active

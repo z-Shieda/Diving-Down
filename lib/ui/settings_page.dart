@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../l10n/initial_locale.dart';
 import 'catalog_page.dart';
 import 'credits_page.dart';
+import 'decks_page.dart';
 import 'lessons_page.dart';
 import 'sync_section.dart';
 
@@ -168,8 +169,7 @@ class SettingsPage extends StatelessWidget {
     this.loadLessonPack = loadBundledLessonPack,
     this.loadCatalog = loadBundledCatalog,
     this.sync,
-    this.syncClouds = const [],
-    this.cancelSyncConnect,
+    this.files = const FilePickerDeckFiles(),
   });
 
   final LocaleController locale;
@@ -186,14 +186,11 @@ class SettingsPage extends StatelessWidget {
   final LessonPackLoader loadLessonPack;
   final CatalogLoader loadCatalog;
 
-  /// Sincronização (004); sem ela, a seção não aparece.
+  /// Sincronização manual (004); sem ela, a seção não aparece.
   final SyncController? sync;
 
-  /// As nuvens disponíveis (`availableClouds`, CONN-07).
-  final List<String> syncClouds;
-
-  /// "Cancelar" do login do PC.
-  final VoidCallback? cancelSyncConnect;
+  /// O seletor de arquivos da sincronização.
+  final DeckFiles files;
 
   @override
   Widget build(BuildContext context) {
@@ -240,7 +237,7 @@ class SettingsPage extends StatelessWidget {
               ],
             ),
           ),
-          if (sync case final sync?) SyncSection(controller: sync, clouds: syncClouds, cancelConnect: cancelSyncConnect),
+          if (sync case final sync?) SyncSection(controller: sync, files: files),
           // CRED-01: as fontes do conteúdo das lições e do catálogo.
           ListTile(
             leading: const Icon(Icons.info_outline),

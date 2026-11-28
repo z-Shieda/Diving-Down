@@ -1078,62 +1078,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncTitle => 'Sync';
 
   @override
-  String get syncConnectGoogle => 'Connect to Google Drive';
+  String get syncHelp =>
+      'To take your progress to another device: create the file here and save it to a folder that reaches it (your Google Drive or OneDrive folder, for example). On the other device, read the file. Reading merges the data of both; nothing is lost.';
 
   @override
-  String get syncConnecting => 'Opening Google sign-in…';
+  String get syncExport => 'Create sync file';
 
   @override
-  String syncConnectedAs(String email) {
-    return 'Connected to Google Drive as $email';
-  }
+  String get syncImport => 'Read sync file';
 
   @override
-  String get syncNow => 'Sync now';
+  String get syncExported => 'Sync file saved.';
+
+  @override
+  String get syncImported => 'File read. The data was merged.';
+
+  @override
+  String get syncImportedNothing =>
+      'File read. This device was already up to date.';
 
   @override
   String get syncRunning => 'Syncing…';
 
   @override
-  String get syncDone => 'Synced.';
-
-  @override
-  String syncLast(String when) {
-    return 'Last sync: $when';
+  String syncLastExport(String when) {
+    return 'Last file created: $when';
   }
 
   @override
-  String get syncDisconnect => 'Disconnect';
-
-  @override
-  String get syncDisconnectTitle => 'Disconnect from Google Drive?';
-
-  @override
-  String get syncDisconnectBody =>
-      'The app stops syncing. The data on this device and the file in the cloud stay.';
-
-  @override
-  String get syncConnectFailed => 'Could not connect to Google Drive.';
-
-  @override
-  String get syncNeedsLogin => 'Sign in to Google Drive again.';
-
-  @override
-  String get syncUnavailable =>
-      'Google Drive is not available in this build of the app.';
-
-  @override
-  String get syncErrorOffline => 'No connection. Will try again next time.';
+  String syncLastImport(String when) {
+    return 'Last file read: $when';
+  }
 
   @override
   String get syncErrorNewerVersion =>
-      'The file in the cloud is from a newer version of the app. Update the app.';
+      'The file is from a newer version of the app. Update the app.';
 
   @override
-  String get syncErrorDamaged => 'The file in the cloud is damaged.';
-
-  @override
-  String get syncErrorNoSpace => 'Your Google Drive is out of space.';
+  String get syncErrorDamaged => 'This is not a valid sync file.';
 
   @override
   String syncBackupSaved(String when) {
