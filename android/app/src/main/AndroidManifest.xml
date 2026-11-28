@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- FALA-07: ouvir a fala do usuário (speech_to_text). -->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
-    <!-- REC-10, FRASE-08: reconhecimento de escrita e tradução do Google. -->
+    <!-- REC-10, FRASE-08: reconhecimento de escrita e tradução do Google; CONN-09: sincronização no Google Drive. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- LEMB-03, LEMB-10: lembrete diário (flutter_local_notifications); aviso inexato, sem alarme exato. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>

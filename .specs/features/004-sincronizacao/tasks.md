@@ -434,9 +434,9 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Plugin falso: sucesso, `canceled` → cancelado, autorização silenciosa nula → expirado, desconectar chama `disconnect`
-- [ ] `android/app/src/main/AndroidManifest.xml` com `INTERNET` (o build do APK fica para o PC com Windows)
-- [ ] Gate quick passa
+- [x] Plugin falso: sucesso, `canceled` → cancelado, autorização silenciosa nula → expirado, desconectar chama `disconnect`
+- [x] `android/app/src/main/AndroidManifest.xml` com `INTERNET` (o build do APK fica para o PC com Windows)
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
