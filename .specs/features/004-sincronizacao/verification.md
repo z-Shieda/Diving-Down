@@ -61,7 +61,7 @@ Sondas temporárias (apagadas, nada commitado): MRG-08 com banco real (baixar de
 | C49 | `test/domain/sync/sync_service_test.dart` `ERR-01 erro guardado sem token nem conteúdo` | yes - cada tipo de erro com token e conteúdo na exceção, nenhuma linha do `SyncState` os contém |
 | C50 | `git check-ignore -q google_ids.json` | yes - e `git ls-files` sem o arquivo nem segredo |
 | C51 | `test/data/google_auth_desktop_test.dart` `CONN-01 retorno local confere state e PKCE` | yes - servidor local real, `code_challenge` = S256 do `code_verifier`, state errado não troca o código |
-| C52 | walk - Linux com a conta real | walk pendente - `**Walked:** none`, não aprovado |
+| C52 | walk - Linux com a conta real | teste manual em 2026-11-27 no Linux |
 | C53 | walk - Android e Windows com a mesma conta | walk pendente - `**Walked:** none`, não aprovado |
 
 ## Findings
