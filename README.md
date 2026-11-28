@@ -9,6 +9,20 @@ Feito em **Flutter (Dart)** com **SQLite (drift)**, um código só para os três
 |---|---|
 | ![Início no Windows](.specs/features/014-pagina-inicial/captures/lobby-desktop-claro.running.png) | ![Início no Android](.specs/features/014-pagina-inicial/captures/lobby-celular-escuro.running.png) |
 
+## Download
+
+Gratuito, sem cadastro e sem anúncios. Escolha o seu sistema:
+
+| Sistema | Arquivo | Tamanho |
+|---|---|---|
+| **Android** (celulares atuais) | [⬇️ DivingDown-v0.20.0-arm64.apk](https://github.com/z-Shieda/Diving-Down/releases/download/v0.20.0/DivingDown-v0.20.0-arm64.apk) | 24 MB |
+| **Android** (qualquer celular) | [⬇️ DivingDown-v0.20.0.apk](https://github.com/z-Shieda/Diving-Down/releases/download/v0.20.0/DivingDown-v0.20.0.apk) | 67 MB |
+| **Windows** 10 e 11 (64 bits) | [⬇️ DivingDown-v0.20.0-windows.zip](https://github.com/z-Shieda/Diving-Down/releases/download/v0.20.0/DivingDown-v0.20.0-windows.zip) | 15 MB |
+| **Linux** x64 | [⬇️ DivingDown-v0.21.0-linux-x64.tar.gz](https://github.com/z-Shieda/Diving-Down/releases/download/v0.21.0/DivingDown-v0.21.0-linux-x64.tar.gz) | 13 MB |
+
+Na dúvida no Android, baixe o `arm64`; se ele não instalar, use o outro.
+Depois de baixar, veja [Como instalar](#como-instalar). Todas as versões ficam em [Releases](https://github.com/z-Shieda/Diving-Down/releases).
+
 ## O problema
 
 Apps de flashcard como o Anki são ótimos para revisar, mas não treinam **escrever, ouvir, falar e digitar**.
@@ -34,8 +48,7 @@ tudo no aparelho e com os dados num arquivo aberto.
 
 ## Como instalar
 
-Baixe o arquivo do seu sistema na [última Release](https://github.com/z-Shieda/Diving-Down/releases/latest).
-O app é gratuito e não pede cadastro.
+Baixe o arquivo do seu sistema na seção [Download](#download).
 
 ### Android
 
