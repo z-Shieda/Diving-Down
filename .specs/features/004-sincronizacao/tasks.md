@@ -525,8 +525,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Widget tests: abrir o app conectado, terminar revisão, concluir lição e terminar cada atividade contam um pedido no controlador falso
-- [ ] Gate quick passa
+- [x] Widget tests: abrir o app conectado, terminar revisão, concluir lição e terminar cada atividade contam um pedido no controlador falso
+- [x] Gate quick passa
 
 **Tests**: widget
 **Gate**: quick

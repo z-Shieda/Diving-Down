@@ -7,6 +7,7 @@ import '../domain/kana/kana_chart.dart';
 import '../domain/kana/kana_quiz.dart';
 import '../l10n/app_localizations.dart';
 import 'listen_buttons.dart';
+import 'studied_scope.dart';
 
 /// Rodada de 10 perguntas do quiz de kana (QUIZ-03, QUIZ-04, QUIZ-06 a QUIZ-09).
 /// Cada resposta é gravada na hora; sair no meio não pede confirmação.
@@ -91,6 +92,8 @@ class _KanaQuizPageState extends State<KanaQuizPage> {
         _chosen = null;
       }
     });
+    // SYNC-02: fim do quiz de kana.
+    if (_finished) StudiedScope.notify(context);
   }
 
   @override

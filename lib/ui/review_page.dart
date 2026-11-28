@@ -11,6 +11,7 @@ import '../l10n/app_localizations.dart';
 import 'catalog_page.dart';
 import 'listen_buttons.dart';
 import 'settings_page.dart';
+import 'studied_scope.dart';
 
 /// VOZ-06: os kanji do deck Kanji básicos do catálogo, pelo caractere. Outros
 /// decks: vazio, sem ler o catálogo.
@@ -101,6 +102,8 @@ class _ReviewPageState extends State<ReviewPage> {
       _readingRevealed = false;
       _saving = false;
     });
+    // SYNC-02: fim da revisão.
+    if (widget.session.finished) StudiedScope.notify(context);
   }
 
   @override

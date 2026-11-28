@@ -8,6 +8,7 @@ import '../domain/typing/typing_round.dart';
 import '../l10n/app_localizations.dart';
 import 'romaji_kana_formatter.dart';
 import 'speaking_page.dart';
+import 'studied_scope.dart';
 
 /// Rodada de digitar de um deck: o usuário vê a palavra, digita a leitura
 /// (romaji vira kana) e confere; no fim, o resultado.
@@ -75,6 +76,7 @@ class _TypingPageState extends State<TypingPage> {
     setState(() {});
     await widget.studyDays.markToday();
     if (answer.grade case final grade?) await widget.reviews.record(card.id, grade);
+    if (mounted) StudiedScope.notify(context);
   }
 
   /// DIG-13: a próxima palavra com o campo vazio, ou o resultado.

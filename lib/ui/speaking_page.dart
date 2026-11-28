@@ -13,6 +13,7 @@ import 'listen_buttons.dart';
 import 'platform_kind.dart';
 import 'review_page.dart';
 import 'settings_page.dart';
+import 'studied_scope.dart';
 
 /// FALA-11: cor da % por faixa; tons que se leem no tema claro e no escuro.
 const speakGreen = Color(0xFF388E3C);
@@ -100,6 +101,7 @@ class _SpeakingPageState extends State<SpeakingPage> {
     if (result case Heard(:final alternatives) when alternatives.isNotEmpty) {
       await widget.studyDays.markToday();
       if (!mounted) return;
+      StudiedScope.notify(context);
     }
     final l = AppLocalizations.of(context);
     final platform = widget.platform ?? defaultTargetPlatform;

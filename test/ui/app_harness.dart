@@ -7,6 +7,7 @@ import 'package:diving_down/domain/anki/anki_collection.dart';
 import 'package:diving_down/domain/anki/anki_import_service.dart';
 import 'package:diving_down/domain/anki/apkg_reader.dart';
 import 'package:diving_down/ui/app.dart';
+import 'package:diving_down/ui/app_sync.dart';
 import 'package:diving_down/ui/decks_page.dart';
 import 'package:diving_down/ui/home_shell.dart';
 import 'package:diving_down/ui/lessons_page.dart';
@@ -52,6 +53,8 @@ Future<void> pumpApp(
   FakeNotifier? notifier,
   HomeTab? startTab = HomeTab.decks,
   WritingKitLoader? loadWriting,
+  AppSync? sync,
+  VoidCallback? onStudied,
 }) async {
   final prefs = await SharedPreferences.getInstance();
   await tester.pumpWidget(DivingDownApp(
@@ -73,6 +76,8 @@ Future<void> pumpApp(
     openUrl: openUrl,
     speaker: speaker ?? FakeSpeaker(),
     hearer: hearer ?? FakeHearer(),
+    sync: sync,
+    onStudied: onStudied,
   ));
   await tester.pumpAndSettle();
   if (startTab != null) await openTab(tester, startTab);

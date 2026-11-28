@@ -23,6 +23,7 @@ import 'home_shell.dart';
 import 'lessons_page.dart';
 import 'settings_page.dart';
 import 'speech_scope.dart';
+import 'studied_scope.dart';
 import 'writing_page.dart';
 
 /// O kanji grande usa a serifada japonesa do sistema, sem baixar fonte:
@@ -57,6 +58,7 @@ class DivingDownApp extends StatelessWidget {
     Hearer? hearer,
     Notifier? notifier,
     AppSync? sync,
+    this.onStudied,
   })  : notifier = notifier ?? LocalNotifier(),
         sync = sync ?? AppSync.forPlatform(db, defaultTargetPlatform),
         speaker = speaker ?? (defaultTargetPlatform == TargetPlatform.linux ? JTalkSpeaker() : TtsSpeaker()),
@@ -103,6 +105,9 @@ class DivingDownApp extends StatelessWidget {
 
   /// Sincronização com a nuvem (004); os testes passam falsos.
   final AppSync sync;
+
+  /// Fim de revisão, lição ou atividade (SYNC-02); padrão: pede uma sincronização.
+  final VoidCallback? onStudied;
 
   /// LOBBY-44 a LOBBY-47: papel e laranja, com as cores tiradas das capturas.
   static ColorScheme scheme(Brightness brightness) {
@@ -208,36 +213,39 @@ class DivingDownApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: Listenable.merge([locale, theme]),
-      builder: (context, _) => SpeechScope(
-        speaker: speaker,
-        child: HearerScope(
-          hearer: hearer,
-          child: MaterialApp(
-            onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-            theme: themeFor(Brightness.light),
-            darkTheme: themeFor(Brightness.dark),
-            themeMode: theme.mode,
-            locale: locale.locale,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: HomeShell(
-              db: db,
-              locale: locale,
-              theme: theme,
-              reading: reading,
-              writing: writing,
-              lastLesson: lastLesson,
-              reminder: reminder,
-              notifier: notifier,
-              loadLessonPack: loadLessonPack,
-              loadWriting: loadWriting,
-              files: files,
-              readApkg: readApkg,
-              ankiImport: ankiImport,
-              now: now,
-              random: random,
-              openUrl: openUrl,
-              sync: sync,
+      builder: (context, _) => StudiedScope(
+        onStudied: onStudied ?? sync.controller.request,
+        child: SpeechScope(
+          speaker: speaker,
+          child: HearerScope(
+            hearer: hearer,
+            child: MaterialApp(
+              onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+              theme: themeFor(Brightness.light),
+              darkTheme: themeFor(Brightness.dark),
+              themeMode: theme.mode,
+              locale: locale.locale,
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: HomeShell(
+                db: db,
+                locale: locale,
+                theme: theme,
+                reading: reading,
+                writing: writing,
+                lastLesson: lastLesson,
+                reminder: reminder,
+                notifier: notifier,
+                loadLessonPack: loadLessonPack,
+                loadWriting: loadWriting,
+                files: files,
+                readApkg: readApkg,
+                ankiImport: ankiImport,
+                now: now,
+                random: random,
+                openUrl: openUrl,
+                sync: sync,
+              ),
             ),
           ),
         ),

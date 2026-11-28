@@ -132,6 +132,11 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
           db.studyDays,
         ]))
         .listen((_) => _refreshReminder());
+    // SYNC-01, CONN-05: ao abrir, continua conectado sem login e sincroniza.
+    // SPEC_DEVIATION: o pedido fica aqui, não no main.dart (design "Controle").
+    // Reason: o main.dart só monta o app; aqui o widget test abre o app e vê a sincronização.
+    final sync = widget.sync?.controller;
+    if (sync != null) sync.restore().then((_) => sync.request());
     widget.notifier.launchedFromNotification().then((launched) {
       if (launched) _openHomeFromNotification();
     });

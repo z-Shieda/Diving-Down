@@ -22,6 +22,7 @@ import 'settings_page.dart';
 import 'writing_canvas.dart';
 import 'writing_history_page.dart';
 import 'writing_sentence.dart';
+import 'studied_scope.dart';
 
 /// Tudo de que a escrita precisa: dados embutidos, reconhecimento e tradução.
 class WritingKit {
@@ -172,6 +173,7 @@ class WritingPageState extends State<WritingPage> {
     setState(() => _sentence += text);
     await _history.recordCandidate(text, widget.now());
     if (!mounted) return;
+    StudiedScope.notify(context);
     await showKanjiInfo(
       context,
       text: text,

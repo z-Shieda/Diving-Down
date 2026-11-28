@@ -7,6 +7,7 @@ import '../domain/lessons/romaji.dart';
 import '../l10n/app_localizations.dart';
 import 'listen_buttons.dart';
 import 'settings_page.dart';
+import 'studied_scope.dart';
 
 /// Exercício de escolher a tradução e conclusão da lição:
 /// EXE-01, EXE-03 a EXE-05, SRS-11, SRS-15.
@@ -47,7 +48,10 @@ class _ExercisePageState extends State<ExercisePage> {
     final answer = widget.session.answer(option);
     setState(() => _answer = answer);
     // EXE-05, SRS-11: a última resposta conclui a lição. Antes dela, nada é gravado (SRS-15).
-    if (widget.session.finished) await widget.completion.complete(widget.lessonKey, widget.session);
+    if (widget.session.finished) {
+      await widget.completion.complete(widget.lessonKey, widget.session);
+      if (mounted) StudiedScope.notify(context);
+    }
   }
 
   void _continue() {

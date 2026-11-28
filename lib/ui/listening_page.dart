@@ -10,6 +10,7 @@ import '../l10n/app_localizations.dart';
 import 'listen_buttons.dart';
 import 'speaking_page.dart';
 import 'speech_scope.dart';
+import 'studied_scope.dart';
 
 /// Rodada de ouvir de um deck: a voz fala a palavra, o usuário escolhe o
 /// significado entre as opções; no fim, o resultado.
@@ -91,6 +92,7 @@ class _ListeningPageState extends State<ListeningPage> {
     setState(() {});
     await widget.studyDays.markToday();
     if (answer.grade case final grade?) await widget.reviews.record(card.id, grade);
+    if (mounted) StudiedScope.notify(context);
   }
 
   /// OUVIR-11: a próxima palavra, falada ao aparecer (OUVIR-03).
