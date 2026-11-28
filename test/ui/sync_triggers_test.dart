@@ -114,16 +114,19 @@ void main() {
     var requests = 0;
     void studied() => requests++;
 
-    // Fim da revisão: um deck com um cartão, revisado até o fim.
+    // Fim da revisão: um deck com dois cartões; só a última resposta pede.
     var db = openDb();
     final deck = await DeckService(db).create('Japonês N5', DeckLanguage.ja);
     await CardService(db).add(deck.id, '水', 'água', null);
+    await CardService(db).add(deck.id, '火', 'fogo', null);
     await pumpApp(tester, db, onStudied: studied);
     await _tap(tester, find.widgetWithText(ListTile, 'Japonês N5'));
     await _tap(tester, find.widgetWithText(TextButton, 'Revisar'));
-    await _tap(tester, find.text('Mostrar verso'));
-    expect(requests, 0);
-    await _tap(tester, find.text('Bom'));
+    for (var i = 0; i < 2; i++) {
+      expect(requests, 0, reason: 'revisão, antes da resposta ${i + 1}');
+      await _tap(tester, find.text('Mostrar verso'));
+      await _tap(tester, find.text('Bom'));
+    }
     expect(requests, 1, reason: 'fim da revisão');
 
     // Quiz de kana: só ao terminar as 10 perguntas.
