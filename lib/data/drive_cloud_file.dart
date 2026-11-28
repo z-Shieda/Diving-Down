@@ -12,7 +12,8 @@ typedef DriveToken = Future<String> Function({bool refresh});
 
 /// O arquivo de sincronização na `appDataFolder` do Google Drive (REST v3, design "Google Drive").
 class DriveCloudFile implements CloudFile {
-  DriveCloudFile(this._client, this._token);
+  /// [timeout] vale para os cabeçalhos e para cada espera entre pedaços do corpo (ERR-01).
+  DriveCloudFile(this._client, this._token, {this.timeout = const Duration(seconds: 60)});
 
   static const fileName = 'diving_down_sync.json';
   static const _api = 'https://www.googleapis.com/drive/v3/files';
@@ -20,6 +21,7 @@ class DriveCloudFile implements CloudFile {
 
   final http.Client _client;
   final DriveToken _token;
+  final Duration timeout;
 
   @override
   Future<List<CloudStat>> stat() async {
@@ -45,7 +47,7 @@ class DriveCloudFile implements CloudFile {
     final response = await _send(() => http.Request('GET', Uri.parse('$_api/$id?alt=media')));
     final bytes = <int>[];
     try {
-      await for (final chunk in response.stream) {
+      await for (final chunk in response.stream.timeout(timeout)) {
         bytes.addAll(chunk);
         // ERR-10: para de baixar ao passar do limite.
         if (bytes.length > syncFileMaxBytes) throw SyncFileError.damaged;
@@ -88,7 +90,7 @@ class DriveCloudFile implements CloudFile {
   @override
   Future<void> delete(String id) async {
     final response = await _send(() => http.Request('DELETE', Uri.parse('$_api/$id')));
-    await response.stream.drain<void>();
+    await _body(response).drain<void>();
   }
 
   static CloudVersion _version(Map<String, dynamic> body) => (id: body['id'] as String, version: _int(body['version']));
@@ -99,7 +101,7 @@ class DriveCloudFile implements CloudFile {
   Future<Map<String, dynamic>> _json(http.Request Function() build) async {
     final response = await _send(build);
     try {
-      return jsonDecode(await response.stream.bytesToString()) as Map<String, dynamic>;
+      return jsonDecode(await _body(response).bytesToString()) as Map<String, dynamic>;
     } on Exception {
       throw const CloudError(CloudErrorKind.offline);
     }
@@ -111,7 +113,7 @@ class DriveCloudFile implements CloudFile {
       final request = build()..headers['Authorization'] = 'Bearer ${await _token(refresh: attempt > 0)}';
       final http.StreamedResponse response;
       try {
-        response = await _client.send(request).timeout(const Duration(seconds: 60));
+        response = await _client.send(request).timeout(timeout);
       } on SocketException {
         throw const CloudError(CloudErrorKind.offline);
       } on http.ClientException {
@@ -121,7 +123,7 @@ class DriveCloudFile implements CloudFile {
       }
       final status = response.statusCode;
       if (status >= 200 && status < 300) return response;
-      final text = await response.stream.bytesToString().catchError((_) => '');
+      final text = await _body(response).bytesToString().catchError((_) => '');
       if (status == 401) continue;
       if (status == 403 && _reasons(text).contains('storageQuotaExceeded')) {
         throw const CloudError(CloudErrorKind.noSpace);
@@ -131,6 +133,9 @@ class DriveCloudFile implements CloudFile {
     }
     throw const CloudError(CloudErrorKind.unauthorized);
   }
+
+  /// O corpo com prazo entre pedaços: corpo parado vira `TimeoutException` (ERR-01).
+  http.ByteStream _body(http.StreamedResponse response) => http.ByteStream(response.stream.timeout(timeout));
 
   static Set<String> _reasons(String body) {
     try {

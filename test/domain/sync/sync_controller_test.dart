@@ -1,16 +1,22 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:diving_down/data/database.dart' hide StudyDays;
+import 'package:diving_down/data/drive_cloud_file.dart';
 import 'package:diving_down/domain/deck_service.dart';
 import 'package:diving_down/domain/sync/cloud_auth.dart';
 import 'package:diving_down/domain/sync/sync_controller.dart';
+import 'package:diving_down/domain/sync/sync_file.dart';
 import 'package:diving_down/domain/sync/sync_service.dart';
 import 'package:diving_down/domain/sync/sync_store.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 
 import '../../support/fake_cloud_auth.dart';
 import '../../support/fake_cloud_file.dart';
+import 'sync_fixtures.dart';
 
 /// Serviço que só termina cada rodada quando o teste libera, e conta as sobrepostas.
 class _GatedService extends Fake implements SyncService {
@@ -182,5 +188,50 @@ void main() {
 
     await c.request();
     expect(c.dataRevision, before + 1);
+  });
+
+  test('ERR-01 download parado termina por tempo e libera o pedido seguinte', () async {
+    // Drive de mentira: o arquivo existe; o primeiro download para no meio, os outros chegam.
+    final stalled = StreamController<List<int>>();
+    addTearDown(stalled.close);
+    var downloads = 0;
+    final file = SyncFile.encode(SyncDocument(writtenBy: 'outro', decks: [deck('remoto-1', 'Kanji', by: 'outro')]));
+    final client = MockClient.streaming((request, _) async {
+      final url = request.url.toString();
+      if (request.method == 'GET' && url.contains('alt=media')) {
+        if (++downloads == 1) {
+          stalled.add([123]);
+          return http.StreamedResponse(stalled.stream, 200);
+        }
+        return http.StreamedResponse(Stream.value(utf8.encode(file)), 200);
+      }
+      if (request.method == 'GET') {
+        return http.StreamedResponse(
+            Stream.value(utf8.encode(jsonEncode({
+              'files': [
+                {'id': 'f1', 'version': '1', 'createdTime': '2026-11-27T12:00:00Z', 'size': '${file.length}'},
+              ],
+            }))),
+            200);
+      }
+      return http.StreamedResponse(Stream.value(utf8.encode(jsonEncode({'id': 'f1', 'version': '2'}))), 200);
+    });
+    final drive = DriveCloudFile(client, ({bool refresh = false}) async => 'token',
+        timeout: const Duration(milliseconds: 50));
+    final c = controller(service: SyncService(db, clouds: [CloudConnection(auth, drive)]));
+    await SyncStore(db).write('cloud', 'google');
+    auth.signedIn();
+    await c.restore();
+
+    await c.request().timeout(const Duration(seconds: 5));
+    expect(c.lastError, SyncError.offline);
+    expect(c.status, SyncStatus.idle);
+    expect(await db.select(db.decks).get(), isEmpty);
+
+    // O pedido seguinte roda de verdade (não espera o primeiro para sempre).
+    await c.request().timeout(const Duration(seconds: 5));
+    expect(downloads, 2);
+    expect(c.lastError, isNull);
+    expect((await db.select(db.decks).get()).map((d) => d.name), ['Kanji']);
   });
 }

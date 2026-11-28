@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -181,5 +182,27 @@ void main() {
 
     await expectLater(d.download('grande'), throwsA(SyncFileError.damaged));
     expect(sent, lessThan(60));
+  });
+
+  test('ERR-01 download que para no meio termina por tempo e é sem conexão', () async {
+    // O servidor manda os cabeçalhos e um pedaço do corpo, e o resto nunca chega.
+    final stalled = StreamController<List<int>>();
+    addTearDown(stalled.close);
+    final client = MockClient.streaming((request, _) async {
+      stalled.add([123]);
+      return http.StreamedResponse(stalled.stream, 200);
+    });
+    final d = DriveCloudFile(client, token, timeout: const Duration(milliseconds: 50));
+
+    await expectLater(d.download('parado').timeout(const Duration(seconds: 5)), offline());
+  });
+
+  test('ERR-01 resposta da Drive que para no meio termina por tempo e é sem conexão', () async {
+    final stalled = StreamController<List<int>>();
+    addTearDown(stalled.close);
+    final client = MockClient.streaming((request, _) async => http.StreamedResponse(stalled.stream, 200));
+    final d = DriveCloudFile(client, token, timeout: const Duration(milliseconds: 50));
+
+    await expectLater(d.stat().timeout(const Duration(seconds: 5)), offline());
   });
 }
