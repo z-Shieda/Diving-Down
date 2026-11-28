@@ -35,6 +35,8 @@ class TypingPage extends StatefulWidget {
 }
 
 class _TypingPageState extends State<TypingPage> {
+  /// A gravação da última resposta; o pedido do fim da rodada espera por ela (SYNC-02).
+  Future<void> _saved = Future.value();
   final _controller = TextEditingController();
   final _focus = FocusNode();
 
@@ -74,14 +76,19 @@ class _TypingPageState extends State<TypingPage> {
   /// a revisão com a nota; sair depois mantém o que já foi gravado.
   Future<void> _save(Card card, TypingAnswer answer) async {
     setState(() {});
+    await (_saved = _record(card, answer.grade));
+  }
+
+  Future<void> _record(Card card, Grade? grade) async {
     await widget.studyDays.markToday();
-    if (answer.grade case final grade?) await widget.reviews.record(card.id, grade);
-    if (mounted) StudiedScope.notify(context);
+    if (grade != null) await widget.reviews.record(card.id, grade);
   }
 
   /// DIG-13: a próxima palavra com o campo vazio, ou o resultado.
   void _next() {
     setState(widget.round.next);
+    // SYNC-02: um pedido de sincronização no fim da rodada.
+    if (widget.round.finished) StudiedScope.notifyAfter(context, _saved);
     _controller.clear();
     if (!widget.round.finished) _focus.requestFocus();
   }

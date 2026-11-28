@@ -216,7 +216,7 @@ Função pura: `MergeResult merge(SyncDocument local, SyncDocument? remote, {req
 
 - `ChangeNotifier` com `status` (`disconnected`, `idle`, `running`, `needsLogin`), `cloud`, `account` (e-mail), `lastSyncAt`, `lastError`, `dataRevision`.
 - `request` (SYNC-07): se nada roda, roda; se roda, marca "mais uma" e devolve o mesmo `Future`; ao terminar roda **uma** vez mais.
-- Gatilhos: `main.dart` depois de restaurar a conta (SYNC-01, CONN-05); fim da revisão, conclusão de lição e o fim de cada atividade - fala, ouvir, digitar, escrita, quiz de kana (SYNC-02). As atividades já chamam `StudyDays.markToday` (012); o gatilho vai no mesmo ponto, por um callback `onStudied` passado pela raiz do app. O botão (SYNC-03) espera e mostra "Sincronizado.".
+- Gatilhos: `main.dart` depois de restaurar a conta (SYNC-01, CONN-05); fim da revisão, conclusão de lição e o fim de cada atividade - fala, ouvir, digitar, escrita, quiz de kana (SYNC-02). As atividades já chamam `StudyDays.markToday` (012) a cada resposta; o gatilho não vai nesse ponto, e sim no fim (decisão do usuário no F3: "No fim da atividade"): fala, ouvir e digitar pedem **uma** vez quando a rodada termina, depois de gravada a última resposta; a escrita pede uma vez quando a sessão termina (a aba Escrever deixa de ser a atual, ou a tela fecha) e só se algum kanji entrou no histórico. O callback `onStudied` chega pela raiz do app (`StudiedScope`). O botão (SYNC-03) espera e mostra "Sincronizado.".
 - **SYNC-05**: quando `apply` muda alguma linha, `dataRevision` sobe; as telas que mostram dados (Início, Decks, Cartões, Lições, Kana, Escrever/histórico, Estatísticas) escutam e chamam o `load` que já têm.
 
 ---

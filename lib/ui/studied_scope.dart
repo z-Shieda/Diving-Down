@@ -9,8 +9,16 @@ class StudiedScope extends InheritedWidget {
   final VoidCallback onStudied;
 
   /// Avisa a raiz; chame com o widget ainda montado.
-  static void notify(BuildContext context) =>
-      context.getInheritedWidgetOfExactType<StudiedScope>()?.onStudied();
+  static void notify(BuildContext context) => of(context)?.call();
+
+  /// O aviso da raiz, para guardar e chamar depois (ao fim de uma gravação, ao sair da tela).
+  static VoidCallback? of(BuildContext context) => context.getInheritedWidgetOfExactType<StudiedScope>()?.onStudied;
+
+  /// Pede uma sincronização quando [saved] termina: a última resposta da rodada já está no banco.
+  static void notifyAfter(BuildContext context, Future<void> saved) {
+    final onStudied = of(context);
+    if (onStudied != null) saved.whenComplete(onStudied);
+  }
 
   @override
   bool updateShouldNotify(StudiedScope oldWidget) => onStudied != oldWidget.onStudied;

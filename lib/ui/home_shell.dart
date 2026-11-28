@@ -296,6 +296,7 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver, Reloa
                 loadKit: widget.loadWriting,
                 now: widget.now,
                 openUrl: widget.openUrl,
+                active: _tab == HomeTab.writing,
               ),
       };
 

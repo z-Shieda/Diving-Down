@@ -45,6 +45,8 @@ class ListeningPage extends StatefulWidget {
 }
 
 class _ListeningPageState extends State<ListeningPage> {
+  /// A gravação da última resposta; o pedido do fim da rodada espera por ela (SYNC-02).
+  Future<void> _saved = Future.value();
   late Speaker _speaker;
   bool _started = false;
 
@@ -90,14 +92,19 @@ class _ListeningPageState extends State<ListeningPage> {
     final answer = widget.round.answer(option);
     if (answer == null) return;
     setState(() {});
+    await (_saved = _record(card, answer.grade));
+  }
+
+  Future<void> _record(Card card, Grade? grade) async {
     await widget.studyDays.markToday();
-    if (answer.grade case final grade?) await widget.reviews.record(card.id, grade);
-    if (mounted) StudiedScope.notify(context);
+    if (grade != null) await widget.reviews.record(card.id, grade);
   }
 
   /// OUVIR-11: a próxima palavra, falada ao aparecer (OUVIR-03).
   void _next() {
     setState(widget.round.next);
+    // SYNC-02: um pedido de sincronização no fim da rodada.
+    if (widget.round.finished) StudiedScope.notifyAfter(context, _saved);
     _speak(slow: false);
   }
 

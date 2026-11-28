@@ -164,7 +164,7 @@ void main() {
     await exercise.answerAll(tester);
     expect(requests, 1, reason: 'lição concluída');
 
-    // Escrita: o candidato escolhido entra no histórico.
+    // Escrita: dois candidatos escolhidos e um só pedido, ao sair da tela de escrever.
     requests = 0;
     await tester.pumpWidget(const SizedBox());
     db = openDb();
@@ -172,13 +172,20 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     await pumpApp(tester, db,
         loadWriting: FakeWritingKit(candidates: (_) => ['日']).load, startTab: HomeTab.writing, onStudied: studied);
-    await strokeAt(tester, TargetPlatform.android);
-    expect(requests, 0);
-    await tapCandidate(tester, '日');
-    expect(requests, 1, reason: 'escrita');
+    for (var i = 0; i < 2; i++) {
+      await strokeAt(tester, TargetPlatform.android);
+      await tapCandidate(tester, '日');
+    }
+    expect(requests, 0, reason: 'escrita, ainda na tela');
+    await openTab(tester, HomeTab.home);
+    expect(requests, 1, reason: 'escrita, ao sair');
+    // Voltar e sair sem escrever nada não pede de novo.
+    await openTab(tester, HomeTab.writing);
+    await openTab(tester, HomeTab.home);
+    expect(requests, 1, reason: 'escrita, sem nada novo');
     tester.view.resetPhysicalSize();
 
-    // Fala: palavra ouvida.
+    // Fala: 10 palavras ouvidas e um só pedido, no fim da rodada.
     requests = 0;
     await tester.pumpWidget(const SizedBox());
     db = openDb();
@@ -195,11 +202,14 @@ void main() {
       studied,
       hearer: FakeHearer([const Heard(['せんせい'])]),
     );
-    expect(requests, 0);
-    await _tap(tester, find.byKey(const Key('speak-mic')));
+    for (var i = 0; i < tenWords.length; i++) {
+      await _tap(tester, find.byKey(const Key('speak-mic')));
+      expect(requests, 0, reason: 'fala, palavra ${i + 1}');
+      await _tap(tester, find.widgetWithText(FilledButton, 'Próxima'));
+    }
     expect(requests, 1, reason: 'fala');
 
-    // Ouvir: resposta escolhida.
+    // Ouvir: 10 respostas e um só pedido, no fim da rodada.
     requests = 0;
     await tester.pumpWidget(const SizedBox());
     db = openDb();
@@ -215,29 +225,37 @@ void main() {
       ),
       studied,
     );
-    expect(requests, 0);
-    await _tap(tester, find.widgetWithText(OutlinedButton, 'professor'));
+    for (final (_, meaning, _) in tenWords) {
+      await _tap(tester, find.widgetWithText(OutlinedButton, meaning));
+      expect(requests, 0, reason: 'ouvir, $meaning');
+      await _tap(tester, find.byKey(const Key('listen-continue')));
+    }
     expect(requests, 1, reason: 'ouvir');
 
-    // Digitar: resposta conferida.
+    // Digitar: 2 respostas e um só pedido, no fim da rodada.
     requests = 0;
     await tester.pumpWidget(const SizedBox());
     db = openDb();
-    (d, cards) = await japaneseDeck(db, [('先生', 'professor', 'せんせい')]);
+    (d, cards) = await japaneseDeck(db, [('先生', 'professor', 'せんせい'), ('水', 'água', 'みず')]);
     await _pumpAlone(
       tester,
       TypingPage(
         deck: d,
-        round: TypingRound.start(cards, const {}, {cards.single.id: ReadingAnswers.forCard(reading: 'せんせい')},
-            random: KeepOrder()),
+        round: TypingRound.start(cards, const {}, {
+          cards[0].id: ReadingAnswers.forCard(reading: 'せんせい'),
+          cards[1].id: ReadingAnswers.forCard(reading: 'みず'),
+        }, random: KeepOrder()),
         reviews: ReviewService(db),
         studyDays: StudyDays(db),
       ),
       studied,
     );
-    expect(requests, 0);
-    await tester.enterText(find.byKey(const Key('type-field')), 'せんせい');
-    await _tap(tester, find.byKey(const Key('type-check')));
+    for (final reading in ['せんせい', 'みず']) {
+      await tester.enterText(find.byKey(const Key('type-field')), reading);
+      await _tap(tester, find.byKey(const Key('type-check')));
+      expect(requests, 0, reason: 'digitar, $reading');
+      await _tap(tester, find.byKey(const Key('type-continue')));
+    }
     expect(requests, 1, reason: 'digitar');
   });
 }

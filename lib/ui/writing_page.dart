@@ -84,6 +84,7 @@ class WritingPage extends StatefulWidget {
     this.loadKit = loadBundledWritingKit,
     this.now = DateTime.now,
     this.openUrl = openExternalUrl,
+    this.active = true,
   });
 
   final AppDatabase db;
@@ -91,6 +92,9 @@ class WritingPage extends StatefulWidget {
   final WritingKitLoader loadKit;
   final DateTime Function() now;
   final UrlOpener openUrl;
+
+  /// A tela está à vista (aba atual). Ao deixar de estar, a sessão de escrita termina (SYNC-02).
+  final bool active;
 
   @override
   State<WritingPage> createState() => WritingPageState();
@@ -108,6 +112,10 @@ class WritingPageState extends State<WritingPage> {
 
   String _sentence = '';
 
+  /// Kanji gravado no histórico desde o último pedido de sincronização (SYNC-02).
+  bool _wrote = false;
+  VoidCallback? _onStudied;
+
   /// A frase montada até agora.
   String get sentence => _sentence;
 
@@ -124,6 +132,31 @@ class WritingPageState extends State<WritingPage> {
         _history = WritingHistoryService(widget.db, kit.kanji);
       });
     });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _onStudied = StudiedScope.of(context);
+  }
+
+  @override
+  void didUpdateWidget(WritingPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.active && !widget.active) _sessionEnded();
+  }
+
+  @override
+  void dispose() {
+    _sessionEnded();
+    super.dispose();
+  }
+
+  /// SYNC-02: um pedido ao fim da sessão de escrita, se algo entrou no histórico.
+  void _sessionEnded() {
+    if (!_wrote) return;
+    _wrote = false;
+    _onStudied?.call();
   }
 
   void _addStroke(Stroke stroke) {
@@ -172,8 +205,8 @@ class WritingPageState extends State<WritingPage> {
     _clearBoard();
     setState(() => _sentence += text);
     await _history.recordCandidate(text, widget.now());
+    _wrote = true;
     if (!mounted) return;
-    StudiedScope.notify(context);
     await showKanjiInfo(
       context,
       text: text,
