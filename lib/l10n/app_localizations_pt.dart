@@ -1078,4 +1078,70 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get lobbyNoJapaneseDeckType =>
       'Crie ou importe um deck em japonês para usar a rodada de digitar.';
+
+  @override
+  String get syncTitle => 'Sincronização';
+
+  @override
+  String get syncConnectGoogle => 'Conectar ao Google Drive';
+
+  @override
+  String get syncConnecting => 'Abrindo o login do Google…';
+
+  @override
+  String syncConnectedAs(String email) {
+    return 'Conectado ao Google Drive como $email';
+  }
+
+  @override
+  String get syncNow => 'Sincronizar agora';
+
+  @override
+  String get syncRunning => 'Sincronizando…';
+
+  @override
+  String get syncDone => 'Sincronizado.';
+
+  @override
+  String syncLast(String when) {
+    return 'Última sincronização: $when';
+  }
+
+  @override
+  String get syncDisconnect => 'Desconectar';
+
+  @override
+  String get syncDisconnectTitle => 'Desconectar do Google Drive?';
+
+  @override
+  String get syncDisconnectBody =>
+      'O app para de sincronizar. Os dados deste aparelho e o arquivo na nuvem continuam.';
+
+  @override
+  String get syncConnectFailed => 'Não foi possível conectar ao Google Drive.';
+
+  @override
+  String get syncNeedsLogin => 'Entre de novo no Google Drive.';
+
+  @override
+  String get syncUnavailable =>
+      'O Google Drive não está disponível nesta versão do app.';
+
+  @override
+  String get syncErrorOffline => 'Sem conexão. Tenta de novo na próxima vez.';
+
+  @override
+  String get syncErrorNewerVersion =>
+      'O arquivo na nuvem é de uma versão mais nova do app. Atualize o app.';
+
+  @override
+  String get syncErrorDamaged => 'O arquivo na nuvem está danificado.';
+
+  @override
+  String get syncErrorNoSpace => 'Seu Google Drive está sem espaço.';
+
+  @override
+  String syncBackupSaved(String when) {
+    return 'Backup salvo antes de sincronizar: $when';
+  }
 }

@@ -1073,4 +1073,70 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get lobbyNoJapaneseDeckType =>
       'Create or import a Japanese deck to use the typing round.';
+
+  @override
+  String get syncTitle => 'Sync';
+
+  @override
+  String get syncConnectGoogle => 'Connect to Google Drive';
+
+  @override
+  String get syncConnecting => 'Opening Google sign-in…';
+
+  @override
+  String syncConnectedAs(String email) {
+    return 'Connected to Google Drive as $email';
+  }
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get syncRunning => 'Syncing…';
+
+  @override
+  String get syncDone => 'Synced.';
+
+  @override
+  String syncLast(String when) {
+    return 'Last sync: $when';
+  }
+
+  @override
+  String get syncDisconnect => 'Disconnect';
+
+  @override
+  String get syncDisconnectTitle => 'Disconnect from Google Drive?';
+
+  @override
+  String get syncDisconnectBody =>
+      'The app stops syncing. The data on this device and the file in the cloud stay.';
+
+  @override
+  String get syncConnectFailed => 'Could not connect to Google Drive.';
+
+  @override
+  String get syncNeedsLogin => 'Sign in to Google Drive again.';
+
+  @override
+  String get syncUnavailable =>
+      'Google Drive is not available in this build of the app.';
+
+  @override
+  String get syncErrorOffline => 'No connection. Will try again next time.';
+
+  @override
+  String get syncErrorNewerVersion =>
+      'The file in the cloud is from a newer version of the app. Update the app.';
+
+  @override
+  String get syncErrorDamaged => 'The file in the cloud is damaged.';
+
+  @override
+  String get syncErrorNoSpace => 'Your Google Drive is out of space.';
+
+  @override
+  String syncBackupSaved(String when) {
+    return 'Backup saved before syncing: $when';
+  }
 }

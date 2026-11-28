@@ -1807,6 +1807,120 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Crie ou importe um deck em japonês para usar a rodada de digitar.'**
   String get lobbyNoJapaneseDeckType;
+
+  /// No description provided for @syncTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronização'**
+  String get syncTitle;
+
+  /// No description provided for @syncConnectGoogle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conectar ao Google Drive'**
+  String get syncConnectGoogle;
+
+  /// No description provided for @syncConnecting.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrindo o login do Google…'**
+  String get syncConnecting;
+
+  /// No description provided for @syncConnectedAs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conectado ao Google Drive como {email}'**
+  String syncConnectedAs(String email);
+
+  /// No description provided for @syncNow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizar agora'**
+  String get syncNow;
+
+  /// No description provided for @syncRunning.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizando…'**
+  String get syncRunning;
+
+  /// No description provided for @syncDone.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sincronizado.'**
+  String get syncDone;
+
+  /// when é a data e a hora local.
+  ///
+  /// In pt, this message translates to:
+  /// **'Última sincronização: {when}'**
+  String syncLast(String when);
+
+  /// No description provided for @syncDisconnect.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desconectar'**
+  String get syncDisconnect;
+
+  /// No description provided for @syncDisconnectTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desconectar do Google Drive?'**
+  String get syncDisconnectTitle;
+
+  /// No description provided for @syncDisconnectBody.
+  ///
+  /// In pt, this message translates to:
+  /// **'O app para de sincronizar. Os dados deste aparelho e o arquivo na nuvem continuam.'**
+  String get syncDisconnectBody;
+
+  /// No description provided for @syncConnectFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível conectar ao Google Drive.'**
+  String get syncConnectFailed;
+
+  /// No description provided for @syncNeedsLogin.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entre de novo no Google Drive.'**
+  String get syncNeedsLogin;
+
+  /// No description provided for @syncUnavailable.
+  ///
+  /// In pt, this message translates to:
+  /// **'O Google Drive não está disponível nesta versão do app.'**
+  String get syncUnavailable;
+
+  /// No description provided for @syncErrorOffline.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem conexão. Tenta de novo na próxima vez.'**
+  String get syncErrorOffline;
+
+  /// No description provided for @syncErrorNewerVersion.
+  ///
+  /// In pt, this message translates to:
+  /// **'O arquivo na nuvem é de uma versão mais nova do app. Atualize o app.'**
+  String get syncErrorNewerVersion;
+
+  /// No description provided for @syncErrorDamaged.
+  ///
+  /// In pt, this message translates to:
+  /// **'O arquivo na nuvem está danificado.'**
+  String get syncErrorDamaged;
+
+  /// No description provided for @syncErrorNoSpace.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu Google Drive está sem espaço.'**
+  String get syncErrorNoSpace;
+
+  /// when é a data e a hora local.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup salvo antes de sincronizar: {when}'**
+  String syncBackupSaved(String when);
 }
 
 class _AppLocalizationsDelegate

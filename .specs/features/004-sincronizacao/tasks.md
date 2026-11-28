@@ -471,8 +471,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Teste confere cada valor em pt e en
-- [ ] Gate quick passa
+- [x] Teste confere cada valor em pt e en
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
