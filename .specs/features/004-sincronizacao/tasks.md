@@ -416,8 +416,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] `MockClient` + `AuthRedirect` falso + cofre falso: URL com `code_challenge`, `state`, escopos e `access_type=offline`; troca com `client_secret`; `invalid_grant` → expirado; `revoke` com o token certo; offline revoga na abertura seguinte; cofre sem access token
-- [ ] Gate quick passa
+- [x] `MockClient` + `AuthRedirect` falso + cofre falso: URL com `code_challenge`, `state`, escopos e `access_type=offline`; troca com `client_secret`; `invalid_grant` → expirado; `revoke` com o token certo; offline revoga na abertura seguinte; cofre sem access token
+- [x] Gate quick passa
 
 **Tests**: unit
 **Gate**: quick
