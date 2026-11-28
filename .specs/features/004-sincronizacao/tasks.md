@@ -489,8 +489,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Widget tests com falsos: cada texto exato, confirmação de desconectar, "Sincronizado.", data e hora local, backup
-- [ ] Gate quick passa
+- [x] Widget tests com falsos: cada texto exato, confirmação de desconectar, "Sincronizado.", data e hora local, backup
+- [x] Gate quick passa
 
 **Tests**: widget
 **Gate**: quick

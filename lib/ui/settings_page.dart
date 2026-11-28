@@ -4,11 +4,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/notifier.dart';
 import '../domain/stats/reminder_sync.dart';
+import '../domain/sync/sync_controller.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/initial_locale.dart';
 import 'catalog_page.dart';
 import 'credits_page.dart';
 import 'lessons_page.dart';
+import 'sync_section.dart';
 
 /// Língua da interface (UI-01, UI-02). A escolha fica guardada no aparelho.
 class LocaleController extends ChangeNotifier {
@@ -165,6 +167,9 @@ class SettingsPage extends StatelessWidget {
     this.platform,
     this.loadLessonPack = loadBundledLessonPack,
     this.loadCatalog = loadBundledCatalog,
+    this.sync,
+    this.syncClouds = const [],
+    this.cancelSyncConnect,
   });
 
   final LocaleController locale;
@@ -180,6 +185,15 @@ class SettingsPage extends StatelessWidget {
   final TargetPlatform? platform;
   final LessonPackLoader loadLessonPack;
   final CatalogLoader loadCatalog;
+
+  /// Sincronização (004); sem ela, a seção não aparece.
+  final SyncController? sync;
+
+  /// As nuvens disponíveis (`availableClouds`, CONN-07).
+  final List<String> syncClouds;
+
+  /// "Cancelar" do login do PC.
+  final VoidCallback? cancelSyncConnect;
 
   @override
   Widget build(BuildContext context) {
@@ -226,6 +240,7 @@ class SettingsPage extends StatelessWidget {
               ],
             ),
           ),
+          if (sync case final sync?) SyncSection(controller: sync, clouds: syncClouds, cancelConnect: cancelSyncConnect),
           // CRED-01: as fontes do conteúdo das lições e do catálogo.
           ListTile(
             leading: const Icon(Icons.info_outline),
