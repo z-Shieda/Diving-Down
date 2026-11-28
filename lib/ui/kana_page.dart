@@ -9,6 +9,7 @@ import '../domain/kana/kana_progress.dart';
 import '../domain/kana/kana_status.dart';
 import '../l10n/app_localizations.dart';
 import 'catalog_page.dart';
+import 'data_revision.dart';
 import 'kana_board.dart';
 import 'kana_deck_banner.dart';
 import 'kana_progress_bar.dart';
@@ -37,7 +38,10 @@ class KanaPage extends StatefulWidget {
   State<KanaPage> createState() => _KanaPageState();
 }
 
-class _KanaPageState extends State<KanaPage> with SingleTickerProviderStateMixin {
+class _KanaPageState extends State<KanaPage> with SingleTickerProviderStateMixin, ReloadOnSync {
+  @override
+  void reloadData() => _load();
+
   late final _tabs = TabController(length: KanaScript.values.length, vsync: this)..addListener(() => setState(() {}));
 
   /// PROG-05: a tela abre em Somados.

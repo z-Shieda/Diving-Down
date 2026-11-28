@@ -12,6 +12,7 @@ import '../domain/lessons/lesson_completion_service.dart';
 import '../domain/lessons/lesson_prompts.dart';
 import '../domain/lessons/lesson_repository.dart';
 import '../l10n/app_localizations.dart';
+import 'data_revision.dart';
 import 'exercise_page.dart';
 import 'lesson_page.dart';
 import 'settings_page.dart';
@@ -112,7 +113,10 @@ class LessonsPage extends StatefulWidget {
   State<LessonsPage> createState() => _LessonsPageState();
 }
 
-class _LessonsPageState extends State<LessonsPage> {
+class _LessonsPageState extends State<LessonsPage> with ReloadOnSync {
+  @override
+  void reloadData() => _reload();
+
   late final Future<LessonPack> _pack = widget.loadPack();
   List<LessonEntry>? _entries;
 

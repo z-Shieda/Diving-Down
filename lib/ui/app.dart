@@ -17,6 +17,7 @@ import '../domain/speech/hearer.dart';
 import '../domain/speech/speaker.dart';
 import '../l10n/app_localizations.dart';
 import 'app_sync.dart';
+import 'data_revision.dart';
 import 'decks_page.dart';
 import 'hearer_scope.dart';
 import 'home_shell.dart';
@@ -213,38 +214,41 @@ class DivingDownApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: Listenable.merge([locale, theme]),
-      builder: (context, _) => StudiedScope(
-        onStudied: onStudied ?? sync.controller.request,
-        child: SpeechScope(
-          speaker: speaker,
-          child: HearerScope(
-            hearer: hearer,
-            child: MaterialApp(
-              onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-              theme: themeFor(Brightness.light),
-              darkTheme: themeFor(Brightness.dark),
-              themeMode: theme.mode,
-              locale: locale.locale,
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
-              supportedLocales: AppLocalizations.supportedLocales,
-              home: HomeShell(
-                db: db,
-                locale: locale,
-                theme: theme,
-                reading: reading,
-                writing: writing,
-                lastLesson: lastLesson,
-                reminder: reminder,
-                notifier: notifier,
-                loadLessonPack: loadLessonPack,
-                loadWriting: loadWriting,
-                files: files,
-                readApkg: readApkg,
-                ankiImport: ankiImport,
-                now: now,
-                random: random,
-                openUrl: openUrl,
-                sync: sync,
+      builder: (context, _) => DataRevisionScope(
+        sync: sync.controller,
+        child: StudiedScope(
+          onStudied: onStudied ?? sync.controller.request,
+          child: SpeechScope(
+            speaker: speaker,
+            child: HearerScope(
+              hearer: hearer,
+              child: MaterialApp(
+                onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+                theme: themeFor(Brightness.light),
+                darkTheme: themeFor(Brightness.dark),
+                themeMode: theme.mode,
+                locale: locale.locale,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                home: HomeShell(
+                  db: db,
+                  locale: locale,
+                  theme: theme,
+                  reading: reading,
+                  writing: writing,
+                  lastLesson: lastLesson,
+                  reminder: reminder,
+                  notifier: notifier,
+                  loadLessonPack: loadLessonPack,
+                  loadWriting: loadWriting,
+                  files: files,
+                  readApkg: readApkg,
+                  ankiImport: ankiImport,
+                  now: now,
+                  random: random,
+                  openUrl: openUrl,
+                  sync: sync,
+                ),
               ),
             ),
           ),

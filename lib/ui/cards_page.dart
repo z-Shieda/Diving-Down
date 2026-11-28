@@ -9,6 +9,7 @@ import '../domain/rule_error.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/rule_messages.dart';
 import 'catalog_page.dart';
+import 'data_revision.dart';
 import 'deck_review_launcher.dart';
 import 'listen_buttons.dart';
 import 'review_page.dart';
@@ -75,7 +76,10 @@ class CardsPage extends StatefulWidget {
   State<CardsPage> createState() => _CardsPageState();
 }
 
-class _CardsPageState extends State<CardsPage> {
+class _CardsPageState extends State<CardsPage> with ReloadOnSync {
+  @override
+  void reloadData() => _controller.load();
+
   late final _controller = CardsController(CardService(widget.db), widget.deck.id)..load();
 
   /// Kanji do catálogo para a fala; nulo até a leitura terminar.

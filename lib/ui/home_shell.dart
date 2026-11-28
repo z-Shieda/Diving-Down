@@ -18,6 +18,7 @@ import '../domain/stats/study_days.dart';
 import '../l10n/app_localizations.dart';
 import 'catalog_page.dart';
 import 'app_sync.dart';
+import 'data_revision.dart';
 import 'decks_page.dart';
 import 'kana_page.dart';
 import 'lessons_page.dart';
@@ -82,7 +83,11 @@ class HomeShell extends StatefulWidget {
   State<HomeShell> createState() => HomeShellState();
 }
 
-class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
+class HomeShellState extends State<HomeShell> with WidgetsBindingObserver, ReloadOnSync {
+  /// SYNC-05: Início e Decks leem do mesmo controlador.
+  @override
+  void reloadData() => controller.load();
+
   late final controller = DecksController(
     DeckService(widget.db),
     ImportService(widget.db),

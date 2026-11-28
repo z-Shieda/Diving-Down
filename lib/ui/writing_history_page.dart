@@ -5,6 +5,7 @@ import '../domain/writing/writing_deck.dart';
 import '../domain/writing/writing_history_service.dart';
 import '../l10n/app_localizations.dart';
 import 'app.dart';
+import 'data_revision.dart';
 import 'kanji_info_sheet.dart';
 import 'settings_page.dart';
 import 'writing_page.dart';
@@ -31,7 +32,15 @@ class WritingHistoryPage extends StatefulWidget {
   State<WritingHistoryPage> createState() => _WritingHistoryPageState();
 }
 
-class _WritingHistoryPageState extends State<WritingHistoryPage> {
+class _WritingHistoryPageState extends State<WritingHistoryPage> with ReloadOnSync {
+  @override
+  void reloadData() {
+    _loadKanji();
+    _history.sentences().then((s) {
+      if (mounted) setState(() => _sentences = s);
+    });
+  }
+
   late final _history = WritingHistoryService(widget.db, widget.kit.kanji);
   String _query = '';
   List<WrittenKanjiEntry>? _entries;

@@ -543,8 +543,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Widget test: o falso traz um deck novo e a lista mostra sem reabrir; o mesmo para a contagem da escrita
-- [ ] Gate quick passa
+- [x] Widget test: o falso traz um deck novo e a lista mostra sem reabrir; o mesmo para a contagem da escrita
+- [x] Gate quick passa
 
 **Tests**: widget
 **Gate**: quick

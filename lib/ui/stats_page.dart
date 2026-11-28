@@ -7,6 +7,7 @@ import '../domain/stats/stats_service.dart';
 import '../domain/stats/streak.dart';
 import '../domain/stats/study_days.dart';
 import '../l10n/app_localizations.dart';
+import 'data_revision.dart';
 import 'stats_chart.dart';
 
 /// Os números da tela para o deck escolhido.
@@ -46,7 +47,10 @@ class StatsPage extends StatefulWidget {
   State<StatsPage> createState() => _StatsPageState();
 }
 
-class _StatsPageState extends State<StatsPage> {
+class _StatsPageState extends State<StatsPage> with ReloadOnSync {
+  @override
+  void reloadData() => _load(widget.deck.value);
+
   late final _stats = StatsService(widget.db, now: widget.now);
   late final _studyDays = StudyDays(widget.db, now: widget.now);
   _Numbers? _numbers;
