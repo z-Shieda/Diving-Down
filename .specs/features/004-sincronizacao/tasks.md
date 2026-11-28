@@ -507,8 +507,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Widget test com `TargetPlatform` android, windows e linux confere a implementação escolhida e o botão de conectar
-- [ ] Gate quick passa
+- [x] Widget test com `TargetPlatform` android, windows e linux confere a implementação escolhida e o botão de conectar
+- [x] Gate quick passa
 
 **Tests**: widget
 **Gate**: quick

@@ -16,6 +16,7 @@ import '../domain/anki/apkg_reader.dart';
 import '../domain/speech/hearer.dart';
 import '../domain/speech/speaker.dart';
 import '../l10n/app_localizations.dart';
+import 'app_sync.dart';
 import 'decks_page.dart';
 import 'hearer_scope.dart';
 import 'home_shell.dart';
@@ -55,7 +56,9 @@ class DivingDownApp extends StatelessWidget {
     Speaker? speaker,
     Hearer? hearer,
     Notifier? notifier,
+    AppSync? sync,
   })  : notifier = notifier ?? LocalNotifier(),
+        sync = sync ?? AppSync.forPlatform(db, defaultTargetPlatform),
         speaker = speaker ?? (defaultTargetPlatform == TargetPlatform.linux ? JTalkSpeaker() : TtsSpeaker()),
         hearer = hearer ??
             switch (defaultTargetPlatform) {
@@ -97,6 +100,9 @@ class DivingDownApp extends StatelessWidget {
   /// Ouve em japonês (010): canal próprio no Windows, `speech_to_text` no
   /// Android; os testes passam um falso.
   final Hearer hearer;
+
+  /// Sincronização com a nuvem (004); os testes passam falsos.
+  final AppSync sync;
 
   /// LOBBY-44 a LOBBY-47: papel e laranja, com as cores tiradas das capturas.
   static ColorScheme scheme(Brightness brightness) {
@@ -231,6 +237,7 @@ class DivingDownApp extends StatelessWidget {
               now: now,
               random: random,
               openUrl: openUrl,
+              sync: sync,
             ),
           ),
         ),

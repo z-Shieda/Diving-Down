@@ -17,6 +17,7 @@ import '../domain/stats/reminder_sync.dart';
 import '../domain/stats/study_days.dart';
 import '../l10n/app_localizations.dart';
 import 'catalog_page.dart';
+import 'app_sync.dart';
 import 'decks_page.dart';
 import 'kana_page.dart';
 import 'lessons_page.dart';
@@ -53,6 +54,7 @@ class HomeShell extends StatefulWidget {
     this.now = DateTime.now,
     this.random,
     this.openUrl = openExternalUrl,
+    this.sync,
   });
 
   final AppDatabase db;
@@ -72,6 +74,9 @@ class HomeShell extends StatefulWidget {
   final DateTime Function() now;
   final Random? random;
   final UrlOpener openUrl;
+
+  /// Sincronização (004): a seção nas Configurações.
+  final AppSync? sync;
 
   @override
   State<HomeShell> createState() => HomeShellState();
@@ -217,6 +222,9 @@ class HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
             notifier: widget.notifier,
             loadLessonPack: widget.loadLessonPack,
             loadCatalog: widget.loadCatalog,
+            sync: widget.sync?.controller,
+            syncClouds: widget.sync?.clouds ?? const [],
+            cancelSyncConnect: widget.sync?.cancelConnect,
           ),
         ),
       );
