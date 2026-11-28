@@ -95,6 +95,10 @@ flutter build windows # Windows
 bash tool/linux/package.sh # Linux -> build/diving_down-linux-x64.tar.gz
 ```
 
+A sincronização com o Google Drive precisa de um cadastro no Google Cloud e do arquivo
+`google_ids.json` (fora do git), passado com `--dart-define-from-file=google_ids.json`: veja
+[`docs/sincronizacao-google.md`](docs/sincronizacao-google.md).
+
 Para regenerar as lições e os dados de escrita, veja [`tool/lesson_pack/README.md`](tool/lesson_pack/README.md)
 e [`tool/writing_data/README.md`](tool/writing_data/README.md).
 

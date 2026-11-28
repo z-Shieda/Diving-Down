@@ -561,8 +561,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Documento cobre os 5 passos e o `--dart-define-from-file`
-- [ ] Gate build passa (fim da fase 5)
+- [x] Documento cobre os 5 passos e o `--dart-define-from-file`
+- [x] Gate build passa (fim da fase 5)
 
 **Tests**: none
 **Gate**: build
