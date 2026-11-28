@@ -262,7 +262,7 @@ Interface `CloudFile`, implementação `DriveCloudFile`:
 
 - `version` é o número que o Drive aumenta a cada mudança do arquivo; é a base da conferência do ERR-05. **A confirmar na tarefa da Drive**: que ele sobe a cada `PATCH` de conteúdo (teste contra a API real no walk).
 - Erros: 401 → renova o token uma vez; 403 `storageQuotaExceeded` → ERR-06; 403 `rateLimitExceeded`/`userRateLimitExceeded`, 429, 5xx, sem rede, tempo esgotado → ERR-01; outros → ERR-01.
-- Pasta oculta: a `appDataFolder` não aparece no Drive do usuário; ela vê o espaço usado em Drive → Configurações → Gerenciar apps. O arquivo só é legível fora do app baixando pela API — aceito: SYNC-08 pede o formato aberto, e o mesmo conteúdo é o arquivo exportado (001).
+- Pasta oculta: a `appDataFolder` não aparece no Drive do usuário; ele vê o espaço usado em Drive → Configurações → Gerenciar apps. O arquivo só é legível fora do app baixando pela API — aceito: SYNC-08 pede o formato aberto, e o mesmo conteúdo é o arquivo exportado (001).
 
 ---
 
@@ -411,7 +411,7 @@ Sem cartão. O agente escreve o passo a passo detalhado antes do walk; resumo:
 
 1. Em https://console.cloud.google.com, criar o projeto "Diving Down" com a conta Google dela.
 2. **APIs e serviços → Biblioteca → Google Drive API → Ativar.**
-3. **Google Auth Platform → Branding**: nome "Diving Down", e-mail de suporte dela. **Público: Externo.** **Acesso a dados**: escopos `drive.appdata`, `openid`, `email`.
+3. **Google Auth Platform → Branding**: nome "Diving Down", e-mail de suporte do mantenedor. **Público: Externo.** **Acesso a dados**: escopos `drive.appdata`, `openid`, `email`.
 4. **Clientes → Criar cliente**, três vezes:
  - "App para computador" → copiar ID e segredo (Windows e Linux).
  - "Aplicativo da Web" → copiar ID (vira o `serverClientId` do Android).

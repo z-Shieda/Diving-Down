@@ -48,7 +48,7 @@ O usuário lê um livro em japonês e encontra kanji que não sabe ler. Hoje o a
 | Conteúdo da tradução | Leituras on e kun em kana, as mesmas em romaji e o significado em português | | y |
 | Candidatos | Os 5 mais parecidos; o tocado abre a tradução e entra no histórico | | y |
 | Conjunto de kanji | Jōyō (2.136) + jinmeiyō (863) do KANJIDIC2 que o KanjiVG tem (2.910), mais hiragana e katakana (176) |; a frase precisa de kana; contagem do KanjiVG r20260714 em 2026-11-22 | y |
-| Frase inteira | Caracteres escolhidos formam a frase; palavra por palavra offline; "Traduzir frase" mostra a tradução ja→pt do Google dentro do app, com "Abrir no Google Tradutor" de reserva |; depois perguntou "da pra ser DENTRO do app ou ele vai me redirecionar pro outro app ?" e escolha: "Dentro do app" | y |
+| Frase inteira | Caracteres escolhidos formam a frase; palavra por palavra offline; "Traduzir frase" mostra a tradução ja→pt do Google dentro do app, com "Abrir no Google Tradutor" de reserva | Tradução dentro do app, sem redirecionar | y |
 | Esconder traduções | Botão liga/desliga lembrado pelo app; escondido, cada parte vira um bloco coberto revelado ao tocar | | y |
 | Histórico | Cada kanji uma vez, com contagem e última data, busca, e botão para virar deck | | y |
 | Ordem dos traços | Animação numerada (repetir, passo a passo) e praticar por cima com aviso de ordem e direção | | y |

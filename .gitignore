@@ -53,3 +53,7 @@ checar-ambiente.bat
 
 # IDs e segredo do cadastro no Google Cloud (copie google_ids.example.json)
 google_ids.json
+
+# Arquivos de trabalho local com o agente (nao publicar)
+CLAUDE.md
+.specs/HANDOFF.md

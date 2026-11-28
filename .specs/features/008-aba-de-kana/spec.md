@@ -2,7 +2,7 @@
 
 **Approved**: 2026-11-13 -
 
-A aprovação foi dada antes de o usuário sair, à pergunta "Você vai sair. O fluxo exige sua aprovação da spec e das tarefas. Posso considerar aprovadas se seguirem exatamente estas respostas?". Esta spec segue as respostas de `context.md`; o que não foi perguntado está em Assumptions com `n` para ela revisar.
+A aprovação foi dada antes de o usuário sair, à pergunta "Você vai sair. O fluxo exige sua aprovação da spec e das tarefas. Posso considerar aprovadas se seguirem exatamente estas respostas?". Esta spec segue as respostas de `context.md`; o que não foi perguntado está em Assumptions com `n` para revisão.
 
 ## Problem Statement
 
@@ -55,7 +55,7 @@ Pedido
 | Botão "Revisar" na tela | Com o deck adicionado, "Revisar deck" abre a revisão de hoje desse deck | Estudar pela revisão sem voltar à lista | n |
 | Associação cartão↔kana | Cartão do deck com catalogId "hiragana"/"katakana" cuja frente é o kana | É o que a 005 grava | n |
 
-**Open questions:** none - all resolved or logged above. As linhas com `n` foram decididas pelo agente com autorização do usuário ("Sim, aprova e executa tudo") e ficam para ela revisar.
+**Open questions:** none - all resolved or logged above. As linhas com `n` foram decididas pelo agente com autorização do usuário e ficam para revisão.
 
 ---
 

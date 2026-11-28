@@ -23,7 +23,7 @@ O que se tira do pedido:
 ## Pontos levantados pelo agente
 
 - A lista Routledge é de um livro com direitos autorais, e o Kanshudo tem termos de uso próprios: copiar a lista para dentro do app ou do repositório não é seguro. Fontes abertas possíveis: JMdict/EDICT e KANJIDIC (EDRDG, CC BY-SA) e Tatoeba (frases, CC BY), com atribuição.
-- Ler um PDF e gerar atividade exige IA. Dentro do app, isso pede internet, chave de API e custo, contra o princípio offline (AD-002). Fora do app, já funciona: o usuário manda o PDF, o Claude gera um deck no formato do app e ela importa.
+- Ler um PDF e gerar atividade exige IA. Dentro do app, isso pede internet, chave de API e custo, contra o princípio offline (AD-002). Fora do app, já funciona: o usuário manda o PDF, o Claude gera um deck no formato do app e ele importa.
 - O pedido se sobrepõe à 005 (conteúdo pronto).
 
 ## Implementation Decisions

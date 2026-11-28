@@ -102,6 +102,10 @@ A sincronização com o Google Drive precisa de um cadastro no Google Cloud e do
 Para regenerar as lições e os dados de escrita, veja [`tool/lesson_pack/README.md`](tool/lesson_pack/README.md)
 e [`tool/writing_data/README.md`](tool/writing_data/README.md).
 
+## Licença
+
+O código está sob a [licença MIT](LICENSE). Os dados de japonês seguem as licenças das fontes abaixo.
+
 ## Créditos dos dados
 
 O conteúdo vem só de fontes abertas, com atribuição também na tela de Créditos do app:

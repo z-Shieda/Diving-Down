@@ -4,7 +4,7 @@
 
 ## Problem Statement
 
-O usuário quer estudar com uma base de conhecimento maior do que a que digita à mão. Decks do Anki já existem em grande número, e ela tem o próprio progresso guardado lá. A 006 faz o app ler arquivos `.apkg`, com os cartões e o histórico.
+O usuário quer estudar com uma base de conhecimento maior do que a que digita à mão. Decks do Anki já existem em grande número, e ele tem o próprio progresso guardado lá. A 006 faz o app ler arquivos `.apkg`, com os cartões e o histórico.
 
 ## Goals
 
@@ -46,7 +46,7 @@ Respostas de 2026-11-10 — e. Detalhes em `context.md`.
 | Cartões suspensos | Entram normalmente | O app não tem suspensão | y |
 | Importar o mesmo deck de novo | Regra atual: "(cópia)" | EXP-04 e EXP-05 | y |
 | Campos sugeridos | 1º campo Frente, 2º Verso, 3º Leitura, se existir | Corresponde à sugestão aceita para o arquivo do usuário | y |
-| "Nenhum" nos três seletores e seletor do Android sem filtro de tipo | Mantidos como implementados | user delegated: "2 e 3 tanto faz, pode fazer o que voce achar melhor, nao tem problema." | y |
+| "Nenhum" nos três seletores e seletor do Android sem filtro de tipo | Mantidos como implementados | Decisão delegada à implementação | y |
 | Tamanho máximo do arquivo | Sem limite no MVP | Uso pessoal | y |
 | Concorrência | N/A because um único usuário em um aparelho por vez | — | y |
 | Login, permissões, limites de uso | N/A because app pessoal sem conta | — | y |

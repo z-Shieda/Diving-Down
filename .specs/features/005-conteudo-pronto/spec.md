@@ -4,7 +4,7 @@
 
 ## Problem Statement
 
-O usuário começa o japonês e precisa ler kana e reconhecer os kanji mais comuns antes de avançar nas lições. Hoje ela teria de montar esses decks à mão, cartão por cartão. As 30 lições da 003 cobrem 300 palavras e acabam rápido.
+O usuário começa o japonês e precisa ler kana e reconhecer os kanji mais comuns antes de avançar nas lições. Hoje ele teria de montar esses decks à mão, cartão por cartão. As 30 lições da 003 cobrem 300 palavras e acabam rápido.
 
 ## Goals
 
@@ -18,7 +18,7 @@ O usuário começa o japonês e precisa ler kana e reconhecer os kanji mais comu
 | Conteúdo de inglês | Não marcado na resposta sobre conteúdo; fica para depois |
 | Treino de escrita dos kana e kanji | Feature 007 (escrita com caneta) |
 | Áudio e pronúncia | O app ainda não toca mídia (como na 003) |
-| Atualizar um deck já adicionado quando o catálogo mudar | O deck adicionado é do usuário; ela pode apagar e adicionar de novo |
+| Atualizar um deck já adicionado quando o catálogo mudar | O deck adicionado é do usuário; ele pode apagar e adicionar de novo |
 | Listas JLPT oficiais | Não existe lista oficial desde 2010; a ordem vem da frequência do KANJIDIC e do JMdict |
 | Baixar conteúdo da internet | Tudo vem embutido no app (AD-002) |
 
@@ -42,7 +42,7 @@ Respostas de 2026-11-12 —Já adicionado\"". Detalhes em `context.md`.
 | Ordem dos kanji | Do mais frequente para o menos frequente | Os mais úteis chegam primeiro | y - |
 | Significado dos kanji em português | Do KANJIDIC quando houver; senão, escrito na montagem a partir do inglês, como as traduções da 003 | O KANJIDIC não tem português para todos | y - |
 | Palavras do pacote 2 | Não repetem nenhuma palavra do pacote 1 | Senão o usuário estuda a mesma palavra duas vezes | y |
-| Nome repetido | Se o usuário já tem um deck com o mesmo nome (criado por ela), o adicionado recebe " (cópia)", como na importação (001) | Regra de nome livre que já existe | y |
+| Nome repetido | Se o usuário já tem um deck com o mesmo nome (criado por ele), o adicionado recebe " (cópia)", como na importação (001) | Regra de nome livre que já existe | y |
 | Créditos | KANJIDIC (EDRDG, CC BY-SA 4.0) entra na tela de créditos | Exigência da licença | y |
 | Limite de novos | 20 por dia em cada deck adicionado, como todo deck novo (NEW-01) | Regra existente | y |
 | Falha ao adicionar | Tudo ou nada, numa transação | Como a importação (AD-007) | y |
@@ -67,7 +67,7 @@ Respostas de 2026-11-12 —Já adicionado\"". Detalhes em `context.md`.
 3. WHILE um deck adicionado do catálogo existe, the system SHALL mostrar "Já adicionado" no lugar de "Adicionar" para esse item, sem deixar adicionar de novo <!-- CAT-03 -->
 4. WHEN o usuário apaga um deck que veio do catálogo THEN o sistema SHALL mostrar "Adicionar" de novo nesse item <!-- CAT-04 -->
 5. WHEN o usuário renomeia um deck que veio do catálogo THEN o sistema SHALL continuar mostrando "Já adicionado" nesse item <!-- CAT-05 -->
-6. IF o usuário já tem um deck criado por ela com o mesmo nome THEN o sistema SHALL adicionar o deck do catálogo com " (cópia)" no nome <!-- CAT-06 -->
+6. IF o usuário já tem um deck criado por ele com o mesmo nome THEN o sistema SHALL adicionar o deck do catálogo com " (cópia)" no nome <!-- CAT-06 -->
 7. IF adicionar falha no meio THEN o sistema SHALL não criar o deck nem nenhum cartão <!-- CAT-07 -->
 8. The system SHALL criar os decks do catálogo com idioma japonês e limite de 20 cartões novos por dia <!-- CAT-08 -->
 9. WHILE o aparelho está sem internet, the system SHALL mostrar e adicionar os decks do catálogo normalmente <!-- CAT-09 -->

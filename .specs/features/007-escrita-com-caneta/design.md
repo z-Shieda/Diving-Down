@@ -3,7 +3,7 @@
 **Spec**: `.specs/features/007-escrita-com-caneta/spec.md`
 **Status**: Approved
 
-**Approved**: 2026-11-22 - (troca: sem pressão da caneta, "Não precisa se preocupar com pressao da caneta, funcionando ta bom.")
+**Approved**: 2026-11-22 - (alteração: a pressão da caneta fica fora do escopo)
 
 ---
 

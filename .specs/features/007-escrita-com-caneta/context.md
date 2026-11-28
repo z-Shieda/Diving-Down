@@ -20,7 +20,7 @@ Pedido original (2026-11-22)
 
 - **Revisto (2026-11-22, AD-013)**: online primeiro. Com internet, reconhecimento de escrita do Google; sem internet ou com erro, o reconhecedor próprio offline (KanjiVG) com aviso.
 - Online o quadro aceita a palavra inteira; offline, um caractere por vez.
-- Tradução da frase dentro do app, com "Abrir no Google Tradutor" de reserva. User perguntou: "Essa questão de abrir o google tradutor, da pra ser DENTRO do app ou ele vai me redirecionar pro outro app ?"; escolha: "Dentro do app". Informado que o Google passa internamente por ja→en→pt e que os serviços são gratuitos sem contrato.
+- Tradução da frase dentro do app, com "Abrir no Google Tradutor" de reserva. Escolha: tradução dentro do app, sem redirecionar para outro aplicativo. Informado que o Google passa internamente por ja→en→pt e que os serviços são gratuitos sem contrato.
 
 Decisão anterior, substituída como motor principal:
 
@@ -87,7 +87,7 @@ Decisão anterior, substituída como motor principal:
 
 - Aviso de nome com várias leituras (2026-11-22): quando um trecho de kanji não está no dicionário e parece nome, a frase mostra "Pode ser um nome; nomes têm várias leituras" (ex.: 百田 = Hyakuta ou Momota; o Google Tradutor do app e o site leram diferente).
 
-- Melhorar a escrita com a caneta no Windows (pressão / traço mais natural), user (2026-11-22): "notei que ta meio ruim escrever com a caneta, deve ser por conta da pressão, mas depois damos o upgrade nisso."
+- Melhorar a escrita com a caneta no Windows (pressão / traço mais natural) (observado no teste manual de 2026-11-22).
 
 ### Português dos kanji sem PT (Execute, 2026-11-22)
 

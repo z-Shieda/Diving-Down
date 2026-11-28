@@ -1,7 +1,7 @@
 # 008 Aba de kana Design
 
 **Spec**: `.specs/features/008-aba-de-kana/spec.md`
-**Status**: Approved (autorização do usuário em `context.md`: "Sim, aprova e executa tudo")
+**Status**: Approved (aprovação registrada em `context.md`)
 
 Conforma com AD-001 (Flutter), AD-002 (offline), AD-005 (pt/en), AD-007 (drift) e AD-008 (estado da revisão sai de `Scheduler.fromHistory`). AD-003: as respostas do quiz ficam fora do arquivo de exportação, como a conclusão de lições da 003 (`CompletedLessons` também não é exportada) — registrado no Out of Scope da spec.
 

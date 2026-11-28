@@ -8,7 +8,7 @@
 
 ## Problem Statement
 
-O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Catálogo e Configurações são cinco ícones soltos na barra de cima. O usuário sente que a interface "ta muito com cara de teste ainda" e quer uma página inicial ("Main", um lobby) que reúna os decks, as atividades prontas e o que fazer hoje.
+O app sempre abre na lista de decks, e o acesso a Lições, Kana, Importar, Catálogo e Configurações são cinco ícones soltos na barra de cima. A interface ainda parece um protótipo; o objetivo é uma página inicial ("Main", um lobby) que reúna os decks, as atividades prontas e o que fazer hoje.
 
 ## Goals
 

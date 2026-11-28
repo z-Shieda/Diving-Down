@@ -1,4 +1,6 @@
-# STATE
+# Estado do projeto
+
+Registro das decisões de arquitetura (ADR) do Diving Down. Cada decisão traz o motivo, o trade-off aceito, o escopo e a data; uma decisão substituída fica marcada como tal em vez de ser apagada.
 
 ## Decisions
 
@@ -116,7 +118,7 @@
 
 ### AD-015
 - **Decision**: O app não vai para a Play Store; é distribuído pelas Releases do GitHub e o repositório vai virar open source quando o usuário quiser.
-- **Reason**:
+- **Reason**: Projeto pessoal e de portfólio, sem objetivo comercial; o GitHub já entrega os instaladores de cada versão.
 - **Trade-off**: Nada de segredo pode entrar no git (IDs e segredos de serviços ficam em arquivo ignorado, lidos no build); planos ligados à Play Store saem do roteiro.
 - **Scope**: Todas as features a partir da 004.
 - **Date**: 2026-11-27
