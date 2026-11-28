@@ -32,6 +32,38 @@ tudo no aparelho e com os dados num arquivo aberto.
 | **Exportar / importar** | arquivo aberto e versionado de cada deck, para ter seus dados fora do app |
 | **Interface** | português e inglês; tema claro e escuro; barra lateral no PC e barra inferior no celular |
 
+## Como instalar
+
+Baixe o arquivo do seu sistema na [última Release](https://github.com/z-Shieda/Diving-Down/releases/latest).
+O app é gratuito e não pede cadastro.
+
+### Android
+
+1. Baixe o `DivingDown-vX.Y.Z-arm64.apk` (a maioria dos celulares atuais). Se não instalar, use o `DivingDown-vX.Y.Z.apk`, que serve para qualquer celular.
+2. Abra o arquivo. O Android pede para permitir a instalação de apps desta fonte: permita só para o navegador ou o gerenciador de arquivos que você usou.
+3. Para ouvir a pronúncia, instale a voz japonesa em Configurações → Sistema → Idiomas → Saída de texto para fala (o caminho muda um pouco por fabricante).
+
+### Windows
+
+1. Baixe o `DivingDown-vX.Y.Z-windows.zip` e extraia a pasta inteira.
+2. Abra o `diving_down.exe`. O app não tem assinatura digital paga, então o Windows pode mostrar "O Windows protegeu o computador": clique em **Mais informações → Executar assim mesmo**.
+3. Para ouvir e falar, adicione o japonês em Configurações → Hora e idioma → Idioma e região, com a voz e o reconhecimento de fala.
+
+### Linux (x64)
+
+```sh
+tar -xzf DivingDown-vX.Y.Z-linux-x64.tar.gz
+bash diving_down-linux-x64/instalar.sh   # cria o atalho no menu, sem sudo
+sudo apt install open-jtalk open-jtalk-mecab-naist-jdic hts-voice-nitech-jp-atr503-m001   # voz japonesa
+```
+
+No Linux, o reconhecimento de fala ainda não existe; as outras atividades funcionam.
+
+### Atualizar
+
+Instale a versão nova por cima da antiga. Os dados ficam no aparelho e continuam lá.
+Antes de trocar de aparelho, gere o arquivo de sincronização e leve-o junto.
+
 ## Decisões de arquitetura
 
 As decisões ficam registradas com motivo e trade-off em [`.specs/STATE.md`](.specs/STATE.md). Algumas:
@@ -95,6 +127,22 @@ bash tool/linux/package.sh # Linux -> build/diving_down-linux-x64.tar.gz
 
 Para regenerar as lições e os dados de escrita, veja [`tool/lesson_pack/README.md`](tool/lesson_pack/README.md)
 e [`tool/writing_data/README.md`](tool/writing_data/README.md).
+
+## Privacidade
+
+O Diving Down não tem conta, servidor, anúncios nem estatísticas de uso. O seu estudo fica só no aparelho,
+e só sai dele quando você gera um arquivo de exportação ou de sincronização.
+
+Dois recursos usam a internet quando ela está disponível:
+
+- **Reconhecimento de escrita:** os traços do kanji que você desenha (coordenadas e tempo de cada ponto, nada mais)
+  vão para um serviço gratuito de reconhecimento de escrita do Google (`inputtools.google.com`). Sem internet, ou se
+  o serviço falhar, o app usa o reconhecedor próprio, que roda no aparelho.
+- **Reconhecimento de fala no Android:** o app pede primeiro o reconhecimento no próprio aparelho; quando o
+  celular não tem o japonês offline, o Android usa o serviço de voz do Google, que recebe o áudio. No Windows o
+  reconhecimento é local (SAPI).
+
+Esses serviços seguem as políticas do Google. O app não envia o seu nome, e-mail nem dados de estudo a ninguém.
 
 ## Licença
 
