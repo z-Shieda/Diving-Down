@@ -50,3 +50,6 @@ app.*.map.json
 # Arquivos da maquina local
 ambiente.txt
 checar-ambiente.bat
+
+# IDs e segredo do cadastro no Google Cloud (copie google_ids.example.json)
+google_ids.json

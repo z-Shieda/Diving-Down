@@ -453,8 +453,8 @@ T22 → T23 → T24 → T25 → T26 → T27
 
 **Done when**:
 
-- [ ] Teste: sem os valores, `availableClouds` vem vazio; `git check-ignore -q google_ids.json` sai 0
-- [ ] Gate build passa (fim da fase 4)
+- [x] Teste: sem os valores, `availableClouds` vem vazio; `git check-ignore -q google_ids.json` sai 0
+- [x] Gate build passa (fim da fase 4)
 
 **Tests**: unit
 **Gate**: build
