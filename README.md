@@ -144,6 +144,15 @@ Dois recursos usam a internet quando ela está disponível:
 
 Esses serviços seguem as políticas do Google. O app não envia o seu nome, e-mail nem dados de estudo a ninguém.
 
+## Apoie o projeto
+
+O Diving Down é gratuito e sempre vai ser. Se ele te ajuda a estudar e você quiser contribuir com o
+desenvolvimento, qualquer valor é bem-vindo:
+
+[![Apoie no Ko-fi](https://img.shields.io/badge/Ko--fi-apoie%20o%20projeto-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/zshieda)
+
+Sugestões, relatos de bug e contribuições pelas [issues](https://github.com/z-Shieda/Diving-Down/issues) também ajudam muito.
+
 ## Licença
 
 O código está sob a [licença MIT](LICENSE). Os dados de japonês seguem as licenças das fontes abaixo.
