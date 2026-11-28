@@ -1,6 +1,6 @@
 # 004-sincronizacao proofs
 
-**HEAD**: abd430f
+**HEAD**: 62224d0
 **Tree**: clean
 **Shell**: /bin/sh
 **Result**: 56 pass, 0 fail
@@ -69,7 +69,7 @@
 `Run unit` - exit 0
 
 ```
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/jtalk_speaker_test.dart: LNX-43 quebra de linha vira 、 antes do Open JTalk
+✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-11 sem voz japonesa mostra aviso com passos
 ✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-03 voz ja-JP é escolhida e fala o texto
 ✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-03 locale ja_JP também vale
 ✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-11 sem voz japonesa não fala
@@ -83,7 +83,7 @@
 ✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-10 fala sem pedido à internet
 ::endgroup::
 
-🎉 1054 tests passed.
+🎉 1057 tests passed.
 ```
 
 `git check-ignore -q google_ids.json` - exit 0
