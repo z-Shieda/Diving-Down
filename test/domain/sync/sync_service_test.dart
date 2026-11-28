@@ -89,9 +89,30 @@ void main() {
     expect((await a.sync()).error, SyncError.offline);
     expect(cloud.text(id), otherFile('Kanji'));
     cloud.fail.clear();
+    // A rede cai no envio, depois de baixar e juntar: o banco fica como estava (todas as tabelas).
+    final tables = await a.tables();
+    cloud.fail['update'] = const CloudError(CloudErrorKind.offline);
+    expect((await a.sync()).error, SyncError.offline, reason: 'update');
+    expect(await a.tables(), tables, reason: 'update');
+    expect(cloud.text(id), otherFile('Kanji'));
+    expect(await a.store.read('lastError'), 'offline');
+    cloud.fail.clear();
     // Com conexão de volta, sincroniza e limpa o erro.
     expect((await a.sync()).ok, isTrue);
     expect(await a.store.read('lastError'), isNull);
+    expect((await a.db.select(a.db.decks).get()).map((d) => d.name).toSet(), {'Kanji', 'Japonês N5'});
+
+    // Primeira vez, sem arquivo na nuvem: a rede cai no `create` e o banco fica como estava.
+    final empty = FakeCloudFile();
+    final c = await TestDevice(empty).connected();
+    addTearDown(c.close);
+    await study(c, 'Escrita');
+    final cTables = await c.tables();
+    empty.fail['create'] = const CloudError(CloudErrorKind.offline);
+    expect((await c.sync()).error, SyncError.offline, reason: 'create');
+    expect(await c.tables(), cTables, reason: 'create');
+    expect(empty.ids, isEmpty);
+    expect(await c.store.read('lastError'), 'offline');
   });
 
   test('ERR-03 versão nova do arquivo pede atualizar o app', () async {
@@ -164,13 +185,15 @@ void main() {
     final id = cloud.put(otherFile('Kanji'));
     await study(a, 'Japonês N5');
     cloud.fail['update'] = const CloudError(CloudErrorKind.noSpace);
+    final tables = await a.tables();
 
     final outcome = await a.sync();
 
     expect(outcome.error, SyncError.noSpace);
     expect(await a.store.read('lastError'), 'noSpace');
-    // O banco tem a junção; a nuvem fica como estava.
-    expect((await a.db.select(a.db.decks).get()).map((d) => d.name).toSet(), {'Kanji', 'Japonês N5'});
+    // O envio falhou: o banco e a nuvem ficam como estavam.
+    expect(await a.tables(), tables);
+    expect((await a.db.select(a.db.decks).get()).map((d) => d.name).toSet(), {'Japonês N5'});
     expect(cloud.text(id), otherFile('Kanji'));
   });
 

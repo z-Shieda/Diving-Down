@@ -77,7 +77,6 @@ sequenceDiagram
  S->>S: SyncFile.parse (ERR-03, ERR-04)
  end
  S->>S: SyncMerge.merge(local, remoto)
- S->>DB: aplicar mudanças numa transação (ERR-02)
  alt documento novo diferente do último enviado
  S->>F: stat de novo
  alt version mudou desde a leitura
@@ -86,6 +85,8 @@ sequenceDiagram
  S->>F: upload(bytes)
  end
  end
+ Note over S,DB: só depois do envio dar certo (ou sem nada a enviar), ERR-01
+ S->>DB: aplicar mudanças numa transação (ERR-02)
  S->>DB: guardar version, hash, data (SYNC-04)
  S-->>C: resultado (mudou dados? erro?)
 ```
@@ -201,14 +202,15 @@ Função pura: `MergeResult merge(SyncDocument local, SyncDocument? remote, {req
 
 1. Sem conta → nada. Token recusado → `SyncOutcome.needsLogin` (CONN-06).
 2. `stat`. Não existe → remoto vazio, criação (FIRST-04). `version` igual a `lastVersion` → não baixa. Senão baixa e valida.
-3. Junta, aplica, codifica.
-4. Hash igual a `lastUploadHash` e `version` sem mudança → não envia.
-5. `stat` de novo; `version` mudou → volta ao passo 2, até 3 vezes (ERR-05); na quarta, erro de conexão. Igual → envia.
-6. Sucesso → grava `lastVersion` (a que o upload devolve), `lastUploadHash`, `lastSyncAt`, limpa `lastError` (SYNC-04).
+3. Junta e codifica. O banco ainda não muda.
+4. Hash igual a `lastUploadHash` e `version` sem mudança → não envia: backup (ERR-09), aplica e vai ao passo 7.
+5. `stat` de novo; `version` mudou → volta ao passo 2, até 3 vezes (ERR-05); na quarta, erro de conexão. Igual → envia (`create` ou `update`) e apaga os arquivos repetidos.
+6. Envio deu certo → backup (ERR-09) e aplica a junção numa transação (ERR-02).
+7. Grava `lastVersion` (a que o upload devolve), `lastUploadHash`, `lastSyncAt`, limpa `lastError` (SYNC-04).
 
 **Dois arquivos com o mesmo nome**: o Drive aceita nomes repetidos, e dois aparelhos podem criar o arquivo ao mesmo tempo na primeira vez. O `stat` lista todos; o serviço junta os conteúdos, grava no de `createdTime` mais antigo e apaga os outros.
 
-**Falha da nuvem depois de gravar no banco**: o banco tem a junção, válida por si só; a próxima rodada refaz e envia (MRG-08 torna isso seguro). A tela mostra ERR-01 ou ERR-06.
+**Falha da nuvem antes de gravar no banco**: a junção só entra no banco depois que o envio deu certo (decisão do usuário no F1: "Só aplicar depois de enviar"). Sem conexão ou sem espaço em qualquer etapa (`stat`, `download`, `create`/`update`), o banco do aparelho fica exatamente como estava e a tela mostra ERR-01 ou ERR-06. Se o envio dá certo e o `apply` falha, `lastVersion` não muda: a rodada seguinte baixa o arquivo enviado, junta de novo e aplica (MRG-08 torna isso seguro).
 
 ## Controle (`SyncController`)
 
@@ -374,7 +376,7 @@ O login real e a Drive real só passam no walk: Linux (aqui), Windows e Android.
 | Arquivo com versão maior | `SyncFileError.newerVersion` | "O arquivo na nuvem é de uma versão mais nova do app. Atualize o app." (ERR-03) |
 | Arquivo inválido | `SyncFileError.damaged` | "O arquivo na nuvem está danificado." (ERR-04) |
 | `version` mudou antes de gravar | Lê, junta e confere de novo, até 3 vezes | Nada (ERR-05) |
-| 403 `storageQuotaExceeded` | Banco tem a junção; nuvem fica como estava | "Seu Google Drive está sem espaço." (ERR-06) |
+| 403 `storageQuotaExceeded` | Banco e nuvem ficam como estavam | "Seu Google Drive está sem espaço." (ERR-06) |
 | Arquivo da nuvem acima de 50 MB | Não baixa; nada aplicado | "O arquivo na nuvem está danificado." (ERR-10) |
 | Junção apaga um deck ou mais de 20% dos cartões | `SyncBackup` grava antes o exportado de cada deck afetado | "Backup salvo antes de sincronizar: …" (ERR-09) |
 | Falha no meio da transação | Rollback | Dados como antes (ERR-02) |

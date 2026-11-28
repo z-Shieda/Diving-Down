@@ -101,12 +101,11 @@ class SyncService {
           deviceId: await _db.deviceId(),
           firstSync: primary != null && primary.id != lastFileId,
         );
-        await backup?.beforeApply(result);
-        changed = await store.apply(result) || changed;
-
         final bytes = utf8.encode(SyncFile.encode(result.document));
         final hash = _hash(bytes);
         if (unchanged && hash == await store.read('lastUploadHash')) {
+          // Nada a enviar: aplica direto.
+          changed = await _apply(store, result) || changed;
           await _done(store, primary.id, primary.version, hash);
           return SyncOutcome(changed: changed);
         }
@@ -119,6 +118,9 @@ class SyncService {
         for (final extra in stats.skip(1)) {
           await cloud.file.delete(extra.id);
         }
+        // ERR-01: a junção só entra no banco depois que o envio deu certo. Se o `apply` falhar
+        // aqui, `lastVersion` não muda e a rodada seguinte baixa, junta e aplica de novo (MRG-08).
+        changed = await _apply(store, result) || changed;
         await _done(store, written.id, written.version, hash);
         return SyncOutcome(changed: changed);
       }
@@ -141,6 +143,12 @@ class SyncService {
     }
     await store.write('lastError', error.name);
     return SyncOutcome(error: error, changed: changed);
+  }
+
+  /// Backup do ERR-09 e a junção no banco, numa transação (ERR-02).
+  Future<bool> _apply(SyncStore store, MergeResult result) async {
+    await backup?.beforeApply(result);
+    return store.apply(result);
   }
 
   Future<void> _done(SyncStore store, String fileId, int version, String hash) async {

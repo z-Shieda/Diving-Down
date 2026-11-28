@@ -39,6 +39,14 @@ class TestDevice {
   /// O banco inteiro como texto, para comparar antes e depois.
   Future<String> dump() async => SyncFile.encode(await store.readSnapshot());
 
+  /// Cada linha de cada tabela do banco, menos o `SyncState` (onde fica o `lastError`).
+  Future<Map<String, List<Map<String, Object?>>>> tables() async => {
+        for (final t in db.allTables)
+          if (t.actualTableName != db.syncState.actualTableName)
+            t.actualTableName:
+                (await db.customSelect('SELECT * FROM ${t.actualTableName} ORDER BY rowid').get()).map((r) => r.data).toList(),
+      };
+
   Future<void> close() async {
     await db.close();
     backupDir.deleteSync(recursive: true);
