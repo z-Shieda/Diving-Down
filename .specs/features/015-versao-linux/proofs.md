@@ -44,18 +44,18 @@
 `Run unit` - exit 0
 
 ```
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-11 sem voz japonesa mostra aviso com passos
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-03 voz ja-JP é escolhida e fala o texto
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-03 locale ja_JP também vale
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-11 sem voz japonesa não fala
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-11 getVoices que lança ou volta nulo conta como sem voz
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-12 speak que devolve 0 ou lança falha
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-13 nova fala para a anterior
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-04 devagar usa metade da velocidade normal
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-10 voz japonesa que exige rede não é escolhida
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-25 voz japonesa sem dados instalados conta como sem voz
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-26 erro de síntese depois do início mostra aviso
-✅ /home/shieda/Claude_projetos/Diving-Down/test/data/tts_speaker_test.dart: VOZ-10 fala sem pedido à internet
+✅ test/data/tts_speaker_test.dart: VOZ-11 sem voz japonesa mostra aviso com passos
+✅ test/data/tts_speaker_test.dart: VOZ-03 voz ja-JP é escolhida e fala o texto
+✅ test/data/tts_speaker_test.dart: VOZ-03 locale ja_JP também vale
+✅ test/data/tts_speaker_test.dart: VOZ-11 sem voz japonesa não fala
+✅ test/data/tts_speaker_test.dart: VOZ-11 getVoices que lança ou volta nulo conta como sem voz
+✅ test/data/tts_speaker_test.dart: VOZ-12 speak que devolve 0 ou lança falha
+✅ test/data/tts_speaker_test.dart: VOZ-13 nova fala para a anterior
+✅ test/data/tts_speaker_test.dart: VOZ-04 devagar usa metade da velocidade normal
+✅ test/data/tts_speaker_test.dart: VOZ-10 voz japonesa que exige rede não é escolhida
+✅ test/data/tts_speaker_test.dart: VOZ-25 voz japonesa sem dados instalados conta como sem voz
+✅ test/data/tts_speaker_test.dart: VOZ-26 erro de síntese depois do início mostra aviso
+✅ test/data/tts_speaker_test.dart: VOZ-10 fala sem pedido à internet
 ::endgroup::
 
 🎉 906 tests passed.
@@ -73,5 +73,5 @@ Building Linux application.
 ```
 Building Linux application.
 ✓ Built build/linux/x64/release/bundle/diving_down
-Pacote gerado em /home/shieda/Claude_projetos/Diving-Down/build/diving_down-linux-x64.tar.gz
+Pacote gerado em build/diving_down-linux-x64.tar.gz
 ```
