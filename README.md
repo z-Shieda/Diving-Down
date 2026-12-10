@@ -1,5 +1,9 @@
 # Diving Down
 
+> **English:** offline, open-source (MIT) Japanese-study app for Android, Windows and Linux: spaced repetition, Anki import,
+> kanji handwriting recognition, listening, speaking and typing drills. Local-first, no account. Built solo with
+> Claude Code as the coding agent; I own the architecture, specs, testing, releases and maintenance.
+
 App de estudo de **japonês** com repetição espaçada, para **Android, Windows e Linux**. Funciona **offline**:
 os dados ficam no aparelho e estudar nunca depende de internet.
 
@@ -98,6 +102,9 @@ implementação por plataforma em `lib/data/` (`tts_speaker`, `jtalk_speaker` no
 
 ## Como foi desenvolvido
 
+O código foi escrito com o **Claude Code** (IA) como agente de programação. As decisões de arquitetura, as
+especificações, a revisão dos testes, os builds e as releases são meus.
+
 Cada funcionalidade passou por **especificação → design → tarefas → execução → verificação**
 ([`.specs/features`](.specs/features), de 001 a 015):
 
@@ -107,7 +114,7 @@ Cada funcionalidade passou por **especificação → design → tarefas → exec
 - **verificação** por um revisor separado do autor: cada critério precisa de um teste que o prove, e a funcionalidade
  só fecha depois de testada no aparelho de verdade.
 
-Resultado: **mais de 900 testes automatizados** (regras e telas), mais de 500 commits pequenos e Releases versionadas
+Resultado: **mais de 900 testes automatizados** (regras e telas), quase 500 commits pequenos e Releases versionadas
 no GitHub.
 
 ## Estrutura
